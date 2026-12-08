@@ -17,7 +17,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 COLORES = {"matemáticas": "#2a7bc0", "lengua": "#c0392b", "ciencias": "#2f9e5b", "science": "#2f9e5b",
            "inglés": "#7d3c98", "francés": "#d35400", "sociales": "#b7950b"}
-EMOJIS = {"matemáticas": "📐", "lengua": "📖", "ciencias": "🔬", "science": "🔬", "inglés": "🇬🇧", "francés": "🇫🇷", "sociales": "🌍"}
+EMOJIS = {"matemáticas": "📐", "lengua": "📖", "ciencias": "🔬", "science": "🔬", "inglés": "💂", "francés": "🗼", "sociales": "🌍"}
 
 # Lo que no debe salir en una web pública
 SENSIBLE = [
