@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agencia Detective Pronombre · Repaso Lengua Tema 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mar:#16161d; --mar2:#2a2633; --espuma:#eceae6; --perg:#f6f1e7; --perg2:#e9dfc9; --tinta:#2b2520;
+  --oro:#f2b632; --oro2:#c98a0b; --rojo:#d0453a; --verde:#2f9e5b; --azul:#2a7bc0; --gris:#7b6a50;
+  --casi:#e0a416; --sombra:0 6px 18px rgba(0,0,0,.25); --r:16px;
+  --bandera:#111114;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,"Segoe UI",Tahoma,sans-serif;color:var(--tinta);min-height:100vh;
+  background:radial-gradient(900px 500px at 80% -10%,rgba(242,182,50,.22) 0%,transparent 60%),linear-gradient(180deg,var(--mar2),var(--mar));}
+h1,h2,h3,.pirata{font-family:"Special Elite",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.5px}
+button{font-family:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-size:16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--oro);color:#3b2600;box-shadow:0 4px 0 var(--oro2)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--oro2)}
+.btn2{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.btnA{background:var(--azul);color:#fff;box-shadow:0 4px 0 #1a5486}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 60px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bandera);color:#fff;box-shadow:var(--sombra)}
+header.top .in{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:"Special Elite",Georgia,serif;font-size:24px;margin-right:auto;white-space:nowrap}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.xpbar{width:90px;height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
+.xpbar i{display:block;height:100%;background:var(--oro)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+nav.tabs button{background:rgba(255,255,255,.12);color:#fff;min-height:38px;padding:6px 12px;font-size:14px}
+nav.tabs button.on{background:var(--oro);color:#3b2600}
+.card{background:var(--perg);border-radius:var(--r);box-shadow:var(--sombra);padding:18px;margin:14px 0;position:relative}
+.card.oscuro{background:rgba(255,255,255,.08);color:#fff}
+.hidden{display:none!important}
+.grid{display:grid;gap:12px}
+.islas{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.isla{background:var(--perg);border-radius:var(--r);padding:14px;text-align:left;box-shadow:var(--sombra);min-height:130px;display:flex;flex-direction:column;gap:4px;color:var(--tinta);font-weight:600;border:3px solid transparent}
+.isla .em{font-size:34px;line-height:1}
+.isla b{font-family:"Special Elite",Georgia,serif;font-size:22px;font-weight:400}
+.isla small{color:var(--gris);font-size:13px}
+.isla .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+.isla.sig{border-color:var(--oro);animation:latido 1.6s infinite}
+.isla.boss{background:linear-gradient(135deg,#2b2140,#4a2d5c);color:#fff}.isla.boss small{color:#ddd}
+.isla.exp{background:linear-gradient(135deg,#5c1d10,#a8461c);color:#fff}.isla.exp small{color:#ffe3c9}
+.isla.extra{background:var(--perg2)}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(242,182,50,.45)}}
+.saludo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.saludo .av{font-size:52px}
+.saludo p{margin:4px 0}
+/* juego */
+.batalla{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;flex-wrap:wrap}
+.lado{display:flex;align-items:center;gap:8px}
+.lado .em{font-size:40px}
+.hp{width:140px;height:12px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.hp i{display:block;height:100%;background:var(--rojo);transition:width .4s}
+.vidas{font-size:20px;letter-spacing:2px}
+.prog{color:#cfe3f2;font-size:14px;font-weight:700}
+.pregunta{font-size:19px;line-height:1.45}
+.pregunta .enun{font-weight:800;margin-bottom:10px}
+.visual{margin:10px 0;text-align:center;overflow-x:auto}
+.visual svg{max-width:100%;height:auto}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ops button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f;font-size:17px;text-align:center}
+.ops button.ok{background:#c9f0d6;box-shadow:0 3px 0 var(--verde)}
+.ops button.mal{background:#f7cdc9;box-shadow:0 3px 0 var(--rojo)}
+.campos{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:800;color:var(--gris)}
+.campo .fila{display:flex;align-items:center;gap:4px}
+.campo input{width:96px;font-size:22px;font-weight:800;padding:8px 10px;border-radius:10px;border:3px solid #d6c49a;background:#fff;color:var(--azul);text-align:center;font-family:inherit}
+.campo input.largo{width:220px;text-align:left}
+.campo input:focus{outline:none;border-color:var(--azul)}
+.campo input.ok{border-color:var(--verde);background:#e9f9ef}
+.campo input.mal{border-color:var(--rojo);background:#fdeceb}
+.campo .suf{font-size:26px;font-weight:900;color:var(--tinta)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+.fb.ok{background:#dff5e7;border-left:6px solid var(--verde)}
+.fb.mal{background:#fbe2df;border-left:6px solid var(--rojo)}
+.fb.casi{background:#fff3cf;border-left:6px solid var(--casi)}
+.fb.pista{background:#e3f0fb;border-left:6px solid var(--azul)}
+.cuentas{font-family:Consolas,"Courier New",monospace;font-size:20px;display:inline-block;text-align:right;background:#fff;border-radius:10px;padding:8px 14px;margin:6px 0;line-height:1.35}
+.cuentas .ln{border-top:3px solid var(--tinta)}
+table.cuentas{border-collapse:collapse;display:inline-table;font-family:Consolas,"Courier New",monospace;font-size:20px;background:#fff;border-radius:10px}
+table.cuentas td{padding:3px 8px;text-align:right;min-width:2.6em}
+table.cuentas td.sg{min-width:1em;text-align:center}
+table.cuentas tr.ln td{border-top:3px solid var(--tinta)}
+table.cuentas tr.res td{color:#d0453a;font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid #e2d3aa;text-align:left;vertical-align:top}
+table.t th{background:var(--perg2)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+.tag.dom{background:#c9f0d6;color:#14582f}.tag.casi{background:#ffe9a8;color:#6b4c00}.tag.rep{background:#f7cdc9;color:#7a1d15}.tag.falta{background:#e5e5e5;color:#555}
+.album{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cromo{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:var(--sombra);min-height:150px}
+.cromo .em{font-size:46px}
+.cromo.no{filter:grayscale(1);opacity:.45}
+.cromo.shiny{background:linear-gradient(135deg,#fff6d1,#ffe08a,#fff6d1);box-shadow:0 0 0 3px var(--oro),var(--sombra)}
+.tienda{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:#fff;border-radius:14px;padding:14px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:6px}
+.item .em{font-size:36px}
+.recordar{background:#fff;border-radius:12px;padding:12px 16px;border-left:6px solid var(--oro)}
+.estrellas{font-size:40px;letter-spacing:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:440px;width:100%;text-align:center}
+.modal .big{font-size:72px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;font-weight:800;box-shadow:var(--sombra);max-width:90vw;text-align:center}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.perfiles{display:flex;flex-wrap:wrap;gap:10px}
+.perfiles button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.avatares{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.avatares button{font-size:30px;background:#fff;padding:6px 10px;border:3px solid transparent}
+.avatares button.on{border-color:var(--oro)}
+input.nombre{font-size:20px;padding:10px;border-radius:10px;border:3px solid #d6c49a;width:min(320px,100%);font-family:inherit}
+.palabras{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.palabras button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f;font-size:19px;font-weight:700;padding:8px 12px}
+.palabras button.sel{background:#ffe08a;box-shadow:0 3px 0 var(--oro2)}
+.palabras button.ok{background:#c9f0d6;box-shadow:0 3px 0 var(--verde)}
+.palabras button.mal{background:#f7cdc9;box-shadow:0 3px 0 var(--rojo)}
+.palabras button.falta{background:#fff;outline:3px dashed var(--verde)}
+.palabras button:disabled,.ops button:disabled{opacity:1;cursor:default}
+.celda{cursor:pointer}
+.celda:hover{fill:#e3f0fb}
+.celda.sel{fill:#2a7bc0}
+.celda.okc{fill:#2f9e5b}
+.celda.malc{fill:#d0453a}
+.celda.falta{fill:#fff;stroke:#2f9e5b;stroke-width:4;stroke-dasharray:5 3}
+.aviso{background:#fff3cf;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.reloj{font-size:30px;font-weight:900;color:#fff}
+.mini{font-size:13px;color:var(--gris)}
+@media (max-width:520px){
+  .pregunta{font-size:17px}
+  .campo input{width:78px;font-size:20px}
+  .campo input.largo{width:100%}
+  .logo{font-size:20px}
+  .hp{width:90px}
+  header.top{position:static}
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  nav.tabs button{flex:0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">🕵️ Agencia Pronombre</div>
+  <span class="chip" id="hJug">—</span>
+  <span class="chip" id="hOro">🪙 0</span>
+  <span class="chip" id="hRango">Becario <span class="xpbar"><i id="hXp" style="width:0"></i></span></span>
+  <button class="chip" id="bSonido" title="Sonido" style="min-height:34px">🔊</button>
+  <nav class="tabs" id="tabs">
+    <button data-go="mapa">🗺️ Casos</button>
+    <button data-go="cofre">🗂️ Pruebas</button>
+    <button data-go="tienda">🛒 Tienda</button>
+    <button data-go="bitacora">📒 Informe (familia)</button>
+    <button data-go="inicio">👥 Jugadores</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- INICIO / PERFILES -->
+  <section id="scrInicio" class="hidden">
+    <div class="card">
+      <h1 style="margin:0 0 6px">¡Bienvenido a la Agencia!</h1>
+      <p>Repaso de <b>Lengua, tema 4</b> · Pronombres personales, tildes en preguntas y exclamaciones, tilde diacrítica y reglas de acentuación.</p>
+      <div id="listaPerfiles"></div>
+      <h3 style="margin:16px 0 4px">Nuevo detective</h3>
+      <input class="nombre" id="inNombre" maxlength="18" placeholder="Tu nombre de detective" autocomplete="off" spellcheck="false">
+      <div class="avatares" id="avatares"></div>
+      <button class="btn" id="bCrear">🔎 ¡Empezar a investigar!</button>
+      <div class="aviso hidden" id="avisoLS">⚠️ El progreso no se guardará en este navegador (¿ventana privada?).</div>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section id="scrMapa" class="hidden">
+    <div class="card saludo">
+      <div class="av" id="mAv">🏴‍☠️</div>
+      <div style="flex:1;min-width:200px">
+        <h2 style="margin:0" id="mHola">¡Hola!</h2>
+        <p id="mPend"></p>
+      </div>
+      <button class="btn" id="bSiguiente">▶ Siguiente reto</button>
+    </div>
+    <h2 style="color:#fff;margin:18px 0 6px">Los siete casos</h2>
+    <div class="grid islas" id="islas"></div>
+    <h2 style="color:#fff;margin:22px 0 6px">Archivo especial</h2>
+    <div class="grid islas" id="extras"></div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="scrJuego" class="hidden">
+    <div class="batalla">
+      <div class="lado"><span class="em" id="jYo">🕵️</span><div><div class="vidas" id="jVidas"></div><div class="prog" id="jProg"></div></div></div>
+      <div class="reloj hidden" id="jReloj">60</div>
+      <div class="lado"><div style="text-align:right"><b id="jEnemigo" style="color:#fff"></b><div class="hp"><i id="jHp" style="width:100%"></i></div></div><span class="em" id="jEnemEm">🦀</span></div>
+    </div>
+    <div class="card pregunta" id="jCard">
+      <div class="enun" id="qEnun"></div>
+      <div class="visual" id="qVisual"></div>
+      <div id="qResp"></div>
+      <div class="acciones">
+        <button class="btn" id="bComprobar" disabled>✔ Comprobar</button>
+        <button class="btn2" id="bPista">💡 Pista (<span id="precioPista">10</span> 🪙)</button>
+        <button class="btnA hidden" id="bContinuar">Continuar ➜</button>
+        <button class="btn2" id="bSalir" style="margin-left:auto">🚪 Salir</button>
+      </div>
+      <div id="qFb"></div>
+    </div>
+  </section>
+
+  <!-- FIN DE MISIÓN -->
+  <section id="scrFin" class="hidden">
+    <div class="card" style="text-align:center">
+      <h1 id="fTit" style="margin:0"></h1>
+      <div class="estrellas" id="fEst"></div>
+      <p id="fRes"></p>
+      <div id="fPremios"></div>
+      <div class="recordar" id="fRecordar" style="text-align:left;margin-top:12px"></div>
+      <div class="acciones" style="justify-content:center">
+        <button class="btn" id="fOtra">🔁 Otra vez</button>
+        <button class="btnA" id="fMapa">🗺️ Volver al mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFRE -->
+  <section id="scrCofre" class="hidden">
+    <div class="card"><h2 style="margin:0">🗂️ Pruebas del caso</h2><p class="mini">Cada caso resuelto te da una prueba para tu archivo. Con 3 estrellas ⭐⭐⭐ (todo a la primera y sin pistas) se vuelve dorada ✨. En la Tienda puedes abrir sobres secretos con pruebas raras.</p></div>
+    <div class="grid album" id="album"></div>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="scrTienda" class="hidden">
+    <div class="card"><h2 style="margin:0">🛒 Tienda de la Agencia</h2><p class="mini">Gasta tus monedas 🪙 en compañeros que evolucionan, gabardinas y material de detective.</p></div>
+    <div class="grid tienda" id="tiendaItems"></div>
+  </section>
+
+  <!-- BITÁCORA -->
+  <section id="scrBitacora" class="hidden">
+    <div class="card" id="bitacora"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="card"><div class="big" id="modEm"></div><h2 id="modTit"></h2><p id="modTxt"></p><button class="btn" id="modOk">¡Genial!</button></div></div>
+<canvas id="confeti"></canvas>
+<script>
+"use strict";
+/*PRIVADO*/const PRIVADO={examen:null,nombre:""};/*FIN-PRIVADO*/
+/* ================= UTILIDADES ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function norm(s,{tildes=false}={}){
+  s=(s||"").normalize("NFC").toLowerCase().trim().replace(/[’`´]/g,"'").replace(/[‐‑–—-]/g," ").replace(/[.,;:!?¡¿"«»()]/g,"").replace(/\s+/g," ");
+  if(!tildes) s=s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+  return s;
+}
+function parseNum(s){
+  s=String(s||"").trim().replace(/[−–—]/g,"-").replace(/\s/g,"").replace(/^\+/,"");
+  if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");
+  s=s.replace(",",".");
+  if(s===""||isNaN(Number(s))) return null;
+  return Number(s);
+}
+function mc(correcta,distractores,n=4){
+  const set=[String(correcta)];
+  for(const d of shuffle(distractores)){const t=String(d);if(!set.includes(t)&&set.length<n)set.push(t);}
+  return {options:shuffle(set),answer:String(correcta)};
+}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const quitaTilde=s=>s.normalize("NFD").replace(/[́]/g,"").normalize("NFC");
+/* Frases con marcas: [palabra] = objetivo; [mal|bien] = objetivo que se muestra «mal» y su forma correcta */
+function tokens(frase){
+  return frase.split(" ").map(t=>{const m=t.match(/^([¿¡«(]*)\[([^\]]+)\](.*)$/);
+    if(!m)return {t,obj:false};const [ver,bien]=m[2].split("|");return {t:m[1]+ver+m[3],obj:true,bien:bien?m[1]+bien+m[3]:null}});
+}
+const limpia=frase=>tokens(frase).map(x=>x.bien||x.t).join(" ");
+
+/* ================= DATOS: PRONOMBRES (tabla literal del libro) ================= */
+const PRON=[
+ ["yo",1,"s","T"],["mí",1,"s","T"],["conmigo",1,"s","T"],["me",1,"s","A"],
+ ["tú",2,"s","T"],["usted",2,"s","T"],["ti",2,"s","T"],["contigo",2,"s","T"],["te",2,"s","A"],
+ ["él",3,"s","T"],["ella",3,"s","T"],["sí",3,"sp","T"],["consigo",3,"sp","T"],["se",3,"sp","A"],["lo",3,"s","A"],["la",3,"s","A"],["le",3,"s","A"],
+ ["nosotros",1,"p","T"],["nosotras",1,"p","T"],["nos",1,"p","A"],
+ ["vosotros",2,"p","T"],["vosotras",2,"p","T"],["ustedes",2,"p","T"],["os",2,"p","A"],
+ ["ellos",3,"p","T"],["ellas",3,"p","T"],["los",3,"p","A"],["las",3,"p","A"],["les",3,"p","A"],
+].map(([p,per,num,t])=>({p,per,num,t}));
+const CLARO=PRON.filter(x=>x.num!=="sp");               // sin ambigüedad de número
+const PER=["1.ª persona","2.ª persona","3.ª persona"];
+const NUM={s:"singular",p:"plural"},TT={T:"tónico",A:"átono"};
+const datoDe=p=>PRON.find(x=>x.p===p.toLowerCase());
+const analisisTxt=x=>`pronombre personal, ${TT[x.t]}, ${PER[x.per-1]}, ${x.num==="sp"?"singular o plural":NUM[x.num]}`;
+
+/* Oraciones de detectives: [pronombre personal]. Trampas: artículos (la, el, los) y posesivos (mi, tu). */
+const ORACIONES=[
+ "[Ella] [me] contó el secreto en voz baja.","El inspector [nos] llamó por teléfono.","[La] vi en la estación de tren.",
+ "La detective [lo] encontró debajo de la mesa.","¿[Vosotros] sabéis dónde está el mapa?","Mi hermano vino [conmigo] al museo.",
+ "Tu perro [te] espera en la puerta.","[Él] guardó las pistas en el cajón.","El ladrón escapó sin [ellos].",
+ "[Os] he traído una lupa nueva.","Este paquete es para [ti].","[Nosotras] resolvimos el caso.",
+ "[Les] dimos las llaves a los vecinos.","Los guardias [las] vigilan día y noche.","[Yo] [te] ayudaré con el informe.",
+ "¿Vienes [conmigo] a la comisaría?","Ana habló [contigo] ayer.","[Ustedes] pueden pasar a la sala.",
+ "El testigo [se] escondió detrás del árbol.","[Tú] tienes la última pista.","La carta era para [mí].",
+ "[Ellas] [nos] esperan en la plaza.","El perro [le] trajo la pelota.","Mi amiga [me] presta su linterna.",
+ "[Usted] debe firmar aquí.","[Los] encontramos en el desván.","Pedro siempre lleva el cuaderno [consigo].",
+ "[Vosotras] llegasteis antes que el ladrón.","El comisario [os] felicitó por el trabajo.","[Nosotros] seguimos las huellas del gato.",
+];
+const ORA=ORACIONES.map(f=>{const tk=tokens(f);return {f,tk,frase:tk.map(x=>x.t).join(" "),pron:tk.filter(x=>x.obj).map(x=>x.t.replace(/[¿¡.,?!]/g,""))}});
+
+/* Enclíticos: verbo + átono (y si sale esdrújula, lleva tilde) */
+const ENCL=[["mira","la","mírala"],["da","me","dame"],["sigue","lo","síguelo"],["trae","lo","tráelo"],["cuenta","me","cuéntame"],
+ ["escucha","nos","escúchanos"],["busca","las","búscalas"],["espera","me","espérame"],["di","me","dime"],["pon","lo","ponlo"],
+ ["ayuda","los","ayúdalos"],["lava","te","lávate"],["deja","lo","déjalo"],["come","lo","cómelo"],["guarda","las","guárdalas"],["abre","la","ábrela"]];
+
+/* Sustituir: [oración con <b>parte</b>, aceptadas, explicación] */
+const SUST=[
+ ["<b>La inspectora</b> encontró la pista.",["ella"],"La inspectora → <b>ella</b> (3.ª persona, singular, femenino)."],
+ ["<b>Marcos y yo</b> iremos al museo.",["nosotros"],"Marcos y yo → <b>nosotros</b> (yo + otra persona = 1.ª persona plural)."],
+ ["<b>Tu prima y tú</b> sois muy listas.",["vosotras"],"Tu prima y tú → <b>vosotras</b> (tú + otra persona = 2.ª persona plural; «listas» es femenino)."],
+ ["<b>Los guardias</b> vigilan la puerta.",["ellos"],"Los guardias → <b>ellos</b>."],
+ ["<b>Las testigos</b> vieron al ladrón.",["ellas"],"Las testigos → <b>ellas</b>."],
+ ["Compré <b>las linternas</b> ayer.",["las"],"Compré las linternas → <b>Las</b> compré (átono, 3.ª persona plural)."],
+ ["Encontré <b>el mapa</b> en el sótano.",["lo"],"Encontré el mapa → <b>Lo</b> encontré."],
+ ["Vimos <b>a la detective</b> en la plaza.",["la"],"Vimos a la detective → <b>La</b> vimos."],
+ ["Dimos un regalo <b>a los vecinos</b>.",["les"],"Dimos un regalo a los vecinos → <b>Les</b> dimos un regalo."],
+ ["Escribí una carta <b>a mi abuela</b>.",["le"],"Escribí una carta a mi abuela → <b>Le</b> escribí una carta."],
+ ["Iré al cine con <b>Lucía</b>.",["ella","con ella"],"con Lucía → con <b>ella</b>."],
+ ["<b>Sara y Pablo</b> llegaron tarde.",["ellos"],"Sara y Pablo → <b>ellos</b> (si hay algún masculino, se usa el masculino)."],
+ ["<b>Mis amigas y yo</b> estamos cansadas.",["nosotras"],"Mis amigas y yo → <b>nosotras</b> («cansadas» indica que todas son chicas)."],
+ ["Este regalo es para <b>Javier</b>.",["él","para él"],"para Javier → para <b>él</b> (con tilde: es pronombre)."],
+ ["<b>El comisario</b> revisó el informe.",["él"],"El comisario → <b>él</b> (con tilde: es pronombre)."],
+ ["Guardé <b>las pistas</b> en la caja.",["las"],"Guardé las pistas → <b>Las</b> guardé."],
+ ["Llamé <b>a Raúl y a Teo</b> por teléfono.",["los"],"Llamé a Raúl y a Teo → <b>Los</b> llamé (no «les»: se llama <i>a alguien</i> → lo, los)."],
+ ["<b>Tu hermano y tú</b> vendréis conmigo.",["vosotros"],"Tu hermano y tú → <b>vosotros</b>."],
+ ["Conté el plan <b>a Irene y a ti</b>.",["os"],"a Irene y a ti → <b>Os</b> conté el plan (2.ª persona plural, átono)."],
+];
+/* Tilde diacrítica: [frase con ___, correcta, otra, explicación] */
+const DIA=[
+ ["¿___ tienes la lupa?","tú","tu","«tú» es el pronombre (la persona que escucha)."],["Me gusta ___ gorra.","tu","tú","«tu» es posesivo: acompaña a un sustantivo (tu gorra)."],
+ ["___ hermano es muy valiente.","Tu","Tú","«Tu» es posesivo: va con «hermano»."],["Eso lo sabes ___ mejor que nadie.","tú","tu","«tú» es el pronombre: es quien lo sabe."],
+ ["¿Es ___ cuaderno?","tu","tú","«tu» es posesivo: va con «cuaderno»."],["Ven ___ también.","tú","tu","«tú» es el pronombre."],
+ ["Esta pista es para ___.","mí","mi","«mí» es pronombre (va detrás de una preposición: para mí)."],["___ perro ladra mucho.","Mi","Mí","«Mi» es posesivo: va con «perro»."],
+ ["A ___ me encantan los misterios.","mí","mi","«mí» es pronombre: a mí."],["Guardé ___ libreta en el cajón.","mi","mí","«mi» es posesivo: va con «libreta»."],
+ ["¿Lo has hecho por ___?","mí","mi","«mí» es pronombre: por mí."],["___ abuela resuelve crucigramas.","Mi","Mí","«Mi» es posesivo: va con «abuela»."],
+ ["___ ladrón huyó por la ventana.","El","Él","«El» es artículo: va con «ladrón»."],["Hablé con ___ ayer.","él","el","«él» es pronombre: con él."],
+ ["___ tiene la llave del archivo.","Él","El","«Él» es pronombre: es quien tiene la llave."],["Busca ___ mapa en la mochila.","el","él","«el» es artículo: va con «mapa»."],
+ ["Esta carta es para ___.","él","el","«él» es pronombre: para él."],["___ caso está resuelto.","El","Él","«El» es artículo: va con «caso»."],
+ ["Dile que te ___ la carta.","dé","de","«dé» es el verbo dar (que te dé)."],["La caja es ___ madera.","de","dé","«de» es preposición (de madera)."],
+ ["Espero que me ___ una pista.","dé","de","«dé» es el verbo dar."],["Vengo ___ la comisaría.","de","dé","«de» es preposición."],
+ ["Pídele que te ___ su dirección.","dé","de","«dé» es el verbo dar."],["Quiero un vaso ___ agua.","de","dé","«de» es preposición."],
+ ["___ sombrero estaba en el suelo.","Tu","Tú","«Tu» es posesivo: va con «sombrero»."],["Esto lo has descubierto ___ solo.","tú","tu","«tú» es el pronombre: quien lo descubre."],
+ ["___ lupa tiene un cristal rayado.","Mi","Mí","«Mi» es posesivo: va con «lupa»."],["Nadie confía en ___.","mí","mi","«mí» es pronombre: en mí."],
+ ["___ sospechoso lleva gafas.","El","Él","«El» es artículo: va con «sospechoso»."],["Sin ___ no habríamos resuelto el caso.","él","el","«él» es pronombre: sin él."],
+ ["Que no se ___ por vencido.","dé","de","«dé» es el verbo dar (darse por vencido)."],["Es la huella ___ un gato.","de","dé","«de» es preposición."],
+ ["Ese plan es ___ mi jefa.","de","dé","«de» es preposición."],
+];
+const DIA_OK=DIA;
+/* Interrogativos y exclamativos: [frase, palabra correcta] */
+const INT=[
+ ["¿___ ha robado el cuadro?","Quién"],["¿___ ocurrió el robo?","Cuándo"],["¿___ escondiste la llave?","Dónde"],["¡___ susto me he llevado!","Qué"],
+ ["¿___ entró el ladrón?","Cómo"],["¿___ sospechosos hay?","Cuántos"],["¡___ gente hay en la plaza!","Cuánta"],["¿___ de las dos pistas es la buena?","Cuál"],
+ ["¿___ vas tan deprisa?","Adónde"],["¿Desde ___ trabajas aquí?","cuándo"],["¿A ___ hora empieza la vigilancia?","qué"],["¡___ bien lo has hecho!","Qué"],
+ ["¿Con ___ hablaste ayer?","quién"],["¿Por ___ calle se fue?","qué"],["¡___ rápido corre ese perro!","Qué"],["¿De ___ es esta huella?","quién"],
+ ["¿___ se llama el testigo?","Cómo"],["¡___ tiempo sin verte!","Cuánto"],["¿___ pistas has encontrado?","Cuántas"],["¿___ guardas la lupa?","Dónde"],
+];
+/* Las mismas palabras SIN tilde (no preguntan ni exclaman): [frase, correcta, la otra] */
+const SIN=[
+ ["Me llamo ___ mi abuelo.","como","cómo"],["Dice ___ llegará tarde.","que","qué"],["Lo dejé ___ siempre.","donde","dónde"],
+ ["Llámame ___ llegues.","cuando","cuándo"],["Es el chico ___ me ayudó.","que","qué"],["Vive ___ empieza el bosque.","donde","dónde"],
+ ["Hazlo ___ te enseñé.","como","cómo"],["Saldremos ___ deje de llover.","cuando","cuándo"],["Creo ___ va a llover.","que","qué"],
+ ["Corre tanto ___ un guepardo.","como","cómo"],["El parque ___ jugamos está cerca.","donde","dónde"],["Avísame ___ termines.","cuando","cuándo"],
+ ["El testigo dijo ___ vio una sombra.","que","qué"],["Iremos ___ tú digas.","donde","dónde"],["Lo hizo ___ le explicaron.","como","cómo"],
+];
+/* Parejas para tocar: una lleva tilde y la otra no. [frase con marcas] */
+const PAREJAS=[
+ "¿[Como|Cómo] te llamas? Me llamo como mi madre.","¿[Que|Qué] te ha dicho? Me ha dicho que nos espera.","¿[Donde|Dónde] están las llaves? Están donde las dejaste.",
+ "¿[Cuando|Cuándo] iremos? Iremos cuando termines.","¡[Que|Qué] alegría! Sabía que vendrías.","¿[Quien|Quién] llama? Es el vecino que vive arriba.",
+ "¿[Cuanto|Cuánto] cuesta? Cuesta lo que tú digas.","Dime cuando llegues. ¿[Cuando|Cuándo] sales?",
+];
+/* Reglas generales: [sin tilde, correcta, tipo, por qué] */
+const PAL=[
+ ["arbol","árbol","llana","es llana y acaba en -l"],["cancion","canción","aguda","es aguda y acaba en -n"],["lapiz","lápiz","llana","es llana y acaba en -z"],
+ ["cafe","café","aguda","es aguda y acaba en vocal"],["sofa","sofá","aguda","es aguda y acaba en vocal"],["raton","ratón","aguda","es aguda y acaba en -n"],
+ ["murcielago","murciélago","esdrújula","las esdrújulas siempre llevan tilde"],["pajaro","pájaro","esdrújula","las esdrújulas siempre llevan tilde"],
+ ["musica","música","esdrújula","las esdrújulas siempre llevan tilde"],["telefono","teléfono","esdrújula","las esdrújulas siempre llevan tilde"],
+ ["facil","fácil","llana","es llana y acaba en -l"],["dificil","difícil","llana","es llana y acaba en -l"],["azucar","azúcar","llana","es llana y acaba en -r"],
+ ["carcel","cárcel","llana","es llana y acaba en -l"],["examen","examen","llana","es llana y acaba en -n: no lleva tilde"],["joven","joven","llana","es llana y acaba en -n: no lleva tilde"],
+ ["reloj","reloj","aguda","es aguda y acaba en -j (no en vocal, -n ni -s): no lleva tilde"],["pared","pared","aguda","es aguda y acaba en -d: no lleva tilde"],
+ ["feliz","feliz","aguda","es aguda y acaba en -z: no lleva tilde"],["ventana","ventana","llana","es llana y acaba en vocal: no lleva tilde"],
+ ["compas","compás","aguda","es aguda y acaba en -s"],["ingles","inglés","aguda","es aguda y acaba en -s"],["lampara","lámpara","esdrújula","las esdrújulas siempre llevan tilde"],
+ ["sabado","sábado","esdrújula","las esdrújulas siempre llevan tilde"],["brujula","brújula","esdrújula","las esdrújulas siempre llevan tilde"],["crater","cráter","llana","es llana y acaba en -r"],
+ ["volcan","volcán","aguda","es aguda y acaba en -n"],["nariz","nariz","aguda","es aguda y acaba en -z: no lleva tilde"],["ordenador","ordenador","aguda","es aguda y acaba en -r: no lleva tilde"],
+ ["ladron","ladrón","aguda","es aguda y acaba en -n"],["rehen","rehén","aguda","es aguda y acaba en -n"],["sospechoso","sospechoso","llana","es llana y acaba en vocal: no lleva tilde"],["comisario","comisario","llana","es llana y acaba en vocal: no lleva tilde"],["huespedes","huéspedes","esdrújula","las esdrújulas siempre llevan tilde"],
+ ["lapices","lápices","esdrújula","las esdrújulas siempre llevan tilde"],["apuntate","apúntate","esdrújula","al unir el pronombre (apunta + te) se vuelve esdrújula, y las esdrújulas siempre llevan tilde"],
+ ["informate","infórmate","esdrújula","al unir el pronombre (informa + te) se vuelve esdrújula: siempre lleva tilde"],["ayudanos","ayúdanos","esdrújula","al unir el pronombre (ayuda + nos) se vuelve esdrújula: siempre lleva tilde"],["detective","detective","llana","es llana y acaba en vocal: no lleva tilde"],["misterio","misterio","llana","es llana y acaba en vocal: no lleva tilde"],
+];
+const TEXTOS_TILDE=[
+ "El [raton|ratón] se [escondio|escondió] [detras|detrás] del [sofa|sofá].","Mi amigo [Ramon|Ramón] tiene un [telefono|teléfono] nuevo y un [compas|compás].",
+ "El [sabado|sábado] vimos un [murcielago|murciélago] en la cueva.","Ese examen fue [facil|fácil], pero el [ultimo|último] fue [dificil|difícil].",
+ "[Encontre|Encontré] un [lapiz|lápiz] y un reloj debajo del [arbol|árbol].","El [heroe|héroe] [cruzo|cruzó] el [crater|cráter] con su [brujula|brújula].",
+ "La detective [guardo|guardó] la [lampara|lámpara] en el [cajon|cajón]."];
+/* Diptongo / hiato: [palabra, D|H, sílabas] */
+const VOC=[["cielo","D",2],["puerta","D",2],["cuidado","D",3],["aire","D",2],["peine","D",2],["causa","D",2],["ciudad","D",2],["huevo","D",2],["ruido","D",2],["viuda","D",2],
+ ["poesía","H",4],["día","H",2],["río","H",2],["país","H",2],["león","H",2],["teatro","H",3],["maíz","H",2],["océano","H",4],["aéreo","H",4],["búho","H",2],["oído","H",3],["tío","H",2],["baúl","H",2],["héroe","H",3],["policía","H",4],["huía","H",3],["comisaría","H",5],["huella","D",2],["guardia","D",2],["pausa","D",2],["reina","D",2]];
+
+/* ================= GENERADORES =================
+   kind: mc | campos (números) | texto (tildes:true = la tilde cuenta) | tocar (palabras de una frase)
+   nivel 1 reconocer · 2 practicar · 3 escrito/difícil · escrito=true evita mc */
+const campoNum=(label,ans,suf="")=>({label,ans,suf});
+function preguntaTocar(skill,key,enun,frase,why,pista){
+  const tk=tokens(frase);
+  return {skill,key,kind:"tocar",enun,palabras:tk.map(x=>x.t),objetivo:tk.map((x,i)=>x.obj?i:-1).filter(i=>i>=0),correctas:tk.map(x=>x.bien||null),why,pista,verify:()=>tk.some(x=>x.obj)};
+}
+const GEN={
+persona(nv,escrito){
+  const t=escrito||nv===3?pick([0,3,3]):R(0,2);
+  if(t===0){const x=pick(PRON);const ok=PER[x.per-1];
+    const q={skill:"persona",key:"pe0"+x.p,enun:`¿De qué persona es el pronombre <b>«${x.p}»</b>?`,why:`«${x.p}»: ${analisisTxt(x)}. 1.ª persona = quien habla; 2.ª = quien escucha; 3.ª = ni quien habla ni quien escucha.`,pista:"¿Es quien habla, quien escucha o de quien se habla?",verify:()=>true};
+    if(escrito)return {...q,kind:"campos",enun:q.enun+" Escribe 1, 2 o 3.",campos:[campoNum("persona",x.per,".ª")]};
+    return {...q,kind:"mc",...mc(ok,PER)}}
+  if(t===1){const x=pick(CLARO);
+    return {skill:"persona",key:"pe1"+x.p,kind:"mc",enun:`¿<b>«${x.p}»</b> es singular o plural?`,options:["singular","plural"],answer:NUM[x.num],
+      why:`«${x.p}» es ${NUM[x.num]}: ${analisisTxt(x)}.`,pista:"¿Habla de una persona o de varias?",verify:()=>true}}
+  if(t===2){const F=[["primera","la persona que habla"],["segunda","la persona que escucha"],["tercera","una persona u objeto que no es ni quien habla ni quien escucha"]];
+    const [n,r]=pick(F);
+    return {skill:"persona",key:"pe2"+n,kind:"mc",enun:`Los pronombres de <b>${n} persona</b> se refieren a…`,...mc(cap(r),F.map(f=>cap(f[1]))),
+      why:`1.ª persona: quien habla (yo, nosotros). 2.ª: quien escucha (tú, vosotras). 3.ª: ni quien habla ni quien escucha (él, ella).`,pista:"Piensa en una conversación: yo hablo, tú escuchas, él no participa.",verify:()=>true}}
+  const o=pick(ORA.filter(o=>o.pron.length));const p=pick(o.pron);const x=datoDe(p);
+  return {skill:"persona",key:"pe3"+o.f+p,kind:"campos",enun:`En <i>«${o.frase}»</i>, ¿de qué persona es <b>«${p}»</b>? Escribe 1, 2 o 3.`,campos:[campoNum("persona",x.per,".ª")],
+    why:`«${p}» es de <b>${PER[x.per-1]}</b>: ${analisisTxt(x)}.`,pista:"1 = quien habla, 2 = quien escucha, 3 = de quien se habla.",verify:()=>true};
+},
+tonico(nv,escrito){
+  const t=escrito||nv===3?2:pick([0,4,4,1,3,2]);
+  if(t===0){const x=pick(PRON);
+    return {skill:"tonico",key:"to0"+x.p,kind:"mc",enun:`El pronombre <b>«${x.p}»</b> es…`,options:["tónico","átono"],answer:TT[x.t],
+      why:`«${x.p}» es <b>${TT[x.t]}</b>. Los tónicos pueden ir solos (¿Quién viene? —Yo). Los átonos siempre acompañan a un verbo (me, te, se, lo, la, le, nos, os, los, las, les). Ojo: <i>mí, ti, sí</i> van detrás de una preposición (para mí), pero son <b>tónicos</b>: nunca se unen al verbo.`,pista:"¿Podría ser la respuesta, él solo, a una pregunta?",verify:()=>true}}
+  if(t===1){const F=[["Los pronombres que pueden aparecer solos son los…","tónicos",["átonos","posesivos","artículos"]],
+      ["Si un pronombre átono va detrás del verbo…","se une al verbo (síguelo)",["se escribe separado (sigue lo)","lleva siempre tilde","se cambia por un tónico"]],
+      ["Si un pronombre átono va delante del verbo…","se escribe separado (lo siguió)",["se une al verbo (losiguió)","lleva siempre tilde","desaparece"]]];
+    const [e,r,d]=pick(F);
+    return {skill:"tonico",key:"to1"+e,kind:"mc",enun:e,...mc(r,d),why:"Los tónicos pueden ir solos. Los átonos acompañan al verbo: <b>delante</b>, separados (<i>lo siguió</i>); <b>detrás</b>, unidos (<i>síguelo</i>).",pista:"Recuerda el ejemplo del libro: El gato lo siguió / Síguelo.",verify:()=>true}}
+  if(t===4){const at=pick(PRON.filter(x=>x.t==="A"));
+    return {skill:"tonico",key:"to4"+at.p,kind:"mc",enun:"¿Cuál de estos pronombres es <b>átono</b>?",...mc(at.p,shuffle(PRON.filter(x=>x.t==="T")).slice(0,6).map(x=>x.p)),
+      why:`«${at.p}» es átono: siempre acompaña a un verbo. Los átonos son me, te, se, lo, la, le, nos, os, los, las, les.`,pista:"Busca uno que no pueda ir solo.",verify:()=>true}}
+  if(t===3){const ton=pick(PRON.filter(x=>x.t==="T"&&!["sí","consigo","conmigo","contigo","mí","ti"].includes(x.p)));
+    return {skill:"tonico",key:"to3"+ton.p,kind:"mc",enun:"¿Cuál de estos pronombres puede ser, por sí solo, la respuesta a «¿Quién lo sabe?»",...mc(cap(ton.p),shuffle(PRON.filter(x=>x.t==="A")).slice(0,6).map(x=>cap(x.p))),
+      why:`<b>${cap(ton.p)}</b> es tónico: puede aparecer solo. Los átonos (me, te, lo, nos…) siempre necesitan un verbo.`,pista:"Busca el tónico.",verify:()=>true}}
+  const [v,p,r]=pick(ENCL);const lleva=r!==v+p;
+  return {skill:"tonico",key:"to2"+r,kind:"texto",tildes:true,enun:`Une el pronombre átono detrás del verbo: <b>${v}</b> + <b>${p}</b> = ?`,acepta:[r],ans:r,
+    why:`Detrás del verbo, el átono se une a él: <b>${r}</b>.${lleva?` Al unirse, la palabra pasa a ser esdrújula (${r}), y las esdrújulas siempre llevan tilde.`:""}`,pista:"Escríbelo todo junto y piensa si la palabra se ha vuelto esdrújula.",verify:()=>true};
+},
+tabla(nv,escrito){
+  const per=R(1,3),num=pick(["s","p"]),t=pick(["T","A"]);
+  const vale=PRON.filter(x=>x.per===per&&x.t===t&&(x.num===num||x.num==="sp")).map(x=>x.p);
+  const desc=`${PER[per-1]}, ${TT[t]}, ${NUM[num]}`;
+  const why=`Para <b>${desc}</b> la tabla da: <b>${vale.join(", ")}</b>.`;
+  if(!escrito&&nv===1){const otras=PRON.filter(x=>!vale.includes(x.p)).map(x=>x.p);
+    return {skill:"tabla",key:"ta0"+desc,kind:"mc",enun:`¿Qué pronombre es de <b>${desc}</b>?`,...mc(pick(vale),otras),why,pista:"Busca primero la persona, luego el número y por último si es tónico o átono.",verify:()=>true}}
+  return {skill:"tabla",key:"ta1"+desc,kind:"texto",tildes:true,enun:`Escribe un pronombre personal de <b>${desc}</b>.`,acepta:vale,ans:vale[0],
+    why,pista:"Recuerda la tabla: tónicos arriba, átonos abajo.",verify:()=>vale.length>0};
+},
+identificar(nv,escrito){
+  const t=escrito?pick([0,1]):nv===1?pick([0,2]):pick([0,0,1,2]);
+  if(t===0){const o=pick(ORA);
+    return preguntaTocar("identificar","id0"+o.f,"Toca <b>todos</b> los pronombres personales de la oración (puede haber más de uno).",o.f,
+      `Los pronombres personales son: <b>${o.pron.join(", ")}</b>. Ojo: <i>la, el, los</i> delante de un sustantivo son artículos, y <i>mi, tu</i> con un sustantivo son posesivos.`,"¿Qué palabras nombran a personas o cosas sin decir su nombre?")}
+  if(t===1){const o=pick(ORA);
+    return {skill:"identificar",key:"id1"+o.f,kind:"campos",enun:`¿Cuántos pronombres personales hay en <i>«${o.frase}»</i>?`,campos:[campoNum("pronombres",o.pron.length)],
+      why:`Hay <b>${o.pron.length}</b>: ${o.pron.join(", ")}.`,pista:"No cuentes los artículos ni los posesivos.",verify:()=>true}}
+  const o=pick(ORA.filter(o=>o.pron.length===1));const p=o.pron[0];
+  const otras=o.tk.filter(x=>!x.obj).map(x=>x.t.replace(/[¿¡.,?!]/g,"")).filter(w=>w.length>1&&w.toLowerCase()!==p.toLowerCase());
+  return {skill:"identificar",key:"id2"+o.f,kind:"mc",enun:`¿Cuál es el pronombre personal en <i>«${o.frase}»</i>?`,...mc(p,otras),
+    why:`Es <b>«${p}»</b>: ${analisisTxt(datoDe(p))}.`,pista:"Busca la palabra que sustituye a una persona o cosa.",verify:()=>true};
+},
+sustituir(nv,escrito){
+  if(!escrito&&nv<=2&&Math.random()<.35){
+    const suj=SUST.filter(s=>/^<b>/.test(s[0])&&!/,/.test(s[0]));const s=pick(suj);const p=s[1][0];
+    const frase=s[0].replace(/<b>.*?<\/b>/,cap(p));const otros=suj.filter(x=>x[1][0]!==p).map(x=>quitaTags(x[0].match(/<b>(.*?)<\/b>/)[1]));
+    return {skill:"sustituir",key:"su0"+frase,kind:"mc",enun:`En <i>«${frase}»</i>, ¿a quién puede referirse <b>«${cap(p)}»</b>?`,...mc(quitaTags(s[0].match(/<b>(.*?)<\/b>/)[1]),otros),
+      why:s[2],pista:"Fíjate en la persona y en el número (y en el género).",verify:()=>true};
+  }
+  const s=pick(SUST);
+  const q={skill:"sustituir",key:"su1"+s[0],enun:`Sustituye la parte destacada por un <b>pronombre personal</b>: <i>«${s[0]}»</i>${escrito||nv>1?" Escribe <b>solo el pronombre</b>.":""}`,why:s[2],pista:"¿Quién o qué es? ¿Una o varias? ¿Masculino o femenino?",verify:()=>true};
+  if(!escrito&&nv===1){const todos=["él","ella","ellos","ellas","nosotros","nosotras","vosotros","vosotras","tú","lo","la","los","las","le","les","os"];
+    return {...q,kind:"mc",...mc(s[1][0],todos.filter(x=>!s[1].includes(x)))}}
+  return {...q,kind:"texto",tildes:true,acepta:s[1],ans:s[1][0]};
+},
+analisis(nv,escrito){
+  const o=pick(ORA.filter(o=>o.pron.some(p=>datoDe(p).num!=="sp")));const p=pick(o.pron.filter(p=>datoDe(p).num!=="sp"));const x=datoDe(p);
+  const ctx=`Analiza <b>«${p}»</b> en <i>«${o.frase}»</i>.`;
+  const why=`Modelo: <b>${p}: ${analisisTxt(x)}</b>.`;
+  if(escrito||nv===3){
+    const g=[{si:[x.t==="T"?"tonico":"atono"],no:[x.t==="T"?"atono":"tonico"]},
+      {si:[["primera","1"],["segunda","2"],["tercera","3"]][x.per-1],no:[["primera","1"],["segunda","2"],["tercera","3"]].filter((_,i)=>i!==x.per-1).flat()},
+      {si:[NUM[x.num]],no:[x.num==="s"?"plural":"singular"]}];
+    return {skill:"analisis",key:"an1"+o.f+p,kind:"texto",enun:`${ctx} Escribe el análisis como en el modelo: <i>ella: pronombre personal, tónico, 3.ª persona, singular</i>.`,grupos:g,acepta:[analisisTxt(x)],ans:analisisTxt(x),
+      why,pista:"Tres datos: tónico o átono, la persona y el número.",verify:()=>true};
+  }
+  if(nv===2){const opc=[analisisTxt(x),analisisTxt({...x,t:x.t==="T"?"A":"T"}),analisisTxt({...x,per:x.per%3+1}),analisisTxt({...x,num:x.num==="s"?"p":"s"})];
+    return {skill:"analisis",key:"an4"+o.f+p,kind:"mc",enun:`${ctx} Elige el análisis correcto.`,...mc(analisisTxt(x),opc.slice(1)),why,pista:"Comprueba los tres datos: tónico/átono, persona y número.",verify:()=>true}}
+  const paso3={skill:"analisis",key:"an3"+o.f+p,kind:"mc",enun:`${ctx} <b>Paso 3:</b> ¿singular o plural?`,options:["singular","plural"],answer:NUM[x.num],why,pista:"¿Una o varias personas?",verify:()=>true};
+  const paso2={skill:"analisis",key:"an2"+o.f+p,kind:"mc",enun:`${ctx} <b>Paso 2:</b> ¿qué persona?`,options:PER.slice(),answer:PER[x.per-1],why,pista:"Habla, escucha o ninguna de las dos.",verify:()=>true,seguir:paso3};
+  return {skill:"analisis",key:"an0"+o.f+p,kind:"mc",enun:`${ctx} <b>Paso 1:</b> ¿tónico o átono?`,options:["tónico","átono"],answer:TT[x.t],why,pista:"¿Podría ir solo, sin verbo?",verify:()=>true,seguir:paso2};
+},
+diacritica(nv,escrito){
+  if(Math.random()<.3){const con=pick(DIA_OK.filter(d=>/[áéíóú]/i.test(d[1]))),sin=pick(DIA_OK.filter(d=>!/[áéíóú]/i.test(d[1])));
+    const marca=d=>d[0].replace("___",`[${d[2]}|${d[1]}]`),llena=d=>d[0].replace("___",d[1]);
+    const f=Math.random()<.5?marca(con)+" "+llena(sin):llena(sin)+" "+marca(con);
+    return preguntaTocar("diacritica","di9"+f,"Toca la palabra que <b>debería llevar tilde</b>.",f,`Bien escrito: <i>«${limpia(f)}»</i>. ${con[3]}`,"¿Cuál es pronombre (o el verbo dar)?")}
+  const [f,ok,otra,ex]=pick(DIA_OK);const frase=f.replace("___",`<b>___</b>`);
+  const q={skill:"diacritica",key:"di"+f,enun:`Completa: <i>«${frase}»</i>`,why:`<i>${f.replace("___","<b>"+ok+"</b>")}</i> — ${ex}`,pista:"¿Es un pronombre (o el verbo dar), o acompaña a un sustantivo?",verify:()=>true};
+  if(!escrito&&nv<3)return {...q,kind:"mc",options:shuffle([ok,otra]),answer:ok};
+  return {...q,kind:"texto",tildes:true,enun:q.enun+` Escribe <b>${quitaTilde(ok).toLowerCase()}</b> con tilde o sin tilde.`,acepta:[ok],ans:ok};
+},
+interrog(nv,escrito){
+  const t=escrito?pick([1,2]):nv===1?pick([0,0,2]):pick([0,1,2]);
+  if(t===2){const f=pick(PAREJAS);
+    return preguntaTocar("interrog","in2"+f,"Toca las palabras que <b>deberían llevar tilde</b> (solo las que preguntan o exclaman).",f,
+      `Bien escrito: <i>«${limpia(f)}»</i>. Llevan tilde cuando <b>preguntan o exclaman</b>; en la otra parte de la frase no.`,"¿Cuál de las dos pregunta o exclama de verdad?")}
+  const [f,w]=pick(INT);const sin=quitaTilde(w);
+  const q={skill:"interrog",key:"in"+f,why:`<i>${f.replace("___","<b>"+w+"</b>")}</i> — lleva tilde porque <b>introduce una ${f.startsWith("¡")?"exclamación":"pregunta"}</b>.`,pista:"Si pregunta o exclama, lleva tilde.",verify:()=>true};
+  if(t===0)return {...q,kind:"mc",enun:`¿Cómo se escribe? <i>«${f.replace("___","<b>___</b>")}»</i>`,options:shuffle([w,sin]),answer:w};
+  return {...q,kind:"texto",tildes:true,enun:`Completa con la palabra entre paréntesis, con tilde si la necesita: <i>«${f.replace("___","<b>___</b>")}»</i> (${sin.toLowerCase()})`,acepta:w==="Adónde"?[w,"A dónde"]:[w],ans:w};
+},
+sin_tilde(nv,escrito){
+  const [f,ok,otra]=pick(SIN);
+  const q={skill:"sin_tilde",key:"st"+f,why:`<i>${f.replace("___","<b>"+ok+"</b>")}</i> — <b>sin tilde</b>: aquí «${ok}» no pregunta ni exclama.`,pista:"¿Hay signos de interrogación o de exclamación? ¿Pregunta algo de verdad?",verify:()=>true};
+  if(!escrito&&nv<3)return {...q,kind:"mc",enun:`¿Cómo se escribe? <i>«${f.replace("___","<b>___</b>")}»</i>`,options:shuffle([ok,otra]),answer:ok};
+  return {...q,kind:"texto",tildes:true,enun:`Completa con <b>${ok}</b> o <b>${otra}</b>: <i>«${f.replace("___","<b>___</b>")}»</i>`,acepta:[ok],ans:ok};
+},
+reglas(nv,escrito){
+  const t=escrito?pick([1,1,3]):nv===1?pick([0,2]):pick([0,1,2,3]);
+  if(t===3){const f=pick(TEXTOS_TILDE);
+    return preguntaTocar("reglas","re3"+f,"Toca las palabras a las que <b>les falta la tilde</b>.",f,`Bien escrito: <i>«${limpia(f)}»</i>.`,"Busca las esdrújulas y las agudas que acaban en vocal, -n o -s.")}
+  const [s,c,tipo,por]=pick(PAL);
+  if(t===0)return {skill:"reglas",key:"re0"+c,kind:"mc",enun:`La palabra <b>«${c}»</b> es…`,...mc(tipo,["aguda","llana","esdrújula"]),
+    why:`«${c}» es <b>${tipo}</b>: ${por}. Aguda: fuerza en la última sílaba; llana: en la penúltima; esdrújula: en la antepenúltima.`,pista:"Dila en voz alta y busca la sílaba que suena más fuerte.",verify:()=>true};
+  if(t===2&&c!==s){const r=`Porque ${por}`;
+    return {skill:"reglas",key:"re2"+c,kind:"mc",enun:`¿Por qué lleva tilde <b>«${c}»</b>?`,...mc(r,["Porque es aguda y acaba en -n","Porque es llana y acaba en vocal","Porque las esdrújulas siempre llevan tilde","Porque es llana y acaba en -l","Porque es aguda y acaba en vocal","Porque es aguda y acaba en -s"].filter(x=>x!==r)),
+      why:`«${c}»: ${por}.`,pista:"Primero mira si es aguda, llana o esdrújula; después, en qué letra acaba.",verify:()=>true}}
+  return {skill:"reglas",key:"re1"+c,kind:"texto",tildes:true,enun:`Escribe la palabra <b>«${s}»</b> con tilde si la necesita.`,acepta:[c],ans:c,
+    why:`Se escribe <b>${c}</b>: ${por}.`,pista:"¿Aguda, llana o esdrújula? ¿En qué letra acaba?",verify:()=>true};
+},
+hiato(nv,escrito){
+  const t=escrito?1:pick([0,1,2,2,3]);
+  const [p,dh,sil]=pick(VOC);const nom=dh==="D"?"diptongo":"hiato";
+  const why=`«${p}» tiene <b>${nom}</b>: ${dh==="D"?"las dos vocales van en la misma sílaba":"las dos vocales van en sílabas distintas"} (${sil} sílabas).`;
+  if(t===0)return {skill:"hiato",key:"hi0"+p,kind:"mc",enun:`¿La palabra <b>«${p}»</b> tiene diptongo o hiato?`,options:["diptongo","hiato"],answer:nom,why,pista:"Sepárala en sílabas: ¿las dos vocales juntas van en la misma sílaba?",verify:()=>true};
+  if(t===1)return {skill:"hiato",key:"hi1"+p,kind:"campos",enun:`¿Cuántas sílabas tiene <b>«${p}»</b>?`,campos:[campoNum("sílabas",sil)],why,pista:"Da una palmada por sílaba. Si hay hiato, las vocales se separan.",verify:()=>true};
+  if(t===3){const d=pick(VOC.filter(v=>v[1]==="D"));const hs=shuffle(VOC.filter(v=>v[1]==="H")).slice(0,3).map(v=>v[0]);
+    return {skill:"hiato",key:"hi3"+d[0],kind:"mc",enun:"¿Qué palabra tiene <b>diptongo</b>?",...mc(d[0],hs),why:`«${d[0]}» tiene diptongo (${d[2]} sílabas). Las demás tienen hiato.`,pista:"Busca la palabra cuyas vocales van juntas en la misma sílaba.",verify:()=>true}}
+  const h=pick(VOC.filter(v=>v[1]==="H"));const ds=shuffle(VOC.filter(v=>v[1]==="D")).slice(0,3).map(v=>v[0]);
+  return {skill:"hiato",key:"hi2"+h[0],kind:"mc",enun:"¿Qué palabra tiene <b>hiato</b>?",...mc(h[0],ds),why:`«${h[0]}» tiene hiato (${h[2]} sílabas). Las demás tienen diptongo.`,pista:"Busca la palabra cuyas vocales se separan en sílabas distintas.",verify:()=>true};
+},
+};
+/* Ambientación: la mitad de las preguntas llegan «del caso» */
+const INTRO=["🔍 Nota del testigo:","📼 Grabación del interrogatorio:","🗂️ Del expediente:","🕵️ El inspector te pregunta:","✉️ Mensaje anónimo:","📞 Llamada a la comisaría:","🧤 Pista encontrada:"];
+for(const k of Object.keys(GEN)){const f=GEN[k];GEN[k]=(nv,e)=>{const q=f(nv,e);if(Math.random()<.5)q.enun=`<span class="mini" style="display:block;margin-bottom:4px">${pick(INTRO)}</span>`+q.enun;return q}}
+/* ---------- El becario despistado: ¿está bien escrito? ---------- */
+function genDetective(){
+  const fuente=pick(["int","int","sin","dia"]);
+  let frase,palabra,correcta,error;
+  if(fuente==="int"){const [f,w]=pick(INT);correcta=f.replace("___",w);palabra=w;error=quitaTilde(w)}
+  else if(fuente==="sin"){const [f,ok,otra]=pick(SIN);correcta=f.replace("___",ok);palabra=ok;error=otra}
+  else{const d=pick(DIA_OK);correcta=d[0].replace("___",d[1]);palabra=d[1];error=d[2]}
+  const bien=Math.random()<.3;
+  frase=bien?correcta:correcta.replace(new RegExp("(^|[\\s¿¡])"+palabra+"(?=[\\s.,?!]|$)"),"$1"+error);
+  const tiene=/[áéíóú]/i.test(palabra);
+  const motivo=bien?"Está bien escrita":tiene?`Le falta la tilde a «${error}»`:`Le sobra la tilde a «${error}»`;
+  const otraPal=pick(frase.split(" ").map(w=>w.replace(/[¿¡.,?!]/g,"")).filter(w=>w.length>2&&w!==error&&w!==palabra&&!/[áéíóú]/i.test(w)))||"casa";
+  const opciones=["Está bien escrita",`Le falta la tilde a «${quitaTilde(palabra)}»`,`Le sobra la tilde a «${tiene?palabra:error}»`,`Le falta la tilde a «${otraPal}»`];
+  const [art,n]=pick([["El becario","Leo"],["La becaria","Nuria"],["El becario","Iván"],["La becaria","Carla"],["El becario","Óscar"],["La becaria","Lola"]]);
+  const q={skill:fuente==="dia"?"diacritica":fuente==="sin"?"sin_tilde":"interrog",key:"be"+frase,kind:"mc",
+    enun:`🕵️ ${art} <b>${n}</b> ha escrito esto en el informe. ¿Qué le pasa?`,visual:`<div class="cuentas" style="font-family:inherit">${esc(frase)}</div>`,
+    ...mc(motivo,opciones.filter(o=>o!==motivo)),
+    why:`${bien?"<b>¡Está bien escrita!</b>":`<b>${motivo}.</b>`} Lo correcto es: <i>«${correcta}»</i>.`,pista:"¿Pregunta o exclama? ¿Es pronombre o acompaña a un sustantivo?",verify:()=>true};
+  if(!bien)q.seguir={skill:q.skill,key:q.key+"+",kind:"texto",tildes:true,enun:`Ahora escribe bien la palabra que estaba mal: <i>«${esc(frase)}»</i>`,acepta:[palabra],ans:palabra,why:`Se escribe <b>${palabra}</b>: <i>«${correcta}»</i>.`,pista:"Fíjate en la tilde.",verify:()=>true};
+  return q;
+}
+const SKILLS={persona:"Persona y número del pronombre",tonico:"Tónicos y átonos (y unir al verbo)",tabla:"La tabla de pronombres",identificar:"Encontrar pronombres en una oración",
+  sustituir:"Sustituir por pronombres",analisis:"Análisis morfológico del pronombre",diacritica:"tú/tu, mí/mi, él/el, dé/de",interrog:"Tilde en interrogativos y exclamativos",
+  sin_tilde:"Las mismas palabras sin tilde (como, que, donde…)",reglas:"Agudas, llanas y esdrújulas",hiato:"Diptongo e hiato"};
+const CONTENIDO={persona:"Pronombres personales",tonico:"Pronombres personales",tabla:"Pronombres personales",identificar:"Pronombres personales",sustituir:"Pronombres personales",analisis:"Pronombres personales",
+  diacritica:"Ortografía",interrog:"Ortografía",sin_tilde:"Ortografía",reglas:"Ortografía",hiato:"Ortografía"};
+</script>
+<script>
+"use strict";
+/* ================= MISIONES ================= */
+const TODAS=Object.keys(SKILLS);
+const MISIONES=[
+ {id:"caso1",nombre:"El misterio de las personas",em:"👤",enemigo:"Sombra Misteriosa",vs:"a la Sombra Misteriosa",enemEm:"🌑",skills:["persona","tonico"],nv:1,N:10,vidas:5,
+  sub:"Persona, número, tónicos y átonos",recordar:"1.ª persona = quien habla (yo, nosotros) · 2.ª = quien escucha (tú, vosotras) · 3.ª = ni uno ni otro (él, ella).<br>Los <b>tónicos</b> pueden ir solos; los <b>átonos</b> acompañan al verbo: delante, separados (<i>lo siguió</i>); detrás, unidos (<i>síguelo</i>)."},
+ {id:"caso2",nombre:"El archivo secreto",em:"🗄️",enemigo:"Archivero Tramposo",vs:"al Archivero Tramposo",enemEm:"🧔",skills:["tabla","analisis","analisis"],nv:1,N:10,vidas:5,
+  sub:"La tabla y el análisis morfológico",recordar:"Análisis del pronombre: <b>pronombre personal, tónico/átono, persona, número</b>.<br>Modelo: <i>ella: pronombre personal, tónico, 3.ª persona, singular</i>."},
+ {id:"caso3",nombre:"Huellas escondidas",em:"👣",enemigo:"Ladrón de Guante Blanco",vs:"al Ladrón de Guante Blanco",enemEm:"🧤",skills:["identificar","sustituir"],nv:1,N:10,vidas:5,
+  sub:"Encontrar y sustituir pronombres",recordar:"Ojo con las trampas: <i>la, el, los</i> delante de un sustantivo son <b>artículos</b>; <i>mi, tu</i> con un sustantivo son <b>posesivos</b>.<br>Para sustituir: ¿quién es? ¿uno o varios? ¿masculino o femenino?"},
+ {id:"caso4",nombre:"Dobles identidades",em:"🎭",enemigo:"Gemelos Confusos",vs:"a los Gemelos Confusos",enemEm:"👯",skills:["diacritica"],nv:1,N:10,vidas:5,
+  sub:"tú/tu, mí/mi, él/el, dé/de",recordar:"<b>tú, mí, él</b> llevan tilde cuando son pronombres (para mí, con él). <b>tu, mi</b> (posesivos) y <b>el</b> (artículo) van con un sustantivo.<br><b>dé</b> es el verbo dar; <b>de</b>, la preposición."},
+ {id:"caso5",nombre:"El interrogatorio",em:"❓",enemigo:"Sospechoso Mudo",vs:"al Sospechoso Mudo",enemEm:"🤐",skills:["interrog","interrog","sin_tilde"],nv:1,N:12,vidas:5,
+  sub:"Tilde en qué, quién, cómo, dónde…",recordar:"<b>Qué, quién, cuándo, cómo, dónde, cuánto, cuál, adónde</b> llevan tilde cuando <b>preguntan o exclaman</b>.<br>Sin tilde cuando no: <i>Me llamo como mi madre · Dice que vendrá</i>."},
+ {id:"caso6",nombre:"La carta anónima",em:"✉️",enemigo:"Falsificador",vs:"al Falsificador",enemEm:"🖋️",skills:["reglas","reglas","hiato"],nv:1,N:12,vidas:5,
+  sub:"Agudas, llanas, esdrújulas; diptongo e hiato",recordar:"Agudas: tilde si acaban en vocal, -n o -s · Llanas: tilde si <b>no</b> acaban en vocal, -n o -s · Esdrújulas: <b>siempre</b>.<br>Diptongo: dos vocales en la misma sílaba (<i>cie-lo</i>) · Hiato: en sílabas distintas (<i>dí-a</i>)."},
+ {id:"caso7",nombre:"Expediente mixto",em:"🧩",enemigo:"Banda del Borrón",vs:"a la Banda del Borrón",enemEm:"🦹",skills:["sustituir","analisis","interrog","diacritica"],nv:2,N:10,vidas:5,
+  sub:"Todo mezclado",recordar:"Pronombres: persona, número, tónico/átono. Tildes: pronombre o no, pregunta o no, y las reglas generales."},
+];
+const ESPECIALES={
+ fantasma:{id:"fantasma",nombre:"El Ladrón de Tildes",em:"🎩",enemigo:"Ladrón de Tildes",vs:"al Ladrón de Tildes",enemEm:"🦹‍♂️",skills:TODAS.concat(["analisis","interrog","diacritica"]),nv:2,N:14,vidas:3,boss:true,
+  sub:"Jefe final: simulacro de examen",recordar:"¡Has repasado todo el tema! Revisa en «Casos sin resolver» lo que hayas fallado antes del examen."},
+ almirante:{id:"almirante",nombre:"Agente Especial",em:"🔥",enemigo:"Cerebro del Crimen",vs:"al Cerebro del Crimen",enemEm:"🧠",skills:TODAS.concat(["analisis","interrog","reglas"]),nv:3,N:12,vidas:3,escrito:true,
+  sub:"Zona experto: todo escrito",recordar:"En el examen hay que escribir: cuida cada tilde."},
+ detective:{id:"detective",nombre:"El becario despistado",em:"🕵️",enemigo:"Becario Despistado",vs:"al Becario Despistado",enemEm:"🙃",tipo:"detective",N:8,vidas:4,
+  sub:"¿Está bien escrito?",recordar:"Fallos típicos: olvidar la tilde de una pregunta, ponérsela a «como/que» cuando no preguntan y confundir tú/tu, mí/mi, él/el."},
+ reloj:{id:"reloj",nombre:"Persecución contrarreloj",em:"⏱️",enemigo:"El Fugitivo",vs:"al Fugitivo",enemEm:"🏃",tipo:"reloj",skills:["persona","tonico","diacritica","reglas","hiato","sin_tilde"],nv:2,
+  sub:"60 segundos de preguntas rápidas",recordar:"¡Cuantas más aciertes en 60 segundos, mejor! Intenta batir tu récord."},
+ rumbo:{id:"rumbo",nombre:"Academia de detectives",em:"🎯",enemigo:"Examen de la Academia",vs:"al Examen de la Academia",enemEm:"📝",tipo:"entreno",N:10,vidas:5,
+  sub:"Entrena lo que más te cuesta",recordar:"La academia elige las preguntas de lo que aún no dominas. ¡Repite hasta que todo esté en verde en el informe!"},
+ enfermeria:{id:"enfermeria",nombre:"Casos sin resolver",em:"📂",enemigo:"Casos pendientes",vs:"a los casos pendientes",enemEm:"🗃️",tipo:"repaso",
+  sub:"Resuelve las preguntas que fallaste",recordar:"Cada pregunta que aciertas aquí cierra un caso pendiente."},
+};
+const MIS=id=>MISIONES.find(m=>m.id===id)||ESPECIALES[id];
+const RANGOS=[[0,"Becario"],[100,"Ayudante"],[250,"Agente"],[450,"Detective"],[700,"Inspector"],[1000,"Comisario"],[1400,"Jefe de la Agencia"],[2000,"Leyenda del Misterio"]];
+const CROMOS=[
+ ["caso1","Placa de agente","🪪"],["caso2","Llave del archivo","🗝️"],["caso3","Lupa de bronce","🔍"],["caso4","Máscara doble","🎭"],
+ ["caso5","Grabadora del interrogatorio","📼"],["caso6","Pluma de tinta invisible","🖋️"],["caso7","Expediente resuelto","📁"],["fantasma","Sombrero del Ladrón de Tildes","🎩"],
+ ["almirante","Insignia de oro","🏅"],["detective","Lupa de oro","🔎"],["rumbo","Diploma de la Academia","🎓"],["enfermeria","Archivo ordenado","🗃️"],
+ ["reloj10","Cronómetro (10 en la contrarreloj)","⏱️"],["reloj18","Cronómetro de oro (18 en la contrarreloj)","🥇"],
+];
+const TIENDA=[
+ {id:"m_perro",tipo:"mascota",em:"🐶",n:"Perro rastreador",p:60,fases:["🐾","🐶","🐕"]},{id:"m_gato",tipo:"mascota",em:"🐱",n:"Gato sigiloso",p:90,fases:["🧶","🐱","🐈‍⬛"]},
+ {id:"m_buho",tipo:"mascota",em:"🦉",n:"Búho sabio",p:120,fases:["🥚","🐣","🦉"]},{id:"m_camaleon",tipo:"mascota",em:"🦎",n:"Camaleón disfrazado",p:150,fases:["🥚","🦎","🐲"]},
+ {id:"m_aguila",tipo:"mascota",em:"🦅",n:"Águila vigía",p:220,fases:["🥚","🐥","🦅"]},{id:"m_dragon",tipo:"mascota",em:"🐉",n:"Dragón guardián del archivo",p:400,fases:["🔥","🦎","🐉"]},
+ {id:"sobre",tipo:"sobre",em:"✉️",n:"Sobre secreto: una prueba rara al azar",p:40},
+ {id:"b_beis",tipo:"bandera",em:"🧥",n:"Gabardina beis",p:50,c:"#6b5434"},{id:"b_azul",tipo:"bandera",em:"🟦",n:"Gabardina azul noche",p:80,c:"#14284b"},
+ {id:"b_verde",tipo:"bandera",em:"🟩",n:"Gabardina verde",p:100,c:"#1f4d3a"},{id:"b_morada",tipo:"bandera",em:"🟪",n:"Gabardina morada",p:150,c:"#3d2457"},
+ {id:"b_oro",tipo:"bandera",em:"🟨",n:"Gabardina dorada",p:300,c:"#7a5a00"},
+ {id:"catalejo",tipo:"mejora",em:"🔍",n:"Lupa de aumento: las pistas cuestan 5 🪙",p:200},
+ {id:"ancla",tipo:"mejora",em:"🦺",n:"Chaleco de la suerte: +1 vida en cada caso",p:300},
+];
+const FASES_MASCOTA=[0,25,60];   // aciertos con la mascota puesta para cada fase
+const CROMOS_RAROS=[["r1","Huella dorada","👣"],["r2","Sombrero de cazador","🎩"],["r3","Código secreto","🔐"],["r4","Llave maestra","🗝️"],["r5","Foto misteriosa","📸"],
+ ["r6","Carta cifrada","💌"],["r7","Brújula del explorador","🧭"],["r8","Reloj de bolsillo","⌚"],["r9","Mapa del tesoro","🗺️"],["r10","Diamante robado","💎"]];
+function faseMascota(j,id){const n=(j.mascotas||{})[id]||0;let f=0;FASES_MASCOTA.forEach((u,i)=>{if(n>=u)f=i});return f}
+function emMascota(j){const t=TIENDA.find(x=>x.id===j.mascota);return t?t.fases[faseMascota(j,t.id)]:""}
+const AVATARES=["🕵️","🕵️‍♀️","🧑‍🔬","👮","🦸","🥷","🐱","🦊"];
+
+/* ================= GUARDADO ================= */
+const APP="cuaderno-lengua-tema4-detectives";
+const VERSION=1;
+let LS_OK=true;
+function cargar(){
+  let db=null,txt=null;
+  try{txt=localStorage.getItem(APP);localStorage.setItem(APP+"-test","1");localStorage.removeItem(APP+"-test")}catch(e){LS_OK=false}
+  if(txt){try{db=JSON.parse(txt)}catch(e){try{localStorage.setItem(APP+"-roto",txt)}catch(e2){}db=null}}
+  if(!db||typeof db!=="object")db={v:VERSION,actual:null,jugadores:{}};
+  return migrar(db);
+}
+function nuevoJugador(nombre,avatar){
+  return {nombre,avatar,creado:Date.now(),xp:0,oro:0,racha:0,mejorRacha:0,estrellas:{},ultima:{},stats:{},repaso:[],cromos:{},compras:{},mascota:"",bandera:"",
+    reloj:0,recientes:{},tiempo:{seg:0,sesiones:0,ultima:0},desbloqueoTotal:false,victorias:{},mascotas:{},raros:{},diario:{ultimo:"",racha:0}};
+}
+function migrar(db){
+  const js=Object.create(null);
+  for(const [n,j] of Object.entries(db.jugadores&&typeof db.jugadores==="object"?db.jugadores:{})){
+    if(!j||typeof j!=="object")continue;
+    const base=nuevoJugador(n,j.avatar||"🕵️");
+    for(const k of Object.keys(base)) if(j[k]===undefined||typeof j[k]!==typeof base[k]||Array.isArray(j[k])!==Array.isArray(base[k])) j[k]=base[k];
+    j.nombre=n;
+    for(const s of Object.values(j.stats)){for(const k of ["vistas","primeros","aciertosPrimero"]) if(typeof s[k]!=="number")s[k]=0;if(!Array.isArray(s.fallos))s.fallos=[]}
+    js[n]=j;
+  }
+  db.jugadores=js;if(db.actual&&!js[db.actual])db.actual=null;
+  db.v=VERSION;return db;
+}
+let DB=cargar();
+let AVISO_GUARDADO=false;
+function guardar(){try{localStorage.setItem(APP,JSON.stringify(DB))}catch(e){LS_OK=false;if(!AVISO_GUARDADO){AVISO_GUARDADO=true;toast("⚠️ No se puede guardar el progreso en este navegador.")}}}
+let PREFS={sonido:true};
+try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem(APP+"-prefs"))||{})}catch(e){}
+function guardarPrefs(){try{localStorage.setItem(APP+"-prefs",JSON.stringify(PREFS))}catch(e){}}
+const P=()=>DB.actual&&Object.hasOwn(DB.jugadores,DB.actual)?DB.jugadores[DB.actual]:null;
+
+/* ================= SONIDO Y EFECTOS ================= */
+let AC=null;
+function tono(f,d=.12,tipo="sine",cuando=0,vol=.15){
+  if(!PREFS.sonido) return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain();o.type=tipo;o.frequency.value=f;g.gain.value=vol;
+    o.connect(g);g.connect(AC.destination);const t=AC.currentTime+cuando;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02);}catch(e){}
+}
+const sOk=()=>{tono(660,.1,"triangle");tono(990,.15,"triangle",.09)};
+const sMal=()=>{tono(220,.25,"sawtooth",0,.08)};
+const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tono(f,.18,"triangle",i*.12))};
+function confeti(){
+  const cv=document.getElementById("confeti");if(!cv.getContext||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const ps=Array.from({length:120},()=>({x:Math.random()*cv.width,y:-20-Math.random()*200,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,c:pick(["#f2b632","#d0453a","#2a7bc0","#2f9e5b","#fff"]),r:4+Math.random()*5}));
+  let n=0;(function paso(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r)});
+    if(++n<110)requestAnimationFrame(paso);else cx.clearRect(0,0,cv.width,cv.height)})();
+}
+let toastT=null;
+function toast(t){let d=document.querySelector(".toast");if(!d){d=document.createElement("div");d.className="toast";document.body.appendChild(d)}
+  d.innerHTML=t;d.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>d.classList.add("hidden"),2600)}
+const COLA_MODAL=[];
+function modal(em,tit,txt){COLA_MODAL.push([em,tit,txt]);if(document.getElementById("modal").classList.contains("hidden"))sigModal()}
+function sigModal(){const m=COLA_MODAL.shift();const d=document.getElementById("modal");if(!m){d.classList.add("hidden");return}
+  $("#modEm").textContent=m[0];$("#modTit").innerHTML=m[1];$("#modTxt").innerHTML=m[2];d.classList.remove("hidden");$("#modOk").focus()}
+
+/* ================= NAVEGACIÓN ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let PANTALLA="inicio",TOKEN=0;
+function irA(p){
+  if(p!=="juego"&&run&&run.timer){clearInterval(run.timer)}
+  if(p!=="juego"&&p!=="fin") run=null;
+  if(!P()&&p!=="inicio") p="inicio";
+  PANTALLA=p;TOKEN++;
+  const mapa={inicio:"scrInicio",mapa:"scrMapa",juego:"scrJuego",fin:"scrFin",cofre:"scrCofre",tienda:"scrTienda",bitacora:"scrBitacora"};
+  Object.values(mapa).forEach(id=>$("#"+id).classList.add("hidden"));$("#"+mapa[p]).classList.remove("hidden");
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  ({inicio:pintaInicio,mapa:pintaMapa,cofre:pintaCofre,tienda:pintaTienda,bitacora:pintaBitacora}[p]||(()=>{}))();
+  cabecera();window.scrollTo(0,0);
+}
+function rango(xp){let r=RANGOS[0],sig=null;for(let i=0;i<RANGOS.length;i++){if(xp>=RANGOS[i][0]){r=RANGOS[i];sig=RANGOS[i+1]||null}}return {n:r[1],base:r[0],sig}}
+function cabecera(){
+  const j=P();document.documentElement.style.setProperty("--bandera",j&&j.bandera?(TIENDA.find(t=>t.id===j.bandera)||{}).c||"#1d1d1d":"#1d1d1d");
+  $("#bSonido").textContent=PREFS.sonido?"🔊":"🔇";
+  if(!j){$("#hJug").textContent="Sin jugador";$("#hOro").textContent="🪙 0";return}
+  const mas=emMascota(j);
+  $("#hJug").textContent=`${j.avatar}${mas} ${j.nombre}`;$("#hOro").textContent="🪙 "+j.oro;
+  const r=rango(j.xp);$("#hRango").firstChild.textContent=r.n+" ";
+  $("#hXp").style.width=r.sig?Math.round(100*(j.xp-r.base)/(r.sig[0]-r.base))+"%":"100%";
+}
+function ganar(oro,xp){
+  const j=P();const antes=rango(j.xp).n;j.oro+=oro;j.xp+=xp;const despues=rango(j.xp).n;
+  if(antes!==despues){toast(`⬆️ ¡Has subido de rango: <b>${despues}</b>!`);j._subida=despues;tono(880,.3,"square",0,.06)}
+  cabecera();
+}
+
+/* ================= INICIO / PERFILES ================= */
+let avatarSel=AVATARES[0];
+function pintaInicio(){
+  const js=Object.values(DB.jugadores);
+  $("#listaPerfiles").innerHTML=js.length?`<h3 style="margin:10px 0 6px">Elige tu detective</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"";
+  $("#avatares").innerHTML=AVATARES.map(a=>`<button class="${a===avatarSel?"on":""}" data-av="${a}">${a}</button>`).join("");
+  $("#avisoLS").classList.toggle("hidden",LS_OK);
+}
+function crearJugador(nombre,avatar){
+  nombre=(nombre||"").trim().slice(0,18);if(!nombre){toast("Escribe tu nombre de detective");return false}
+  if(Object.hasOwn(DB.jugadores,nombre)){toast("Ese detective ya existe: elígelo en la lista de arriba");return false}
+  DB.jugadores[nombre]=nuevoJugador(nombre,avatar||avatarSel);
+  elegirJugador(nombre);return true;
+}
+function elegirJugador(n){
+  if(!Object.hasOwn(DB.jugadores,n))return;
+  DB.actual=n;const j=P();const ahora=Date.now();
+  if(ahora-(j.tiempo.ultima||0)>30*60*1000) j.tiempo.sesiones++;
+  j.tiempo.ultima=ahora;guardar();irA("mapa");
+}
+
+/* ================= MAPA ================= */
+const estrellasTxt=n=>"⭐".repeat(n||0)+"☆".repeat(3-(n||0));
+function islasHechas(j){return MISIONES.filter(m=>(j.estrellas[m.id]||0)>0).length}
+const bossAbierto=j=>j.desbloqueoTotal||islasHechas(j)===MISIONES.length;
+const expertoAbierto=j=>j.desbloqueoTotal||(j.estrellas.fantasma||0)>0;
+function siguienteReto(j){
+  const m=MISIONES.find(m=>!(j.estrellas[m.id]>0));if(m)return m.id;
+  if(!(j.estrellas.fantasma>0))return "fantasma";
+  if(j.repaso.length>=3)return "enfermeria";
+  if(!(j.estrellas.almirante>0))return "almirante";
+  if(!(j.estrellas.detective>0))return "detective";
+  return j.repaso.length?"enfermeria":"rumbo";
+}
+const hoy=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function retoDelDia(){const d=new Date();const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return MISIONES[(n*3+1)%MISIONES.length]}
+function pintaMapa(){
+  const j=P();const sig=siguienteReto(j);
+  const rd=retoDelDia();const hecho=j.diario.ultimo===hoy();
+  $("#mAv").textContent=j.avatar;
+  $("#mHola").textContent=`¡Hola, agente ${j.nombre}!`;
+  const faltan=MISIONES.length-islasHechas(j);
+  $("#mPend").innerHTML=[`Rango: <b>${rango(j.xp).n}</b> · 🪙 ${j.oro} monedas.`,
+    faltan?`Te quedan <b>${faltan}</b> caso${faltan>1?"s":""} por resolver antes de enfrentarte al <b>Ladrón de Tildes</b>.`:(j.estrellas.fantasma?"¡Has atrapado al Ladrón de Tildes! La <b>zona experto</b> te espera.":"¡Todos los casos resueltos! El <b>Ladrón de Tildes</b> te espera."),
+    `🌅 <b>Reto del día:</b> ${rd.em} ${rd.nombre} → ${hecho?"✅ ¡hecho hoy!":"recompensa doble"} · Días seguidos: <b>${j.diario.racha||0}</b> 🔥`,
+    j.repaso.length?`🩹 Tienes <b>${j.repaso.length}</b> pregunta${j.repaso.length>1?"s":""} sin resolver en el archivo.`:""].filter(Boolean).join("<br>");
+  $("#bSiguiente").textContent="▶ Siguiente reto: "+MIS(sig).nombre;$("#bSiguiente").dataset.mis=sig;
+  $("#islas").innerHTML=MISIONES.map(m=>`<button class="isla ${m.id===sig?"sig":""}" data-mis="${m.id}"><span class="em">${m.em}</span><b>${m.nombre}</b><small>${m.sub}</small><span class="st">${estrellasTxt(j.estrellas[m.id])}</span></button>`).join("");
+  const E=ESPECIALES;const ab=bossAbierto(j),ex=expertoAbierto(j);
+  const card=(m,cls,abierta,extra)=>`<button class="isla ${cls} ${m.id===sig?"sig":""}" data-mis="${m.id}" ${abierta?"":"disabled"}><span class="em">${abierta?m.em:"🔒"}</span><b>${m.nombre}</b><small>${abierta?m.sub:extra}</small><span class="st">${m.tipo==="reloj"?"Récord: "+j.reloj:m.tipo==="repaso"?"Pendientes: "+j.repaso.length:m.tipo==="entreno"?"":estrellasTxt(j.estrellas[m.id])}</span></button>`;
+  $("#extras").innerHTML=[card(E.fantasma,"boss",ab,`Resuelve los 7 casos (${islasHechas(j)}/7)`),card(E.almirante,"exp",ex,"Atrapa al Ladrón de Tildes"),card(E.detective,"exp",ex,"Atrapa al Ladrón de Tildes"),
+    card(E.enfermeria,"extra",true),card(E.rumbo,"extra",true),card(E.reloj,"extra",true)].join("");
+}
+
+/* ================= ESTADÍSTICAS ================= */
+function st(j,sk){return j.stats[sk]||(j.stats[sk]={vistas:0,primeros:0,aciertosPrimero:0,fallos:[]})}
+function estadoSkill(s){
+  if(!s||s.primeros<3) return {t:"falta",txt:`Faltan ${3-(s?s.primeros:0)} para medir`,p:null};
+  const p=Math.round(100*s.aciertosPrimero/s.primeros);
+  return p>=80?{t:"dom",txt:"Lo domina",p}:p>=60?{t:"casi",txt:"Casi",p}:{t:"rep",txt:"Repasar",p};
+}
+const quitaTags=h=>String(h||"").replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+function resumenQ(q){let t=quitaTags(q.enun);if(q.visual&&!q.visual.includes("<svg"))t+=" "+quitaTags(q.visual);return t.slice(0,160)}
+function correctaTxt(q){
+  if(q.kind==="mc")return q.answer;if(q.kind==="texto")return q.ans;
+  if(q.kind==="cuadricula")return "(dibujo en la cuadrícula)";
+  if(q.kind==="tocar")return q.objetivo.map(i=>((q.correctas&&q.correctas[i])||q.palabras[i]).replace(/[¿¡.,?!«»;:]/g,"")).join(", ");
+  return q.campos.map(c=>c.ans+(c.suf||" "+c.label)).join(" ");
+}
+
+/* ================= PARTIDA ================= */
+let run=null;
+function empezar(id){
+  const m=MIS(id);const j=P();if(!m||!j)return;
+  if(m.boss&&!bossAbierto(j))return;
+  if((id==="almirante"||id==="detective")&&!expertoAbierto(j))return;
+  if(m.tipo==="repaso"&&!j.repaso.length){toast("🎉 ¡No hay casos pendientes! Todo está resuelto.");return}
+  const extra=j.compras.ancla?1:0;
+  run={m,id,hechas:0,N:m.N||10,hp:m.N||10,hpMax:m.N||10,vidas:(m.vidas||5)+extra,vidasMax:(m.vidas||5)+extra,pend:[],cnt:{},prim:0,primOk:0,aciertos:0,desde:0,t0:Date.now(),q:null,bloq:false,cola:[]};
+  if(m.tipo==="repaso"){
+    run.cola=j.repaso.map(x=>Object.assign({},x));run.hp=run.hpMax=run.cola.length;run.vidas=run.vidasMax=99;
+  }
+  if(m.tipo==="reloj"){run.fin=Date.now()+60000;run.hp=run.hpMax=1;run.vidas=run.vidasMax=99;}
+  irA("juego");
+  $("#jEnemigo").textContent=m.enemigo;$("#jEnemEm").textContent=m.enemEm;
+  $("#jYo").textContent=j.avatar+emMascota(j);
+  $("#jReloj").classList.toggle("hidden",m.tipo!=="reloj");
+  if(m.tipo==="reloj"){const tk=TOKEN;run.timer=setInterval(()=>{if(tk!==TOKEN||!run){return}
+    const s=Math.max(0,Math.ceil((run.fin-Date.now())/1000));$("#jReloj").textContent="⏱ "+s;if(s<=0){clearInterval(run.timer);terminar(true)}},250)}
+  siguiente();
+}
+function nivelActual(){
+  const m=run.m;if(m.tipo==="reloj")return 2;
+  if(m.id==="fantasma")return run.hechas<run.N/2?2:3;
+  return Math.min(3,(m.nv||1)+(run.hechas>=Math.ceil(run.N*0.3)?1:0));
+}
+function elegirSkill(){
+  const m=run.m;const j=P();
+  if(m.tipo==="entreno"){
+    const pr=TODAS.map(sk=>{const e=estadoSkill(j.stats[sk]);const v=e.p===null?-1:e.p;return [sk,v+(run.cnt[sk]||0)*25+Math.random()*8]}).sort((a,b)=>a[1]-b[1]);
+    return pr[0][0];
+  }
+  const lista=m.skills;
+  const cuenta=sk=>(run.cnt[sk]||0)/lista.filter(x=>x===sk).length;
+  const min=Math.min(...lista.map(cuenta));
+  const cands=[...new Set(lista.filter(sk=>cuenta(sk)===min))];
+  cands.sort((a,b)=>{const pa=estadoSkill(j.stats[a]).p??-1,pb=estadoSkill(j.stats[b]).p??-1;return pa-pb});
+  return Math.random()<.7?cands[0]:pick(cands);
+}
+function generar(sk,nv,escrito){
+  const j=P();const rec=j.recientes[sk]||(j.recientes[sk]=[]);let q=null;
+  for(let i=0;i<25;i++){q=GEN[sk](nv,escrito);if(escrito&&q.kind==="mc"&&i<20)continue;if(!rec.includes(q.key))break}
+  rec.push(q.key);if(rec.length>25)rec.shift();
+  return q;
+}
+function siguiente(){
+  if(!run)return;
+  const m=run.m;
+  if(m.tipo!=="reloj"&&run.hp<=0&&!run.cola.length)return terminar(true);
+  if(run.vidas<=0)return terminar(false);
+  let q;
+  if(run.cola.length&&m.tipo!=="repaso"){q=run.cola.shift()}          // pregunta encadenada (detective)
+  else if(m.tipo==="repaso"){q=run.cola.shift();q._rep=true;q._deRepaso=true}
+  else if(run.pend.length&&(run.hechas>=run.N||run.desde>=2)){q=run.pend.shift();q._rep=true;run.desde=0}
+  else{
+    if(m.tipo==="detective"){q=genDetective()}
+    else{const sk=elegirSkill();q=generar(sk,nivelActual(),!!m.escrito)}
+    run.hechas++;run.desde++;run.cnt[q.skill]=(run.cnt[q.skill]||0)+1;
+  }
+  q._intentos=0;q._pista=false;q._casiUsado=false;q._contada=false;
+  run.q=q;run.bloq=false;
+  st(P(),q.skill).vistas++;guardar();
+  pintaPregunta();
+}
+function pintaBarras(){
+  const m=run.m;
+  $("#jVidas").textContent=m.tipo==="reloj"||m.tipo==="repaso"?"":"❤️".repeat(Math.max(0,run.vidas))+"🖤".repeat(Math.max(0,run.vidasMax-run.vidas));
+  $("#jHp").style.width=m.tipo==="reloj"?"100%":Math.max(0,100*run.hp/run.hpMax)+"%";
+  $("#jProg").textContent=m.tipo==="reloj"?`Aciertos: ${run.aciertos}`:m.tipo==="repaso"?`Quedan ${run.hp} por resolver`:`${m.nombre} · racha ${P().racha}🔥`;
+}
+function pintaPregunta(){
+  const q=run.q;pintaBarras();
+  $("#qEnun").innerHTML=(q._rep&&!q._deRepaso?"🔁 <i>Vuelve una que fallaste:</i> ":"")+q.enun;
+  $("#qVisual").innerHTML=q.visual||"";
+  $("#qFb").innerHTML="";$("#bContinuar").classList.add("hidden");
+  const bC=$("#bComprobar"),bP=$("#bPista");bC.classList.remove("hidden");bP.classList.remove("hidden");bP.disabled=false;
+  $("#precioPista").textContent=precioPista();
+  const r=$("#qResp");
+  const attrs='autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+  if(q.kind==="mc"){
+    r.innerHTML=`<div class="ops">${q.options.map(o=>`<button data-op="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    bC.classList.add("hidden");
+  }else if(q.kind==="campos"){
+    r.innerHTML=`<div class="campos">${q.campos.map((c,i)=>`<label class="campo">${esc(c.label)}<span class="fila"><input data-i="${i}" inputmode="numeric" ${attrs} aria-label="${esc(c.label)}"><span class="suf">${c.suf||""}</span></span></label>`).join("")}</div>${q.ang?'<div class="mini" style="margin-top:6px">Si una casilla vale 0, puedes escribir 0 o dejarla vacía.</div>':""}`;
+  }else if(q.kind==="texto"){
+    r.innerHTML=`<div class="campos"><label class="campo">Tu respuesta<span class="fila"><input class="largo" data-i="0" ${attrs}></span></label></div>`;
+  }else if(q.kind==="tocar"){
+    r.innerHTML=`<div class="palabras">${q.palabras.map((w,i)=>`<button data-w="${i}">${esc(w)}</button>`).join("")}</div><div class="mini">Toca una palabra para marcarla; vuelve a tocarla para desmarcarla.</div>`;
+    q._sel=new Set();
+  }else{
+    const g=q.grid;r.innerHTML=`<div class="visual">${svgGrid(g.w,g.h,g.capas,{eje:g.eje,tappable:true})}</div><div class="mini">Toca un cuadro para pintarlo; vuelve a tocarlo para borrarlo.</div>`;
+    q._sel=new Set();
+  }
+  actualizaComprobar();
+  const primero=r.querySelector("input");if(primero)setTimeout(()=>{if(run&&run.q===q)primero.focus()},30);
+}
+function valores(){return $$("#qResp input").map(i=>i.value)}
+function actualizaComprobar(){
+  const q=run&&run.q;if(!q)return;const b=$("#bComprobar");
+  if(run.bloq){b.disabled=true;return}
+  if(q.kind==="campos"){const v=valores();b.disabled=q.ang?v.every(x=>x.trim()===""):v.some(x=>x.trim()==="")}
+  else if(q.kind==="texto")b.disabled=valores()[0].trim()==="";
+  else if(q.kind==="cuadricula"||q.kind==="tocar")b.disabled=!q._sel.size;
+}
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function evaluar(q,resp){
+  if(q.kind==="mc")return {r:resp===q.answer?"ok":"mal",txt:resp};
+  if(q.kind==="tocar"){const obj=new Set(q.objetivo);const ok=resp.size===obj.size&&[...resp].every(i=>obj.has(i));
+    return {r:ok?"ok":"mal",txt:[...resp].sort((a,b)=>a-b).map(i=>q.palabras[i].replace(/[¿¡.,?!«»;:]/g,"")).join(", ")||"(ninguna)"}}
+  if(q.kind==="texto"&&q.grupos){const n=" "+norm(String(resp).replace(/[.,;:]/g," ")).replace(/[ªº]/g,"").replace(/(\d)(a|ra|er|era|o)\b/g,"$1")+" ";
+    const tiene=w=>new RegExp("[ .]"+w+"[ .]").test(n);
+    const ok=q.grupos.every(g=>g.si.some(tiene)&&!g.no.some(tiene));
+    return {r:ok?"ok":"mal",txt:resp}}
+  if(q.kind==="texto"&&q.tildes){const n=norm(resp,{tildes:true});if(q.acepta.some(a=>norm(a,{tildes:true})===n))return {r:"ok",txt:resp};
+    if(q.acepta.some(a=>norm(a)===norm(resp)))return {r:"casi",txt:resp,msg:"¡Casi! La palabra está bien, pero <b>fíjate en la tilde</b>: ¿lleva o no lleva?"};
+    return {r:"mal",txt:resp}}
+  if(q.kind==="texto"){const n=norm(resp);if(q.acepta.some(a=>norm(a)===n))return {r:"ok",txt:resp};
+    if(q.sufijo&&n.endsWith(" "+norm(q.sufijo))&&!/(^| )no( |$)/.test(n))return {r:"ok",txt:resp};
+    if(n.length>3&&q.acepta.some(a=>lev(norm(a),n)<=1))return {r:"casi",txt:resp,msg:"¡Casi! Revisa cómo se escribe."};return {r:"mal",txt:resp}}
+  if(q.kind==="cuadricula"){const obj=new Set(q.grid.objetivo.map(p=>p.join(",")));const sel=resp;
+    const ok=sel.size===obj.size&&[...sel].every(c=>obj.has(c));return {r:ok?"ok":"mal",txt:`${sel.size} cuadros`}}
+  const nums=resp.map(v=>q.ang&&v.trim()===""?0:parseNum(v));
+  const txt=q.campos.map((c,i)=>(resp[i]===""?(q.ang?"0":"_"):resp[i])+(c.suf||" "+c.label)).join(" ");
+  if(nums.some(x=>x===null))return {r:"mal",txt};
+  const bien=q.campos.every((c,i)=>nums[i]===c.ans);
+  if(bien)return {r:"ok",txt};
+  if(q.ang){const mul={g:3600,m:60,s:1};let t=0;[...q.units].forEach((u,i)=>t+=nums[i]*mul[u]);
+    let objetivo=q._total;
+    if(t===objetivo)return {r:"casi",txt,msg:"¡Casi! Es el mismo ángulo, pero está <b>mal escrito</b>: los minutos y los segundos tienen que ser <b>menos de 60</b>. Pasa cada 60 a la unidad de la izquierda."};}
+  return {r:"mal",txt};
+}
+function comprobar(resp){
+  const q=run&&run.q;if(!q||run.bloq||run.terminado||PANTALLA!=="juego")return;
+  if(resp===undefined){
+    if(q.kind==="campos"||q.kind==="texto")resp=valores();
+    if(q.kind==="texto")resp=resp[0];
+    if(q.kind==="cuadricula"||q.kind==="tocar")resp=q._sel;
+  }
+  const ev=evaluar(q,resp);const j=P();const s=st(j,q.skill);
+  // estadística: solo el primer intento de una pregunta nueva
+  if(!q._contada&&!q._rep){q._contada=true;s.primeros++;run.prim++;
+    if(ev.r==="ok"&&!q._pista){s.aciertosPrimero++;run.primOk++}
+    if(ev.r!=="ok"){s.fallos.push({q:resumenQ(q),resp:ev.txt,correcta:correctaTxt(q),fecha:Date.now()});if(s.fallos.length>30)s.fallos.shift()}}
+  if(ev.r!=="ok"&&q._casiUsado&&q._casiTxt===ev.txt)return;
+  if(ev.r==="casi"&&!q._casiUsado){q._casiUsado=true;q._casiTxt=ev.txt;
+    $("#qFb").innerHTML=`<div class="fb casi">🟡 ${ev.msg}</div>`;tono(440,.12,"triangle");guardar();return}
+  run.bloq=true;actualizaComprobar();$("#bPista").disabled=true;
+  marcar(q,ev.r==="ok",resp);
+  if(ev.r==="ok"){
+    j.racha++;j.mejorRacha=Math.max(j.mejorRacha,j.racha);run.aciertos++;
+    let oro=q._pista?2:5;if(j.racha>=3)oro+=3;
+    if(!q.seguir)run.hp-=(j.racha>=5&&run.m.tipo!=="repaso"&&run.m.tipo!=="reloj"&&run.hp>1&&Math.random()<.35)?2:1;
+    ganar(oro,10);sOk();
+    if(j.mascota){const f0=faseMascota(j,j.mascota);j.mascotas[j.mascota]=(j.mascotas[j.mascota]||0)+1;const f1=faseMascota(j,j.mascota);
+      if(f1>f0){const t=TIENDA.find(x=>x.id===j.mascota);j._evo=`${t.fases[f0]} → ${t.fases[f1]}`;toast(`✨ ¡Tu mascota está evolucionando! ${j._evo}`)}}
+    quitarRepaso(q.key);
+    if(q.seguir){const n0=run.cola.length;run.cola=run.cola.filter(x=>x.key!==q.seguir.key);if(run.m.tipo==="repaso")run.hp-=n0-run.cola.length;run.cola.unshift(Object.assign({},q.seguir))}
+    const extra=j.racha>=3?` · racha ${j.racha}🔥 (+3 🪙)`:"";
+    $("#qFb").innerHTML=`<div class="fb ok">✅ <b>¡Correcto!</b> +${oro} 🪙${extra}${run.hp<=0&&run.m.tipo!=="reloj"?"":""}</div>`;
+  }else{
+    j.racha=0;if(run.m.tipo!=="repaso"&&run.m.tipo!=="reloj")run.vidas--;sMal();
+    if(!q._deRepaso){if(run.m.tipo!=="reloj"&&run.m.tipo!=="repaso")run.pend.push(q);if(run.m.tipo!=="reloj")anadirRepaso(q)}
+    else{run.cola.push(q);anadirRepaso(q)}
+    $("#qFb").innerHTML=`<div class="fb mal">❌ <b>No es correcto.</b> La respuesta es: <b>${esc(correctaTxt(q))}</b>.<br>${q.why}</div>`;
+  }
+  pintaBarras();guardar();
+  if(run.m.tipo==="reloj"&&ev.r==="ok"){const tk=TOKEN;setTimeout(()=>{if(tk===TOKEN&&run&&run.q===q)siguiente()},450);return}
+  $("#bContinuar").classList.remove("hidden");$("#bContinuar").focus();
+}
+function marcar(q,ok,resp){
+  if(q.kind==="mc")$$("#qResp .ops button").forEach(b=>{b.disabled=true;if(b.dataset.op===q.answer)b.classList.add("ok");else if(b.dataset.op===resp)b.classList.add("mal")});
+  if(q.kind==="campos")$$("#qResp input").forEach((inp,i)=>{inp.disabled=true;const v=q.ang&&inp.value.trim()===""?0:parseNum(inp.value);inp.classList.add(v===q.campos[i].ans?"ok":"mal")});
+  if(q.kind==="texto")$$("#qResp input").forEach(inp=>{inp.disabled=true;inp.classList.add(ok?"ok":"mal")});
+  if(q.kind==="tocar"){const obj=new Set(q.objetivo);
+    $$("#qResp .palabras button").forEach(b=>{const i=+b.dataset.w;b.disabled=true;b.classList.remove("sel");
+      if(q._sel.has(i))b.classList.add(obj.has(i)?"ok":"mal");else if(obj.has(i))b.classList.add("falta")})}
+  if(q.kind==="cuadricula"){const obj=new Set(q.grid.objetivo.map(p=>p.join(",")));
+    $$("#qResp .celda").forEach(c=>{const k=c.dataset.c;c.classList.remove("sel");c.style.pointerEvents="none";
+      if(q._sel.has(k))c.classList.add(obj.has(k)?"okc":"malc");else if(obj.has(k))c.classList.add("falta")})}
+}
+function anadirRepaso(q){const j=P();if(j.repaso.some(x=>x.key===q.key))return;
+  const c=JSON.parse(JSON.stringify(q,(k,v)=>k.startsWith("_")&&!["_total"].includes(k)?undefined:v));j.repaso.push(c);if(j.repaso.length>30)j.repaso.shift()}
+function quitarRepaso(key){const j=P();const i=j.repaso.findIndex(x=>x.key===key);if(i>=0)j.repaso.splice(i,1)}
+function continuar(){if(!run||!run.bloq||run.terminado||PANTALLA!=="juego")return;$("#bContinuar").classList.add("hidden");siguiente()}
+function precioPista(){return P()&&P().compras.catalejo?5:10}
+function pista(){
+  const q=run&&run.q;const j=P();if(!q||run.bloq||q._pista)return;
+  const p=precioPista();if(j.oro<p){toast(`Necesitas ${p} 🪙 para una pista. ¡Gana monedas acertando!`);return}
+  j.oro-=p;q._pista=true;run.pistas=(run.pistas||0)+1;cabecera();guardar();$("#bPista").disabled=true;
+  $("#qFb").innerHTML=`<div class="fb pista">💡 ${q.pista}</div>`;
+}
+function terminar(victoria){
+  if(!run||run.terminado)return;run.terminado=true;if(run.timer)clearInterval(run.timer);
+  const j=P();const m=run.m;
+  j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));
+  const ratio=run.prim?run.primOk/run.prim:1;
+  let est=0,premios=[];
+  if(m.tipo==="reloj"){
+    victoria=true;const n=run.aciertos;if(n>j.reloj){j.reloj=n;premios.push(`🏆 ¡Nuevo récord: <b>${n}</b>!`)}
+    if(n>=10)premios.push(darCromo("reloj10",false));if(n>=18)premios.push(darCromo("reloj18",false));
+    ganar(n*2,n*3);
+  }else if(victoria){
+    est=m.tipo==="repaso"?3:(ratio===1&&!run.pistas)?3:ratio>=.75?2:1;
+    const previa=j.estrellas[m.id]||0;j.estrellas[m.id]=Math.max(previa,est);
+    j.ultima[m.id]={prim:run.prim,ok:run.primOk,est,fecha:Date.now()};
+    const oro=15*est;ganar(oro,30);premios.push(`🪙 +${oro} monedas de recompensa`);
+    if(retoDelDia().id===m.id&&j.diario.ultimo!==hoy()){const ayer=hoy(new Date(Date.now()-864e5));
+      j.diario.racha=j.diario.ultimo===ayer?(j.diario.racha||0)+1:1;j.diario.ultimo=hoy();ganar(oro,20);
+      premios.push(`🌅 ¡Reto del día cumplido! Recompensa doble (+${oro} 🪙) · ${j.diario.racha} día${j.diario.racha>1?"s":""} seguido${j.diario.racha>1?"s":""} 🔥`)}
+    if(m.id!=="enfermeria"||!j.repaso.length) premios.push(darCromo(m.id,est===3));
+    if(m.id==="fantasma"&&!previa)premios.push("🔓 ¡Se abre la <b>zona experto</b>: Agente Especial y El becario despistado!");
+  }else{
+    j.ultima[m.id]={prim:run.prim,ok:run.primOk,est:0,fecha:Date.now()};
+  }
+  premios=premios.filter(Boolean);guardar();
+  PANTALLA="fin";TOKEN++;
+  $$("main>section").forEach(s=>s.classList.add("hidden"));$("#scrFin").classList.remove("hidden");window.scrollTo(0,0);
+  $("#fTit").textContent=m.tipo==="reloj"?`⏳ ¡Tiempo! ${run.aciertos} aciertos`:victoria?(m.tipo==="repaso"?"📂 ¡Casos resueltos!":`🏆 ¡Has vencido ${m.vs}!`):"🚨 ¡Se te ha escapado!";
+  $("#fEst").textContent=m.tipo==="reloj"||!victoria?"":estrellasTxt(est);
+  $("#fRes").innerHTML=m.tipo==="reloj"?`Tu récord: <b>${j.reloj}</b>.`:victoria?(run.prim?`Acertaste <b>${run.primOk} de ${run.prim}</b> a la primera.`:"¡Casos resueltos!"):"Te has quedado sin vidas. No pasa nada: las preguntas que fallaste te esperan en 📂 Casos sin resolver. ¡Inténtalo otra vez!";
+  $("#fPremios").innerHTML=premios.map(p=>`<div>${p}</div>`).join("");
+  $("#fRecordar").innerHTML=`<b>📌 Para recordar</b><br>${m.recordar}`;
+  $("#fOtra").dataset.mis=m.id;
+  if(victoria){sWin();confeti()}
+  if(j._evo){modal("✨",`¡Tu mascota ha evolucionado!`,`${j._evo}<br>Sigue acertando con ella para que llegue a su forma final.`);delete j._evo}
+  if(j._subida){modal("🎖️",`¡Ahora eres <b>${j._subida}</b>!`,"Sigue acertando para subir de rango.");delete j._subida;guardar()}
+  cabecera();
+}
+function darCromo(id,shiny){
+  const j=P();const c=CROMOS.find(x=>x[0]===id);if(!c)return "";
+  const tenia=j.cromos[id];
+  if(!tenia){j.cromos[id]={shiny};modal(c[2],`¡Nueva prueba: ${c[1]}!`,shiny?"✨ ¡Y es DORADA por sacar 3 estrellas!":"Consigue 3 estrellas para que se vuelva dorada ✨.");return `🗂️ Nueva prueba: <b>${c[1]}</b> ${c[2]}${shiny?" ✨":""}`}
+  if(shiny&&!tenia.shiny){tenia.shiny=true;modal(c[2],`¡${c[1]} ahora es DORADA!`,"✨ ¡3 estrellas!");return `✨ Tu <b>${c[1]}</b> ahora es dorada`}
+  return "";
+}
+
+/* ================= COFRE Y TIENDA ================= */
+function pintaCofre(){
+  const j=P();
+  $("#album").innerHTML=CROMOS.concat(CROMOS_RAROS.map(c=>[c[0],c[1],c[2],"raro"])).map(([id,n,em])=>{const c=j.cromos[id]||(j.raros[id]?{shiny:true}:null);return `<div class="cromo ${c?(c.shiny?"shiny":""):"no"}"><div class="em">${c?em:"❔"}</div><b>${c?n:"???"}</b><div class="mini">${c?(c.shiny?"✨ Dorada":"Normal"):"Por descubrir"}</div></div>`}).join("");
+}
+function pintaTienda(){
+  const j=P();
+  $("#tiendaItems").innerHTML=TIENDA.map(t=>{const tiene=!!j.compras[t.id];const equip=j.mascota===t.id||j.bandera===t.id;
+    if(t.tipo==="sobre")return `<div class="item"><div class="em">${t.em}</div><b>${t.n}</b><span class="mini">Tienes ${Object.keys(j.raros).length} de ${CROMOS_RAROS.length} pruebas raras. Si sale uno repetido, te devuelve 15 🪙.</span><button class="btn" data-compra="${t.id}" ${j.oro<t.p?"disabled":""}>Abrir · ${t.p} 🪙</button></div>`;
+    const btn=tiene?(t.tipo==="mejora"?`<button class="btn2" disabled>✔ Comprado</button>`:`<button class="${equip?"btn2":"btnA"}" data-equip="${t.id}">${equip?"Quitar":"Usar"}</button>`)
+      :`<button class="btn" data-compra="${t.id}" ${j.oro<t.p?"disabled":""}>Comprar · ${t.p} 🪙</button>`;
+    return `<div class="item"><div class="em">${t.tipo==="mascota"&&tiene?t.fases[faseMascota(j,t.id)]:t.em}</div><b>${t.n}</b><span class="mini">${t.tipo==="mascota"?(tiene?`Aciertos con ella: ${j.mascotas[t.id]||0}. Evoluciona a los ${FASES_MASCOTA[1]} y a los ${FASES_MASCOTA[2]} (${t.fases.join(" → ")})`:`Te acompaña y evoluciona: ${t.fases.join(" → ")}`):t.tipo==="bandera"?"Cambia el color de tu gabardina":"Mejora permanente"}</span>${btn}</div>`}).join("");
+}
+function comprar(id){const j=P();const t=TIENDA.find(x=>x.id===id);if(!t||j.oro<t.p)return;
+  if(t.tipo==="sobre"){j.oro-=t.p;const c=pick(CROMOS_RAROS);
+    if(j.raros[c[0]]){j.oro+=15;toast(`${c[2]} ${c[1]}: ¡repetido! Te devuelven 15 🪙`)}else{j.raros[c[0]]=true;sWin();modal(c[2],`¡Prueba rara: ${c[1]}!`,`Ya tienes ${Object.keys(j.raros).length} de ${CROMOS_RAROS.length}.`)}
+    guardar();pintaTienda();cabecera();return}
+  if(j.compras[id])return;
+  j.oro-=t.p;j.compras[id]=true;if(t.tipo==="mascota")j.mascota=id;if(t.tipo==="bandera")j.bandera=id;guardar();sWin();toast(`¡Has comprado: ${t.n}!`);pintaTienda();cabecera()}
+function equipar(id){const j=P();const t=TIENDA.find(x=>x.id===id);if(!t||!j.compras[id])return;
+  if(t.tipo==="mascota")j.mascota=j.mascota===id?"":id;if(t.tipo==="bandera")j.bandera=j.bandera===id?"":id;guardar();pintaTienda();cabecera()}
+
+/* ================= BITÁCORA (INFORME FAMILIA) ================= */
+function resumenInforme(j=P()){
+  const skills=TODAS.map(sk=>{const s=j.stats[sk]||{vistas:0,primeros:0,aciertosPrimero:0,fallos:[]};return {sk,nombre:SKILLS[sk],contenido:CONTENIDO[sk],...s,estado:estadoSkill(s)}});
+  const fallos=skills.flatMap(s=>s.fallos.map(f=>({...f,sk:s.sk}))).sort((a,b)=>b.fecha-a.fecha);
+  return {skills,fallos,misiones:[...MISIONES,ESPECIALES.fantasma,ESPECIALES.almirante,ESPECIALES.detective].map(m=>({id:m.id,nombre:m.nombre,est:j.estrellas[m.id]||0,ultima:j.ultima[m.id]||null}))};
+}
+const fecha=t=>t?new Date(t).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+function pintaBitacora(){
+  const j=P();const r=resumenInforme(j);
+  const grupos=[...new Set(TODAS.map(s=>CONTENIDO[s]))];
+  const tag=e=>`<span class="tag ${e.t}">${e.p!==null?e.p+"% · ":""}${e.txt}</span>`;
+  $("#bitacora").innerHTML=`<h2 style="margin:0">📒 Informe para la familia · ${esc(j.nombre)}</h2>
+  <p class="mini">Para la familia. Se mide solo el <b>primer intento</b> de cada pregunta nueva (sin contar lo que corrigió después ni las preguntas con pista), así se ve qué está firme y qué conviene repasar.</p>
+  <p>⏱ Tiempo jugado: <b>${Math.round(j.tiempo.seg/60)} min</b> · Sesiones: <b>${j.tiempo.sesiones}</b> · Última: <b>${fecha(j.tiempo.ultima)}</b> · Mejor racha: <b>${j.mejorRacha}</b> · Contrarreloj: <b>${j.reloj}</b></p>
+  <h3>Por contenidos</h3>
+  <table class="t"><tr><th>Habilidad</th><th>Primer intento</th><th>Estado</th></tr>
+  ${grupos.map(g=>`<tr><th colspan="3">${g}</th></tr>`+r.skills.filter(s=>s.contenido===g).map(s=>`<tr><td>${s.nombre}</td><td>${s.aciertosPrimero} de ${s.primeros}</td><td>${tag(s.estado)}</td></tr>`).join("")).join("")}
+  </table>
+  <h3>Por casos</h3>
+  <table class="t"><tr><th>Caso</th><th>Estrellas</th><th>Última partida (a la primera)</th></tr>
+  ${r.misiones.map(m=>`<tr><td>${m.nombre}</td><td>${estrellasTxt(m.est)}</td><td>${m.ultima?`${m.ultima.ok} de ${m.ultima.prim}${m.ultima.est?"":" (se escapó)"} · ${fecha(m.ultima.fecha)}`:"—"}</td></tr>`).join("")}
+  </table>
+  <h3>Qué falló al primer intento (últimos 20)</h3>
+  ${r.fallos.length?`<table class="t"><tr><th>Pregunta</th><th>Respondió</th><th>Correcto</th></tr>${r.fallos.slice(0,20).map(f=>`<tr><td>${esc(f.q)}</td><td>${esc(f.resp)}</td><td><b>${esc(f.correcta)}</b></td></tr>`).join("")}</table>`:"<p>¡Aún no hay fallos!</p>"}
+  <div class="acciones">
+    <button class="btn" id="bCopiar">📋 Copiar informe</button>
+    <button class="btn2" id="bAbrirTodo">🔓 Abrir todos los casos</button>
+    <button class="btn2" id="bBorrar">🗑️ Borrar este jugador</button>
+  </div>
+  <textarea id="taInforme" class="hidden" style="width:100%;height:200px;margin-top:10px" readonly></textarea>
+  <p class="mini">Pega el informe a Claude para preparar un refuerzo con lo que más le cuesta.</p>`;
+}
+function textoInforme(j=P()){
+  const r=resumenInforme(j);const L=[];
+  L.push(`CUADERNO ${APP} v${VERSION} · ${j.nombre} · ${new Date().toLocaleString("es-ES")}`);
+  L.push(`Tiempo: ${Math.round(j.tiempo.seg/60)} min · Sesiones: ${j.tiempo.sesiones} · Rango: ${rango(j.xp).n} · Contrarreloj: ${j.reloj}`);
+  L.push("","POR HABILIDAD (primer intento):");
+  r.skills.forEach(s=>L.push(`- ${s.nombre} [${s.contenido}]: ${s.aciertosPrimero}/${s.primeros} · ${s.estado.txt}`));
+  L.push("","CASOS:");r.misiones.forEach(m=>L.push(`- ${m.nombre}: ${m.est}★${m.ultima?` · última ${m.ultima.ok}/${m.ultima.prim}`:""}`));
+  L.push("","FALLOS AL PRIMER INTENTO (recientes):");r.fallos.slice(0,25).forEach(f=>L.push(`- [${f.sk}] ${f.q} → respondió: ${f.resp} · correcto: ${f.correcta}`));
+  const datos={stats:Object.fromEntries(r.skills.map(s=>[s.sk,[s.vistas,s.primeros,s.aciertosPrimero]])),estrellas:j.estrellas,xp:j.xp,oro:j.oro,reloj:j.reloj,repaso:j.repaso.length};
+  L.push("","DATOS: "+JSON.stringify(datos));
+  return L.join("\n");
+}
+function copiarInforme(){
+  const t=textoInforme();const ta=$("#taInforme");
+  const manual=()=>{ta.value=t;ta.classList.remove("hidden");ta.focus();ta.select();toast("Selecciona el texto y cópialo (Ctrl+C)")};
+  try{navigator.clipboard.writeText(t).then(()=>toast("📋 ¡Informe copiado! Pégalo a Claude."),manual)}catch(e){manual()}
+}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-c]");if(!b)return;
+  if(b.dataset.go){irA(b.dataset.go);return}
+  if(b.dataset.jug){elegirJugador(b.dataset.jug);return}
+  if(b.dataset.av){avatarSel=b.dataset.av;pintaInicio();return}
+  if(b.dataset.mis&&!b.disabled){empezar(b.dataset.mis);return}
+  if(b.dataset.op!==undefined&&run&&!run.bloq){comprobar(b.dataset.op);return}
+  if(b.dataset.c&&run&&run.q&&run.q.kind==="cuadricula"&&!run.bloq){const k=b.dataset.c;const q=run.q;
+    if(q._sel.has(k)){q._sel.delete(k);b.classList.remove("sel")}else{q._sel.add(k);b.classList.add("sel")}actualizaComprobar();return}
+  if(b.dataset.w!==undefined&&run&&run.q&&run.q.kind==="tocar"&&!run.bloq){const i=+b.dataset.w;const q=run.q;
+    if(q._sel.has(i)){q._sel.delete(i);b.classList.remove("sel")}else{q._sel.add(i);b.classList.add("sel")}actualizaComprobar();return}
+  if(b.dataset.compra){comprar(b.dataset.compra);return}
+  if(b.dataset.equip){equipar(b.dataset.equip);return}
+  switch(b.id){
+    case "bCrear":crearJugador($("#inNombre").value,avatarSel);break;
+    case "bComprobar":if(!b.disabled)comprobar();break;
+    case "bContinuar":continuar();break;
+    case "bPista":pista();break;
+    case "bSalir":if(run){if(run.timer)clearInterval(run.timer);const j=P();if(j&&!run.terminado){j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));delete j._subida;delete j._evo;guardar()}}irA("mapa");break;
+    case "fMapa":irA("mapa");break;
+    case "bSiguiente":break;
+    case "bSonido":PREFS.sonido=!PREFS.sonido;guardarPrefs();cabecera();break;
+    case "modOk":sigModal();break;
+    case "bCopiar":copiarInforme();break;
+    case "bAbrirTodo":if(confirm("¿Abrir todos los casos, el jefe final y la zona experto para este jugador?")){P().desbloqueoTotal=true;guardar();toast("🔓 Todo abierto");}break;
+    case "bBorrar":if(confirm(`¿Borrar a ${P().nombre} y todo su progreso? No se puede deshacer.`)){delete DB.jugadores[DB.actual];DB.actual=null;guardar();irA("inicio")}break;
+  }
+});
+document.addEventListener("input",e=>{if(e.target.closest("#qResp"))actualizaComprobar()});
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||e.repeat)return;
+  if(e.target.id==="inNombre"){crearJugador(e.target.value,avatarSel);return}
+  if(!run||PANTALLA!=="juego")return;
+  if(e.target.closest&&e.target.closest("#qResp")&&e.target.tagName==="INPUT"){
+    e.preventDefault();if(run.bloq)return;
+    const ins=$$("#qResp input");const i=ins.indexOf(e.target);
+    if(i<ins.length-1){ins[i+1].focus();return}          // Intro pasa al siguiente hueco
+    if(!$("#bComprobar").disabled){comprobar();return}   // solo comprueba si todo está listo
+    const v=ins.find(x=>x.value.trim()==="");if(v)v.focus();
+    return;
+  }
+});
+/* ================= ARRANQUE ================= */
+function arrancar(){
+  cabecera();
+  if(DB.actual&&DB.jugadores[DB.actual]){const j=P();if(Date.now()-(j.tiempo.ultima||0)>30*60*1000)j.tiempo.sesiones++;j.tiempo.ultima=Date.now();guardar();irA("mapa")}
+  else irA("inicio");
+}
+/* API para pruebas automáticas */
+function validar(n=400){
+  const err=[];
+  const chk=(q,tag)=>{
+    if(!q||!q.key||!q.skill||!q.enun)err.push(tag+" sin campos básicos");
+    if(q.kind==="mc"){if(new Set(q.options).size!==q.options.length)err.push(tag+" opciones repetidas: "+q.options.join("|"));if(!q.options.includes(q.answer))err.push(tag+" respuesta fuera de opciones "+q.answer);if(q.options.length<2)err.push(tag+" <2 opciones")}
+    if(q.kind==="campos"){q.campos.forEach(c=>{if(!Number.isInteger(c.ans)||c.ans<0)err.push(tag+" campo no entero "+c.ans+" "+q.key)});
+      if(q.ang){const v=q.campos.map(c=>c.ans);const u=q.units;[...u].forEach((x,i)=>{if(x!=="g"&&i>0&&v[i]>=60)err.push(tag+" sin normalizar "+v.join(",")+" "+q.key)});
+        const mul={g:3600,m:60,s:1};let t=0;[...u].forEach((x,i)=>t+=v[i]*mul[x]);if(t!==q._total)err.push(tag+" total no cuadra "+q.key)}}
+    if(q.kind==="texto"&&!(q.acepta&&q.acepta.length&&q.ans))err.push(tag+" texto sin aceptadas");
+    if(q.kind==="texto"&&q.tildes&&!q.acepta.includes(q.ans))err.push(tag+" ans fuera de acepta "+q.key);
+    if(q.kind==="texto"&&q.grupos&&evaluar(q,q.ans).r!=="ok")err.push(tag+" el análisis modelo no pasa los grupos "+q.key);
+    if(q.kind==="texto"&&!q.grupos&&evaluar(q,q.ans).r!=="ok")err.push(tag+" la respuesta correcta no se acepta "+q.key);
+    if(q.kind==="tocar"){if(!q.objetivo.length)err.push(tag+" tocar sin objetivo "+q.key);if(q.objetivo.some(i=>i<0||i>=q.palabras.length))err.push(tag+" objetivo fuera "+q.key)}
+    if(q.kind==="cuadricula"){const g=q.grid;if(g.objetivo.some(([x,y])=>x<0||y<0||x>=g.w||y>=g.h))err.push(tag+" objetivo fuera "+q.key);
+      const ocup=new Set(g.capas.flatMap(c=>c.cells.map(p=>p.join(","))));if(g.objetivo.some(p=>ocup.has(p.join(","))))err.push(tag+" objetivo pisa la figura "+q.key)}
+    if(q.verify&&!q.verify(q))err.push(tag+" verify falla "+q.key);
+    if(/undefined|NaN/.test(q.enun+(q.visual||"")+q.why+JSON.stringify(q.campos||q.options||"")))err.push(tag+" texto con undefined/NaN "+q.key);
+  };
+  for(const sk of TODAS)for(const nv of [1,2,3])for(const es of [false,true])for(let i=0;i<n;i++){
+    const q=GEN[sk](nv,es);chk(q,`${sk}/${nv}/${es}`);if(q.seguir){chk(q.seguir,sk+"+");if(q.seguir.seguir)chk(q.seguir.seguir,sk+"++")}
+    if(es&&q.kind==="mc")err.push(`${sk} escrito pero mc`);
+  }
+  for(let i=0;i<n;i++){const q=genDetective();chk(q,"detective");if(q.seguir)chk(q.seguir,"detective+")}
+  return [...new Set(err)];
+}
+window.JUEGO={crearJugador,elegirJugador,empezar,siguiente,comprobar,continuar,terminar,pista,irA,estado:P,resumenInforme,textoInforme,cargar,guardar,
+  DB:()=>DB,setDB:d=>{DB=d},run:()=>run,MISIONES,ESPECIALES,GEN,genDetective,validar,evaluar,
+  /* rellena la pregunta actual en la interfaz: bien (ok=true) o mal, y pulsa comprobar */
+  responder(ok){const q=run&&run.q;if(!q||run.bloq)return;
+    if(q.kind==="mc"){const o=ok?q.answer:q.options.find(x=>x!==q.answer);$$("#qResp .ops button").find(b=>b.dataset.op===o).click();return}
+    if(q.kind==="campos"){const ins=$$("#qResp input");ins.forEach((inp,i)=>inp.value=String(q.campos[i].ans+(!ok&&i===0?7:0)));actualizaComprobar();$("#bComprobar").click();return}
+    if(q.kind==="texto"){$("#qResp input").value=ok?q.ans:"zzzz";actualizaComprobar();$("#bComprobar").click();return}
+    if(q.kind==="tocar"){const bs=$$("#qResp .palabras button");const pon=ok?q.objetivo:[bs.findIndex((_,i)=>!q.objetivo.includes(i))];
+      pon.forEach(i=>bs[i].dispatchEvent(new MouseEvent("click",{bubbles:true})));$("#bComprobar").click();return}
+    if(q.kind==="cuadricula"){const obj=q.grid.objetivo.map(p=>p.join(","));const celdas=$$("#qResp .celda");
+      const pon=ok?obj:[obj[0]];pon.forEach(k=>celdas.find(c=>c.dataset.c===k).dispatchEvent(new MouseEvent("click",{bubbles:true})));$("#bComprobar").click();}
+  }};
+arrancar();
+</script>
+</body>
+</html>

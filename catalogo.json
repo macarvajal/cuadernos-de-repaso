@@ -63,6 +63,16 @@
       "permitido": [
         "claude"
       ]
+    },
+    {
+      "asignatura": "Lengua",
+      "tema": "Tema 4",
+      "titulo": "Agencia Detective Pronombre",
+      "curso": "6.º Primaria",
+      "emoji": "🕵️",
+      "descripcion": "Pronombres personales, tildes en preguntas y exclamaciones, tú/tu y reglas de acentuación.",
+      "archivo": "cuadernos/lengua/tema-4.html",
+      "fecha": "2026-12-08"
     }
   ]
 }
