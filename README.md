@@ -3,16 +3,20 @@
 Cuadernos de repaso gamificados (un HTML autosuficiente por tema) publicados con GitHub Pages.
 El niño abre la portada, elige asignatura y tema, y juega. El progreso se guarda en su navegador.
 
-## Añadir o actualizar un cuaderno
+## Publicar un cuaderno
 
 ```bash
 python herramientas/publicar.py RUTA/al/cuaderno.html --asignatura "Matemáticas" --tema "Tema 5 · Fracciones" \
-    --titulo "Nombre del juego" --emoji "🍕" --descripcion "Qué se repasa"
-git add -A && git commit -m "Añade Matemáticas tema 5" && git push
+    --titulo "Nombre del juego" --emoji "🍕" --descripcion "Qué se repasa" --subir
 ```
 
-Antes de copiar el cuaderno, el script revisa que no tenga emails, rutas del ordenador ni enlaces privados de claude.ai.
-Si es un fragmento de artefacto de claude.ai, lo envuelve en una página completa. Después regenera `index.html` a partir de `catalogo.json`.
-La web se actualiza sola 1 o 2 minutos después del push.
+El comando revisa la privacidad, copia el cuaderno, regenera la portada, hace un commit con la dirección anónima de GitHub, lo sube y espera a que la web se actualice.
+
+## Privacidad
+
+- Solo se publica el HTML de cada cuaderno, nunca fotos ni apuntes.
+- Los datos personales de un cuaderno van en el bloque `/*PRIVADO*/ … /*FIN-PRIVADO*/`, que se vacía al publicar.
+- Si se detecta un email, un teléfono, un DNI, una ruta del ordenador, un enlace privado, una fecha, una foto incrustada o un nombre de `~/.cuadernos-privado.txt`, **no se publica**.
+- `python herramientas/publicar.py --auditar` revisa todo lo que ya está publicado.
 
 La rama publicada es `gh-pages`.
