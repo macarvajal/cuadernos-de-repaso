@@ -43,16 +43,6 @@
     },
     {
       "asignatura": "Matemáticas",
-      "tema": "Tema 3 · Números enteros",
-      "titulo": "Reino de Enteria",
-      "curso": "6.º Primaria",
-      "emoji": "🐉",
-      "descripcion": "Enteros, recta numérica, sumas y restas y problemas.",
-      "archivo": "cuadernos/matematicas/tema-3-numeros-enteros.html",
-      "fecha": "2026-12-08"
-    },
-    {
-      "asignatura": "Matemáticas",
       "tema": "Tema 4 · Ángulos",
       "titulo": "La Brújula del Capitán",
       "curso": "6.º Primaria",
@@ -60,6 +50,19 @@
       "descripcion": "Medida y tipos de ángulos, grados-minutos-segundos, traslaciones y simetrías.",
       "archivo": "cuadernos/matematicas/tema-4-angulos.html",
       "fecha": "2026-12-08"
+    },
+    {
+      "asignatura": "Matemáticas",
+      "tema": "Tema 3 · Números enteros",
+      "titulo": "Reino de Enteria",
+      "curso": "6.º Primaria",
+      "emoji": "🐉",
+      "descripcion": "Enteros, recta numérica, sumas y restas y problemas.",
+      "archivo": "cuadernos/matematicas/tema-3-numeros-enteros.html",
+      "fecha": "2026-12-08",
+      "permitido": [
+        "claude"
+      ]
     }
   ]
 }

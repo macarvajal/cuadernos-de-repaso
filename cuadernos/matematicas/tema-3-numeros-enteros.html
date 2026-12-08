@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 <title>Reino de Enteria</title>
@@ -673,7 +674,8 @@ function pickFijo(lista){
 
 /* ============ estado y guardado ============ */
 const LS="enteria-estado-v1";
-const EXAMEN=new Date(2026,10,25);
+/*PRIVADO*/const PRIVADO={examen:null,nombre:""};/*FIN-PRIVADO*/
+const EXAMEN=PRIVADO.examen?new Date(PRIVADO.examen+"T00:00:00"):null;
 function estadoNuevo(){return {heroe:"",xp:0,oro:0,medallas:[],skills:{},repaso:[],errores:[],zonasJugadas:[],fijosOK:{},tienda:{comprados:["base"],equipado:"base"},recordCrono:0,recientes:[],stats:{misiones:0,victorias:0,preguntas:0,aciertos:0,mejorRacha:0,recuperadas:0,minutos:0},creado:Date.now(),actualizado:0};}
 let estado=estadoNuevo();
 try{const raw=localStorage.getItem(LS);if(raw)estado=Object.assign(estadoNuevo(),JSON.parse(raw));}catch(e){}
@@ -1000,8 +1002,8 @@ function renderTienda(){
 }
 function panelHeroe(){
   const n=nivel();const enNivel=estado.xp%150;
-  const dias=Math.ceil((new Date(EXAMEN.getFullYear(),EXAMEN.getMonth(),EXAMEN.getDate())-new Date(hoy().getFullYear(),hoy().getMonth(),hoy().getDate()))/86400000);
-  const cuenta=dias>0?el("div",{class:"cuenta"},el("b",{class:"num",text:String(dias)}),el("span",{text:dias===1?"día para el examen":"días para el examen"}),el("span",{text:"miércoles 25 de noviembre"})):dias===0?el("div",{class:"cuenta"},el("b",{text:"¡HOY!"}),el("span",{text:"Día del examen. ¡Tú puedes!"})):null;
+  const dias=EXAMEN?Math.ceil((new Date(EXAMEN.getFullYear(),EXAMEN.getMonth(),EXAMEN.getDate())-new Date(hoy().getFullYear(),hoy().getMonth(),hoy().getDate()))/86400000):-1;
+  const cuenta=dias>0?el("div",{class:"cuenta"},el("b",{class:"num",text:String(dias)}),el("span",{text:dias===1?"día para el examen":"días para el examen"}),el("span",{text:EXAMEN.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})})):dias===0?el("div",{class:"cuenta"},el("b",{text:"¡HOY!"}),el("span",{text:"Día del examen. ¡Tú puedes!"})):null;
   return el("section",{class:"heroe","aria-label":"Tu héroe"},
     sprite("heroe",7),
     el("div",{class:"datos"},
@@ -1204,7 +1206,7 @@ function pedirNombre(){
   const cerrar=()=>{estado.heroe=inp.value.trim().slice(0,24)||"Héroe";guardarEstado();modal.remove();if(!mision)render();};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.stopPropagation();cerrar();}});
   const modal=el("div",{class:"modal",role:"dialog","aria-modal":"true","aria-label":"Nombre del héroe"},
-    el("div",{class:"tarjeta"},sprite("heroe",7),el("h2",{text:"¿Cómo se llama tu héroe?"}),el("p",{class:"muted",text:"El Reino de Enteria está lleno de monstruos que solo se vencen con números enteros. El miércoles despierta el Dragón del Examen."}),inp,
+    el("div",{class:"tarjeta"},sprite("heroe",7),el("h2",{text:"¿Cómo se llama tu héroe?"}),el("p",{class:"muted",text:"El Reino de Enteria está lleno de monstruos que solo se vencen con números enteros. Pronto despierta el Dragón del Examen."}),inp,
       el("div",{class:"fila-botones"},el("button",{class:"btn",type:"button",onclick:cerrar,text:"¡A la aventura!"}))));
   document.body.append(modal);setTimeout(()=>inp.focus(),30);
 }
