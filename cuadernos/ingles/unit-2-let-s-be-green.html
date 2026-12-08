@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poké English Unit 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e3350d; --red-d:#a8240a; --yellow:#ffcb05; --blue:#2a75bb; --blue-d:#1d4f80;
+  --green:#3fae5a; --green-d:#2a7d3f; --ink:#1d1d2b; --paper:#fffdf5; --muted:#6b6b80;
+  --bg1:#c8ecff; --bg2:#e9ffd9; --card:#ffffff; --line:#1d1d2b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%) fixed;
+  min-height:100vh; -webkit-tap-highlight-color:transparent;
+}
+.pixel{font-family:'Press Start 2P',monospace;letter-spacing:.5px}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+.hidden{display:none!important}
+
+/* ---------- Top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--red);color:#fff;border-bottom:5px solid var(--ink);padding:10px 16px;position:sticky;top:0;z-index:20}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-size:12px}
+.topbar .stats{display:flex;gap:8px;align-items:center;font-weight:900;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
+.chip{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.iconbtn{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:4px 8px;font-size:16px;line-height:1}
+
+/* ---------- Pokéball ---------- */
+.ball{width:var(--s,40px);height:var(--s,40px);border-radius:50%;border:3px solid var(--ink);position:relative;flex:none;
+  background:linear-gradient(to bottom,var(--red) 0 45%,var(--ink) 45% 55%,#fff 55%)}
+.ball::after{content:"";position:absolute;width:34%;height:34%;left:33%;top:33%;border-radius:50%;background:#fff;border:3px solid var(--ink);box-sizing:border-box}
+.ball.spin{animation:spin 2.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Cards / panels ---------- */
+.panel{background:var(--card);border:4px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);padding:18px;margin:14px 0}
+h1,h2,h3{margin:.2em 0 .5em}
+h1.pixel{font-size:clamp(16px,4.4vw,26px);line-height:1.5;text-align:center;color:var(--yellow);
+  text-shadow:3px 3px 0 var(--blue-d),-2px -2px 0 var(--blue-d),2px -2px 0 var(--blue-d),-2px 2px 0 var(--blue-d)}
+h2.pixel{font-size:clamp(12px,3vw,16px);line-height:1.6}
+.sub{color:var(--muted);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:17px;
+  padding:12px 20px;border-radius:14px;border:4px solid var(--ink);background:var(--yellow);color:var(--ink);
+  box-shadow:0 5px 0 var(--ink);transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.blue{background:var(--blue);color:#fff}.btn.red{background:var(--red);color:#fff}.btn.green{background:var(--green);color:#fff}
+.btn.ghost{background:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- Intro ---------- */
+.hero{text-align:center;padding:10px 0}
+.hero .balls{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.starters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.starter b{overflow-wrap:anywhere}
+.tile:disabled{opacity:.6;cursor:default}
+.evo{font-size:56px;margin:6px 0;animation:evo 1.2s ease-out}
+@keyframes evo{0%{filter:brightness(6);transform:scale(.6)}60%{filter:brightness(3)}100%{filter:none;transform:none}}
+.starter{border:4px solid var(--ink);border-radius:16px;background:#fff;padding:12px 6px;text-align:center;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+.starter .mon{font-size:48px}
+.starter.sel{background:var(--yellow);transform:translateY(-4px) rotate(-2deg)}
+.starter b{display:block;font-size:15px}.starter small{color:var(--muted);font-weight:800}
+input[type=text]{font-family:inherit;font-size:20px;font-weight:800;padding:12px 14px;border:4px solid var(--ink);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:4px solid var(--yellow);outline-offset:2px}
+
+/* ---------- Map ---------- */
+.trainer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.trainer .avatar{width:74px;height:74px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-size:40px;background:#fff}
+.xpbar{height:14px;border:3px solid var(--ink);border-radius:999px;background:#eee;overflow:hidden;min-width:160px}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,#5ad1ff,#2a75bb);transition:width .6s}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:20px;background:#ddd;filter:grayscale(1);opacity:.45}
+.badge.on{background:var(--yellow);filter:none;opacity:1;box-shadow:0 0 0 3px #fff inset}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gym{position:relative;text-align:left;border:4px solid var(--ink);border-radius:18px;padding:14px;background:#fff;box-shadow:0 6px 0 var(--ink);display:flex;gap:12px;align-items:center;transition:transform .12s}
+.gym:hover:not(:disabled){transform:translateY(-3px)}
+.gym .mon{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:36px;border:3px solid var(--ink);flex:none}
+.gym .num{font-size:12px;font-weight:900;letter-spacing:1px;color:var(--muted)}
+.gym b{display:block;font-size:17px;line-height:1.15}
+.gym small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.gym .stars{font-size:16px;margin-top:4px;letter-spacing:2px}
+.gym:disabled{background:#eceff3;cursor:not-allowed}
+.gym:disabled .mon{color:#fff}
+.gym .lock{position:absolute;right:10px;top:8px;font-size:18px}
+.gym.champ{grid-column:1/-1;background:linear-gradient(135deg,#fff7c2,#d9ffe0)}
+.side{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{border:4px solid var(--ink);border-radius:16px;padding:14px;background:#fff;box-shadow:0 5px 0 var(--ink);text-align:left;font-weight:900;font-size:16px;display:flex;gap:10px;align-items:center}
+.tile span{font-size:30px}
+.tile small{display:block;font-weight:700;color:var(--muted);font-size:13px}
+
+/* ---------- Battle ---------- */
+.arena{position:relative;border:4px solid var(--ink);border-radius:18px;overflow:hidden;min-height:250px;
+  background:linear-gradient(180deg,#9fdcff 0 45%,#a7e08a 45% 100%);box-shadow:0 6px 0 var(--ink)}
+.arena.cave{background:linear-gradient(180deg,#4b3f6b 0 45%,#7a6a8f 45%)}
+.arena.city{background:linear-gradient(180deg,#ffc98b 0 45%,#c7c7c7 45%)}
+.arena.sky{background:linear-gradient(180deg,#1b2a52 0 45%,#2e8b57 45%)}
+.side-foe,.side-me{position:absolute;display:flex;align-items:flex-end;gap:10px}
+.side-foe{top:12px;right:12px;flex-direction:row-reverse}
+.side-me{bottom:12px;left:12px}
+.hpbox{background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:6px 10px;min-width:170px;box-shadow:0 3px 0 var(--ink)}
+.hpbox .nm{font-weight:900;display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.hp{height:12px;border:2px solid var(--ink);border-radius:999px;background:#555;overflow:hidden;margin-top:4px}
+.hp>i{display:block;height:100%;width:100%;background:#41d16a;transition:width .5s,background .5s}
+.hp>i.mid{background:#f8c22c}.hp>i.low{background:#ee3b3b}
+.sprite{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:58px;border:4px solid var(--ink);position:relative;
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.sprite.big{width:116px;height:116px;font-size:70px}
+.sprite.hit{animation:hit .5s}
+.sprite.lungeR{animation:lungeR .4s}
+.sprite.lungeL{animation:lungeL .4s}
+.sprite.faint{animation:faint .8s forwards}
+@keyframes hit{0%,100%{transform:none;filter:none}20%,60%{transform:translateX(-8px);filter:brightness(3)}40%,80%{transform:translateX(8px)}}
+@keyframes lungeR{50%{transform:translate(40px,-25px) scale(1.1)}}
+@keyframes lungeL{50%{transform:translate(-40px,25px) scale(1.1)}}
+@keyframes faint{to{transform:translateY(60px) scale(.6);opacity:0}}
+.dmg{position:absolute;font-family:'Press Start 2P';font-size:14px;color:#fff;text-shadow:2px 2px 0 var(--ink);animation:float 1s forwards;pointer-events:none;white-space:nowrap}
+@keyframes float{from{transform:translateY(0);opacity:1}to{transform:translateY(-50px);opacity:0}}
+.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--yellow);border:4px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:900;font-size:17px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;animation:pop .9s forwards;z-index:3}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0}}
+
+.qbox{background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);padding:16px;margin-top:14px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.qtext{font-size:clamp(19px,3.6vw,24px);font-weight:900;margin:10px 0 4px;line-height:1.35}
+.qtext .gap{display:inline-block;min-width:90px;border-bottom:4px dashed var(--blue);color:var(--blue);text-align:center}
+.qhint{color:var(--blue-d);font-weight:800;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{font-size:18px;font-weight:900;text-align:left;padding:12px 14px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink);display:flex;gap:10px;align-items:center;color:var(--ink)}
+.opt .k{font-family:'Press Start 2P';font-size:10px;background:var(--ink);color:#fff;border-radius:6px;padding:4px 6px;flex:none}
+.opt:hover:not(:disabled){background:#fff6c7}
+.opt.ok{background:#b8f5c4}.opt.bad{background:#ffc2c2}
+.opt.gone{visibility:hidden}
+.opt:disabled{cursor:default}
+.typerow{display:flex;gap:10px;margin-top:10px}
+.typerow input{flex:1}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border-radius:12px}
+.tiles.target{background:#eef7ff;border:3px dashed var(--blue);margin:10px 0}
+.wt{font-size:18px;font-weight:900;padding:8px 12px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);color:var(--ink)}
+.wt.used{visibility:hidden}
+.feedback{margin-top:14px;border-radius:14px;padding:14px;border:4px solid var(--ink);font-weight:800;font-size:16px;line-height:1.45}
+.feedback.ok{background:#d8fbe0}.feedback.bad{background:#ffe1e1}
+.feedback .ttl{font-weight:900;font-size:19px;display:block;margin-bottom:6px}
+.feedback .say{display:block;margin-top:8px;font-size:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.potion{background:#e8d4ff}
+
+/* ---------- Capture / modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,10,30,.72);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--paper);border:5px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);max-width:460px;width:100%;padding:22px;text-align:center;animation:modalIn .35s}
+@keyframes modalIn{from{transform:scale(.7);opacity:0}}
+.capture-stage{height:150px;position:relative;display:grid;place-items:center}
+.capture-stage .ball{--s:70px}
+.throw{animation:throw .7s ease-out}
+@keyframes throw{from{transform:translate(-140px,120px) rotate(-540deg) scale(.5)}}
+.wobble{animation:wobble 1s ease-in-out 3}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(22deg)}}
+.clicked{animation:clicked .5s}
+@keyframes clicked{50%{transform:scale(1.25)}}
+.stars3{font-size:34px;letter-spacing:6px;margin:6px 0}
+.confetti{position:fixed;top:-20px;width:12px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ---------- Lab ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tab{font-weight:900;padding:10px 14px;border:4px solid var(--ink);border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--ink);font-size:15px;color:var(--ink)}
+.tab.on{background:var(--yellow)}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.flip{perspective:800px;height:150px;border:none;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--ink);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 0 var(--ink)}
+.flip .f{background:#fff}.flip .b{background:var(--yellow);transform:rotateY(180deg)}
+.flip .e{font-size:38px}.flip .w{font-weight:900;font-size:18px;text-align:center;color:var(--ink)}
+.flip .n{font-family:'Press Start 2P';font-size:10px;color:var(--muted);position:absolute;top:8px;left:8px}
+.rule{border:4px solid var(--ink);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 0 var(--ink);background:#fff}
+.rule h3{font-family:'Press Start 2P';font-size:12px;line-height:1.6}
+.rule table{width:100%;border-collapse:collapse;font-size:16px;font-weight:700}
+.rule td,.rule th{border-bottom:2px dashed #ccd;padding:6px 4px;text-align:left}
+.rule th{font-size:13px;color:var(--muted)}
+.hl{background:#ffe57a;border-radius:4px;padding:0 3px;font-weight:900}
+.hl2{background:#bfe3ff;border-radius:4px;padding:0 3px;font-weight:900}
+.speak{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:2px 6px;font-size:14px;margin-left:4px;vertical-align:middle}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1/1;border:4px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;font-weight:900;font-size:clamp(12px,3.2vw,17px);text-align:center;padding:4px;background:var(--red);color:#fff;word-break:break-word}
+.mcard.open{background:#fff;color:var(--ink)}
+.mcard.done{background:#b8f5c4;color:var(--ink);opacity:.8}
+.mcard .ball{--s:34px}
+.pokedex{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.dexmon{border:4px solid var(--ink);border-radius:16px;padding:12px;text-align:center;background:#fff;box-shadow:0 4px 0 var(--ink)}
+.dexmon .sprite{margin:0 auto 6px;width:76px;height:76px;font-size:42px}
+.dexmon.no .sprite{filter:brightness(0) opacity(.3)}
+.dexmon b{display:block}.dexmon small{color:var(--muted);font-weight:800;display:block}
+.pokedex{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.dexmon{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dexmon.active{background:#fff7c2;box-shadow:0 4px 0 var(--ink),0 0 0 4px var(--yellow)}
+.dexmon.ready .sprite{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,203,5,.7);transform:scale(1.05)}}
+.actflag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:1px 10px;font-weight:900;font-size:12px;white-space:nowrap}
+.xpbar.mini{height:10px;min-width:0;width:80%;border-width:2px}
+.chain{font-size:22px;display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.chain i{font-style:normal;font-size:12px;color:var(--muted)}
+.chain .future{filter:grayscale(1);opacity:.35}
+.evotxt{color:var(--blue-d)!important}
+.dexmon.ready .evotxt{color:#b07800!important}
+.dexbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn.mini{font-size:14px;padding:6px 10px;border-width:3px;box-shadow:0 3px 0 var(--ink);border-radius:10px}
+.where{font-size:11px;margin-top:2px}
+.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.branch{border:4px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:10px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+.branch span{font-size:40px}.branch small{font-weight:800;font-size:12px}
+.evo-stage{height:150px;display:grid;place-items:center}
+.sprite.glow{box-shadow:0 0 0 6px #fff,0 0 30px 12px #fff;filter:brightness(1.6)}
+.evo-ready{margin:10px 0;padding:10px;border:3px dashed #e8a400;border-radius:14px;background:#fff8d6}
+.trainer .avatar{cursor:pointer}
+/* Mega & Gigamax looks */
+.sprite.mega,.avatar.mega{box-shadow:0 0 0 4px #fff,0 0 0 8px #b06af0,0 0 18px 6px #e0a0ff;animation:megaGlow 2.4s linear infinite}
+@keyframes megaGlow{0%{box-shadow:0 0 0 4px #fff,0 0 0 8px #b06af0,0 0 18px 6px #e0a0ff}50%{box-shadow:0 0 0 4px #fff,0 0 0 8px #3fc1f0,0 0 22px 8px #a0f0ff}100%{box-shadow:0 0 0 4px #fff,0 0 0 8px #b06af0,0 0 18px 6px #e0a0ff}}
+.sprite.gmax,.avatar.gmax{box-shadow:0 0 0 4px #ff3b3b,0 0 26px 10px rgba(255,40,60,.55);transform:scale(1.12)}
+.sprite.big.gmax{transform:scale(1.22)}
+.kindtag{display:inline-block;font-weight:900;font-size:11px;letter-spacing:1px;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;color:#fff;margin:2px 0}
+.kindtag.mega{background:linear-gradient(90deg,#8a4fe0,#3fa0f0)}
+.kindtag.gmax{background:linear-gradient(90deg,#e02a3a,#ff7a3a)}
+.branch .kindtag{position:static;font-size:10px}
+.branch:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
+.branch b,.branch small{background:rgba(255,255,255,.85);border-radius:6px;padding:1px 6px;margin-top:3px}
+.branches{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.evo-stage.evo-mega{background:radial-gradient(circle,#f3e6ff 0,#fff0 70%)}
+.evo-stage.evo-gmax{background:radial-gradient(circle,#ffd6d6 0,#fff0 70%)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
+.item{border:3px dashed #aab;border-radius:12px;padding:8px 12px;background:#f4f4f8;font-weight:900}
+.item.got{border:3px solid var(--ink);background:#fff3c4}
+.item small{display:block;font-weight:700;color:var(--muted)}
+/* shiny Pokémon: different colours + sparkle */
+.shiny{filter:hue-rotate(140deg) saturate(1.4);position:relative}
+.sprite.shiny::after,.avatar.shiny::after{content:"✨";position:absolute;top:-8px;right:-8px;font-size:22px;filter:hue-rotate(-140deg)}
+.listen{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.gym.elite{background:linear-gradient(135deg,#efe4ff,#ffe4f1)}
+.tile.adv{background:linear-gradient(135deg,#fff,#e9fbe0)}
+/* speed run */
+.track{position:relative;height:56px;border:4px solid var(--ink);border-radius:14px;margin:10px 0;
+  background:repeating-linear-gradient(90deg,#a7e08a 0 40px,#98d37b 40px 80px)}
+.track .finish{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:28px}
+.track .runner{position:absolute;top:50%;transform:translate(0,-50%);font-size:30px;transition:left .3s;white-space:nowrap;margin-left:4px;max-width:calc(100% - 70px)}
+.speedhud{display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:6px 0}
+.timebar{height:14px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:#eee;margin-bottom:12px}
+.timebar>i{display:block;height:100%;width:100%;background:#41d16a;transition:width .1s linear}
+.timebar>i.low{background:#ee3b3b}
+
+@media (max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .sprite{width:74px;height:74px;font-size:44px}
+  .sprite.big{width:84px;height:84px;font-size:50px}
+  .hpbox{min-width:130px;padding:4px 8px}
+  .hpbox .nm{font-size:13px}
+  .arena{min-height:230px}
+  .topbar .brand span{display:none}
+  .mem{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><div class="ball" style="--s:30px"></div><span class="pixel">POKÉ ENGLISH · UNIT 2</span></div>
+  <div class="stats">
+    <span class="chip" id="chipBadges" title="Medallas">🏅 0/6</span>
+    <span class="chip" id="chipXP" title="Puntos de experiencia">⭐ 0 XP</span>
+    <button class="iconbtn" id="soundBtn" title="Sonido" aria-label="Activar o desactivar sonido">🔊</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= INTRO ================= -->
+<section id="scrIntro" class="hidden">
+  <div class="hero">
+    <div class="balls"><div class="ball spin"></div><div class="ball spin" style="--s:56px"></div><div class="ball spin"></div></div>
+    <h1 class="pixel">POKÉ ENGLISH<br>TRAINER</h1>
+    <p class="sub" style="font-size:18px">Unit 2 · <b>Let's be green!</b> 🌿 (¡Vamos a ser ecológicos!)</p>
+  </div>
+  <div class="panel">
+    <h2 class="pixel">1. ¿Cómo te llamas, entrenador/a?</h2>
+    <input type="text" id="nameIn" maxlength="14" placeholder="Tu nombre" autocomplete="off">
+    <h2 class="pixel" style="margin-top:18px">2. Elige tu Pokémon inicial</h2>
+    <div class="starters" id="starters"></div>
+    <p class="sub">Tu Pokémon luchará contra los líderes de gimnasio. Cada respuesta correcta es un ataque. ¡Gana las 6 medallas y reta al Campeón!</p>
+    <div style="text-align:center;margin-top:10px"><button class="btn red" id="startBtn">¡Empezar aventura! ▶</button></div>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section id="scrMap" class="hidden">
+  <div class="panel trainer">
+    <div class="avatar" id="mapAvatar">🌱</div>
+    <div style="flex:1;min-width:200px">
+      <div style="font-weight:900;font-size:20px" id="mapName">Entrenador</div>
+      <div class="sub" id="mapLevel">Bulbasaur · Nv. 5</div>
+      <div class="xpbar" style="margin-top:6px"><i id="mapXp" style="width:0"></i></div>
+      <div class="badges" id="mapBadges"></div>
+    </div>
+  </div>
+
+  <h2 class="pixel">🗺️ Ruta de gimnasios</h2>
+  <div class="route" id="route"></div>
+
+  <h2 class="pixel" style="margin-top:24px">🌍 Aventuras</h2>
+  <div class="side">
+    <button class="tile adv" id="wildTile"></button>
+    <button class="tile adv" id="radioTile"></button>
+    <button class="tile adv" id="speedTile"></button>
+  </div>
+
+  <h2 class="pixel" style="margin-top:24px">🏠 Pueblo Paleta</h2>
+  <div class="side">
+    <button class="tile" data-go="lab"><span>🔬</span><div>Laboratorio<small>Repasa vocabulario y gramática</small></div></button>
+    <button class="tile" data-go="memory"><span>🃏</span><div>Zona Safari<small>Juego de parejas</small></div></button>
+    <button class="tile" id="reviewTile"></button>
+    <button class="tile" data-go="dex"><span>📕</span><div>Pokédex<small>Elige compañero y evoluciona</small></div></button>
+    <button class="tile" id="resetBtn"><span>♻️</span><div>Nueva partida<small>Borrar progreso</small></div></button>
+  </div>
+</section>
+
+<!-- ================= BATTLE ================= -->
+<section id="scrBattle" class="hidden">
+  <div class="arena" id="arena">
+    <div class="side-foe">
+      <div class="sprite big" id="foeSprite">⚡</div>
+      <div class="hpbox"><div class="nm"><span id="foeName">Pikachu</span><span id="foeLv">Nv.12</span></div><div class="hp"><i id="foeHp"></i></div></div>
+    </div>
+    <div class="side-me">
+      <div class="sprite big" id="meSprite">🌱</div>
+      <div class="hpbox"><div class="nm"><span id="meName">Bulbasaur</span><span id="meLv">Nv.5</span></div><div class="hp"><i id="meHp"></i></div></div>
+    </div>
+  </div>
+
+  <div class="qbox" id="qbox">
+    <div class="qmeta"><span id="qGym">Gimnasio</span><span id="qCount">1 / 8</span><span id="qStreak"></span></div>
+    <div class="qtext" id="qText"></div>
+    <div class="qhint" id="qHint"></div>
+    <div id="qArea"></div>
+    <div id="qFeedback"></div>
+    <div class="toolbar">
+      <button class="btn ghost" id="fleeBtn">🏃 Huir</button>
+      <button class="btn potion" id="potionBtn">🧪 Poción de pista (<span id="potions">2</span>)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section id="scrLab" class="hidden">
+  <div class="toolbar" style="margin:0 0 8px"><button class="btn ghost" data-go="map">◀ Mapa</button></div>
+  <div class="panel">
+    <h2 class="pixel">🔬 Laboratorio del Profesor</h2>
+    <p class="sub">Toca una tarjeta para darle la vuelta. Pulsa 🔈 para oír la palabra.</p>
+    <div class="tabs" id="labTabs">
+      <button class="tab on" data-tab="v1">Adjetivos</button>
+      <button class="tab" data-tab="v2">Lugares</button>
+      <button class="tab" data-tab="g1">Comparativos</button>
+      <button class="tab" data-tab="g2">Superlativos</button>
+      <button class="tab" data-tab="g3">Too / enough</button>
+    </div>
+    <div id="labBody"></div>
+  </div>
+</section>
+
+<!-- ================= MEMORY ================= -->
+<section id="scrMemory" class="hidden">
+  <div class="toolbar" style="margin:0 0 8px"><button class="btn ghost" data-go="map">◀ Mapa</button><button class="btn blue" id="memNew">🔄 Nueva partida</button></div>
+  <div class="panel">
+    <h2 class="pixel">🃏 Zona Safari: parejas</h2>
+    <p class="sub" id="memInfo">Une cada palabra en inglés con su traducción (o con su contrario). Movimientos: 0</p>
+    <div class="mem" id="memGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SPEED RUN ================= -->
+<section id="scrSpeed" class="hidden">
+  <div class="toolbar" style="margin:0 0 8px"><button class="btn ghost" id="speedBack">◀ Mapa</button></div>
+  <div class="panel">
+    <h2 class="pixel">🐎 Ruta Rápida</h2>
+    <div class="track"><div class="finish">🏁</div><div class="runner" id="runner">🐎🔥</div></div>
+    <div class="speedhud"><span id="spScore">⭐ 0</span><span id="spCombo"></span><span id="spTime">⏱️ 60</span></div>
+    <div class="timebar"><i id="spBar"></i></div>
+    <div id="speedBody"></div>
+  </div>
+</section>
+
+<!-- ================= POKÉDEX ================= -->
+<section id="scrDex" class="hidden">
+  <div class="toolbar" style="margin:0 0 8px"><button class="btn ghost" data-go="map">◀ Mapa</button></div>
+  <div class="panel">
+    <h2 class="pixel">📕 Pokédex</h2>
+    <p class="sub" id="dexInfo"></p>
+    <div class="items" id="dexItems"></div>
+    <div class="tabs" id="dexTabs">
+      <button class="tab on" data-f="all">Todos</button>
+      <button class="tab" data-f="have">Mi equipo</button>
+      <button class="tab" data-f="ready">✨ Listos</button>
+      <button class="tab" data-f="special">💎 Mega / 🌀 Gigamax</button>
+      <button class="tab" data-f="missing">❓ Por capturar</button>
+    </div>
+    <div class="pokedex" id="dexGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<div id="overlay" class="overlay hidden"><div class="modal" id="modal"></div></div>
+
+<script>
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const MONS = {
+  /* base = level when you get it · evo = stages unlocked by level (you evolve manually in the Pokédex).
+     Every Pokémon you can catch is the FIRST stage of its line, so you can evolve it from the bottom.
+     kind:'mega' needs the Mega Ring (beat the Champion) · kind:'gmax' needs the Dynamax Band (6 badges).
+     A stage with "branch" lets the child choose (e.g. Mega X / Mega Y / Gigamax). */
+  bulbasaur:{name:'Bulbasaur',e:'🌱',c:'#78c850',type:'Planta',move:'Látigo Cepa',base:5,
+    evo:[{lv:16,name:'Ivysaur',e:'🌿'},{lv:32,name:'Venusaur',e:'🌳',move:'Rayo Solar'},
+      {lv:40,branch:[{name:'Mega-Venusaur',e:'🪴',kind:'mega',move:'Planta Feroz',c:'#4f9a3a'},
+                     {name:'Venusaur Gigamax',e:'🌸',kind:'gmax',move:'Gigaflora',c:'#e87aa0'}]}]},
+  charmander:{name:'Charmander',e:'🔥',c:'#f08030',type:'Fuego',move:'Ascuas',base:5,
+    evo:[{lv:16,name:'Charmeleon',e:'🦎'},{lv:36,name:'Charizard',e:'🐲',move:'Lanzallamas'},
+      {lv:42,branch:[{name:'Mega-Charizard X',e:'🖤',kind:'mega',move:'Garra Dragón',type:'Fuego/Dragón',c:'#3a3a4a'},
+                     {name:'Mega-Charizard Y',e:'☀️',kind:'mega',move:'Anillo Ígneo',c:'#f0a030'},
+                     {name:'Charizard Gigamax',e:'🌋',kind:'gmax',move:'Gigallamarada',c:'#d8502a'}]}]},
+  squirtle:{name:'Squirtle',e:'💧',c:'#6890f0',type:'Agua',move:'Pistola Agua',base:5,
+    evo:[{lv:16,name:'Wartortle',e:'🐢'},{lv:36,name:'Blastoise',e:'🌊',move:'Hidrobomba'},
+      {lv:42,branch:[{name:'Mega-Blastoise',e:'💥',kind:'mega',move:'Pulso Umbrío',c:'#3f6ad8'},
+                     {name:'Blastoise Gigamax',e:'🚿',kind:'gmax',move:'Gigacañonazo',c:'#5a8af0'}]}]},
+  chansey:{name:'Chansey',e:'🥚',c:'#f8b8c8',type:'Normal',move:'Amortiguador',base:10,evo:[]},
+  /* gym Pokémon (first stage of each line) */
+  igglybuff:{name:'Igglybuff',e:'🩷',c:'#f9c3d9',type:'Hada',move:'Encanto',base:5,
+    evo:[{lv:12,name:'Jigglypuff',e:'🎈',move:'Canto'},{lv:24,name:'Wigglytuff',e:'🎀',move:'Vozarrón',how:'con la Piedra Lunar 🌙'}]},
+  onix:{name:'Onix',e:'🪨',c:'#b8a038',type:'Roca',move:'Lanzarrocas',base:8,
+    evo:[{lv:22,name:'Steelix',e:'⛓️',move:'Cola Férrea',how:'con el Revestimiento Metálico 🔩',c:'#a8a8c0'},
+         {lv:34,name:'Mega-Steelix',e:'🗿',kind:'mega',move:'Cabeza de Hierro',c:'#8a8aa8'}]},
+  pichu:{name:'Pichu',e:'🐭',c:'#f8e070',type:'Eléctrico',move:'Impactrueno',base:5,
+    evo:[{lv:12,name:'Pikachu',e:'⚡',c:'#f8d030',move:'Bola Voltio'},
+      {lv:24,branch:[{name:'Raichu',e:'🌩️',move:'Rayo',how:'con la Piedra Trueno ⚡',c:'#f0a030'},
+                     {name:'Pikachu Gigamax',e:'🔆',kind:'gmax',move:'Gigatronada',c:'#ffd84a'}]}]},
+  eevee:{name:'Eevee',e:'🦊',c:'#d8a86b',type:'Normal',move:'Placaje',base:8,
+    evo:[{lv:20,branch:[
+      {name:'Leafeon',e:'🍃',c:'#8fd16a',move:'Hoja Aguda',how:'Piedra Hoja 🍃',type:'Planta'},
+      {name:'Vaporeon',e:'🫧',c:'#6fb7e8',move:'Hidropulso',how:'Piedra Agua 💧',type:'Agua'},
+      {name:'Jolteon',e:'🌟',c:'#f5d94a',move:'Chispa',how:'Piedra Trueno ⚡',type:'Eléctrico'},
+      {name:'Flareon',e:'🔥',c:'#f0884a',move:'Lanzallamas',how:'Piedra Fuego 🔥',type:'Fuego'},
+      {name:'Eevee Gigamax',e:'☁️',kind:'gmax',c:'#e8c89a',move:'Gigaesfuerzo'}]}]},
+  gastly:{name:'Gastly',e:'🌫️',c:'#7d6aa8',type:'Fantasma',move:'Lengüetazo',base:8,
+    evo:[{lv:16,name:'Haunter',e:'👐',move:'Puño Sombra'},{lv:26,name:'Gengar',e:'👻',move:'Bola Sombra',how:'por intercambio 🔄',c:'#8a6fc0'},
+      {lv:36,branch:[{name:'Mega-Gengar',e:'😈',kind:'mega',move:'Infortunio',c:'#5d3f9a'},
+                     {name:'Gengar Gigamax',e:'👄',kind:'gmax',move:'Gigaaparición',c:'#9a4f9a'}]}]},
+  munchlax:{name:'Munchlax',e:'🍙',c:'#6f9fb0',type:'Normal',move:'Placaje',base:8,
+    evo:[{lv:18,name:'Snorlax',e:'😴',move:'Golpe Cuerpo',c:'#5f9ab0'},{lv:32,name:'Snorlax Gigamax',e:'🏔️',kind:'gmax',move:'Gigaarboleda',c:'#3f7f8f'}]},
+  rayquaza:{name:'Rayquaza',e:'🐉',c:'#3fae5a',type:'Dragón',move:'Enfado',base:40,
+    evo:[{lv:46,name:'Mega-Rayquaza',e:'🌠',kind:'mega',move:'Ascenso Draco',c:'#2a7d3f'}]},
+  mewtwo:{name:'Mewtwo',e:'🧬',c:'#b49ad8',type:'Psíquico',move:'Psicorrotura',base:50,
+    evo:[{lv:56,branch:[{name:'Mega-Mewtwo Y',e:'🌌',kind:'mega',move:'Onda Mental',c:'#6a4fb0'},
+                        {name:'Mega-Mewtwo X',e:'💪',kind:'mega',move:'Psicocorte',type:'Psíquico/Lucha',c:'#7a6ab0'}]}]},
+  chatot:{name:'Chatot',e:'🎵',c:'#5fc0a0',type:'Volador',move:'Cháchara',base:10,evo:[]},
+  mew:{name:'Mew',e:'✨',c:'#ffb6d9',type:'Psíquico',move:'Psíquico',base:30,evo:[]},
+  /* wild Pokémon (Hierba alta) */
+  caterpie:{name:'Caterpie',e:'🐛',c:'#9ccf5a',type:'Bicho',move:'Picadura',base:2,
+    evo:[{lv:7,name:'Metapod',e:'🫛',move:'Fortaleza'},{lv:10,name:'Butterfree',e:'🦋',move:'Paralizador',c:'#b6a6e8'},
+         {lv:20,name:'Butterfree Gigamax',e:'🌈',kind:'gmax',move:'Gigasopor',c:'#c8a0f0'}]},
+  pidgey:{name:'Pidgey',e:'🐦',c:'#d9b57a',type:'Volador',move:'Tornado',base:3,
+    evo:[{lv:14,name:'Pidgeotto',e:'🦅',move:'Ataque Ala'},{lv:28,name:'Pidgeot',e:'🪶',move:'Pájaro Osado'},
+         {lv:38,name:'Mega-Pidgeot',e:'🌪️',kind:'mega',move:'Vendaval',c:'#c8a060'}]},
+  oddish:{name:'Oddish',e:'🍀',c:'#6fae6a',type:'Planta',move:'Absorber',base:3,
+    evo:[{lv:16,name:'Gloom',e:'🥀',move:'Megaagotar'},{lv:26,name:'Vileplume',e:'🌺',move:'Danza Pétalo',how:'con la Piedra Hoja 🍃',c:'#e07a8a'}]},
+  magikarp:{name:'Magikarp',e:'🐟',c:'#f08a5a',type:'Agua',move:'Salpicadura',base:2,
+    evo:[{lv:20,name:'Gyarados',e:'🐍',move:'Hidrobomba',c:'#4a7ad8'},
+         {lv:30,name:'Mega-Gyarados',e:'⛈️',kind:'mega',move:'Triturar',type:'Agua/Siniestro',c:'#3a4a8a'}]},
+  machop:{name:'Machop',e:'💪',c:'#a0b0c8',type:'Lucha',move:'Golpe Kárate',base:4,
+    evo:[{lv:20,name:'Machoke',e:'🏋️',move:'Sumisión'},{lv:32,name:'Machamp',e:'🤼',move:'Puño Dinámico',how:'por intercambio 🔄'},
+         {lv:42,name:'Machamp Gigamax',e:'🦾',kind:'gmax',move:'Gigapuño',c:'#7a8aa8'}]},
+  abra:{name:'Abra',e:'🥄',c:'#e8c070',type:'Psíquico',move:'Teletransporte',base:4,
+    evo:[{lv:14,name:'Kadabra',e:'🔮',move:'Psicorrayo'},{lv:28,name:'Alakazam',e:'🧠',move:'Psíquico',how:'por intercambio 🔄'},
+         {lv:38,name:'Mega-Alakazam',e:'🪄',kind:'mega',move:'Premonición',c:'#d8a040'}]},
+  psyduck:{name:'Psyduck',e:'🦆',c:'#f5d46a',type:'Agua',move:'Confusión',base:4,
+    evo:[{lv:22,name:'Golduck',e:'🦢',move:'Hidropulso',c:'#5a9ad8'}]},
+  poliwag:{name:'Poliwag',e:'🐸',c:'#6a9ae0',type:'Agua',move:'Burbuja',base:3,
+    evo:[{lv:18,name:'Poliwhirl',e:'🌀',move:'Rayo Burbuja'},{lv:30,name:'Poliwrath',e:'🥊',move:'Puño Dinámico',how:'con la Piedra Agua 💧'}]},
+  mareep:{name:'Mareep',e:'🐑',c:'#f0e6b0',type:'Eléctrico',move:'Impactrueno',base:4,
+    evo:[{lv:15,name:'Flaaffy',e:'🎀',move:'Puño Trueno',c:'#f4a8c8'},{lv:30,name:'Ampharos',e:'💡',move:'Rayo',c:'#f8d040'},
+         {lv:38,name:'Mega-Ampharos',e:'🏮',kind:'mega',move:'Pulso Dragón',type:'Eléctrico/Dragón',c:'#f0e0a0'}]},
+  riolu:{name:'Riolu',e:'🐾',c:'#5a8ad0',type:'Lucha',move:'Palmeo',base:4,rare:true,
+    evo:[{lv:18,name:'Lucario',e:'🐺',move:'Esfera Aural',how:'por amistad 💙',type:'Lucha/Acero'},
+         {lv:34,name:'Mega-Lucario',e:'🔵',kind:'mega',move:'A Bocajarro',c:'#2a5ab0'}]},
+  ralts:{name:'Ralts',e:'🧚',c:'#bfe8c8',type:'Psíquico',move:'Confusión',base:3,
+    evo:[{lv:20,name:'Kirlia',e:'💃',move:'Psicorrayo'},{lv:30,name:'Gardevoir',e:'👸',move:'Fuerza Lunar',type:'Psíquico/Hada'},
+         {lv:38,name:'Mega-Gardevoir',e:'👰',kind:'mega',move:'Vozarrón',c:'#e8f0ff'}]},
+  larvitar:{name:'Larvitar',e:'🦕',c:'#8ab060',type:'Roca',move:'Mordisco',base:5,rare:true,
+    evo:[{lv:30,name:'Pupitar',e:'🛡️',move:'Pulimento'},{lv:40,name:'Tyranitar',e:'🦖',move:'Avalancha',type:'Roca/Siniestro'},
+         {lv:46,name:'Mega-Tyranitar',e:'⛰️',kind:'mega',move:'Roca Afilada',c:'#5a7a4a'}]},
+  gible:{name:'Gible',e:'🐊',c:'#5a6ab0',type:'Dragón',move:'Placaje',base:5,rare:true,
+    evo:[{lv:24,name:'Gabite',e:'🔱',move:'Garra Dragón'},{lv:40,name:'Garchomp',e:'🦈',move:'Terremoto',type:'Dragón/Tierra'},
+         {lv:46,name:'Mega-Garchomp',e:'⚔️',kind:'mega',move:'Enfado',c:'#3a4a90'}]},
+  krabby:{name:'Krabby',e:'🦀',c:'#f07050',type:'Agua',move:'Burbuja',base:3,
+    evo:[{lv:20,name:'Kingler',e:'🦞',move:'Martillazo'},{lv:32,name:'Kingler Gigamax',e:'🫧',kind:'gmax',move:'Gigaespuma',c:'#f0a080'}]},
+  meowth:{name:'Meowth',e:'🐱',c:'#f0d8a0',type:'Normal',move:'Arañazo',base:3,
+    evo:[{lv:22,branch:[{name:'Persian',e:'🐆',move:'Cuchillada'},
+                        {name:'Meowth Gigamax',e:'🪙',kind:'gmax',move:'Gigamonedas',c:'#f8d860'}]}]},
+  trubbish:{name:'Trubbish',e:'🗑️',c:'#7aa07a',type:'Veneno',move:'Destructor',base:3,
+    evo:[{lv:20,name:'Garbodor',e:'♻️',move:'Lanzamugre',c:'#5a8a5a'},
+         {lv:32,name:'Garbodor Gigamax',e:'🏭',kind:'gmax',move:'Gigafétido',c:'#4a7a4a'}]},
+  applin:{name:'Applin',e:'🍎',c:'#e04a4a',type:'Planta',move:'Impresionar',base:4,
+    evo:[{lv:16,name:'Appletun',e:'🥧',move:'Fuerza G',how:'con la Manzana Dulce 🍏',type:'Planta/Dragón'},
+         {lv:30,name:'Appletun Gigamax',e:'🎂',kind:'gmax',move:'Giganéctar',c:'#f08a6a'}]},
+  lapras:{name:'Lapras',e:'🦭',c:'#5ab0e0',type:'Agua',move:'Canto Helado',base:10,rare:true,
+    evo:[{lv:30,name:'Lapras Gigamax',e:'🛳️',kind:'gmax',move:'Gigaglaciación',c:'#3a90c8'}]}
+};
+/* wild pool: the two starters you didn't pick can also appear (rarely) */
+const WILD_BASE = ['caterpie','pidgey','oddish','magikarp','machop','abra','psyduck','poliwag',
+  'mareep','riolu','ralts','larvitar','gible','krabby','meowth','trubbish','applin','lapras'];
+const wildPool = () => [...WILD_BASE, ...STARTERS.filter(k=>k!==S.starter)];
+const isRare = k => MONS[k].rare || STARTERS.includes(k);
+/* old save keys → new first-stage keys (stage offset keeps the form the child already had) */
+const RENAMED = {jigglypuff:['igglybuff',1],pikachu:['pichu',1],gengar:['gastly',2],snorlax:['munchlax',1]};
+/* special forms need a key item */
+const hasMegaRing = () => !!S.gyms.champ;
+const hasDynamax = () => GYMS.every(g=>S.gyms[g.id]);
+const KIND = {mega:{label:'MEGA',icon:'💎',item:'Megaaro 💍',how:'vence al Campeón de la Liga',ok:()=>hasMegaRing()},
+              gmax:{label:'GIGAMAX',icon:'🌀',item:'Banda Dinamax 🌀',how:'consigue las 6 medallas',ok:()=>hasDynamax()}};
+const optionOk = o => !o.kind || KIND[o.kind].ok();
+const STARTERS = ['bulbasaur','charmander','squirtle'];
+
+/* Vocabulary from the notes (Unit 2 – Let's be green) */
+const VOCAB_ADJ = [
+  {en:'full',es:'lleno',e:'🥤'},{en:'empty',es:'vacío',e:'🫙'},
+  {en:'dark',es:'oscuro',e:'🌑'},{en:'light',es:'claro',e:'☀️'},
+  {en:'soft',es:'blando, suave',e:'🧸'},{en:'hard',es:'duro',e:'🪨'},
+  {en:'large',es:'grande',e:'🐘'},{en:'tiny',es:'pequeño, diminuto',e:'🐜'},
+  {en:'tidy',es:'ordenado',e:'🧹'},{en:'messy',es:'desordenado',e:'🌪️'}
+];
+const VOCAB_PLACES = [
+  {en:'traditional mansion',es:'mansión tradicional',e:'🏛️',noun:'mansion',esNoun:'mansión'},
+  {en:'picturesque tower',es:'torre pintoresca',e:'🗼',noun:'tower',esNoun:'torre'},
+  {en:'modern skyscraper',es:'rascacielos moderno',e:'🏙️',noun:'skyscraper',esNoun:'rascacielos'},
+  {en:'wonderful palace',es:'palacio maravilloso',e:'🏯',noun:'palace',esNoun:'palacio'},
+  {en:'ancient castle',es:'castillo antiguo',e:'🏰',noun:'castle',esNoun:'castillo'},
+  {en:'eco-friendly theme park',es:'parque temático ecológico',e:'🎢',noun:'theme park',esNoun:'parque temático'}
+];
+const OPPOSITES = [['full','empty'],['dark','light'],['soft','hard'],['large','tiny'],['tidy','messy']];
+
+/* helpers to build questions */
+const mc = (q,a,wrong,ex,o={}) => ({t:'mc',q,a,opts:[a,...wrong],ex,...o});
+const ty = (q,a,ex,o={}) => ({t:'type',q,a:Array.isArray(a)?a:[a],ex,...o});
+const ord = (q,sentence,ex,o={}) => ({t:'order',q,a:sentence,ex,...o});   // o.alts = other valid orders
+
+const RULE_ER = 'Adjetivo corto + <b>-er</b> + <b>than</b>.';
+const RULE_Y  = 'Si acaba en <b>consonante + y</b>, la y cambia a <b>i</b>: tiny → <b>tinier</b>, messy → <b>messier</b>.';
+const RULE_E  = 'Si acaba en <b>-e</b>, solo añadimos <b>-r</b>: large → <b>larger</b>.';
+const RULE_MORE = 'Adjetivo largo → <b>more</b> + adjetivo + <b>than</b> (nunca le añadimos -er).';
+const RULE_EST = 'Superlativo corto: <b>the</b> + adjetivo + <b>-est</b>.';
+const RULE_MOST = 'Superlativo largo: <b>the most</b> + adjetivo.';
+const RULE_TOO = '<b>too</b> va <u>delante</u> del adjetivo: too dark = demasiado oscuro.';
+const RULE_EN  = '<b>enough</b> va <u>detrás</u> del adjetivo: large enough = suficientemente grande.';
+
+function bankAdj(){
+  const qs=[];
+  VOCAB_ADJ.forEach(v=>{
+    const others = VOCAB_ADJ.filter(x=>x!==v).map(x=>x.es);
+    qs.push(mc(`${v.e} What does <b>“${v.en}”</b> mean?`, v.es, pick(others,3), `<b>${v.en}</b> = ${v.es}`,{say:v.en}));
+  });
+  VOCAB_ADJ.forEach(v=>{
+    const others = VOCAB_ADJ.filter(x=>x!==v).map(x=>x.en);
+    qs.push(mc(`${v.e} ¿Cómo se dice <b>“${v.es}”</b> en inglés?`, v.en, pick(others,3), `${v.es} = <b>${v.en}</b>`,{say:v.en}));
+  });
+  OPPOSITES.forEach(([a,b])=>{
+    const pool = VOCAB_ADJ.map(x=>x.en).filter(x=>x!==a&&x!==b);
+    qs.push(mc(`🔁 What is the <b>opposite</b> of <b>${a.toUpperCase()}</b>?`, b, pick(pool,3), `El contrario de <b>${a}</b> es <b>${b}</b>.`,{say:`${a}, ${b}`}));
+    qs.push(mc(`🔁 What is the <b>opposite</b> of <b>${b.toUpperCase()}</b>?`, a, pick(pool,3), `El contrario de <b>${b}</b> es <b>${a}</b>.`,{say:`${b}, ${a}`}));
+  });
+  [
+    ['🧸 My teddy bear is very ____.','soft','Un peluche es blandito: <b>soft</b>.'],
+    ['🌙 At night the sky is ____.','dark','Por la noche el cielo está oscuro: <b>dark</b>.'],
+    ['🐜 An ant is ____.','tiny','Una hormiga es diminuta: <b>tiny</b>.'],
+    ['🐘 An elephant is ____.','large','Un elefante es grande: <b>large</b>.','Escribe el adjetivo de tu lista (empieza por <b>l</b>…)'],
+    ['🪨 Onix is made of rock. It is very ____.','hard','La roca es dura: <b>hard</b>.'],
+    ['🫙 There is nothing in the bottle. It is ____.','empty','No hay nada dentro: <b>empty</b> (vacío).'],
+    ['🌪️ Clothes everywhere! My room is ____.','messy','Ropa por todas partes: <b>messy</b> (desordenado).'],
+  ].forEach(([q,a,ex,hint])=>qs.push(ty(q,a,ex,{hint:hint||'Escribe el adjetivo de tu lista en inglés',say:q.replace(/^\S+\s/,'').replace('____',a)})));
+  return qs;
+}
+
+function bankPlaces(){
+  const qs=[];
+  VOCAB_PLACES.forEach(v=>{
+    const others = VOCAB_PLACES.filter(x=>x!==v);
+    qs.push(mc(`${v.e} What does <b>“${v.en}”</b> mean?`, v.es, pick(others.map(x=>x.es),3), `<b>${v.en}</b> = ${v.es}`,{say:v.en}));
+    qs.push(mc(`${v.e} ¿Cómo se dice <b>“${v.es}”</b>?`, v.en, pick(others.map(x=>x.en),3), `${v.es} = <b>${v.en}</b>`,{say:v.en}));
+    const adj = v.en.split(' ')[0];
+    const nouns = VOCAB_PLACES.filter(x=>x!==v).map(x=>x.noun);
+    qs.push(mc(`Completa como en tu lista de vocabulario: <b>${adj}</b> ____`, v.noun, pick(nouns,3), `En tu lista es <b>${v.en}</b> (${v.es}). Existen otras combinaciones, pero esta es la de la unidad.`,{say:v.en}));
+  });
+  [['castillo','castle'],['torre','tower'],['palacio','palace'],['rascacielos','skyscraper'],['mansión','mansion']].forEach(([es,en])=>{
+    qs.push(ty(`✍️ Escribe en inglés: <b>${es}</b>`, [en,'a '+en,'the '+en], `${es} = <b>${en}</b>`,{say:en}));
+  });
+  qs.push(mc('✍️ ¿Cuál está bien escrito? (pintoresco)','picturesque',['picturesk','pictureske','picturescue'],'Se escribe <b>picturesque</b> y suena “pik-chu-RESK” (el golpe de voz va al final).',{say:'picturesque'}));
+  qs.push(mc('🌱 Which place is good for the planet?','eco-friendly theme park',['modern skyscraper','ancient castle','traditional mansion'],'<b>eco-friendly</b> = ecológico, bueno para el planeta.',{say:'eco-friendly theme park'}));
+  qs.push(mc('⏳ Which building is very, very old?','ancient castle',['modern skyscraper','eco-friendly theme park','picturesque tower'],'<b>ancient</b> = antiguo, muy viejo.',{say:'ancient castle'}));
+  return qs;
+}
+
+function bankComp(){
+  const qs=[];
+  [
+    ['The door is ____ than the walls.','light','lighter',RULE_ER],
+    ['The cabin is ____ than the tent.','hard','harder',RULE_ER],
+    ['The windows are ____ than the floor.','dark','darker',RULE_ER],
+    ['The skyscraper is ____ than the tower.','large','larger',RULE_E],
+    ['The bottle is ____ than the cup.','full','fuller',RULE_ER],
+    ["Lisa's bed is ____ than Ben's bed.",'tiny','tinier',RULE_Y],
+    ["Ben's bed is ____ than Lisa's bed.",'messy','messier',RULE_Y],
+    ['Jigglypuff is ____ than Onix.','soft','softer',RULE_ER],
+    ['The cup is ____ than the bottle.','empty','emptier',RULE_Y],
+    ["My room is ____ than my brother's room.",'tidy','tidier',RULE_Y],
+    ['Pikachu is ____ than Snorlax.','short','shorter',RULE_ER],
+  ].forEach(([q,adj,a,ex])=>qs.push(ty(q,[a,a+' than'],ex,{hint:`(${adj}) → escribe el comparativo`,say:q.replace('____',a)})));
+  qs.push(mc('🐜 tiny → ?','tinier',['tinyer','more tiny','tinyier'],RULE_Y,{say:'tiny, tinier'}));
+  qs.push(mc('🐘 large → ?','larger',['largeer','more large','largger'],RULE_E,{say:'large, larger'}));
+  qs.push(mc('🌑 dark → ?','darker',['more dark','darkier','darkker'],RULE_ER,{say:'dark, darker'}));
+  qs.push(mc('🌪️ messy → ?','messier',['messyer','more messy','messer'],RULE_Y,{say:'messy, messier'}));
+  qs.push(mc('“más duro que” en inglés es…','harder than',['more hard than','harder that','hardest than'],'Corto: <b>hard → harder than</b>. ¡Ojo! Es <b>than</b>, no “that”.',{say:'harder than'}));
+  return qs;
+}
+
+function bankMore(){
+  const qs=[];
+  const items = [
+    ['🏯 The palace is ____ the mansion.','wonderful'],
+    ['🗼 The tower is ____ the skyscraper.','picturesque'],
+    ['🏛️ The mansion is ____ the skyscraper.','traditional'],
+    ['🏙️ The skyscraper is ____ the castle.','modern'],
+    ['🏰 The castle is ____ the tower.','ancient'],
+    ['🎢 The theme park is ____ the skyscraper.','eco-friendly'],
+    ['🛋️ My sofa is ____ my chair.','comfortable'],
+    ['🌸 The garden is ____ the street.','beautiful'],
+  ];
+  items.forEach(([q,adj])=>{
+    const a=`more ${adj} than`;
+    const er = adj.endsWith('e')?adj+'r':adj+'er';
+    qs.push(mc(q,a,[`${er} than`,`more ${adj} that`,`the most ${adj} than`],RULE_MORE,{hint:`(${adj})`,say:q.replace(/^\S+\s/,'').replace('____',a)}));
+  });
+  [['🛋️ This sofa is ____ than the bed.','comfortable'],['🌸 Your drawing is ____ than mine.','beautiful'],['🏯 The palace is ____ than the castle.','wonderful']].forEach(([q,adj])=>{
+    qs.push(ty(q,[`more ${adj}`,`more ${adj} than`],RULE_MORE,{hint:`(${adj}) → escribe 2 palabras`,say:q.replace(/^\S+\s/,'').replace('____',`more ${adj}`)}));
+  });
+  /* Worksheet ex.3: write your own sentences */
+  qs.push(ty('✍️ Traduce: <i>El castillo es más antiguo que la torre.</i>',['The castle is more ancient than the tower'],RULE_MORE+' ancient → more ancient.',{hint:'Escribe la frase completa en inglés',say:'The castle is more ancient than the tower.'}));
+  qs.push(ty('✍️ Traduce: <i>El rascacielos es más moderno que la mansión.</i>',['The skyscraper is more modern than the mansion'],RULE_MORE+' modern → more modern.',{hint:'Escribe la frase completa en inglés',say:'The skyscraper is more modern than the mansion.'}));
+  qs.push(ord('🧩 Ordena la frase:','The skyscraper is more modern than the castle',RULE_MORE));
+  qs.push(ord('🧩 Ordena la frase:','The palace is more wonderful than the mansion',RULE_MORE));
+  qs.push(ord('🧩 Ordena la frase:','The tower is more picturesque than the skyscraper',RULE_MORE));
+  qs.push(mc('¿Cuál es correcto?','more comfortable than',['comfortabler than','more comfortabler than','comfortable more than'],RULE_MORE+' comfortable es largo.',{say:'more comfortable than'}));
+  qs.push(mc('¿Cuál es correcto?','shorter than',['more short than','more shorter than','shortter than'],'<b>short</b> es corto → <b>shorter than</b>. “more” es solo para adjetivos largos.',{say:'shorter than'}));
+  return qs;
+}
+
+function bankSup(){
+  const qs=[];
+  [
+    ['👻 Gengar lives in ____ cave in the mountains.','dark','the darkest',RULE_EST],
+    ["🛏️ Ben's bed is ____ bed in the house.",'large','the largest','Si acaba en <b>-e</b>, solo añadimos <b>-st</b>: large → the larg<b>est</b>.'],
+    ['⚡ Pikachu is ____ Pokémon in my team.','short','the shortest',RULE_EST],
+    ['🌸 This is ____ garden in the city.','beautiful','the most beautiful',RULE_MOST],
+    ['☀️ This is ____ room in the house. It has got big windows.','light','the lightest',RULE_EST],
+    ['🎢 The theme park is ____ place in the city.','eco-friendly','the most eco-friendly',RULE_MOST],
+    ['🏰 The castle is ____ building in my town.','ancient','the most ancient',RULE_MOST],
+    ['🗼 The tower is ____ building of all.','picturesque','the most picturesque',RULE_MOST],
+    ['🧹 This is ____ room in the house.','tidy','the tidiest','tidy → the tid<b>iest</b> (consonante + y → i + est).'],
+    ['🐜 Joltik is ____ Pokémon in the forest.','tiny','the tiniest','tiny → the tin<b>iest</b> (y → i).'],
+    ['🪨 This is ____ rock in the mountain.','hard','the hardest',RULE_EST],
+    ["😴 Snorlax's bed is ____ bed in the world.",'comfortable','the most comfortable',RULE_MOST],
+    ["🌪️ Psyduck's room is ____ room in the gym.",'messy','the messiest','messy → the mess<b>iest</b> (y → i).'],
+    ['🏯 It is ____ palace in the world.','wonderful','the most wonderful',RULE_MOST],
+  ].forEach(([q,adj,a,ex])=>qs.push(ty(q,a,ex,{hint:`(${adj}) → escribe el superlativo con “the”`,say:q.replace(/^\S+\s/,'').replace('____',a)})));
+  qs.push(mc('⚡ Pikachu is ____ Onix. (short)','shorter than',['the shortest than','shortest than','more short than'],'Comparamos <b>dos</b> cosas con “than” → comparativo: <b>shorter than</b>.',{say:'Pikachu is shorter than Onix.'}));
+  qs.push(mc('🐉 Rayquaza is ____ Pokémon in my team! (large)','the largest',['larger','the most large','the larger'],'Es el más grande de <b>todo</b> el equipo → superlativo: <b>the largest</b>.',{say:'Rayquaza is the largest Pokémon in my team!'}));
+  qs.push(mc('“el más bonito” en inglés es…','the most beautiful',['the beautifulest','more beautiful','the more beautiful'],RULE_MOST,{say:'the most beautiful'}));
+  qs.push(mc('“el más oscuro” en inglés es…','the darkest',['the most dark','darker','the darker'],RULE_EST,{say:'the darkest'}));
+  qs.push(ord('🧩 Ordena la frase:','The castle is the most ancient building in my town',RULE_MOST,{alts:['The most ancient building in my town is the castle']}));
+  qs.push(ord('🧩 Ordena la frase:',"Ben's bed is the largest",RULE_EST));
+  return qs;
+}
+
+function bankToo(){
+  const qs=[];
+  /* Pearson worksheet, exercise 2 (correct answers) */
+  [
+    ['🛏️ My bed is ____ – I want to sleep in it all day!','too soft',['soft too','too hard','enough soft'],'Una cama tan blandita que no quieres salir: <b>too soft</b> (demasiado blanda).'],
+    ["🌪️ My room isn't ____. I can't find anything!",'tidy enough',['too tidy','enough tidy','dark enough'],'No encuentras nada porque no está suficientemente ordenada: <b>isn\'t tidy enough</b>.'],
+    ["🏰 The castle is ____ – I can't see in here!",'too dark',['dark enough','too light','enough dark'],'No ves nada porque está demasiado oscuro: <b>too dark</b>.'],
+    ['🎢 The theme park is ____. We need to wait one hour to go on a ride!','too full',['full enough','too empty','enough full'],'Hay que esperar una hora porque está demasiado lleno: <b>too full</b>.'],
+    ["📦 The room isn't ____. We won't fit everything in.",'large enough',['too large','enough large','tiny enough'],'No cabe todo porque no es suficientemente grande: <b>isn\'t large enough</b>.'],
+    ["😴 Snorlax can't get into the cave. The cave isn't ____.",'large enough',['too large','enough large','too tiny'],RULE_EN],
+    ["🪑 This chair isn't ____. My back hurts!",'comfortable enough',['enough comfortable','too comfortable','more comfortable'],RULE_EN],
+    ['🪨 Ouch! The rock is ____ to sit on.','too hard',['soft enough','enough hard','hard too'],RULE_TOO],
+    ["💡 The room isn't ____ to read. Turn on the lamp!",'light enough',['too light','enough light','too dark'],RULE_EN+' (suficientemente claro/iluminado)'],
+  ].forEach(([q,a,w,ex])=>qs.push(mc(q,a,w,ex,{say:q.replace(/^\S+\s/,'').replace('____ ',a+' ').replace('____',a)})));
+  qs.push(mc('¿Cuál es correcto?','large enough',['enough large','too enough large','large too'],RULE_EN,{say:'large enough'}));
+  qs.push(mc('¿Cuál es correcto?','too dark',['dark too','enough too dark','dark enough too'],RULE_TOO,{say:'too dark'}));
+  qs.push(mc('“demasiado duro” en inglés es…','too hard',['hard enough','harder','hard too'],RULE_TOO,{say:'too hard'}));
+  qs.push(mc('“suficientemente cómodo” en inglés es…','comfortable enough',['enough comfortable','too comfortable','more comfortable'],RULE_EN,{say:'comfortable enough'}));
+  qs.push(mc('“suficientemente claro” en inglés es…','light enough',['too light','enough light','lighter'],RULE_EN,{say:'light enough'}));
+  qs.push(ord('🧩 Ordena la frase:',"My room isn't tidy enough",RULE_EN));
+  qs.push(ord('🧩 Ordena la frase:','The castle is too dark',RULE_TOO));
+  qs.push(ord('🧩 Ordena la frase:','My bed is too soft',RULE_TOO));
+  return qs;
+}
+
+/* ---------- Listening bank (Radio Pokémon): hear it, pick what you heard ---------- */
+const SHORT_FORMS = {dark:['darker','darkest'],light:['lighter','lightest'],soft:['softer','softest'],hard:['harder','hardest'],
+  full:['fuller','fullest'],short:['shorter','shortest'],large:['larger','largest'],tiny:['tinier','tiniest'],
+  tidy:['tidier','tidiest'],messy:['messier','messiest'],empty:['emptier','emptiest']};
+const LONG_ADJ = ['beautiful','comfortable','picturesque','modern','ancient','traditional','wonderful','eco-friendly'];
+const listenQ = (audio,wrong,ex) => ({t:'mc',q:'🎧 Escucha y elige lo que oyes',audio,a:audio,opts:[audio,...wrong],ex,say:audio});
+function bankRadio(){
+  const qs=[];
+  Object.entries(SHORT_FORMS).forEach(([adj,[c,s]])=>{
+    const set=[adj,c,'the '+s,'too '+adj];
+    const target=pick(set.slice(0,3),1)[0];
+    const kind = target===adj?'el adjetivo':target===c?'el <b>comparativo</b> (-er)':'el <b>superlativo</b> (the … -est)';
+    qs.push(listenQ(target,set.filter(x=>x!==target),`Has oído ${kind}: <b>${target}</b>. Fíjate en el final de la palabra: -er / -est.`));
+  });
+  LONG_ADJ.forEach(adj=>{
+    const set=['more '+adj,'the most '+adj,adj+' enough','too '+adj];
+    const target=pick(set,1)[0];
+    qs.push(listenQ(target,set.filter(x=>x!==target),`Has oído: <b>${target}</b>.`));
+  });
+  [
+    ["The room isn't large enough.",["The room is too large.","The room isn't larger.","The room is the largest."]],
+    ['The castle is too dark.',["The castle isn't dark enough.",'The castle is darker.','The castle is the darkest.']],
+    ['The skyscraper is more modern than the castle.',['The castle is more modern than the skyscraper.','The skyscraper is the most modern.','The skyscraper is more modern than the tower.']],
+    ["Lisa's bed is tinier than Ben's bed.",["Ben's bed is tinier than Lisa's bed.","Lisa's bed is the tiniest.","Lisa's bed is messier than Ben's bed."]],
+    ['My bed is too soft.',['My bed is too hard.',"My bed isn't soft enough.",'My bed is softer.']],
+    ['The tower is the most picturesque building.',['The tower is more picturesque.','The palace is the most picturesque building.','The tower is the most wonderful building.']],
+    ['The theme park is too full.',["The theme park isn't full enough.",'The theme park is fuller.','The theme park is too empty.']],
+  ].forEach(([a,w])=>qs.push(listenQ(a,w,`Has oído: <b>${a}</b>`)));
+  VOCAB_PLACES.forEach(v=>qs.push(listenQ(v.en,pick(VOCAB_PLACES.filter(x=>x!==v).map(x=>x.en),3),`<b>${v.en}</b> = ${v.es}`)));
+  return qs;
+}
+
+/* req = gym that must be beaten first (vocab, short comparatives and too/enough are open from the start).
+   Gym Pokémon are the first stage of their line: catch them and evolve them yourself! */
+const GYMS = [
+  {id:'adj',  n:8, mon:'igglybuff', lv:5, arena:'',     badge:'🎀', leader:'la Líder Lila',  title:'Vocabulario I',  sub:'Adjetivos: full, empty, dark…', bank:bankAdj},
+  {id:'places',n:8,mon:'onix',      lv:8, arena:'city', badge:'🪨', leader:'el Líder Roco',  title:'Vocabulario II', sub:'Lugares: castle, tower, palace…', bank:bankPlaces},
+  {id:'comp', n:8, mon:'pichu',     lv:5, arena:'',     badge:'⚡', leader:'la Líder Chispa',title:'Comparativos cortos', sub:'dark → darker than', bank:bankComp},
+  {id:'more', n:8, mon:'eevee',     lv:8, arena:'city', badge:'🌟', leader:'el Líder Leo', req:'comp', title:'Comparativos largos', sub:'more beautiful than', bank:bankMore},
+  {id:'sup',  n:8, mon:'gastly',    lv:8, arena:'cave', badge:'🌙', leader:'la Líder Sombra', req:'more', title:'Superlativos', sub:'the darkest / the most…', bank:bankSup},
+  {id:'too',  n:8, mon:'munchlax',  lv:8, arena:'',     badge:'💤', leader:'el Líder Siesta', title:'Too & enough', sub:'too dark / large enough', bank:bankToo},
+];
+const CHAMP = {id:'champ', n:12, mon:'rayquaza', lv:40, arena:'sky', badge:'🏆', leader:'el Campeón Verde', title:'Liga Pokémon: ¡el Campeón!', sub:'Mezcla de todo el tema', bank:()=>GYMS.flatMap(g=>pick(g.bank(),2))};
+/* expert challenge: only typing and word-order questions, no potions, 3 mistakes = KO */
+const ELITE = {id:'elite', n:15, mon:'mewtwo', lv:50, arena:'cave', badge:'👑', leader:'el Alto Mando', hard:true, req:'champ',
+  title:'Alto Mando: reto experto', sub:'Solo escribir y ordenar · sin pociones · 3 fallos = KO',
+  bank:()=>GYMS.flatMap(g=>pick(g.bank().filter(q=>q.t!=='mc'),3))};
+const RADIO = {id:'radio', n:8, mon:'chatot', lv:10, arena:'', badge:'🎵', leader:'la Locutora Lía', radio:true,
+  title:'Radio Pokémon', sub:'Escucha y elige lo que oyes', bank:bankRadio};
+const REVIEW = {id:'review', n:10, mon:'chansey', lv:'??', arena:'', badge:'', review:true, title:'Centro Pokémon: tus fallos', sub:'', bank:()=>S.missed.slice()};
+const ALL_BATTLES = [...GYMS,CHAMP,ELITE,RADIO,REVIEW];
+
+/* =====================================================================
+   STATE (localStorage, wrapped in try/catch)
+   ===================================================================== */
+const SAVE_KEY='pokeEnglishU2';
+const FRESH = () => ({name:'',starter:'',xp:0,gyms:{},caught:[],missed:[],perfect:0,sound:true,mons:{},active:'',candy:0,best:0});
+function load(){try{return JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+let S = Object.assign(FRESH(), load()||{});
+if(!STARTERS.includes(S.starter)) S.starter='';
+if(!Array.isArray(S.caught)) S.caught=[];
+if(!Array.isArray(S.missed)) S.missed=[];
+if(!S.gyms||typeof S.gyms!=='object') S.gyms={};
+/* ---------- Team: every Pokémon has its own XP, level and evolution stage ---------- */
+const XP_PER_LV = 2;
+const owned = () => [...new Set([S.starter,...S.caught])].filter(k=>MONS[k]);
+function monData(k){
+  if(!S.mons||typeof S.mons!=='object') S.mons={};
+  if(!S.mons[k]) S.mons[k]={xp:0,stage:0,branch:null};
+  return S.mons[k];
+}
+const monLv = (k=S.active) => (MONS[k].base||5) + Math.floor(monData(k).xp/XP_PER_LV);
+/* next evolution step (or null) */
+const nextEvo = k => (MONS[k].evo||[])[monData(k).stage] || null;
+const evoOptions = n => n.branch ? n.branch : [n];
+const canEvolve = k => { const n=nextEvo(k); return !!n && monLv(k)>=n.lv && evoOptions(n).some(optionOk); };
+/* level reached but the key item (Mega Ring / Dynamax Band) is missing → which one */
+const needsItem = k => { const n=nextEvo(k); if(!n||monLv(k)<n.lv||evoOptions(n).some(optionOk)) return null; return KIND[evoOptions(n).find(o=>o.kind).kind]; };
+const fx = f => (f.shiny?' shiny':'')+(f.kind?' '+f.kind:'');
+/* what the Pokémon looks like right now */
+function form(k=S.active){
+  const b=MONS[k], d=monData(k); let f={name:b.name,e:b.e,c:b.c,move:b.move,type:b.type,kind:null};
+  (b.evo||[]).slice(0,d.stage).forEach(st=>{
+    const s = st.branch ? (st.branch.find(x=>x.name===d.branch)||st.branch[0]) : st;
+    f={...f,name:s.name,e:s.e,c:s.c||f.c,move:s.move||f.move,type:s.type||f.type,kind:s.kind||null};
+  });
+  return {...b,...f,key:k,shiny:!!d.shiny};
+}
+const level = () => monLv(S.active);
+/* migrate old saves */
+function initTeam(){
+  if(!S.mons||typeof S.mons!=='object') S.mons={};
+  // Pokémon that were renamed to the first stage of their line keep the form the child already had
+  const oldCaught=S.caught.slice();
+  S.caught=[...new Set(S.caught.map(k=>RENAMED[k]?RENAMED[k][0]:k))].filter(k=>MONS[k]);
+  Object.entries(RENAMED).forEach(([old,[nw,off]])=>{
+    if(S.mons[old]){ S.mons[nw]={...S.mons[old],stage:(S.mons[old].stage||0)+off}; delete S.mons[old]; }
+    else if(oldCaught.includes(old) && !S.mons[nw]) S.mons[nw]={xp:0,stage:off,branch:null};
+    if(S.active===old) S.active=nw;
+  });
+  if(!S.starter) return;
+  const fresh = !Object.keys(S.mons).length;
+  owned().forEach(k=>monData(k));
+  if(fresh){
+    const d=monData(S.starter); d.xp=S.xp;
+    const lvOld=5+Math.floor(S.xp/6); d.stage=lvOld>=16?2:lvOld>=10?1:0;
+  }
+  if(!owned().includes(S.active)) S.active=S.starter;
+  if(typeof S.candy!=='number') S.candy=0;
+  if(typeof S.best!=='number') S.best=0;
+}
+initTeam();
+const qKey = q => q.t+'|'+strip(q.q)+'|'+(Array.isArray(q.a)?q.a[0]:q.a);
+function addMissed(q){
+  const {id,built,words,...plain}=q; const k=qKey(plain);
+  if(!S.missed.some(m=>qKey(m)===k)) S.missed.push(plain);
+  if(S.missed.length>40) S.missed.shift();
+}
+function removeMissed(q){const k=qKey(q);S.missed=S.missed.filter(m=>qKey(m)!==k)}
+
+/* =====================================================================
+   UTILS
+   ===================================================================== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(a,n){return shuffle(a).slice(0,n)}
+const $ = s => document.querySelector(s);
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,¡¿–]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+/* Levenshtein distance, for "almost right" typos */
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const strip = h => h.replace(/<[^>]+>/g,'');
+
+/* ---------- Sound (WebAudio chiptune blips) ---------- */
+let AC=null;
+function tone(seq){
+  if(!S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    let t=AC.currentTime;
+    seq.forEach(([f,d,type='square'])=>{
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.9;
+    });
+  }catch(e){}
+}
+const SFX = {
+  ok:()=>tone([[660,.08],[880,.08],[1320,.15]]),
+  bad:()=>tone([[220,.15,'sawtooth'],[160,.25,'sawtooth']]),
+  click:()=>tone([[520,.04]]),
+  win:()=>tone([[523,.12],[659,.12],[784,.12],[1046,.3],[784,.1],[1046,.4]]),
+  catch:()=>tone([[300,.06],[300,.06],[300,.06],[900,.2]]),
+  faint:()=>tone([[400,.2,'triangle'],[300,.2,'triangle'],[200,.4,'triangle']])
+};
+
+/* ---------- Speech (English voice) ---------- */
+let VOICE=null;
+function pickVoice(){
+  try{
+    const vs=speechSynthesis.getVoices();
+    VOICE = vs.find(v=>/en-GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  }catch(e){}
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text,rate=.9){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(strip(text));
+    u.lang='en-GB'; if(VOICE) u.voice=VOICE; u.rate=rate;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+const SCREENS={intro:'#scrIntro',map:'#scrMap',battle:'#scrBattle',lab:'#scrLab',memory:'#scrMemory',dex:'#scrDex',speed:'#scrSpeed'};
+function go(name){
+  Object.values(SCREENS).forEach(s=>$(s).classList.add('hidden'));
+  $(SCREENS[name]).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='map') renderMap();
+  if(name==='lab') renderLab('v1');
+  if(name==='memory') newMemory();
+  if(name==='dex') renderDex();
+  if(name==='speed') speedIntro();
+  if(name!=='speed') speedStop();
+  updateTop();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]'); if(b){SFX.click();go(b.dataset.go)}
+});
+function updateTop(){
+  const nb=GYMS.filter(g=>S.gyms[g.id]).length;
+  $('#chipBadges').textContent=`🏅 ${nb}/6`;
+  $('#chipXP').textContent=`⭐ ${S.xp} XP`;
+  $('#soundBtn').textContent=S.sound?'🔊':'🔇';
+}
+$('#soundBtn').onclick=()=>{S.sound=!S.sound;save();updateTop();SFX.click()};
+
+/* =====================================================================
+   INTRO
+   ===================================================================== */
+let chosen=S.starter||'';
+function renderIntro(){
+  $('#nameIn').value=S.name||'';
+  $('#starters').innerHTML=STARTERS.map(k=>{const m=MONS[k];return `<button class="starter ${chosen===k?'sel':''}" data-k="${k}">
+    <div class="mon">${m.e}</div><b>${m.name}</b><small>${m.type}</small></button>`}).join('');
+  $('#starters').querySelectorAll('.starter').forEach(b=>b.onclick=()=>{chosen=b.dataset.k;SFX.click();renderIntro()});
+}
+$('#startBtn').onclick=()=>{
+  const n=$('#nameIn').value.trim();
+  if(!n){$('#nameIn').focus();$('#nameIn').placeholder='¡Escribe tu nombre!';SFX.bad();return}
+  if(!chosen){SFX.bad();toast('¡Elige un Pokémon inicial!');return}
+  S.name=n;S.starter=chosen;S.active=chosen;initTeam();save();SFX.win();go('map');
+};
+function toast(msg){
+  const d=document.createElement('div');d.className='banner';d.style.position='fixed';d.textContent=msg;d.style.zIndex=99;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),900);
+}
+
+/* =====================================================================
+   MAP
+   ===================================================================== */
+const isUnlocked = g => g.id==='champ' ? GYMS.every(x=>S.gyms[x.id]) : (!g.req || !!S.gyms[g.req]);
+function renderMap(){
+  const st=form();
+  $('#mapAvatar').textContent=st.e;$('#mapAvatar').style.background=st.c;$('#mapAvatar').className='avatar'+fx(st);
+  $('#mapName').textContent=`Entrenador/a ${S.name}`;
+  const starGyms=[...GYMS,CHAMP,ELITE,RADIO];
+  const totalStars=starGyms.reduce((s,g)=>s+(S.gyms[g.id]?S.gyms[g.id].stars:0),0);
+  const readyN=owned().filter(canEvolve).length;
+  $('#mapLevel').innerHTML=`Compañero: <b>${st.name}</b> · Nv. ${level()} · 🍬 ${S.candy||0} · ⭐ ${totalStars}/${starGyms.length*3} · 💯 ${S.perfect||0} perfectos
+    <br><a href="#" id="changeMon" style="color:var(--blue);font-weight:900">🔄 Cambiar compañero / evolucionar</a>
+    ${readyN?`<span class="chip" style="background:#fff3c4;border-color:#e8a400;color:#7a5200;margin-left:6px">✨ ${readyN} listo${readyN>1?'s':''} para evolucionar</span>`:''}`;
+  $('#changeMon').onclick=e=>{e.preventDefault();SFX.click();go('dex')};
+  $('#mapAvatar').onclick=()=>{SFX.click();go('dex')};
+  $('#mapXp').style.width=((monData(S.active).xp%XP_PER_LV)/XP_PER_LV*100)+'%';
+  $('#mapBadges').innerHTML=GYMS.map(g=>`<div class="badge ${S.gyms[g.id]?'on':''}" title="${g.title}">${g.badge}</div>`).join('')
+    +`<div class="badge ${S.gyms.champ?'on':''}" title="Campeón">🏆</div>`
+    +`<div class="badge ${S.gyms.elite?'on':''}" title="Alto Mando">👑</div>`;
+  const all=[...GYMS,CHAMP,ELITE];
+  $('#route').innerHTML=all.map((g,i)=>{
+    const unlocked=isUnlocked(g);
+    const res=S.gyms[g.id]; const m=MONS[g.mon];
+    const stars = res? '★'.repeat(res.stars)+'☆'.repeat(3-res.stars) : '☆☆☆';
+    const lockTxt = g.id==='champ' ? 'Necesitas las 6 medallas' : g.id==='elite' ? 'Primero vence al Campeón' : g.req ? `Antes gana: ${GYMS.find(x=>x.id===g.req).title}` : '';
+    const big = g.id==='champ'||g.id==='elite';
+    return `<button class="gym ${big?'champ':''} ${g.id==='elite'?'elite':''}" data-gym="${g.id}" ${unlocked?'':'disabled'}>
+      ${unlocked?'':'<span class="lock">🔒</span>'}
+      <div class="mon" style="background:${unlocked?m.c:'#3b3b52'}">${unlocked?m.e:'❓'}</div>
+      <div><span class="num">${g.id==='champ'?'FINAL':g.id==='elite'?'RETO EXPERTO':'GIMNASIO '+(i+1)}</span>
+      <b>${g.title}</b><small>${unlocked?g.sub:lockTxt}</small>
+      <div class="stars" style="color:#e8a400">${stars} ${res?g.badge:''}</div></div></button>`;
+  }).join('');
+  $('#route').querySelectorAll('.gym:not(:disabled)').forEach(b=>b.onclick=()=>{SFX.click();startBattle(b.dataset.gym)});
+  const n=S.missed.length;
+  $('#reviewTile').innerHTML=`<span>🏥</span><div>Centro Pokémon<small>${n?`Repasa ${n>1?`tus ${n} fallos`:'tu fallo'} (sin perder vida)`:'¡No tienes fallos pendientes!'}</small></div>`;
+  $('#reviewTile').disabled=!n;
+  const r=S.gyms.radio, hasTTS='speechSynthesis' in window;
+  $('#radioTile').innerHTML=`<span>📻</span><div>Radio Pokémon<small>${hasTTS?`Escucha y elige · ${r?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars):'¡atrapa a Chatot!'}`:'Este navegador no tiene voz 😢'}</small></div>`;
+  $('#radioTile').disabled=!hasTTS;
+  const wildLeft=wildPool().filter(k=>!owned().includes(k)).length;
+  $('#wildTile').innerHTML=`<span>🌿</span><div>Hierba alta<small>Pokémon salvajes · ${wildLeft?`quedan ${wildLeft} por atrapar`:'¡todos atrapados! Busca shinies ✨'}</small></div>`;
+  $('#speedTile').innerHTML=`<span>🐎</span><div>Ruta Rápida<small>60 segundos · récord: ${S.best||0}</small></div>`;
+}
+$('#radioTile').onclick=()=>{SFX.click();startBattle('radio')};
+$('#wildTile').onclick=()=>{SFX.click();startWild()};
+$('#speedTile').onclick=()=>{SFX.click();go('speed')};
+$('#reviewTile').onclick=()=>{if(S.missed.length){SFX.click();startBattle('review')}};
+$('#resetBtn').onclick=()=>{
+  modal(`<h2 class="pixel">¿Nueva partida?</h2><p>Se borrarán tus medallas, Pokémon y XP.</p>
+    <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn red" id="mYes">Borrar</button></div>`);
+  $('#mNo').onclick=closeModal;
+  $('#mYes').onclick=()=>{const snd=S.sound;S=FRESH();S.sound=snd;chosen='';save();closeModal();renderIntro();go('intro')};
+};
+
+/* =====================================================================
+   BATTLE
+   ===================================================================== */
+let B=null;
+function startBattle(id){
+  const g = typeof id==='object' ? id : ALL_BATTLES.find(x=>x.id===id);
+  const bank=g.bank();
+  if(!bank.length) return go('map');
+  const qs=pick(bank,Math.min(g.n,bank.length)).map(q=>prepQ(q));
+  B={g,queue:qs,total:qs.length,done:0,wrong:0,meHp:100,foeHp:100,streak:0,
+     potions:g.hard?0:g.wild?1:2, answered:true,cur:null,
+     wrongIds:new Set(),xpGain:0,revived:false,over:false};
+  const foe=MONS[g.mon], me=form();
+  $('#arena').className='arena '+(g.arena||'');
+  $('#foeSprite').textContent=foe.e;$('#foeSprite').style.background=foe.c;$('#foeSprite').className='sprite big'+(g.shiny?' shiny':'');
+  $('#meSprite').textContent=me.e;$('#meSprite').style.background=me.c;$('#meSprite').className='sprite big'+fx(me);
+  $('#foeName').textContent=(g.shiny?'✨':'')+foe.name;$('#foeLv').textContent='Nv.'+g.lv;
+  $('#meName').textContent=me.name;$('#meLv').textContent='Nv.'+level();
+  $('#qGym').textContent=(g.review?'🏥 ':g.wild?'🌿 ':g.radio?'📻 ':g.hard?'👑 ':g.id==='champ'?'🏆 ':'🏟️ ')+g.title;
+  // clear previous battle UI so nothing stale is clickable
+  $('#qText').innerHTML='';$('#qHint').innerHTML='';$('#qArea').innerHTML='';$('#qFeedback').innerHTML='';
+  $('#potionBtn').disabled=true;
+  $('#potionBtn').classList.toggle('hidden',!!g.hard);
+  setHp();go('battle');
+  banner(g.review?'¡Chansey te ayuda a repasar!'
+    : g.wild?(g.shiny?`✨ ¡Un ${foe.name} SHINY salvaje! ✨`:`¡Un ${foe.name} salvaje apareció!`)
+    : `¡${cap(g.leader)} saca a ${foe.name}!`);
+  if(g.shiny) setTimeout(()=>tone([[1320,.06],[1760,.06],[2093,.12]]),300);
+  setTimeout(()=>{if(B&&B.g===g&&!B.cur) nextQ()},g.shiny?1100:700);
+}
+/* ---------- Wild encounters (Hierba alta): 3 quick questions, then throw a Poké Ball ---------- */
+function startWild(){
+  // prefer Pokémon you don't have yet; rare ones (other starters, Riolu, Larvitar, Gible, Lapras) appear less often
+  const weighted = list => list.flatMap(k=>isRare(k)?[k]:[k,k,k]);
+  const notOwned=wildPool().filter(k=>!owned().includes(k));
+  const k = pick(weighted((notOwned.length && Math.random()<.75) ? notOwned : wildPool()),1)[0];
+  const shiny = Math.random()<1/12;
+  const open=GYMS.filter(isUnlocked);
+  startBattle({id:'wild', wild:true, n:3, mon:k, shiny, lv:MONS[k].base+Math.floor(Math.random()*3), arena:'', badge:'',
+    title:'Hierba alta', bank:()=>open.flatMap(g=>pick(g.bank(),3))});
+}
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+function prepQ(q){
+  const c={...q,id:q.id||Math.random().toString(36).slice(2),nearUsed:false,hinted:false};
+  if(c.t==='mc') c.opts=shuffle(c.opts);
+  if(c.t==='order'){
+    // lowercase "The"/"My" so the capital letter doesn't give away the first word
+    c.words=shuffle(c.a.split(' ').map((w,i)=>i===0&&/^(The|My)$/.test(w)?w.toLowerCase():w));
+  }
+  return c;
+}
+function setHp(){
+  const f=$('#foeHp'),m=$('#meHp');
+  f.style.width=B.foeHp+'%';m.style.width=B.meHp+'%';
+  [f,m].forEach((el,i)=>{const v=i?B.meHp:B.foeHp;el.className=v<=25?'low':v<=50?'mid':''});
+}
+function banner(txt){
+  const d=document.createElement('div');d.className='banner';d.textContent=txt;$('#arena').appendChild(d);setTimeout(()=>d.remove(),950);
+}
+function dmgPop(el,txt){
+  const r=el.getBoundingClientRect(),a=$('#arena').getBoundingClientRect();
+  const d=document.createElement('div');d.className='dmg';d.textContent=txt;
+  d.style.left=(r.left-a.left+r.width/2-20)+'px';d.style.top=(r.top-a.top-6)+'px';
+  $('#arena').appendChild(d);setTimeout(()=>d.remove(),1000);
+}
+function anim(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),550)}
+
+function nextQ(){
+  const q=B.queue[0]; B.cur=q; B.answered=false;
+  $('#qCount').textContent=`✔ ${B.done} / ${B.total}`;
+  $('#qStreak').textContent=B.streak>=2?`🔥 Racha x${B.streak}`:'';
+  $('#potions').textContent=B.potions;$('#potionBtn').disabled=B.potions<=0;
+  $('#qFeedback').innerHTML='';
+  $('#qText').innerHTML=q.q.replace('____','<span class="gap">?</span>');
+  $('#qHint').innerHTML=q.hint||(q.t==='mc'?'Elige la respuesta correcta (o pulsa 1-4)':q.t==='order'?'Toca las palabras en orden':'');
+  if(q.audio){
+    // listening question: play it automatically (even if effects are muted — it IS the question)
+    $('#qHint').innerHTML=`<div class="listen"><button class="btn blue" id="playBtn">🔊 Escuchar</button><button class="btn ghost" id="slowBtn">🐢 Más despacio</button></div>`;
+    $('#playBtn').onclick=()=>say(q.audio);
+    $('#slowBtn').onclick=()=>say(q.audio,.6);
+    setTimeout(()=>{if(B&&B.cur===q&&!B.answered) say(q.audio)},350);
+  }
+  const A=$('#qArea');
+  if(q.t==='mc'){
+    A.innerHTML=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-v="${encodeURIComponent(o)}"><span class="k">${i+1}</span><span>${o}</span></button>`).join('')}</div>`;
+    A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(decodeURIComponent(b.dataset.v),b));
+  } else if(q.t==='type'){
+    A.innerHTML=`<div class="typerow"><input type="text" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí…"><button class="btn blue" id="tyGo">⚔️ ¡Ataca!</button></div>`;
+    const inp=$('#tyIn');
+    $('#tyGo').onclick=()=>{if(inp.value.trim())answer(inp.value)};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat&&inp.value.trim()){e.preventDefault();answer(inp.value)}};
+    setTimeout(()=>inp.focus({preventScroll:true}),50);
+  } else {
+    q.built=[];
+    A.innerHTML=`<div class="tiles target" id="tgt"></div><div class="tiles" id="src"></div>
+      <div style="text-align:right"><button class="btn ghost" id="orClear">↩ Borrar</button> <button class="btn blue" id="orGo">⚔️ ¡Ataca!</button></div>`;
+    renderTiles();
+    $('#orClear').onclick=()=>{if(!B.answered){q.built=[];renderTiles()}};
+    $('#orGo').onclick=()=>{if(q.built.length===q.words.length)answer(q.built.map(i=>q.words[i]).join(' '));else toast('¡Usa todas las palabras!')};
+  }
+}
+function renderTiles(){
+  const q=B.cur;
+  $('#tgt').innerHTML=q.built.map((wi,pos)=>`<button class="wt" data-pos="${pos}">${q.words[wi]}</button>`).join('');
+  $('#src').innerHTML=q.words.map((w,i)=>q.built.includes(i)?'':`<button class="wt" data-i="${i}">${w}</button>`).join('');
+  $('#src').querySelectorAll('.wt').forEach(b=>b.onclick=()=>{if(B.answered)return;SFX.click();q.built.push(+b.dataset.i);renderTiles()});
+  $('#tgt').querySelectorAll('.wt').forEach(b=>b.onclick=()=>{if(B.answered)return;q.built.splice(+b.dataset.pos,1);renderTiles()});
+}
+
+/* "almost" = superlative without "the", or a one-letter typo in a word of 5+ letters */
+function nearMiss(q,val){
+  const v=norm(val);
+  return q.a.some(a=>{
+    const n=norm(a);
+    if(n.startsWith('the ') && v===n.slice(4)) return 'the';
+    if(n.length>=5 && lev(v,n)===1) return 'typo';
+    return false;
+  });
+}
+
+function answer(val,btn){
+  if(!B||B.answered||B.over) return;
+  const q=B.cur;
+  let ok;
+  if(q.t==='mc') ok = val===q.a;
+  else if(q.t==='type') ok = q.a.some(a=>norm(a)===norm(val));
+  else ok = [q.a,...(q.alts||[])].some(a=>norm(a)===norm(val));
+
+  // second chance for near misses on typed answers (no damage)
+  if(!ok && q.t==='type' && !q.nearUsed && nearMiss(q,val)){
+    q.nearUsed=true;
+    const v=norm(val), missingThe=q.a.some(a=>norm(a)==='the '+v);
+    $('#qFeedback').innerHTML=`<div class="feedback" style="background:#fff3c4"><span class="ttl">🤏 ¡CASI!</span>
+      ${missingThe?'Te falta una palabrita delante… ¿te acuerdas de <b>the</b>?':'Revisa cómo lo has escrito: hay una letra que no está bien.'} ¡Inténtalo otra vez!</div>`;
+    tone([[500,.08],[600,.12]]);
+    const inp=$('#tyIn'); if(inp){inp.focus({preventScroll:true});inp.select()}
+    return;
+  }
+  B.answered=true;
+  const correct = q.t==='type'?q.a[0]:q.a;
+
+  // lock UI
+  $('#qArea').querySelectorAll('button,input').forEach(el=>el.disabled=true);
+  $('#potionBtn').disabled=true;
+  if(q.t==='mc') $('#qArea').querySelectorAll('.opt').forEach(b=>{
+    const v=decodeURIComponent(b.dataset.v); if(v===q.a) b.classList.add('ok'); else if(b===btn) b.classList.add('bad');
+  });
+
+  const meEl=$('#meSprite'),foeEl=$('#foeSprite'),me=form();
+  const full = q.say ? q.say : correct;
+  const sayBtn = `<span class="say">🗣️ “${full}” <button class="speak" data-say="${encodeURIComponent(strip(full))}">🔈</button></span>`;
+  if(ok){
+    B.queue.shift(); B.done++; B.streak++;
+    const firstTry=!B.wrongIds.has(q.id);
+    if(firstTry) B.xpGain++;
+    if(B.g.review){removeMissed(q);save()}
+    const crit = B.streak>=3 && B.streak%3===0;
+    if(crit) B.xpGain++;
+    const prev=B.foeHp;
+    B.foeHp=Math.max(0, 100 - Math.round(B.done/B.total*100));
+    anim(meEl,'lungeR'); setTimeout(()=>{anim(foeEl,'hit');dmgPop(foeEl,`-${prev-B.foeHp}`);setHp()},200);
+    if(crit) setTimeout(()=>banner(`¡Golpe crítico! Racha x${B.streak} (+1 XP)`),250);
+    SFX.ok();
+    $('#qFeedback').innerHTML=`<div class="feedback ok"><span class="ttl">✔ ¡${me.name} usó ${me.move}!</span>${q.ex}${sayBtn}</div>`;
+    if(S.sound) say(strip(full));
+  } else {
+    B.wrong++; B.streak=0; B.wrongIds.add(q.id);
+    if(!q.audio) addMissed(q); save();
+    const cur=B.queue.shift();
+    if(!B.g.wild) B.queue.push(prepQ({...cur,id:cur.id})); // repeat later (wild encounters are just 3 shots)
+    const dmg = B.g.review?0 : B.g.hard?34 : 20;
+    B.meHp=Math.max(0,B.meHp-dmg);
+    anim(foeEl,'lungeL'); setTimeout(()=>{anim(meEl,'hit');dmgPop(meEl,dmg?`-${dmg}`:'¡Ánimo!');setHp()},200);
+    SFX.bad();
+    $('#qFeedback').innerHTML=`<div class="feedback bad"><span class="ttl">✘ ¡${MONS[B.g.mon].name} contraataca!</span>
+      Respuesta correcta: <b>${correct}</b><br>${q.ex}${sayBtn}
+      <small style="display:block;margin-top:6px;color:#8a3b3b">${B.g.wild?`Cada acierto debilita a ${MONS[B.g.mon].name} y facilita la captura.`:'Esta pregunta volverá a salir más tarde. 😉'}</small></div>`;
+  }
+  const spb=$('#qFeedback .speak'); if(spb) spb.onclick=()=>say(decodeURIComponent(spb.dataset.say));
+
+  const fb=$('#qFeedback .feedback');
+  const cont=document.createElement('div');cont.style.cssText='text-align:right;margin-top:10px';
+  const won = B.g.wild ? B.queue.length===0 : B.foeHp<=0;
+  cont.innerHTML=`<button class="btn ${won?'red':'green'}" id="contBtn">${won?(B.g.review?'¡Terminar! 🏥':'¡Lanzar Poké Ball! 🔴'):'Continuar ▶'}</button>`;
+  fb.appendChild(cont);
+  const cb=$('#contBtn');
+  // focus after a tick so the same Enter keypress that answered doesn't also press Continue
+  setTimeout(()=>cb.focus({preventScroll:true}),150);
+  cb.onclick=()=>{
+    if(cb.dataset.used) return; cb.dataset.used=1; cb.disabled=true; cb.blur();
+    if(won) return B.g.wild ? wildEnd() : winBattle();
+    if(B.meHp<=0) return loseBattle();
+    nextQ();
+  };
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* keyboard: 1-4 for multiple choice */
+document.addEventListener('keydown',e=>{
+  if(!B||B.answered||B.over||$('#scrBattle').classList.contains('hidden')||!$('#overlay').classList.contains('hidden')) return;
+  if(e.target.tagName==='INPUT') return;
+  const n='1234'.indexOf(e.key); if(n<0||!B.cur||B.cur.t!=='mc') return;
+  const b=$('#qArea').querySelectorAll('.opt')[n]; if(b&&!b.disabled) b.click();
+});
+
+$('#potionBtn').onclick=()=>{
+  if(!B||!B.cur||B.answered||B.over||B.potions<=0) return;
+  const q=B.cur;
+  if(q.t==='mc'){
+    const wrongBtns=[...$('#qArea').querySelectorAll('.opt')].filter(b=>decodeURIComponent(b.dataset.v)!==q.a && !b.classList.contains('gone'));
+    if(wrongBtns.length<=1){toast('¡Ya solo quedan 2 opciones!');return}
+    pick(wrongBtns,2).forEach(b=>{b.classList.add('gone');b.disabled=true});
+    toast('🧪 ¡2 opciones eliminadas!');
+  } else if(q.t==='type'){
+    if(q.hinted){toast('¡Ya usaste una poción aquí!');return}
+    const a=q.a[0]; const pre=(a.match(/^(the most |the |more )/)||[''])[0]; const rest=a.slice(pre.length);
+    const n=Math.max(1,Math.ceil(rest.length/3));
+    $('#qHint').innerHTML+=`<br>🧪 Empieza por: <b>${pre}${rest.slice(0,n)}…</b> (${a.split(' ').length} palabra${a.includes(' ')?'s':''})`;
+    q.hinted=true;
+  } else {
+    if(q.hinted){toast('¡Ya usaste una poción aquí!');return}
+    $('#qHint').innerHTML+=`<br>🧪 La primera palabra es: <b>${q.a.split(' ')[0]}</b>`;
+    q.hinted=true;
+  }
+  B.potions--; $('#potions').textContent=B.potions; $('#potionBtn').disabled=B.potions<=0;
+  tone([[700,.06],[900,.06],[1100,.1]]);
+};
+$('#fleeBtn').onclick=()=>{
+  if(!B||B.over) return;
+  modal(`<h2 class="pixel">¿Huir del combate?</h2><p>Perderás el progreso de este combate.</p>
+  <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mNo">Seguir luchando</button><button class="btn red" id="mYes">Huir</button></div>`);
+  $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();B.over=true;go('map')};
+};
+
+/* XP goes to the trainer total AND to the active Pokémon. candies = rare candies won. */
+function gainXp(n,candies=0,k=S.active){
+  const f=form(k), lvB=monLv(k), readyB=canEvolve(k);
+  S.xp+=n; monData(k).xp+=n; S.candy=(S.candy||0)+candies; save();
+  const lvA=monLv(k);
+  let msg='';
+  if(candies) msg+=`<p style="font-weight:800">🍬 +${candies} Caramelo${candies>1?'s':''} raro${candies>1?'s':''} (tienes ${S.candy})</p>`;
+  if(lvA>lvB) msg+=`<p style="font-weight:900;font-size:18px">⬆️ ¡${f.name} sube al Nv. ${lvA}!</p>`;
+  if(canEvolve(k) && !readyB) msg+=evoReadyHtml(k);
+  else if(canEvolve(k)) msg+=`<p class="sub">✨ ${f.name} sigue esperando para evolucionar.</p><button class="btn" data-evo="${k}">✨ ¡Evolucionar!</button>`;
+  return msg;
+}
+const evoReadyHtml = k => `<div class="evo-ready"><p style="font-weight:900;font-size:18px">✨ ¿Qué? ¡${form(k).name} está listo para evolucionar!</p>
+  <button class="btn" data-evo="${k}">✨ ¡Evolucionar ahora!</button></div>`;
+
+/* ---------- Evolution flow ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-evo]'); if(b){e.stopPropagation();startEvolution(b.dataset.evo)}});
+function startEvolution(k){
+  if(!canEvolve(k)) return;
+  const n=nextEvo(k);
+  if(n.branch){
+    const special=n.branch.some(b=>b.kind);
+    modal(`<h2 class="pixel">¿En qué se convertirá ${form(k).name}?</h2>
+      <p class="sub">${special?'¡Elige su forma! Puede ser una evolución normal, una Megaevolución 💎 o una forma Gigamax 🌀.':'Elige una piedra evolutiva:'}</p>
+      <div class="branches">${n.branch.map((b,i)=>{const ok=optionOk(b);
+        return `<button class="branch ${b.kind||''}" data-b="${i}" style="background:${b.c||form(k).c}" ${ok?'':'disabled'}>
+          ${b.kind?`<span class="kindtag ${b.kind}">${KIND[b.kind].icon} ${KIND[b.kind].label}</span>`:''}
+          <span>${b.e}</span><b>${b.name}</b>
+          <small>${ok?(b.how||(b.kind==='mega'?'Megaevolución con su Megapiedra 💎':b.kind==='gmax'?'Gigamax con la Banda Dinamax 🌀':'Evolución')):`🔒 Necesitas ${KIND[b.kind].item}: ${KIND[b.kind].how}`}</small></button>`}).join('')}</div>
+      <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mNo">Ahora no</button></div>`);
+    $('#mNo').onclick=closeModal;
+    $('#modal').querySelectorAll('.branch:not(:disabled)').forEach(b=>b.onclick=()=>doEvolve(k,n.branch[+b.dataset.b]));
+  } else doEvolve(k,n);
+}
+function doEvolve(k,target){
+  const before=form(k);
+  const verb = target.kind==='mega'?'megaevolucionando 💎':target.kind==='gmax'?'gigamaxizando 🌀':'evolucionando';
+  modal(`<h2 class="pixel">¿Qué? ¡${before.name} está ${verb}!</h2>
+    ${target.kind==='mega'?`<p class="sub">💍 Tu Megaaro reacciona con la Megapiedra de ${before.name}…</p>`:target.kind==='gmax'?`<p class="sub">🌀 ¡La Banda Dinamax brilla con energía roja!</p>`:''}
+    <div class="evo-stage ${target.kind?'evo-'+target.kind:''}"><div class="sprite big${fx(before)}" id="evoSpr" style="background:${before.c}">${before.e}</div></div>
+    <p id="evoTxt" class="sub">${target.how?target.how+' · ':''}¡No apartes la vista!</p><div id="evoRest"></div>`);
+  const spr=$('#evoSpr'); let t=0, delay=420, flip=false;
+  tone([[392,.15],[440,.15],[494,.15],[523,.15]]);
+  const step=()=>{
+    if(!document.body.contains(spr)) return finish();   // window was closed: still evolve, skip the show
+    flip=!flip; spr.textContent=flip?target.e:before.e; spr.classList.toggle('glow',true);
+    tone([[flip?880:660,.05]]);
+    t+=delay; delay=Math.max(70,delay*0.82);
+    if(t<3600) setTimeout(step,delay); else finish();
+  };
+  const finish=()=>{
+    const d=monData(k); d.stage++;
+    if(MONS[k].evo[d.stage-1].branch) d.branch=target.name;   // Eevee: remember the chosen branch
+    save();
+    const after=form(k);
+    if(!document.body.contains(spr)) return refreshScreen();
+    spr.textContent=after.e; spr.style.background=after.c; spr.classList.remove('glow'); spr.className='sprite big evo'+fx(after);
+    SFX.win(); confetti();
+    $('#evoTxt').innerHTML=`<b style="font-size:20px;color:var(--ink)">🎉 ¡Enhorabuena! Tu ${before.name} ${after.kind==='mega'?'ha megaevolucionado en':after.kind==='gmax'?'se ha transformado en':'ha evolucionado a'} ${after.name}.</b>`;
+    $('#evoRest').innerHTML=`<p class="sub">Nuevo ataque: <b>${after.move}</b> · Tipo ${after.type}</p>
+      ${canEvolve(k)?evoReadyHtml(k):''}
+      <div class="toolbar" style="justify-content:center">${S.active!==k?`<button class="btn blue" id="mUse">⭐ Elegir de compañero</button>`:''}<button class="btn green" id="mOk">¡Genial!</button></div>`;
+    const done=()=>{closeModal();refreshScreen()};
+    $('#mOk').onclick=done;
+    if($('#mUse')) $('#mUse').onclick=()=>{S.active=k;save();done()};
+  };
+  setTimeout(step,600);
+}
+function refreshScreen(){
+  if(!$('#scrDex').classList.contains('hidden')) renderDex();
+  else if(!$('#scrMap').classList.contains('hidden')) renderMap();
+  updateTop();
+}
+
+function winBattle(){
+  if(B.over) return; B.over=true;
+  const g=B.g, foe=MONS[g.mon];
+  if(g.review){
+    const extra=gainXp(B.xpGain,1);
+    SFX.win();confetti();
+    modal(`<div style="font-size:60px">🏥✨</div><h2 class="pixel">¡Equipo recuperado!</h2>
+      <p>Has repasado <b>${B.total}</b> fallo${B.total>1?'s':''}. ${S.missed.length?`Quedan <b>${S.missed.length}</b> pendientes.`:'¡No te queda ninguno! 🎉'}</p>
+      <p class="sub">+${B.xpGain} XP</p>${extra}
+      <div class="toolbar" style="justify-content:center"><button class="btn green" id="mMap">🗺️ Al mapa</button></div>`);
+    $('#mMap').onclick=()=>{closeModal();go('map')};
+    return;
+  }
+  $('#foeSprite').classList.add('faint');
+  const stars = B.revived?1 : B.wrong===0?3 : B.wrong<=2?2 : 1;
+  const hadMega=hasMegaRing(), hadDyn=hasDynamax();
+  const prev=S.gyms[g.id];
+  const first=!prev;
+  S.gyms[g.id]={stars:Math.max(stars,prev?prev.stars:0)};
+  const newMon=!owned().includes(g.mon);
+  if(!S.caught.includes(g.mon)) S.caught.push(g.mon);
+  monData(g.mon);
+  if(B.wrong===0) S.perfect=(S.perfect||0)+1;
+  const bonus=stars*2;
+  const fighter=form();
+  const extra=gainXp(B.xpGain+bonus, stars===3?2:1);
+  SFX.catch();
+  modal(`<div class="capture-stage"><div class="ball throw" id="capBall"></div></div>
+    <h2 class="pixel" id="capTxt">...</h2><div id="capRest"></div>`);
+  const ball=$('#capBall');
+  setTimeout(()=>{ball.classList.remove('throw');ball.classList.add('wobble');$('#capTxt').textContent='¡Ya casi…!'},700);
+  setTimeout(()=>{
+    ball.classList.remove('wobble');ball.classList.add('clicked');SFX.win();confetti();
+    $('#capTxt').innerHTML=newMon?`¡${foe.name} se une<br>a tu equipo! ${foe.e}`:`¡Victoria! ${foe.e}`;
+    $('#capRest').innerHTML=`<div class="stars3" style="color:#e8a400">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+      <p style="font-weight:800">${g.id==='champ'?'🏆 ¡ERES EL CAMPEÓN/A DE LA LIGA DEL TEMA 2! 🏆':g.id==='elite'?'👑 ¡Has vencido al ALTO MANDO! Eres un auténtico Maestro/a del inglés. 👑':`${cap(g.leader)}: «¡Buen combate! ${first?'Toma, te has ganado':'Aquí tienes otra vez'} la medalla ${g.badge}»`}</p>
+      <p class="sub">${B.revived?'Usaste el Centro Pokémon: máximo 1★. ':''}${B.wrong===0?'¡Combate perfecto, sin fallos!':`Fallos: ${B.wrong}. ${stars<3?'¡Repite el gimnasio para conseguir 3 estrellas!':''}`}<br>${fighter.name}: +${B.xpGain} XP por respuestas · +${bonus} XP de bonus</p>
+      ${newMon?`<p class="sub">📕 Puedes elegir a ${foe.name} como compañero en la Pokédex.</p>`:''}
+      ${!hadMega&&hasMegaRing()?`<div class="evo-ready"><p style="font-weight:900;font-size:18px">💍 ¡Has conseguido el MEGAARO!</p><p class="sub">Ya puedes megaevolucionar a tus Pokémon en la Pokédex 💎</p></div>`:''}
+      ${!hadDyn&&hasDynamax()?`<div class="evo-ready"><p style="font-weight:900;font-size:18px">🌀 ¡Has conseguido la BANDA DINAMAX!</p><p class="sub">Ya puedes transformar a tus Pokémon en su forma Gigamax</p></div>`:''}
+      ${extra}
+      <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mRetry">🔁 Repetir</button><button class="btn green" id="mMap">🗺️ Al mapa</button></div>`;
+    $('#mMap').onclick=()=>{closeModal();go('map')};
+    $('#mRetry').onclick=()=>{closeModal();startBattle(g.id)};
+    $('#mMap').focus({preventScroll:true});
+  },3700);
+}
+/* wild encounter ends: catch chance depends on how many of the 3 answers were right */
+function wildEnd(){
+  if(B.over) return; B.over=true;
+  const g=B.g, k=g.mon, foe=MONS[k];
+  const chance=[0.15,0.45,0.8,1][Math.min(3,B.done)];
+  const caught=Math.random()<chance;
+  const had=owned().includes(k);
+  let candies=0, note='';
+  if(caught){
+    if(!had){ S.caught.push(k); monData(k); }
+    if(g.shiny){ monData(k).shiny=true; note=`<p style="font-weight:900">✨ ¡Es SHINY! Tu ${foe.name} brillará en la Pokédex. ✨</p>`; }
+    else if(had){ candies=1; note=`<p class="sub">Ya tenías a ${foe.name}: el Profesor te lo cambia por un caramelo raro.</p>`; }
+    else note=`<p class="sub">📕 ${foe.name} está en tu Pokédex. ¡Elígelo de compañero y evoluciónalo!</p>`;
+  }
+  const extra=gainXp(B.xpGain+(caught?2:0),candies);
+  SFX.catch();
+  modal(`<div class="capture-stage"><div class="ball throw" id="capBall"></div></div>
+    <h2 class="pixel" id="capTxt">...</h2><div id="capRest"></div>`);
+  const ball=$('#capBall');
+  const wobbles = caught?3:1+Math.floor(Math.random()*2);
+  ball.style.setProperty('--n',wobbles);
+  setTimeout(()=>{ball.classList.remove('throw');ball.classList.add('wobble');ball.style.animationIterationCount=wobbles;$('#capTxt').textContent='...'},700);
+  setTimeout(()=>{
+    ball.classList.remove('wobble');
+    if(caught){ ball.classList.add('clicked');SFX.win();confetti(); $('#capTxt').innerHTML=`¡Ya está! ¡${g.shiny?'✨':''}${foe.name} atrapado! ${foe.e}`; }
+    else { ball.style.opacity=.3; SFX.bad(); $('#capTxt').innerHTML=`¡Oh, no! ${foe.name} ha escapado… ${foe.e}💨`; }
+    $('#capRest').innerHTML=`<p class="sub">Aciertos: <b>${B.done}/3</b> → probabilidad de captura ${Math.round(chance*100)}%</p>
+      ${note}<p class="sub">${form().name}: +${B.xpGain+(caught?2:0)} XP</p>${extra}
+      <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mMap">🗺️ Mapa</button><button class="btn green" id="mMore">🌿 Seguir buscando</button></div>`;
+    $('#mMap').onclick=()=>{closeModal();go('map')};
+    $('#mMore').onclick=()=>{closeModal();startWild()};
+    $('#mMore').focus({preventScroll:true});
+  },700+wobbles*1000);
+}
+function loseBattle(){
+  $('#meSprite').classList.add('faint');SFX.faint();
+  const me=form();
+  modal(`<div style="font-size:60px">😵</div><h2 class="pixel">¡${me.name} se ha debilitado!</h2>
+    <p>No pasa nada: así se aprende. Puedes <b>revivir</b> en el Centro Pokémon 🏥 y seguir donde ibas (como máximo 1★), o empezar de nuevo para ir a por las 3★.</p>
+    <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mLab">🔬 Repasar</button><button class="btn ghost" id="mRetry">🔁 Empezar de nuevo</button><button class="btn green" id="mRevive">💖 Revivir y seguir</button></div>`);
+  $('#mLab').onclick=()=>{closeModal();B.over=true;go('lab')};
+  $('#mRetry').onclick=()=>{closeModal();startBattle(B.g.id)};
+  $('#mRevive').onclick=()=>{
+    closeModal();B.revived=true;B.meHp=100;
+    $('#meSprite').classList.remove('faint');setHp();tone([[523,.1],[659,.1],[784,.1],[1046,.2]]);
+    banner('¡Pokémon curado! 💖');nextQ();
+  };
+}
+
+/* =====================================================================
+   MODAL + CONFETTI
+   ===================================================================== */
+function modal(html){
+  $('#modal').innerHTML=html;$('#overlay').classList.remove('hidden');
+  const btns=$('#modal').querySelectorAll('button'); if(btns.length) btns[btns.length-1].focus({preventScroll:true});
+  else if(document.activeElement) document.activeElement.blur();
+}
+function closeModal(){$('#overlay').classList.add('hidden')}
+function confetti(){
+  const cols=['#e3350d','#ffcb05','#2a75bb','#3fae5a','#fff'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.5+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
+  }
+}
+
+/* =====================================================================
+   LAB (study)
+   ===================================================================== */
+function sp(t){return `<button class="speak" data-say="${encodeURIComponent(t)}" aria-label="Escuchar">🔈</button>`}
+function renderLab(tab){
+  $('#labTabs').querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===tab));
+  const L=$('#labBody');
+  if(tab==='v1'||tab==='v2'){
+    const list=tab==='v1'?VOCAB_ADJ:VOCAB_PLACES; const off=tab==='v1'?0:10;
+    L.innerHTML=`<div class="dex">${list.map((v,i)=>`<button class="flip"><div class="in">
+      <div class="f"><span class="n">#${String(i+1+off).padStart(3,'0')}</span><div class="e">${v.e}</div><div class="w">${v.en}</div></div>
+      <div class="b"><div class="e">${v.e}</div><div class="w">${v.es}</div></div></div></button>`).join('')}</div>
+      ${tab==='v1'?`<div class="rule"><h3>🔁 Parejas de contrarios</h3><p style="font-weight:800;font-size:17px">${OPPOSITES.map(([a,b])=>`${a} ↔ ${b}`).join(' · ')}</p></div>`:''}`;
+    L.querySelectorAll('.flip').forEach((f,i)=>f.onclick=()=>{f.classList.toggle('on');SFX.click();if(S.sound)say(list[i].en)});
+  } else if(tab==='g1'){
+    L.innerHTML=`
+    <div class="rule"><h3>⚡ Adjetivos CORTOS → -er + than</h3>
+      <table><tr><th>Adjetivo</th><th>Comparativo</th><th>Significa</th></tr>
+      <tr><td>dark</td><td>dark<span class="hl">er</span> than ${sp('darker than')}</td><td>más oscuro que</td></tr>
+      <tr><td>short</td><td>short<span class="hl">er</span> than ${sp('shorter than')}</td><td>más corto / bajo que</td></tr>
+      <tr><td>hard</td><td>hard<span class="hl">er</span> than ${sp('harder than')}</td><td>más duro / difícil que</td></tr>
+      <tr><td>larg<b>e</b></td><td>large<span class="hl">r</span> than ${sp('larger than')}</td><td>acaba en -e → solo <b>-r</b></td></tr>
+      <tr><td>tin<b>y</b></td><td>tin<span class="hl">ier</span> than ${sp('tinier than')}</td><td>acaba en -y → <b>-ier</b></td></tr>
+      <tr><td>mess<b>y</b></td><td>mess<span class="hl">ier</span> than ${sp('messier than')}</td><td>acaba en -y → <b>-ier</b></td></tr></table></div>
+    <div class="rule"><h3>🌟 Adjetivos LARGOS → more … than</h3>
+      <table><tr><th>Adjetivo</th><th>Comparativo</th><th>Significa</th></tr>
+      <tr><td>beautiful</td><td><span class="hl2">more</span> beautiful <span class="hl2">than</span> ${sp('more beautiful than')}</td><td>más bonito que</td></tr>
+      <tr><td>comfortable</td><td><span class="hl2">more</span> comfortable <span class="hl2">than</span> ${sp('more comfortable than')}</td><td>más cómodo que</td></tr>
+      <tr><td>picturesque</td><td><span class="hl2">more</span> picturesque <span class="hl2">than</span> ${sp('more picturesque than')}</td><td>más pintoresco que</td></tr></table>
+      <p>📝 Ejemplo: <b>The skyscraper is more modern than the castle.</b> ${sp('The skyscraper is more modern than the castle.')}</p>
+      <p>⚠️ Siempre <b>than</b> (no “that”). ¡Y nunca “more” + “-er” a la vez!</p></div>
+    <div class="rule"><h3>🧐 ¿Y si tiene 2 sílabas?</h3>
+      <p>Los de 2 sílabas que acaban en <b>-y</b> funcionan como cortos: <b>tiny → tinier</b>, <b>messy → messier</b>, <b>tidy → tidier</b>, <b>empty → emptier</b>.</p>
+      <p>Los demás largos llevan <b>more</b>: <b>more modern</b>, <b>more ancient</b>, <b>more picturesque</b>, <b>more traditional</b>, <b>more wonderful</b>, <b>more eco-friendly</b>.</p></div>`;
+  } else if(tab==='g2'){
+    L.innerHTML=`
+    <div class="rule"><h3>👻 Adjetivos CORTOS → the … -est</h3>
+      <table><tr><th>Adjetivo</th><th>Superlativo</th><th>Significa</th></tr>
+      <tr><td>dark</td><td><span class="hl">the</span> dark<span class="hl">est</span> ${sp('the darkest')}</td><td>el más oscuro</td></tr>
+      <tr><td>short</td><td><span class="hl">the</span> short<span class="hl">est</span> ${sp('the shortest')}</td><td>el más corto / bajo</td></tr>
+      <tr><td>hard</td><td><span class="hl">the</span> hard<span class="hl">est</span> ${sp('the hardest')}</td><td>el más duro / difícil</td></tr>
+      <tr><td>large</td><td><span class="hl">the</span> larg<span class="hl">est</span> ${sp('the largest')}</td><td>el más grande</td></tr>
+      <tr><td>tiny</td><td><span class="hl">the</span> tin<span class="hl">iest</span> ${sp('the tiniest')}</td><td>el más pequeño</td></tr></table></div>
+    <div class="rule"><h3>🏆 Adjetivos LARGOS → the most …</h3>
+      <table><tr><th>Adjetivo</th><th>Superlativo</th><th>Significa</th></tr>
+      <tr><td>beautiful</td><td><span class="hl2">the most</span> beautiful ${sp('the most beautiful')}</td><td>el más bonito</td></tr>
+      <tr><td>comfortable</td><td><span class="hl2">the most</span> comfortable ${sp('the most comfortable')}</td><td>el más cómodo</td></tr>
+      <tr><td>picturesque</td><td><span class="hl2">the most</span> picturesque ${sp('the most picturesque')}</td><td>el más pintoresco</td></tr>
+      <tr><td>eco-friendly</td><td><span class="hl2">the most</span> eco-friendly ${sp('the most eco-friendly')}</td><td>el más ecológico</td></tr></table></div>
+    <div class="rule"><h3>🤔 ¿Comparativo o superlativo?</h3>
+      <p>👉 Comparo <b>2 cosas</b> → comparativo + <b>than</b>: <i>Lisa's bed is tinier than Ben's bed.</i> ${sp("Lisa's bed is tinier than Ben's bed.")}</p>
+      <p>👉 El “más” de <b>todos</b> → <b>the</b> … -est / <b>the most</b>: <i>Ben's bed is the largest.</i> ${sp("Ben's bed is the largest.")}</p></div>`;
+  } else {
+    L.innerHTML=`
+    <div class="rule"><h3>😴 too + adjetivo = demasiado</h3>
+      <table><tr><td><span class="hl">too</span> dark ${sp('too dark')}</td><td>demasiado oscuro</td></tr>
+      <tr><td><span class="hl">too</span> hard ${sp('too hard')}</td><td>demasiado duro</td></tr>
+      <tr><td><span class="hl">too</span> soft ${sp('too soft')}</td><td>demasiado blando</td></tr></table>
+      <p>📝 <b>The castle is too dark – I can't see in here!</b> ${sp("The castle is too dark. I can't see in here!")}</p></div>
+    <div class="rule"><h3>✅ adjetivo + enough = suficientemente</h3>
+      <table><tr><td>comfortable <span class="hl2">enough</span> ${sp('comfortable enough')}</td><td>suficientemente cómodo</td></tr>
+      <tr><td>light <span class="hl2">enough</span> ${sp('light enough')}</td><td>suficientemente claro</td></tr>
+      <tr><td>large <span class="hl2">enough</span> ${sp('large enough')}</td><td>suficientemente grande</td></tr></table>
+      <p>📝 <b>The room isn't large enough. We won't fit everything in.</b> ${sp("The room isn't large enough. We won't fit everything in.")}</p>
+      <p>⚠️ <b>too</b> va <u>delante</u> · <b>enough</b> va <u>detrás</u>. ¡Nunca “enough large”!</p></div>
+    <div class="rule"><h3>➕ … + to + verbo = para …</h3>
+      <p>📝 <b>The rock is too hard to sit on.</b> ${sp('The rock is too hard to sit on.')} = demasiado dura <u>para</u> sentarse.</p>
+      <p>📝 <b>The room isn't light enough to read.</b> ${sp("The room isn't light enough to read.")} = no hay suficiente luz <u>para</u> leer.</p></div>`;
+  }
+  L.querySelectorAll('.speak').forEach(b=>b.onclick=e=>{e.stopPropagation();say(decodeURIComponent(b.dataset.say))});
+}
+$('#labTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){SFX.click();renderLab(t.dataset.tab)}});
+
+/* =====================================================================
+   MEMORY (Safari Zone)
+   ===================================================================== */
+let M=null;
+function memInfo(){
+  const head=M.mode==='op'?'Modo CONTRARIOS: une cada adjetivo con su opuesto (full ↔ empty).':'Modo TRADUCCIÓN: une cada palabra en inglés con su traducción.';
+  const goal=S.caught.includes('mew')?'':` ✨ Objetivo secreto: ${M.pairs+4} o menos`;
+  $('#memInfo').textContent=`${head} Movimientos: ${M.moves}${goal}`;
+}
+function newMemory(){
+  const mode=Math.random()<.5?'tr':'op';
+  const pairs = mode==='op' ? OPPOSITES.slice()
+    : pick(VOCAB_ADJ.map(v=>[v.en,v.es.split(',')[0]]).concat(VOCAB_PLACES.map(p=>[p.noun,p.esNoun])),6);
+  const cards=shuffle(pairs.flatMap((p,i)=>[{t:p[0],k:i,en:true},{t:p[1],k:i,en:mode==='op'}]));
+  M={cards,open:[],done:0,moves:0,pairs:pairs.length,mode,lock:false};
+  memInfo();
+  renderMemory();
+}
+function renderMemory(){
+  $('#memGrid').innerHTML=M.cards.map((c,i)=>{
+    const st=c.done?'done':M.open.includes(i)?'open':'';
+    return `<button class="mcard ${st}" data-i="${i}">${st?c.t:'<div class="ball"></div>'}</button>`;
+  }).join('');
+  $('#memGrid').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>flipMem(+b.dataset.i));
+}
+function flipMem(i){
+  const c=M.cards[i]; if(M.lock||c.done||M.open.includes(i)||M.done===M.pairs) return;
+  SFX.click(); M.open.push(i);
+  if(c.en && S.sound) say(c.t);
+  renderMemory();
+  if(M.open.length===2){
+    M.moves++; const [a,b]=M.open;
+    if(M.cards[a].k===M.cards[b].k){
+      M.cards[a].done=M.cards[b].done=true;M.open=[];M.done++;SFX.ok();renderMemory();
+      if(M.done===M.pairs){const game=M; setTimeout(()=>{if(M===game && !$('#scrMemory').classList.contains('hidden')) memWin()},400)}
+    } else { M.lock=true; const game=M; setTimeout(()=>{if(M!==game)return;M.open=[];M.lock=false;renderMemory()},900) }
+    memInfo();
+  }
+}
+function memWin(){
+  SFX.win();confetti();
+  const gotMew = !S.caught.includes('mew') && M.moves<=M.pairs+4;
+  if(gotMew){S.caught.push('mew');monData('mew')}
+  const extra=gainXp(3,1);updateTop();
+  modal(`<div style="font-size:60px">${gotMew?'✨':'🎉'}</div><h2 class="pixel">¡Zona Safari completada!</h2>
+    <p>Lo has hecho en <b>${M.moves}</b> movimientos. ${form().name}: +3 XP</p>
+    ${gotMew?'<p style="font-weight:900">¡Un <b>Mew</b> singular se ha unido a tu equipo! ✨</p>':(!S.caught.includes('mew')?`<p class="sub">Termina en ${M.pairs+4} movimientos o menos y quizá aparezca un Pokémon singular…</p>`:'')}
+    ${extra}
+    <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mMap">🗺️ Mapa</button><button class="btn blue" id="mAgain">🔄 Otra vez</button></div>`);
+  $('#mMap').onclick=()=>{closeModal();go('map')};$('#mAgain').onclick=()=>{closeModal();newMemory()};
+}
+$('#memNew').onclick=()=>{SFX.click();newMemory()};
+
+/* =====================================================================
+   RUTA RÁPIDA (60-second speed run)
+   ===================================================================== */
+const SP_TIME=60, SP_GOAL=25;
+let SP=null;
+function genSpeedQ(){
+  const r=Math.random();
+  if(r<.6){ // comparative / superlative forms
+    const sup=Math.random()<.5;
+    if(Math.random()<.6){
+      const [adj,[c,s]]=pick(Object.entries(SHORT_FORMS),1)[0];
+      const naive = adj.endsWith('y')?adj+'er':adj.endsWith('e')?adj+'er':adj+'ier';
+      return sup ? {q:`${adj} → superlativo`,a:'the '+s,w:['the most '+adj,c,'the '+naive.replace(/er$/,'est')]}
+                 : {q:`${adj} → comparativo`,a:c,w:['more '+adj,'the '+s,naive]};
+    }
+    const adj=pick(LONG_ADJ,1)[0];
+    return sup ? {q:`${adj} → superlativo`,a:'the most '+adj,w:['the '+adj+'est','more '+adj,'the more '+adj]}
+               : {q:`${adj} → comparativo`,a:'more '+adj,w:[adj+'er','the most '+adj,'most '+adj]};
+  }
+  if(r<.85){ // vocabulary
+    const v=pick(VOCAB_ADJ,1)[0];
+    return Math.random()<.5 ? {q:`${v.e} ${v.en} = ?`,a:v.es,w:pick(VOCAB_ADJ.filter(x=>x!==v).map(x=>x.es),3)}
+                            : {q:`${v.e} ${v.es} = ?`,a:v.en,w:pick(VOCAB_ADJ.filter(x=>x!==v).map(x=>x.en),3)};
+  }
+  const v=pick(VOCAB_ADJ.filter(x=>x.en!=='tiny'),1)[0], es=v.es.split(',')[0];
+  return Math.random()<.5 ? {q:`demasiado ${es} = ?`,a:'too '+v.en,w:[v.en+' too',v.en+' enough','enough '+v.en]}
+                          : {q:`suficientemente ${es} = ?`,a:v.en+' enough',w:['enough '+v.en,'too '+v.en,v.en+' too']};
+}
+function speedIntro(){
+  speedStop();
+  $('#spScore').textContent='⭐ 0';$('#spCombo').textContent='';$('#spTime').textContent='⏱️ '+SP_TIME;
+  $('#spBar').style.width='100%';$('#runner').style.left='0%';
+  $('#speedBody').innerHTML=`<p style="font-weight:800;font-size:17px">¡Ayuda a Rapidash a llegar a la meta! 🏁</p>
+    <ul class="sub" style="line-height:1.7"><li>Tienes <b>60 segundos</b>. Cada acierto = 1 punto (con racha de 5, ¡x2!).</li>
+    <li>Cada fallo te quita <b>3 segundos</b>.</li><li>Premios: 10 puntos = 🍬, 20 = 🍬🍬, ${SP_GOAL} (meta) = 🍬🍬🍬</li></ul>
+    <p class="sub">Tu récord: <b>${S.best||0}</b></p>
+    <div style="text-align:center"><button class="btn red" id="spGo">¡Preparados, listos… ya! 🐎</button></div>`;
+  $('#spGo').onclick=speedStart;
+}
+function speedStart(){
+  SP={score:0,combo:0,ok:0,bad:0,end:Date.now()+SP_TIME*1000,timer:null,lock:false};
+  tone([[440,.15],[440,.15],[880,.3]]);
+  SP.timer=setInterval(speedTick,100);
+  speedNext();
+}
+function speedStop(){ if(SP&&SP.timer){clearInterval(SP.timer);SP.timer=null} }
+function speedTick(){
+  if(!SP) return;
+  const left=Math.max(0,(SP.end-Date.now())/1000);
+  $('#spTime').textContent='⏱️ '+Math.ceil(left);
+  $('#spBar').style.width=(left/SP_TIME*100)+'%';
+  $('#spBar').className=left<10?'low':'';
+  if(left<=0) speedEnd();
+}
+function speedNext(){
+  const q=genSpeedQ(); SP.q=q; SP.lock=false;
+  const opts=shuffle([q.a,...q.w]);
+  $('#speedBody').innerHTML=`<div class="qtext" style="text-align:center">${q.q}</div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-v="${encodeURIComponent(o)}"><span class="k">${i+1}</span><span>${o}</span></button>`).join('')}</div>`;
+  $('#speedBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>speedAnswer(b));
+}
+function speedAnswer(b){
+  if(!SP||SP.lock||!SP.timer) return; SP.lock=true;
+  const v=decodeURIComponent(b.dataset.v), ok=v===SP.q.a;
+  $('#speedBody').querySelectorAll('.opt').forEach(x=>{const xv=decodeURIComponent(x.dataset.v);if(xv===SP.q.a)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  if(ok){
+    SP.combo++; SP.ok++; const pts=SP.combo>=5?2:1; SP.score+=pts; SFX.ok();
+    $('#spCombo').textContent=SP.combo>=5?`🔥 x2 (racha ${SP.combo})`:SP.combo>=2?`racha ${SP.combo}`:'';
+  } else {
+    SP.combo=0; SP.bad++; SP.end-=3000; SFX.bad(); $('#spCombo').textContent='-3 s 😬';
+  }
+  $('#spScore').textContent='⭐ '+SP.score;
+  $('#runner').style.left=Math.min(100,SP.score/SP_GOAL*100)+'%';
+  setTimeout(()=>{if(SP&&SP.timer) speedNext()}, ok?250:900);
+}
+function speedEnd(){
+  speedStop(); if(!SP||SP.done) return; SP.done=true;
+  const sc=SP.score, record=sc>(S.best||0);
+  if(record) S.best=sc;
+  const candies = sc>=SP_GOAL?3 : sc>=20?2 : sc>=10?1 : 0;
+  const extra=gainXp(Math.floor(sc/2),candies); updateTop();
+  if(record||candies) {SFX.win();confetti()}
+  $('#speedBody').innerHTML='';
+  modal(`<div style="font-size:56px">${sc>=SP_GOAL?'🏁🐎🔥':'🐎'}</div><h2 class="pixel">¡Tiempo!</h2>
+    <p style="font-size:20px;font-weight:900">Puntos: ${sc} ${record?'· 🏆 ¡NUEVO RÉCORD!':''}</p>
+    <p class="sub">Aciertos: ${SP.ok} · Fallos: ${SP.bad} · Récord: ${S.best}<br>${form().name}: +${Math.floor(sc/2)} XP</p>${extra}
+    <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mMap">🗺️ Mapa</button><button class="btn red" id="mAgain">🔁 Otra carrera</button></div>`);
+  $('#mMap').onclick=()=>{closeModal();go('map')};
+  $('#mAgain').onclick=()=>{closeModal();speedIntro();speedStart()};
+}
+$('#speedBack').onclick=()=>{SFX.click();speedStop();SP=null;go('map')};
+document.addEventListener('keydown',e=>{
+  if(!SP||!SP.timer||$('#scrSpeed').classList.contains('hidden')) return;
+  const n='1234'.indexOf(e.key); if(n<0) return;
+  const b=$('#speedBody').querySelectorAll('.opt')[n]; if(b) speedAnswer(b);
+});
+
+/* =====================================================================
+   POKÉDEX
+   ===================================================================== */
+$('#dexTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){SFX.click();DEX_FILTER=t.dataset.f;renderDex()}});
+/* evolution chain as emojis: done stages in colour, future ones greyed */
+function chainHtml(k){
+  const b=MONS[k], d=monData(k);
+  const parts=[`<span>${b.e}</span>`];
+  (b.evo||[]).forEach((st,i)=>{
+    const done=i<d.stage;
+    const e = st.branch ? (done ? (st.branch.find(x=>x.name===d.branch)||st.branch[0]).e : st.branch.map(x=>x.e).join('')) : st.e;
+    parts.push(`<span class="${done?'':'future'}">${e}</span>`);
+  });
+  return parts.join('<i>➜</i>');
+}
+let DEX_FILTER='all';
+/* does this line have a Mega or Gigamax form anywhere? */
+const hasSpecial = k => (MONS[k].evo||[]).some(st=>evoOptions(st).some(o=>o.kind));
+function renderDex(){
+  const all=[S.starter,...GYMS.map(g=>g.mon),'rayquaza','mewtwo','chatot','mew',...wildPool()];
+  const have=new Set(owned());
+  const list=all.filter(k=>DEX_FILTER==='all'||(DEX_FILTER==='have'&&have.has(k))||(DEX_FILTER==='ready'&&have.has(k)&&canEvolve(k))
+    ||(DEX_FILTER==='special'&&hasSpecial(k))||(DEX_FILTER==='missing'&&!have.has(k)));
+  $('#dexTabs').querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.f===DEX_FILTER));
+  $('#dexItems').innerHTML=Object.values(KIND).map(K=>`<div class="item ${K.ok()?'got':''}">
+    <span>${K.ok()?K.item:'🔒 '+K.item}</span><small>${K.ok()?(K===KIND.mega?'¡Ya puedes megaevolucionar! 💎':'¡Ya puedes gigamaxizar! 🌀'):'Cómo conseguirlo: '+K.how}</small></div>`).join('');
+  if(!list.length) { $('#dexGrid').innerHTML='<p class="sub">No hay ningún Pokémon en este grupo todavía.</p>'; }
+  $('#dexInfo').innerHTML=`Capturados: <b>${all.filter(k=>have.has(k)).length} / ${all.length}</b> · 🍬 Caramelos raros: <b>${S.candy||0}</b>
+    <br>Toca <b>⭐ Compañero</b> para elegir quién lucha contigo. ¡Gana experiencia en los combates y evoluciónalo!`;
+  if(list.length) $('#dexGrid').innerHTML=list.map(k=>{
+    const h=have.has(k);
+    const g=[...GYMS,CHAMP,ELITE,RADIO].find(x=>x.mon===k);
+    const where=k===S.starter?'Tu Pokémon inicial':k==='mew'?'Zona Safari (secreto)':wildPool().includes(k)?(isRare(k)?'🌿 Hierba alta (¡raro!)':'🌿 Hierba alta'):g?g.title:'';
+    if(!h) return `<div class="dexmon no"><div class="sprite" style="background:${MONS[k].c}">${MONS[k].e}</div><b>???</b><small>${where}</small></div>`;
+    const f=form(k), lv=monLv(k), n=nextEvo(k), act=S.active===k, ready=canEvolve(k);
+    const xpIn=monData(k).xp%XP_PER_LV;
+    let evoTxt;
+    if(!n) evoTxt = (MONS[k].evo||[]).length? '🏁 Forma final' : k==='mew'?'✨ No evoluciona (¡es singular!)':'No evoluciona';
+    else if(ready) evoTxt = evoOptions(n).every(o=>o.kind)?`✨ ¡Listo para su forma ${evoOptions(n).map(o=>KIND[o.kind].label).filter((x,i,a)=>a.indexOf(x)===i).join(' / ')}!`:'✨ ¡Listo para evolucionar!';
+    else if(needsItem(k)) evoTxt = `🔒 Necesita ${needsItem(k).item} (${needsItem(k).how})`;
+    else evoTxt = `Evoluciona al Nv. ${n.lv} (faltan ${n.lv-lv})`;
+    return `<div class="dexmon ${act?'active':''} ${ready?'ready':''}">
+      ${act?'<span class="actflag">⭐ COMPAÑERO</span>':''}
+      <div class="sprite${fx(f)}" style="background:${f.c}">${f.e}</div>
+      ${f.kind?`<span class="kindtag ${f.kind}">${KIND[f.kind].icon} ${KIND[f.kind].label}</span>`:''}
+      <b>${f.shiny?'✨ ':''}${f.name}</b><small>${f.type} · Nv. ${lv}</small>
+      <div class="xpbar mini"><i style="width:${xpIn/XP_PER_LV*100}%"></i></div>
+      <div class="chain">${chainHtml(k)}</div>
+      <small class="evotxt">${evoTxt}</small>
+      <div class="dexbtns">
+        ${ready?`<button class="btn mini" data-evo="${k}">✨ Evolucionar</button>`:''}
+        ${act?'':`<button class="btn mini blue" data-use="${k}">⭐ Compañero</button>`}
+        ${(S.candy||0)>0?`<button class="btn mini ghost" data-candy="${k}" title="Sube 1 nivel">🍬 +1 Nv.</button>`:''}
+      </div>
+      <small class="where">${where}</small></div>`;
+  }).join('');
+  $('#dexGrid').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{
+    S.active=b.dataset.use;save();SFX.ok();toast(`¡${form().name}, te elijo a ti!`);renderDex();
+  });
+  $('#dexGrid').querySelectorAll('[data-candy]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.candy; if(!(S.candy>0)) return;
+    S.candy--; const d=monData(k); const wasReady=canEvolve(k);
+    d.xp=(Math.floor(d.xp/XP_PER_LV)+1)*XP_PER_LV;   // exactly +1 level
+    save(); tone([[700,.06],[900,.06],[1200,.12]]);
+    toast(`🍬 ¡${form(k).name} sube al Nv. ${monLv(k)}!`);
+    renderDex();
+    if(canEvolve(k)&&!wasReady) setTimeout(()=>{
+      // don't cover another window (e.g. an evolution that already started)
+      if(!$('#overlay').classList.contains('hidden') || $('#scrDex').classList.contains('hidden') || !canEvolve(k)) return;
+      modal(`<div style="font-size:56px">${form(k).e}</div>${evoReadyHtml(k)}
+        <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="mNo">Más tarde</button></div>`);
+      $('#mNo').onclick=closeModal;
+    },500);
+  });
+}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+renderIntro();
+if(S.name&&S.starter) go('map'); else go('intro');
+</script>
+</body>
+</html>

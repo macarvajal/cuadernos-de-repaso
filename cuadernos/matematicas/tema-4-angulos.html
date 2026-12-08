@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Brújula del Capitán · Repaso Tema 4 (Ángulos)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mar:#0c2740; --mar2:#123a5c; --espuma:#e8f4fb; --perg:#fbf1d9; --perg2:#f3e2b8; --tinta:#3a2a14;
+  --oro:#f2b632; --oro2:#c98a0b; --rojo:#d0453a; --verde:#2f9e5b; --azul:#2a7bc0; --gris:#7b6a50;
+  --casi:#e0a416; --sombra:0 6px 18px rgba(0,0,0,.25); --r:16px;
+  --bandera:#1d1d1d;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,"Segoe UI",Tahoma,sans-serif;color:var(--tinta);min-height:100vh;
+  background:radial-gradient(1200px 600px at 20% -10%,#1d5a86 0%,transparent 60%),linear-gradient(180deg,var(--mar2),var(--mar));}
+h1,h2,h3,.pirata{font-family:"Pirata One",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.5px}
+button{font-family:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-size:16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--oro);color:#3b2600;box-shadow:0 4px 0 var(--oro2)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--oro2)}
+.btn2{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.btnA{background:var(--azul);color:#fff;box-shadow:0 4px 0 #1a5486}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 60px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bandera);color:#fff;box-shadow:var(--sombra)}
+header.top .in{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:"Pirata One",Georgia,serif;font-size:24px;margin-right:auto;white-space:nowrap}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.xpbar{width:90px;height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
+.xpbar i{display:block;height:100%;background:var(--oro)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+nav.tabs button{background:rgba(255,255,255,.12);color:#fff;min-height:38px;padding:6px 12px;font-size:14px}
+nav.tabs button.on{background:var(--oro);color:#3b2600}
+.card{background:var(--perg);border-radius:var(--r);box-shadow:var(--sombra);padding:18px;margin:14px 0;position:relative}
+.card.oscuro{background:rgba(255,255,255,.08);color:#fff}
+.hidden{display:none!important}
+.grid{display:grid;gap:12px}
+.islas{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.isla{background:var(--perg);border-radius:var(--r);padding:14px;text-align:left;box-shadow:var(--sombra);min-height:130px;display:flex;flex-direction:column;gap:4px;color:var(--tinta);font-weight:600;border:3px solid transparent}
+.isla .em{font-size:34px;line-height:1}
+.isla b{font-family:"Pirata One",Georgia,serif;font-size:22px;font-weight:400}
+.isla small{color:var(--gris);font-size:13px}
+.isla .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+.isla.sig{border-color:var(--oro);animation:latido 1.6s infinite}
+.isla.boss{background:linear-gradient(135deg,#2b2140,#4a2d5c);color:#fff}.isla.boss small{color:#ddd}
+.isla.exp{background:linear-gradient(135deg,#5c1d10,#a8461c);color:#fff}.isla.exp small{color:#ffe3c9}
+.isla.extra{background:var(--perg2)}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(242,182,50,.45)}}
+.saludo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.saludo .av{font-size:52px}
+.saludo p{margin:4px 0}
+/* juego */
+.batalla{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;flex-wrap:wrap}
+.lado{display:flex;align-items:center;gap:8px}
+.lado .em{font-size:40px}
+.hp{width:140px;height:12px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.hp i{display:block;height:100%;background:var(--rojo);transition:width .4s}
+.vidas{font-size:20px;letter-spacing:2px}
+.prog{color:#cfe3f2;font-size:14px;font-weight:700}
+.pregunta{font-size:19px;line-height:1.45}
+.pregunta .enun{font-weight:800;margin-bottom:10px}
+.visual{margin:10px 0;text-align:center;overflow-x:auto}
+.visual svg{max-width:100%;height:auto}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ops button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f;font-size:17px;text-align:center}
+.ops button.ok{background:#c9f0d6;box-shadow:0 3px 0 var(--verde)}
+.ops button.mal{background:#f7cdc9;box-shadow:0 3px 0 var(--rojo)}
+.campos{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:800;color:var(--gris)}
+.campo .fila{display:flex;align-items:center;gap:4px}
+.campo input{width:96px;font-size:22px;font-weight:800;padding:8px 10px;border-radius:10px;border:3px solid #d6c49a;background:#fff;color:var(--azul);text-align:center;font-family:inherit}
+.campo input.largo{width:220px;text-align:left}
+.campo input:focus{outline:none;border-color:var(--azul)}
+.campo input.ok{border-color:var(--verde);background:#e9f9ef}
+.campo input.mal{border-color:var(--rojo);background:#fdeceb}
+.campo .suf{font-size:26px;font-weight:900;color:var(--tinta)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+.fb.ok{background:#dff5e7;border-left:6px solid var(--verde)}
+.fb.mal{background:#fbe2df;border-left:6px solid var(--rojo)}
+.fb.casi{background:#fff3cf;border-left:6px solid var(--casi)}
+.fb.pista{background:#e3f0fb;border-left:6px solid var(--azul)}
+.cuentas{font-family:Consolas,"Courier New",monospace;font-size:20px;display:inline-block;text-align:right;background:#fff;border-radius:10px;padding:8px 14px;margin:6px 0;line-height:1.35}
+.cuentas .ln{border-top:3px solid var(--tinta)}
+table.cuentas{border-collapse:collapse;display:inline-table;font-family:Consolas,"Courier New",monospace;font-size:20px;background:#fff;border-radius:10px}
+table.cuentas td{padding:3px 8px;text-align:right;min-width:2.6em}
+table.cuentas td.sg{min-width:1em;text-align:center}
+table.cuentas tr.ln td{border-top:3px solid var(--tinta)}
+table.cuentas tr.res td{color:#d0453a;font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid #e2d3aa;text-align:left;vertical-align:top}
+table.t th{background:var(--perg2)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+.tag.dom{background:#c9f0d6;color:#14582f}.tag.casi{background:#ffe9a8;color:#6b4c00}.tag.rep{background:#f7cdc9;color:#7a1d15}.tag.falta{background:#e5e5e5;color:#555}
+.album{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cromo{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:var(--sombra);min-height:150px}
+.cromo .em{font-size:46px}
+.cromo.no{filter:grayscale(1);opacity:.45}
+.cromo.shiny{background:linear-gradient(135deg,#fff6d1,#ffe08a,#fff6d1);box-shadow:0 0 0 3px var(--oro),var(--sombra)}
+.tienda{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:#fff;border-radius:14px;padding:14px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:6px}
+.item .em{font-size:36px}
+.recordar{background:#fff;border-radius:12px;padding:12px 16px;border-left:6px solid var(--oro)}
+.estrellas{font-size:40px;letter-spacing:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:440px;width:100%;text-align:center}
+.modal .big{font-size:72px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;font-weight:800;box-shadow:var(--sombra);max-width:90vw;text-align:center}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.perfiles{display:flex;flex-wrap:wrap;gap:10px}
+.perfiles button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.avatares{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.avatares button{font-size:30px;background:#fff;padding:6px 10px;border:3px solid transparent}
+.avatares button.on{border-color:var(--oro)}
+input.nombre{font-size:20px;padding:10px;border-radius:10px;border:3px solid #d6c49a;width:min(320px,100%);font-family:inherit}
+.celda{cursor:pointer}
+.celda:hover{fill:#e3f0fb}
+.celda.sel{fill:#2a7bc0}
+.celda.okc{fill:#2f9e5b}
+.celda.malc{fill:#d0453a}
+.celda.falta{fill:#fff;stroke:#2f9e5b;stroke-width:4;stroke-dasharray:5 3}
+.aviso{background:#fff3cf;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.reloj{font-size:30px;font-weight:900;color:#fff}
+.mini{font-size:13px;color:var(--gris)}
+@media (max-width:520px){
+  .pregunta{font-size:17px}
+  .campo input{width:78px;font-size:20px}
+  .campo input.largo{width:100%}
+  .logo{font-size:20px}
+  .hp{width:90px}
+  header.top{position:static}
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  nav.tabs button{flex:0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">🧭 La Brújula del Capitán</div>
+  <span class="chip" id="hJug">—</span>
+  <span class="chip" id="hOro">🪙 0</span>
+  <span class="chip" id="hRango">Grumete <span class="xpbar"><i id="hXp" style="width:0"></i></span></span>
+  <button class="chip" id="bSonido" title="Sonido" style="min-height:34px">🔊</button>
+  <nav class="tabs" id="tabs">
+    <button data-go="mapa">🗺️ Mapa</button>
+    <button data-go="cofre">💰 Cofre</button>
+    <button data-go="tienda">⚓ Tienda</button>
+    <button data-go="bitacora">📒 Bitácora (familia)</button>
+    <button data-go="inicio">👥 Jugadores</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- INICIO / PERFILES -->
+  <section id="scrInicio" class="hidden">
+    <div class="card">
+      <h1 style="margin:0 0 6px">¡Al abordaje, grumete!</h1>
+      <p>Repaso del <b>Tema 4: Ángulos</b> · Medida, tipos, grados-minutos-segundos, sumas y restas, traslaciones y simetrías.</p>
+      <div id="listaPerfiles"></div>
+      <h3 style="margin:16px 0 4px">Nuevo pirata</h3>
+      <input class="nombre" id="inNombre" maxlength="18" placeholder="Tu nombre de pirata" autocomplete="off" spellcheck="false">
+      <div class="avatares" id="avatares"></div>
+      <button class="btn" id="bCrear">⛵ ¡Zarpar!</button>
+      <div class="aviso hidden" id="avisoLS">⚠️ El progreso no se guardará en este navegador (¿ventana privada?).</div>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section id="scrMapa" class="hidden">
+    <div class="card saludo">
+      <div class="av" id="mAv">🏴‍☠️</div>
+      <div style="flex:1;min-width:200px">
+        <h2 style="margin:0" id="mHola">¡Hola!</h2>
+        <p id="mPend"></p>
+      </div>
+      <button class="btn" id="bSiguiente">▶ Siguiente reto</button>
+    </div>
+    <h2 style="color:#fff;margin:18px 0 6px">Las siete islas</h2>
+    <div class="grid islas" id="islas"></div>
+    <h2 style="color:#fff;margin:22px 0 6px">Mar abierto</h2>
+    <div class="grid islas" id="extras"></div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="scrJuego" class="hidden">
+    <div class="batalla">
+      <div class="lado"><span class="em" id="jYo">⛵</span><div><div class="vidas" id="jVidas"></div><div class="prog" id="jProg"></div></div></div>
+      <div class="reloj hidden" id="jReloj">60</div>
+      <div class="lado"><div style="text-align:right"><b id="jEnemigo" style="color:#fff"></b><div class="hp"><i id="jHp" style="width:100%"></i></div></div><span class="em" id="jEnemEm">🦀</span></div>
+    </div>
+    <div class="card pregunta" id="jCard">
+      <div class="enun" id="qEnun"></div>
+      <div class="visual" id="qVisual"></div>
+      <div id="qResp"></div>
+      <div class="acciones">
+        <button class="btn" id="bComprobar" disabled>✔ Comprobar</button>
+        <button class="btn2" id="bPista">💡 Pista (<span id="precioPista">10</span> 🪙)</button>
+        <button class="btnA hidden" id="bContinuar">Continuar ➜</button>
+        <button class="btn2" id="bSalir" style="margin-left:auto">⛺ Salir</button>
+      </div>
+      <div id="qFb"></div>
+    </div>
+  </section>
+
+  <!-- FIN DE MISIÓN -->
+  <section id="scrFin" class="hidden">
+    <div class="card" style="text-align:center">
+      <h1 id="fTit" style="margin:0"></h1>
+      <div class="estrellas" id="fEst"></div>
+      <p id="fRes"></p>
+      <div id="fPremios"></div>
+      <div class="recordar" id="fRecordar" style="text-align:left;margin-top:12px"></div>
+      <div class="acciones" style="justify-content:center">
+        <button class="btn" id="fOtra">🔁 Otra vez</button>
+        <button class="btnA" id="fMapa">🗺️ Volver al mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFRE -->
+  <section id="scrCofre" class="hidden">
+    <div class="card"><h2 style="margin:0">💰 Cofre del tesoro</h2><p class="mini">Cada isla superada te da un tesoro. Con 3 estrellas ⭐⭐⭐ (todo a la primera y sin pistas) se vuelve dorado ✨. En la Tienda puedes abrir cofres misteriosos con tesoros raros.</p></div>
+    <div class="grid album" id="album"></div>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="scrTienda" class="hidden">
+    <div class="card"><h2 style="margin:0">⚓ Tienda del puerto</h2><p class="mini">Gasta tus doblones 🪙 en mascotas, banderas y mejoras para tu barco.</p></div>
+    <div class="grid tienda" id="tiendaItems"></div>
+  </section>
+
+  <!-- BITÁCORA -->
+  <section id="scrBitacora" class="hidden">
+    <div class="card" id="bitacora"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="card"><div class="big" id="modEm"></div><h2 id="modTit"></h2><p id="modTxt"></p><button class="btn" id="modOk">¡Genial!</button></div></div>
+<canvas id="confeti"></canvas>
+<script>
+"use strict";
+/* ================= UTILIDADES ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const toSec=(g,m,s)=>g*3600+m*60+(s||0);
+const fromSec=t=>[Math.floor(t/3600),Math.floor((t%3600)/60),t%60];
+const U={g:"°",m:"′",s:"″"};
+/* Formatea [g,m,s] mostrando solo las unidades indicadas ("gms","gm","ms") */
+function fA(a,units="gms"){
+  const out=[];const v={g:a[0],m:a[1],s:a[2]};
+  for(const u of units) out.push(v[u]+U[u]);
+  return out.join(" ");
+}
+function norm(s,{tildes=false}={}){
+  s=(s||"").toLowerCase().trim().replace(/[’`´]/g,"'").replace(/[‐‑–—-]/g," ").replace(/[.,;:!?¡¿"]/g,"").replace(/\s+/g," ");
+  if(!tildes) s=s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+  return s;
+}
+function parseNum(s){
+  s=String(s||"").trim().replace(/[−–—]/g,"-").replace(/\s/g,"").replace(/^\+/,"");
+  if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");   // 3.600 -> 3600
+  s=s.replace(",",".");
+  if(s===""||isNaN(Number(s))) return null;
+  return Number(s);
+}
+/* mc: opciones únicas con la correcta incluida */
+function mc(correcta,distractores,n=4){
+  const set=[String(correcta)];
+  for(const d of shuffle(distractores)){const t=String(d);if(!set.includes(t)&&set.length<n)set.push(t);}
+  return {options:shuffle(set),answer:String(correcta)};
+}
+const NOMBRES=["Ana Barbanegra","Leo Garfio","Nora la Valiente","Teo Patapalo","Lúa Ojoavizor","Martín Sinbarba","Carla Tormenta","Bruno Calavera","Irene Coral","Hugo Ancla"];
+const BARCOS=["La Gaviota","El Tiburón Dorado","La Perla Azul","El Kraken Feliz","La Sirena Loca","El Rayo del Sur"];
+
+/* ================= DIBUJOS SVG ================= */
+function svgAngulo(m){
+  const cx=150,cy=135,L=120,rad=m*Math.PI/180;
+  const x2=cx+L*Math.cos(rad),y2=cy-L*Math.sin(rad);
+  let marca="";
+  if(m===90) marca=`<path d="M${cx+22},${cy} L${cx+22},${cy-22} L${cx},${cy-22}" fill="none" stroke="#c98a0b" stroke-width="3"/>`;
+  else{const r=34,ax=cx+r*Math.cos(rad),ay=cy-r*Math.sin(rad);
+    marca=`<path d="M${cx+r},${cy} A${r},${r} 0 0 0 ${ax.toFixed(1)},${ay.toFixed(1)}" fill="none" stroke="#c98a0b" stroke-width="3"/>`;}
+  return `<svg viewBox="0 0 300 150" width="300" height="150" role="img" aria-label="ángulo">
+  <line x1="${cx}" y1="${cy}" x2="${cx+L}" y2="${cy}" stroke="#2a7bc0" stroke-width="5" stroke-linecap="round"/>
+  <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2a7bc0" stroke-width="5" stroke-linecap="round"/>
+  ${marca}<circle cx="${cx}" cy="${cy}" r="5" fill="#3a2a14"/></svg>`;
+}
+/* Cuadrícula: capas de celdas; tappable = se pueden tocar */
+const CEL=30;
+function svgGrid(w,h,capas,{eje=null,tappable=false,etiquetas=[]}={}){
+  let s=`<svg viewBox="0 0 ${w*CEL+2} ${h*CEL+2}" width="${w*CEL+2}" height="${h*CEL+2}" class="gsvg">`;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)
+    s+=`<rect x="${x*CEL+1}" y="${y*CEL+1}" width="${CEL}" height="${CEL}" fill="#fff" stroke="#cfd8e3" ${tappable?`class="celda" data-c="${x},${y}"`:""}/>`;
+  for(const c of capas) for(const [x,y] of c.cells)
+    s+=`<rect x="${x*CEL+3}" y="${y*CEL+3}" width="${CEL-4}" height="${CEL-4}" rx="4" fill="${c.color}" ${c.borde?`stroke="${c.borde}" stroke-width="3" fill-opacity="${c.op??1}"`:""} pointer-events="none"/>`;
+  for(const e of etiquetas) s+=`<text x="${e.x*CEL+1}" y="${e.y*CEL+22}" font-size="20" font-weight="900" fill="#3a2a14" pointer-events="none">${e.t}</text>`;
+  if(eje){
+    if(eje.t==="v") s+=`<line x1="${eje.x*CEL+1}" y1="0" x2="${eje.x*CEL+1}" y2="${h*CEL+2}" stroke="#d0453a" stroke-width="4" stroke-dasharray="10 6" pointer-events="none"/>`;
+    else s+=`<line x1="0" y1="${eje.y*CEL+1}" x2="${w*CEL+2}" y2="${eje.y*CEL+1}" stroke="#d0453a" stroke-width="4" stroke-dasharray="10 6" pointer-events="none"/>`;
+  }
+  return s+"</svg>";
+}
+/* Figuras de cuadritos asimétricas (no coinciden con su reflejo) */
+const POLI=[
+  [[0,0],[0,1],[0,2],[1,2]],            // L
+  [[1,0],[2,0],[0,1],[1,1],[1,2]],      // F
+  [[0,0],[1,0],[0,1],[1,1],[0,2]],      // P
+  [[1,0],[1,1],[0,2],[1,2],[0,1]],      // P invertida
+  [[0,0],[1,0],[2,0],[0,1]],            // L tumbada
+  [[0,0],[0,1],[1,1],[1,2],[1,3]],      // N
+  [[1,0],[0,1],[1,1],[1,2],[1,3]],      // Y
+  [[0,0],[1,0],[1,1],[2,1]],            // Z
+];
+const normCells=c=>{const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0])};
+const keyCells=c=>normCells(c).map(p=>p.join(",")).join(";");
+const espejo=c=>{const mx=Math.max(...c.map(p=>p[0]));return normCells(c.map(([x,y])=>[mx-x,y]))};
+const girar=c=>{const my=Math.max(...c.map(p=>p[1]));return normCells(c.map(([x,y])=>[my-y,x]))};
+const mover=(c,dx,dy)=>c.map(([x,y])=>[x+dx,y+dy]);
+const dimen=c=>[Math.max(...c.map(p=>p[0]))+1,Math.max(...c.map(p=>p[1]))+1];
+const setKey=c=>c.map(p=>p.join(",")).sort().join(";");
+
+/* Figuras para ejes de simetría (viewBox 200x200). ejes: v,h,d (diagonal /) */
+const FIGS=[
+  {n:"rectángulo",svg:'<rect x="30" y="60" width="140" height="80"/>',ejes:{v:1,h:1,d:0},total:2},
+  {n:"cuadrado",svg:'<rect x="45" y="45" width="110" height="110"/>',ejes:{v:1,h:1,d:1},total:4},
+  {n:"triángulo isósceles",svg:'<polygon points="100,25 165,170 35,170"/>',ejes:{v:1,h:0,d:0},total:1},
+  {n:"pentágono (casita)",svg:'<polygon points="100,25 170,85 170,170 30,170 30,85"/>',ejes:{v:1,h:0,d:0},total:1},
+  {n:"romboide",svg:'<polygon points="60,60 180,60 140,140 20,140"/>',ejes:{v:0,h:0,d:0},total:0},
+  {n:"trapecio isósceles",svg:'<polygon points="65,55 135,55 175,150 25,150"/>',ejes:{v:1,h:0,d:0},total:1},
+  {n:"rombo",svg:'<polygon points="100,20 165,100 100,180 35,100"/>',ejes:{v:1,h:1,d:0},total:2},
+];
+const LETRAS=[["H",2],["A",1],["F",0],["E",1],["X",2],["N",0],["T",1],["M",1],["Z",0],["U",1]];
+const BANCO_EJES=[["un cuadrado",4],["un rectángulo",2],["un triángulo equilátero",3],["un triángulo isósceles (no equilátero)",1],["un pentágono regular",5],["un hexágono regular",6],["un romboide",0],["un rombo (que no sea cuadrado)",2],["un trapecio isósceles",1]];
+function svgFigura(f,eje){
+  let l="";
+  if(eje==="v") l='<line x1="100" y1="5" x2="100" y2="195"/>';
+  if(eje==="h") l='<line x1="5" y1="100" x2="195" y2="100"/>';
+  if(eje==="d") l='<line x1="20" y1="180" x2="180" y2="20"/>';
+  return `<svg viewBox="0 0 200 200" width="200" height="200"><g fill="#cfe5f7" stroke="#2a7bc0" stroke-width="4">${f.svg}</g><g stroke="#d0453a" stroke-width="4" stroke-dasharray="10 6">${l}</g></svg>`;
+}
+
+/* ================= GENERADORES =================
+   Cada uno devuelve una pregunta:
+   {skill,key,kind:'mc'|'campos'|'texto'|'cuadricula', enun, visual, options/answer | campos | acepta | grid, why, pista, ang?, verify()}
+   nivel: 1 = reconocer (más opciones), 2 = practicar (mezcla), 3 = escrito / difícil.  escrito=true evita mc.
+================================================ */
+function campoNum(label,ans,suf=""){return {label,ans,suf}}
+function camposAng(a,units){return [...units].map(u=>({label:{g:"grados",m:"minutos",s:"segundos"}[u],ans:a[{g:0,m:1,s:2}[u]],suf:U[u]}))}
+function cuentaHTML(filas,signo,units,res=null){
+  const celda=(v,u)=>v===null||v===undefined?"<td></td>":`<td>${v}${U[u]}</td>`;
+  const fila=(f,sg,cls="")=>`<tr class="${cls}"><td class="sg">${sg}</td>${[...units].map(u=>celda(f[{g:0,m:1,s:2}[u]],u)).join("")}</tr>`;
+  let h=`<table class="cuentas">`+filas.map((f,i)=>fila(f,i===filas.length-1&&signo?signo:"")).join("");
+  h+=res?fila(res,"=","ln res"):`<tr class="ln"><td></td>${[...units].map(()=>"<td>&nbsp;</td>").join("")}</tr>`;
+  return h+"</table>";
+}
+/* texto en línea omitiendo las unidades que faltan (null) */
+function fTxt(a,units){return [...units].map(u=>{const v=a[{g:0,m:1,s:2}[u]];return v===null?null:v+U[u]}).filter(Boolean).join(" ")}
+/* Explicación paso a paso de una suma sexagesimal */
+function pasosSuma(a,b,units){
+  const r=[];let lleva=0;
+  const idx={g:0,m:1,s:2};
+  const orden=[...units].reverse(); // s, m, g
+  const res=[0,0,0];
+  for(const u of orden){
+    const i=idx[u];let v=a[i]+b[i]+lleva;lleva=0;
+    const nombre={g:"Grados",m:"Minutos",s:"Segundos"}[u];
+    let t=`${nombre}: ${a[i]}${U[u]} + ${b[i]}${U[u]}${r.length&&r[r.length-1].lleva?" + 1 que llevo":""} = ${v}${U[u]}`;
+    let ll=false;
+    if(u!=="g"&&v>=60){t+=` → como son 60 o más, ${v}${U[u]} = 1${u==="s"?U.m:U.g} y ${v-60}${U[u]}. Escribo ${v-60}${U[u]} y <b>llevo 1</b>.`;v-=60;lleva=1;ll=true}
+    res[i]=v;r.push({t,lleva:ll});
+  }
+  return r.map(x=>"• "+x.t).join("<br>");
+}
+function pasosResta(a,b,units){
+  const A=a.slice();const out=[];
+  if(units.includes("s")){
+    if(A[2]<b[2]){
+      if(A[1]===0){out.push(`No hay minutos para pedir: quito 1° a ${A[0]}° (quedan ${A[0]-1}°) y lo paso a 60′.`);A[0]-=1;A[1]+=60;}
+      out.push(`Segundos: ${A[2]}″ es menor que ${b[2]}″. Quito 1′ a ${A[1]}′ (quedan ${A[1]-1}′) y sumo 60: ${A[2]} + 60 = ${A[2]+60}″.`);A[1]-=1;A[2]+=60;
+    }
+    out.push(`Segundos: ${A[2]}″ − ${b[2]}″ = ${A[2]-b[2]}″`);
+  }
+  if(A[1]<b[1]){out.push(`Minutos: ${A[1]}′ es menor que ${b[1]}′. Quito 1° a ${A[0]}° (quedan ${A[0]-1}°) y sumo 60: ${A[1]} + 60 = ${A[1]+60}′.`);A[0]-=1;A[1]+=60;}
+  out.push(`Minutos: ${A[1]}′ − ${b[1]}′ = ${A[1]-b[1]}′`);
+  out.push(`Grados: ${A[0]}° − ${b[0]}° = ${A[0]-b[0]}°`);
+  return out.map(x=>"• "+x).join("<br>");
+}
+/* genera dos ángulos para sumar con "llevadas" frecuentes */
+function parSuma(units,{maxG=90}={}){
+  const a=[R(5,maxG),0,0],b=[R(5,maxG),0,0];
+  for(const u of ["m","s"]) if(units.includes(u)){
+    const i=u==="m"?1:2;const lleva=Math.random()<0.75;
+    a[i]=R(10,59);
+    b[i]=lleva?R(Math.max(1,60-a[i]),59):R(1,Math.max(1,59-a[i]));
+    if(!lleva&&a[i]+b[i]>=60) b[i]=Math.max(0,59-a[i]);
+  }
+  return [a,b];
+}
+function parResta(units){
+  const a=[R(25,170),0,0],b=[0,0,0];b[0]=R(3,a[0]-2);
+  for(const u of ["m","s"]) if(units.includes(u)){
+    const i=u==="m"?1:2;const pide=Math.random()<0.75;
+    a[i]=R(0,48);b[i]=pide?R(a[i]+1,59):R(0,a[i]);
+  }
+  return [a,b];
+}
+function verifAng(q){ // comprueba que la respuesta es la normalizada del total
+  if(!q.campos) return q.answer===fA(fromSec(q._total),q.units);
+  const t=q._total;const r=fromSec(t);const ans=q.campos.map(c=>c.ans);
+  const u=q.units;let k=0;const v={g:r[0],m:r[1],s:r[2]};
+  if(!u.includes("g")){v.m=r[0]*60+r[1]}
+  for(const c of u){ if(ans[k++]!==v[c]) return false; }
+  return ans.every(x=>Number.isInteger(x)&&x>=0)&&(!u.includes("m")||!u.includes("g")||v.m<60)&&(!u.includes("s")||v.s<60);
+}
+
+const GEN={
+/* ---------- giros ---------- */
+giros(nv,escrito){
+  const t=R(0,3);
+  if(t===0){
+    const F=[["una vuelta completa",360],["media vuelta",180],["un cuarto de vuelta",90],["tres cuartos de vuelta",270],["dos vueltas completas",720],["vuelta y media",540]];
+    const [n,v]=nv===1?pick(F.slice(0,4)):pick(F);
+    const base={skill:"giros",key:"g0"+n,enun:`El timón del barco da <b>${n}</b>. ¿Cuántos grados ha girado?`,why:`Una vuelta completa son 360°, media vuelta 180° y un cuarto de vuelta 90°. Por eso ${n} = <b>${v}°</b>.`,pista:"Piensa: vuelta completa = 360°.",verify:()=>true};
+    if(nv===1&&!escrito) return {...base,kind:"mc",...mc(v+"°",[360,180,90,270,720,45].filter(x=>x!==v).map(x=>x+"°"))};
+    return {...base,kind:"campos",campos:[campoNum("grados",v,"°")]};
+  }
+  if(t===1){
+    const D=["Norte","Este","Sur","Oeste"];const ini=R(0,3);const g=pick([90,180,270,360]);const der=Math.random()<.5;
+    const fin=(ini+(der?1:-1)*(g/90)+8)%4;
+    const q={skill:"giros",key:`g1${ini}${g}${der}`,enun:`El barco mira hacia el <b>${D[ini]}</b> y gira <b>${g}°</b> hacia la ${der?"derecha":"izquierda"}. ¿Hacia dónde mira ahora?`,
+      visual:`<div style="font-size:15px">🧭 Norte arriba · Este a la derecha · Sur abajo · Oeste a la izquierda</div>`,
+      why:`Cada 90° es un cuarto de vuelta. ${g}° son ${g/90} cuarto${g>90?"s":""} de vuelta hacia la ${der?"derecha":"izquierda"}: ${D[ini]} → <b>${D[fin]}</b>.`,pista:"Cada 90° es un cuarto de vuelta: el barco pasa al siguiente punto cardinal.",verify:()=>true};
+    if(escrito) return {...q,kind:"texto",acepta:[D[fin],D[fin][0],"el "+D[fin],"al "+D[fin],"hacia el "+D[fin]],ans:D[fin]};
+    return {...q,kind:"mc",...mc(D[fin],D.filter(x=>x!==D[fin]))};
+  }
+  if(t===2){
+    const p=pick([30,45,60,90,120]);const n=p===45?pick([2,4,8]):p===30?pick([3,6,12]):p===60?pick([3,6]):p===90?pick([2,3,4]):pick([3]);
+    const tot=p*n;
+    return {skill:"giros",key:`g2${p}${n}`,kind:"campos",enun:`El vigía gira el catalejo <b>${p}°</b> cada vez. Lo hace <b>${n} veces</b>. ¿Cuántos grados ha girado en total?`,campos:[campoNum("grados",tot,"°")],
+      why:`${p}° × ${n} = <b>${tot}°</b>${tot===360?" (¡una vuelta completa!)":tot===180?" (media vuelta)":tot===90?" (un cuarto de vuelta)":""}.`,pista:"Multiplica los grados de cada giro por el número de veces.",verify:()=>true};
+  }
+  const F=[[90,"un cuarto de vuelta"],[180,"media vuelta"],[270,"tres cuartos de vuelta"],[360,"una vuelta completa"]];
+  const [v,n]=pick(F);
+  const q={skill:"giros",key:"g3"+v,enun:`Un giro de <b>${v}°</b> es…`,why:`90° = un cuarto, 180° = media vuelta, 270° = tres cuartos y 360° = vuelta completa. ${v}° es <b>${n}</b>.`,pista:"Divide entre 90 para saber cuántos cuartos de vuelta son.",verify:()=>true};
+  return {...q,kind:"mc",...mc(n,F.map(f=>f[1]).filter(x=>x!==n))};
+},
+/* ---------- tipos ---------- */
+tipos(nv,escrito){
+  const tipoDe=m=>m<90?"agudo":m===90?"recto":m<180?"obtuso":"llano";
+  const medida=()=>{const c=R(0,3);return c===0?R(2,17)*5:c===1?90:c===2?R(19,35)*5:180};
+  const t=R(0,3);
+  const why=m=>`Agudo: menos de 90°. Recto: 90°. Obtuso: más de 90° y menos de 180°. Llano: 180°. Por eso ${m}° es <b>${tipoDe(m)}</b>.`;
+  if(t===0){
+    const m=medida();
+    const q={skill:"tipos",key:"t0"+m,enun:"¿Qué tipo de ángulo es este?",visual:svgAngulo(m),why:why(m)+" Compáralo con la esquina de un folio (90°).",pista:"Compáralo con la esquina de un folio, que mide 90°.",verify:()=>true};
+    if(escrito) return {...q,kind:"texto",acepta:[tipoDe(m),"angulo "+tipoDe(m),"un angulo "+tipoDe(m)],sufijo:tipoDe(m),ans:tipoDe(m)};
+    return {...q,kind:"mc",...mc(tipoDe(m),["agudo","recto","obtuso","llano"])};
+  }
+  if(t===1){
+    const m=R(1,35)*5;
+    const q={skill:"tipos",key:"t1"+m,enun:`Un ángulo de <b>${m}°</b> es…`,why:why(m),pista:"Compara con 90° y con 180°.",verify:()=>true};
+    if(escrito||nv===3) return {...q,kind:"texto",acepta:[tipoDe(m),"angulo "+tipoDe(m),"un angulo "+tipoDe(m)],sufijo:tipoDe(m),ans:tipoDe(m)};
+    return {...q,kind:"mc",...mc(tipoDe(m),["agudo","recto","obtuso","llano"])};
+  }
+  if(t===2){
+    const quiero=pick(["agudo","obtuso"]);
+    const buena=quiero==="agudo"?R(2,17)*5:R(19,35)*5;
+    const otras=quiero==="agudo"?[90,R(19,35)*5,180,R(19,35)*5+3]:[90,R(2,17)*5,180,R(2,17)*5+2];
+    const q={skill:"tipos",key:"t2"+quiero+buena,enun:`¿Cuál de estos ángulos es <b>${quiero}</b>?`,why:why(buena),pista:quiero==="agudo"?"Busca uno de menos de 90°.":"Busca uno entre 90° y 180°.",verify:()=>true};
+    if(escrito) return GEN.tipos(nv,true);
+    return {...q,kind:"mc",...mc(buena+"°",otras.map(x=>x+"°"))};
+  }
+  const [n,v]=pick([["recto",90],["llano",180]]);
+  return {skill:"tipos",key:"t3"+n,kind:"campos",enun:`Un ángulo <b>${n}</b> mide exactamente…`,campos:[campoNum("grados",v,"°")],why:`El ángulo recto mide 90° y el llano 180° (media vuelta).`,pista:n==="recto"?"Es la esquina de un folio.":"Es media vuelta.",verify:()=>true};
+},
+/* ---------- equivalencias ---------- */
+equiv(nv,escrito){
+  const t=R(0,4);
+  if(t===0){
+    const F=[["1°","minutos",60,"′"],["1′","segundos",60,"″"],["1°","segundos",3600,"″"]];
+    const [a,u,v,s]=nv===1?pick(F.slice(0,2)):pick(F);
+    const q={skill:"equiv",key:"e0"+a+u,enun:`¿Cuántos <b>${u}</b> hay en <b>${a}</b>?`,why:`1° = 60′ y 1′ = 60″. Por eso 1° = 60 × 60 = 3.600″. Aquí: ${a} = <b>${miles(v)}${s}</b>.`,pista:"Cada unidad es 60 veces mayor que la siguiente.",verify:()=>true};
+    if(!escrito&&nv<3) return {...q,kind:"mc",...mc(miles(v),["10","100","60","3.600","360","1.000"].filter(x=>x!==miles(v)))};
+    return {...q,kind:"campos",campos:[campoNum(u,v,s)]};
+  }
+  if(t===1){
+    const F=[["de grados a minutos","multiplico por 60"],["de minutos a segundos","multiplico por 60"],["de minutos a grados","divido entre 60"],["de segundos a minutos","divido entre 60"],["de grados a segundos","multiplico por 3.600"]];
+    const [p,r]=pick(F);
+    return {skill:"equiv",key:"e1"+p,kind:"mc",enun:`Para pasar <b>${p}</b>…`,...mc(r,["multiplico por 60","divido entre 60","multiplico por 100","divido entre 100","multiplico por 3.600","divido entre 10"].filter(x=>x!==r)),
+      why:`De una unidad <b>mayor a una menor</b> se multiplica (× 60). De una <b>menor a una mayor</b> se divide (: 60). Grados → segundos: × 60 × 60 = × 3.600. Aquí: <b>${r}</b>.`,pista:"¿Voy a una unidad más grande o más pequeña?",verify:()=>true};
+  }
+  if(t===2){
+    const g=R(2,9);const d=pick([-30,-10,10,30,0]);const mins=g*60+d;
+    const correcta=d===0?"Son iguales":d<0?`${g}°`:`${mins}′`;
+    return {skill:"equiv",key:`e2${g}${d}`,kind:"mc",enun:`¿Qué ángulo es mayor: <b>${g}°</b> o <b>${mins}′</b>?`,...mc(correcta,[`${g}°`,`${mins}′`,"Son iguales"]),
+      why:`Pasa los grados a minutos: ${g}° × 60 = ${g*60}′. Comparamos ${g*60}′ con ${mins}′ → <b>${correcta}</b>.`,pista:"Pasa los grados a minutos multiplicando por 60.",verify:()=>true};
+  }
+  if(t===3&&Math.random()<.6){
+    const [a,b,v]=pick([["el grado","el minuto",60],["el minuto","el segundo",60],["el grado","el segundo",3600]]);
+    return {skill:"equiv",key:"e3"+a+b,kind:"campos",enun:`¿Cuántas veces es mayor <b>${a}</b> que <b>${b}</b>?`,campos:[campoNum("veces",v)],
+      why:`Cada unidad es 60 veces mayor que la inmediatamente inferior. ${a[0].toUpperCase()+a.slice(1)} es <b>${miles(v)}</b> veces mayor que ${b}${v===3600?" (60 × 60)":""}.`,pista:"Recuerda: 1° = 60′ y 1′ = 60″.",verify:()=>true};
+  }
+  if(t===3){
+    const r="Porque cada unidad es 60 veces mayor que la inmediatamente inferior";
+    return {skill:"equiv",key:"e3",kind:"mc",enun:"¿Por qué grados, minutos y segundos forman un sistema <b>sexagesimal</b>?",...mc(r,["Porque cada unidad es 10 veces mayor que la inferior","Porque una vuelta tiene 360°","Porque hay 6 unidades distintas"]),
+      why:"«Sexagesimal» viene de sesenta: cada unidad es <b>60 veces mayor</b> que la inmediatamente inferior (1° = 60′, 1′ = 60″).",pista:"«Sexagesimal» viene de un número…",verify:()=>true};
+  }
+  const g=pick([90,180,360]);const v=g*60;
+  return {skill:"equiv",key:"e4"+g,kind:"campos",enun:`¿Cuántos <b>minutos</b> hay en ${g===90?"un ángulo recto (90°)":g===180?"media vuelta (180°)":"una vuelta completa (360°)"}?`,campos:[campoNum("minutos",v,"′")],
+    why:`${g}° × 60 = <b>${miles(v)}′</b>.`,pista:"Multiplica los grados por 60.",verify:()=>true};
+},
+/* ---------- pasar a unidad menor ---------- */
+a_menor(nv,escrito){
+  const T=nv===1?[0,1]:nv===2?[0,1,2,3,4]:[2,3,4,5];
+  const t=pick(T);let a,u,v,s,why,key;
+  if(t===0){const g=R(2,40);a=`${g}°`;u="minutos";v=g*60;s="′";why=`${g}° × 60 = <b>${v}′</b>`;key="m0"+g}
+  if(t===1){const m=R(2,59);a=`${m}′`;u="segundos";v=m*60;s="″";why=`${m}′ × 60 = <b>${miles(v)}″</b>`;key="m1"+m}
+  if(t===2){const g=R(1,5);a=`${g}°`;u="segundos";v=g*3600;s="″";why=`${g}° × 60 = ${g*60}′ y ${g*60}′ × 60 = <b>${miles(v)}″</b> (o directamente × 3.600)`;key="m2"+g}
+  if(t===3){const g=R(1,12),m=R(1,59);a=`${g}° ${m}′`;u="minutos";v=g*60+m;s="′";why=`${g}° × 60 = ${g*60}′; ${g*60}′ + ${m}′ = <b>${v}′</b>`;key=`m3${g}_${m}`}
+  if(t===4){const m=R(1,30),x=R(1,59);a=`${m}′ ${x}″`;u="segundos";v=m*60+x;s="″";why=`${m}′ × 60 = ${m*60}″; ${m*60}″ + ${x}″ = <b>${miles(v)}″</b>`;key=`m4${m}_${x}`}
+  if(t===5){const g=R(1,2),m=R(1,59),x=R(1,59);a=`${g}° ${m}′ ${x}″`;u="segundos";v=g*3600+m*60+x;s="″";why=`${g}° = ${miles(g*3600)}″; ${m}′ = ${m*60}″; ${miles(g*3600)} + ${m*60} + ${x} = <b>${miles(v)}″</b>`;key=`m5${g}_${m}_${x}`}
+  const q={skill:"a_menor",key,enun:`Expresa <b>${a}</b> en <b>${u}</b>.`,why:"Para pasar a una unidad menor se multiplica por 60. "+why+".",pista:"De grados a minutos o de minutos a segundos: × 60. Si hay varias unidades, pásalas todas y súmalas.",verify:()=>Number.isInteger(v)};
+  if(nv===1&&!escrito){const d=[v/60*100,v+60,Math.round(v/60),v*10].filter(x=>Number.isInteger(x)&&x!==v);return {...q,kind:"mc",...mc(miles(v)+s,d.map(x=>miles(x)+s))};}
+  return {...q,kind:"campos",campos:[campoNum(u,v,s)]};
+},
+/* ---------- pasar a unidad mayor y forma compleja ---------- */
+a_mayor(nv,escrito){
+  const T=nv===1?[0,1]:nv===2?[1,2,3,4]:[2,3,4,5];
+  const t=pick(T);
+  if(t===0){
+    const g=R(2,15),m=g*60;
+    const q={skill:"a_mayor",key:"y0"+g,enun:`Expresa <b>${m}′</b> en <b>grados</b>.`,why:`Para pasar a una unidad mayor se divide entre 60: ${m} : 60 = <b>${g}°</b>.`,pista:"De minutos a grados: divide entre 60.",verify:()=>m/60===g};
+    if(!escrito) return {...q,kind:"mc",...mc(g+"°",[m*60,g*10,g+60,Math.round(m/100)].filter(x=>x!==g).map(x=>miles(x)+"°"))};
+    return {...q,kind:"campos",campos:[campoNum("grados",g,"°")]};
+  }
+  if(t===1||t===2){
+    const deMin=t===1;const tot=deMin?R(61,899):R(61,899);
+    if(tot%60===0) return GEN.a_mayor(nv,escrito);
+    const a=[Math.floor(tot/60),tot%60];
+    const units=deMin?"gm":"ms";
+    const q={skill:"a_mayor",key:"y"+t+tot,ang:true,units,_total:deMin?tot*60:tot,kind:"campos",
+      enun:`Expresa <b>${tot}${deMin?"′":"″"}</b> en <b>${deMin?"grados y minutos":"minutos y segundos"}</b>.`,
+      campos:deMin?[campoNum("grados",a[0],"°"),campoNum("minutos",a[1],"′")]:[campoNum("minutos",a[0],"′"),campoNum("segundos",a[1],"″")],
+      why:`Divide entre 60: ${tot} : 60 = ${a[0]} y sobran ${a[1]}. El cociente son ${deMin?"grados":"minutos"} y el resto ${deMin?"minutos":"segundos"}: <b>${a[0]}${deMin?"°":"′"} ${a[1]}${deMin?"′":"″"}</b>.`,
+      pista:"Haz la división entre 60: el cociente es la unidad mayor y el resto, la menor.",verify:()=>a[0]*60+a[1]===tot&&a[1]<60};
+    return q;
+  }
+  if(t===3){
+    const g=R(5,80),m=R(60,119);
+    const r=[g+1,m-60];
+    return {skill:"a_mayor",key:`y3${g}_${m}`,kind:"campos",ang:true,units:"gm",_total:toSec(g,m,0),enun:`Este resultado está «mal escrito»: <b>${g}° ${m}′</b>. Escríbelo bien (los minutos tienen que ser menos de 60).`,
+      campos:camposAng([r[0],r[1],0],"gm"),why:`${m}′ = 60′ + ${m-60}′ = 1° ${m-60}′. Así que ${g}° ${m}′ = <b>${r[0]}° ${r[1]}′</b>.`,pista:"Quita 60 minutos y súmale 1 a los grados.",verify:()=>r[1]<60&&toSec(r[0],r[1],0)===toSec(g,m,0)};
+  }
+  if(t===4){
+    const g=R(3,60),m=R(5,58),s=R(60,119);
+    const r=[g,m+1,s-60];
+    return {skill:"a_mayor",key:`y4${g}_${m}_${s}`,kind:"campos",ang:true,units:"gms",_total:toSec(g,m,s),enun:`Escribe bien este ángulo: <b>${g}° ${m}′ ${s}″</b>.`,campos:camposAng(r,"gms"),
+      why:`${s}″ = 1′ ${s-60}″. Sumo ese minuto: ${m}′ + 1′ = ${m+1}′. Queda <b>${fA(r)}</b>.`,pista:"Los segundos tienen que ser menos de 60: pasa 60″ a 1′.",verify:()=>toSec(...r)===toSec(g,m,s)};
+  }
+  const tot=R(3700,10700);const r=fromSec(tot);
+  return {skill:"a_mayor",key:"y5"+tot,kind:"campos",ang:true,units:"gms",_total:tot,enun:`Expresa <b>${miles(tot)}″</b> en <b>grados, minutos y segundos</b>.`,campos:camposAng(r,"gms"),
+    why:`${miles(tot)} : 60 = ${Math.floor(tot/60)}′ y sobran ${r[2]}″. Luego ${Math.floor(tot/60)} : 60 = ${r[0]}° y sobran ${r[1]}′. Resultado: <b>${fA(r)}</b>.`,pista:"Divide entre 60 dos veces. Los restos son los segundos y los minutos.",verify:()=>toSec(...r)===tot};
+},
+/* ---------- sumas y restas solo en grados ---------- */
+suma_simple(nv,escrito){
+  const sum=Math.random()<.55;
+  let a,b,v;
+  if(sum){a=R(15,170);b=R(10,170);v=a+b}else{a=R(60,180);b=R(10,a-5);v=a-b}
+  const q={skill:"suma_simple",key:`s${sum?"+":"-"}${a}_${b}`,enun:`Calcula: <b>${a}° ${sum?"+":"−"} ${b}°</b>`,why:`${a} ${sum?"+":"−"} ${b} = <b>${v}°</b>. Con grados solos se ${sum?"suma":"resta"} como con números normales.`,pista:"Opera los números y no olvides el símbolo °.",verify:()=>sum?a+b===v:a-b===v};
+  if(nv===1&&!escrito) return {...q,kind:"mc",...mc(v+"°",[v+10,v-10,v+100,v-100,v+1].filter(x=>x>0&&x!==v).map(x=>x+"°"))};
+  return {...q,kind:"campos",campos:[campoNum("grados",v,"°")]};
+},
+/* ---------- suma sexagesimal ---------- */
+suma_sexa(nv,escrito){
+  const units=Math.random()<(nv===1?.5:.65)?"gms":"gm";
+  const [a,b]=parSuma(units);
+  if(units==="gms"&&Math.random()<.5){ // doble llevada: segundos y minutos
+    a[2]=R(35,59);b[2]=R(60-a[2],59);a[1]=R(30,59);b[1]=R(59-a[1],59);
+  }
+  const ver=[a.slice(),b.slice()];let falta=false;
+  if(nv>=2&&units==="gms"&&Math.random()<.35){ // como en el cuaderno: «39′ 47″ + 62° 55″»
+    falta=true;const k=R(0,1),u=R(0,1);(k?b:a)[u]=0;ver[k][u]=null;
+  }
+  const tot=toSec(...a)+toSec(...b);const r=fromSec(tot);
+  const q={skill:"suma_sexa",key:"S"+fTxt(ver[0],units)+"+"+fTxt(ver[1],units),ang:true,units,_total:tot,kind:"campos",campos:camposAng(r,units),
+    enun:falta?`Suma: <b>${fTxt(ver[0],units)} + ${fTxt(ver[1],units)}</b><br><span class="mini">Cuidado: no todos los ángulos tienen todas las unidades.</span>`:"Suma estos ángulos:",
+    visual:falta?"":cuentaHTML(ver,"+",units),
+    why:`${falta?"Primero coloca grados debajo de grados, minutos debajo de minutos y segundos debajo de segundos (si falta una unidad, vale 0):<br>"+cuentaHTML(ver.map(v=>v.map(x=>x===null?0:x)),"+",units)+"<br>":""}Se suman por separado segundos, minutos y grados, empezando por la derecha:<br>${pasosSuma(a,b,units)}<br>Resultado: <b>${fA(r,units)}</b>.`,
+    pista:falta?"Coloca cada unidad en su columna: grados con grados, minutos con minutos, segundos con segundos.":"Empieza por la unidad más pequeña. Si llegas a 60 o más, quita 60 y lleva 1 a la unidad de la izquierda.",verify:x=>verifAng(x)};
+  return q;
+},
+/* ---------- resta sexagesimal ---------- */
+resta_sexa(nv,escrito){
+  const units=nv>=3||Math.random()<.3?"gms":"gm";
+  const [a,b]=parResta(units);
+  const tot=toSec(...a)-toSec(...b);const r=fromSec(tot);
+  const q={skill:"resta_sexa",key:"R"+fA(a,units)+fA(b,units),ang:true,units,_total:tot,
+    enun:`Resta estos ángulos:`,visual:cuentaHTML([a,b],"−",units),
+    why:`Se resta por separado, empezando por la derecha:<br>${pasosResta(a,b,units)}<br>Resultado: <b>${fA(r,units)}</b>.`,
+    pista:"Si arriba hay menos que abajo, quita 1 a la unidad de la izquierda y suma 60 (¡no 100!).",verify:x=>verifAng(x)};
+  if(nv===1&&!escrito){
+    const cien=[...a];if(a[1]<b[1]){cien[0]-=1;cien[1]+=100}
+    const malCien=[cien[0]-b[0],cien[1]-b[1],Math.abs(a[2]-b[2])];
+    const absol=[a[0]-b[0],Math.abs(a[1]-b[1]),Math.abs(a[2]-b[2])];
+    const opts=[fA(malCien,units),fA(absol,units),fA([r[0]+1,r[1],r[2]],units),fA([r[0],(r[1]+5)%60,r[2]],units)];
+    return {...q,kind:"mc",...mc(fA(r,units),opts.filter(o=>o!==fA(r,units)&&!o.includes("-")))};
+  }
+  return {...q,kind:"campos",campos:camposAng(r,units)};
+},
+/* ---------- problemas ---------- */
+problemas(nv,escrito){
+  const n=pick(NOMBRES),bq=pick(BARCOS);
+  const t=nv===3?R(0,6):R(0,5);
+  const units=nv===3&&Math.random()<.4?"gms":"gm";
+  const ang=(maxG)=>{const a=[R(5,maxG),R(1,59),units.includes("s")?R(1,59):0];return a};
+  let a,b,tot,enun,op,pista;
+  if(t===0){[a,b]=parSuma(units,{maxG:60});tot=toSec(...a)+toSec(...b);enun=`El cañón de proa de <i>${bq}</i> apunta con un ángulo de <b>${fA(a,units)}</b>. El cañón de popa apunta <b>${fA(b,units)} más</b>. ¿Qué ángulo tiene el cañón de popa?`;op=`${fA(a,units)} + ${fA(b,units)}`;pista="«Más que» → hay que sumar."}
+  if(t===1){[a,b]=parSuma(units,{maxG:80});tot=toSec(...a)+toSec(...b);enun=`${n} gira el catalejo <b>${fA(a,units)}</b> y después otros <b>${fA(b,units)}</b>. ¿Cuánto lo ha girado en total?`;op=`${fA(a,units)} + ${fA(b,units)}`;pista="Junta los dos giros: suma."}
+  if(t===2){a=ang(85);b=[90,0,0];tot=toSec(...b)-toSec(...a);enun=`Una vela forma un ángulo de <b>${fA(a,units)}</b> con el mástil. ¿Cuánto le falta para formar un <b>ángulo recto</b>?`;op=`90° − ${fA(a,units)}`;pista="Un ángulo recto mide 90°. Resta: 90° − el ángulo (escribe 90° como 89° 60′ si hace falta).";[a,b]=[b,a]}
+  if(t===3){a=ang(170);b=[180,0,0];tot=toSec(...b)-toSec(...a);enun=`El ancla está levantada <b>${fA(a,units)}</b>. ¿Cuánto le falta para estar en <b>ángulo llano</b> (180°)?`;op=`180° − ${fA(a,units)}`;pista="Un ángulo llano mide 180°. Resta.";[a,b]=[b,a]}
+  if(t===4){[a,b]=parResta(units);tot=toSec(...a)-toSec(...b);enun=`El tesoro está en el rumbo <b>${fA(a,units)}</b> y el barco navega con rumbo <b>${fA(b,units)}</b>. ¿Qué ángulo tiene que girar el timón para ir hacia el tesoro?`;op=`${fA(a,units)} − ${fA(b,units)}`;pista="La diferencia entre dos ángulos se calcula restando."}
+  if(t===5){a=ang(300);b=[360,0,0];tot=toSec(...b)-toSec(...a);enun=`El faro ya ha girado <b>${fA(a,units)}</b>. ¿Cuánto le falta para dar una <b>vuelta completa</b>?`;op=`360° − ${fA(a,units)}`;pista="Vuelta completa = 360°. Resta.";[a,b]=[b,a]}
+  if(t===6){const p=[R(10,40),R(10,59),0],d=[R(3,15),R(20,59),0];const s=fromSec(toSec(...p)+toSec(...d));tot=toSec(...p)+toSec(...s);
+    enun=`Un aspersor de cubierta riega un ángulo de <b>${fA(p,"gm")}</b>. El segundo riega <b>${fA(d,"gm")} más</b> que el primero. ¿Qué ángulo riegan <b>entre los dos</b>?`;op=`1.º: ${fA(p,"gm")}; 2.º: ${fA(p,"gm")} + ${fA(d,"gm")} = ${fA(s,"gm")}; total: ${fA(p,"gm")} + ${fA(s,"gm")}`;pista="Dos pasos: primero calcula el ángulo del segundo aspersor y después suma los dos.";
+    const r=fromSec(tot);
+    return {skill:"problemas",key:"p6"+op,kind:"campos",ang:true,units:"gm",_total:tot,enun,campos:camposAng(r,"gm"),why:`Operación: ${op} = <b>${fA(r,"gm")}</b>.<br><b>Segundo aspersor:</b><br>${pasosSuma(p,d,"gm")}<br><b>Entre los dos:</b><br>${pasosSuma(p,s,"gm")}`,pista,verify:()=>verifAng({_total:tot,units:"gm",campos:camposAng(r,"gm")})};}
+  const r=fromSec(tot);const esSuma=t<=1;
+  if(!escrito&&nv<=2&&Math.random()<.25){
+    const opN=esSuma?"Una suma":"Una resta";
+    return {skill:"problemas",key:"po"+t+op,kind:"mc",enun:enun+"<br><br><b>Antes de calcular: ¿qué operación tienes que hacer?</b>",...mc(opN,["Una suma","Una resta","Una multiplicación","Una división"]),
+      why:`${opN}: ${op}. Pistas: «más que» o «en total» → suma; «cuánto falta», «diferencia» o «cuánto tiene que girar» → resta.`,pista:"Busca las palabras clave: «más», «en total», «falta», «diferencia».",verify:()=>true};
+  }
+  const q={skill:"problemas",key:"p"+t+op,kind:"campos",ang:true,units,_total:tot,enun,campos:camposAng(r,units),
+    why:`Operación: ${op} = <b>${fA(r,units)}</b>.<br>${esSuma?pasosSuma(a,b,units):pasosResta(a,b,units)}`,pista,verify:null};
+  q.verify=()=>verifAng(q);
+  return q;
+},
+/* ---------- traslaciones ---------- */
+traslacion(nv,escrito){
+  const t=nv===1?pick([0,1,1,5]):nv===2?pick([1,2,3,5]):pick([2,3,3,4,5]);
+  if(t===0){
+    const r="Está a cierta distancia y las dos son iguales";
+    return {skill:"traslacion",key:"tr0",kind:"mc",enun:"Una figura es la <b>trasladada</b> de otra cuando…",...mc(r,["Es su reflejo en un espejo","Es más grande que la otra","Está girada hacia un lado"]),
+      why:"Una figura es la trasladada de otra cuando <b>está a cierta distancia de ella y las dos son iguales</b>: se desliza sin girar ni darse la vuelta.",pista:"Piensa en deslizar la figura sobre la mesa.",verify:()=>true};
+  }
+  if(t===1){
+    const f=normCells(pick(POLI));
+    const cands=shuffle([["ok",f],["esp",espejo(f)],["gir",girar(f)]]);
+    if(keyCells(cands.find(c=>c[0]==="gir")[1])===keyCells(f)||cands.some(c=>dimen(c[1])[0]>3)) return GEN.traslacion(nv,escrito);
+    const capas=[{cells:mover(f,0,1),color:"#d0453a"}];const et=[{x:0,y:0,t:"🏴‍☠️"}];
+    const letras=["A","B","C"];let ok="";
+    cands.forEach((c,i)=>{capas.push({cells:mover(c[1],4+i*4,1),color:"#2a7bc0"});et.push({x:4+i*4,y:0,t:letras[i]});if(c[0]==="ok")ok=letras[i]});
+    return {skill:"traslacion",key:"tr1"+keyCells(f)+ok,kind:"mc",enun:"¿Cuál de las figuras azules es una <b>traslación</b> de la figura roja?",visual:svgGrid(16,5,capas,{etiquetas:et}),
+      options:["A","B","C"],answer:ok,why:`La trasladada es <b>${ok}</b>: tiene la misma forma, el mismo tamaño y mira hacia el mismo lado. Las otras están dadas la vuelta (como en un espejo) o giradas.`,pista:"La trasladada no gira ni se da la vuelta: solo se desliza.",verify:()=>true};
+  }
+  if(t===2||t===3||t===5){
+    const f=normCells(pick(POLI));const [w,h]=dimen(f);
+    const W=11,H=7;let dx=R(2,6)*(Math.random()<.7?1:-1),dy=pick([0,R(1,3),-R(1,3)]);
+    const x0=dx>0?R(0,W-w-dx):R(-dx,W-w),y0=dy>=0?R(0,H-h-dy):R(-dy,H-h);
+    const orig=mover(f,x0,y0),dest=mover(orig,dx,dy);
+    const ko=new Set(orig.map(p=>p.join(",")));
+    if(dest.some(([x,y])=>x<0||y<0||x>=W||y>=H||ko.has(x+","+y))) return GEN.traslacion(nv,escrito);
+    const dirH=dx>0?"a la derecha":"a la izquierda",dirV=dy>0?"hacia abajo":"hacia arriba";
+    const texto=`${Math.abs(dx)} cuadros ${dirH}${dy?` y ${Math.abs(dy)} ${dirV}`:""}`;
+    if(t===5){
+      const hh=d=>d>0?"a la derecha":"a la izquierda",vv=d=>d>0?"hacia abajo":"hacia arriba";
+      const txt=(x,y)=>`${Math.abs(x)} cuadro${Math.abs(x)===1?"":"s"} ${hh(x)}${y?` y ${Math.abs(y)} ${vv(y)}`:""}`;
+      const ops=[txt(dx,dy),txt(-dx,dy),dy?txt(dx,-dy):txt(dx+1,0),dy&&Math.abs(dx)!==Math.abs(dy)?txt(Math.sign(dx)*Math.abs(dy),Math.sign(dy)*Math.abs(dx)):txt(dx-Math.sign(dx),dy)];
+      return {skill:"traslacion",key:"tr5"+texto+x0+y0,kind:"mc",enun:"¿Cómo se ha movido la figura roja hasta la azul?",visual:svgGrid(W,H,[{cells:orig,color:"#d0453a"},{cells:dest,color:"#2a7bc0",op:.85}]),
+        ...mc(texto,ops.filter(o=>o!==texto)),why:`Elige un cuadrito y síguelo: se ha movido <b>${texto}</b>.`,pista:"Fíjate primero hacia qué lado va y luego cuenta los cuadros.",verify:()=>true};
+    }
+    if(t===2){
+      const campos=[campoNum(`cuadros ${dirH}`,Math.abs(dx))];if(dy)campos.push(campoNum(`cuadros ${dirV}`,Math.abs(dy)));
+      return {skill:"traslacion",key:"tr2"+texto+x0,kind:"campos",enun:`La figura roja se ha trasladado hasta la azul, moviéndose ${dirH}${dy?" y "+dirV:""}. ¿Cuántos cuadros se ha movido?`,
+        visual:svgGrid(W,H,[{cells:orig,color:"#d0453a"},{cells:dest,color:"#2a7bc0",op:.85}]),campos,
+        why:`Fíjate en un mismo cuadrito de las dos figuras y cuenta: se ha movido <b>${texto}</b>.`,pista:"Elige una esquina de la figura roja y cuenta cuadros hasta la misma esquina de la azul.",verify:()=>true};
+    }
+    return {skill:"traslacion",key:"tr3"+texto+x0+y0,kind:"cuadricula",enun:`Traslada la figura roja <b>${texto}</b>. Toca los cuadros donde quedará.`,
+      grid:{w:W,h:H,capas:[{cells:orig,color:"#d0453a"}],objetivo:dest},
+      why:`Cada cuadrito de la figura se mueve ${texto}. La figura no gira ni se da la vuelta.`,pista:"Mueve primero un cuadrito y luego copia la forma igual, sin girarla.",verify:()=>true};
+  }
+  return {skill:"traslacion",key:"tr4",kind:"texto",enun:"¿Cómo se llama el movimiento que <b>desliza</b> una figura a otro sitio sin girarla ni darle la vuelta?",acepta:["traslacion","una traslacion","trasladar","traslaciones","desplazamiento","un desplazamiento","deslizamiento","deslizar"],ans:"traslación",
+    why:"Es una <b>traslación</b>: la figura trasladada está a cierta distancia y es igual que la original.",pista:"Empieza por «tras…».",verify:()=>true};
+},
+/* ---------- simetrías ---------- */
+simetria(nv,escrito){
+  const t=nv===1?pick([0,1,1,4]):nv===2?pick([1,2,3,4]):pick([2,3,3]);
+  if(t===0){
+    const r="Al doblar por ella, las dos partes de la figura coinciden";
+    return {skill:"simetria",key:"si0",kind:"mc",enun:"Una recta es <b>eje de simetría</b> de una figura si…",...mc(r,["Pasa por el centro de la figura","Es más larga que la figura","Es horizontal"]),
+      why:"Una recta es eje de simetría de una figura si, <b>al doblar por ella, las dos partes de la figura coinciden</b>.",pista:"Imagina que doblas el papel por la recta.",verify:()=>true};
+  }
+  if(t===1){
+    const f=pick(FIGS);const e=pick(["v","h","d"]);const si=!!f.ejes[e];
+    return {skill:"simetria",key:`si1${f.n}${e}`,kind:"mc",enun:`¿Es la línea roja un <b>eje de simetría</b> de este ${f.n}?`,visual:svgFigura(f,e),options:["Sí","No"],answer:si?"Sí":"No",
+      why:si?"<b>Sí</b>: si doblas por la línea roja, las dos partes coinciden exactamente.":"<b>No</b>: si doblas por la línea roja, las dos partes no coinciden (una sobresale de la otra).",pista:"Imagina que doblas el dibujo por la línea roja. ¿Coinciden las dos mitades?",verify:()=>true};
+  }
+  if(t===2){
+    if(Math.random()<.5){const [l,v]=pick(LETRAS);
+      return {skill:"simetria",key:"si2"+l,kind:"campos",enun:`¿Cuántos ejes de simetría tiene la letra <b>${l}</b> (en mayúscula, como la ves)?`,visual:`<div style="font:900 110px Arial,Helvetica,sans-serif;color:#2a7bc0;line-height:1">${l}</div>`,
+        campos:[campoNum("ejes",v)],why:`La ${l} tiene <b>${v}</b> eje${v===1?"":"s"} de simetría${v===0?": no hay ninguna recta por la que, al doblar, coincidan las dos partes":""}.`,pista:"Prueba a doblarla en vertical y en horizontal.",verify:()=>true};}
+    const [n,v]=pick(BANCO_EJES);
+    return {skill:"simetria",key:"si2"+n,kind:"campos",enun:`¿Cuántos ejes de simetría tiene <b>${n}</b>?`,campos:[campoNum("ejes",v)],
+      why:`${n[0].toUpperCase()+n.slice(1)} tiene <b>${v}</b> eje${v===1?"":"s"} de simetría.${/regular|equil/.test(n)?" Los polígonos regulares tienen tantos ejes como lados.":""}`,pista:"Dibújalo mentalmente y prueba a doblarlo por distintas rectas.",verify:()=>true};
+  }
+  if(t===3){
+    const W=10,H=8;const vert=Math.random()<.6;
+    let f=normCells(pick(POLI));if(Math.random()<.5)f=girar(f);
+    const [w,h]=dimen(f);
+    let orig;
+    if(vert){const ex=5;const x0=R(Math.max(0,ex-w-2),ex-w);const y0=R(0,H-h);orig=mover(f,x0,y0);
+      const dest=orig.map(([x,y])=>[2*ex-1-x,y]);
+      return {skill:"simetria",key:"si3v"+setKey(orig),kind:"cuadricula",enun:"Dibuja la figura <b>simétrica</b> de la roja respecto al <b>eje rojo</b>. Toca los cuadros.",grid:{w:W,h:H,capas:[{cells:orig,color:"#d0453a"}],objetivo:dest,eje:{t:"v",x:ex}},
+        why:"Cada cuadrito queda a la <b>misma distancia del eje</b>, pero al otro lado. La figura sale «dada la vuelta», como en un espejo.",pista:"Cuenta cuántos cuadros hay desde cada cuadrito hasta el eje y pon el mismo número al otro lado.",verify:()=>true};
+    }
+    const ey=4;const H2=8;const x0=R(0,W-w);const y0=R(Math.max(0,ey-h-1),ey-h);orig=mover(f,x0,y0);
+    if(y0<0) return GEN.simetria(nv,escrito);
+    const dest=orig.map(([x,y])=>[x,2*ey-1-y]);
+    return {skill:"simetria",key:"si3h"+setKey(orig),kind:"cuadricula",enun:"Dibuja la figura <b>simétrica</b> de la roja respecto al <b>eje rojo</b>. Toca los cuadros.",grid:{w:W,h:H2,capas:[{cells:orig,color:"#d0453a"}],objetivo:dest,eje:{t:"h",y:ey}},
+      why:"Cada cuadrito queda a la <b>misma distancia del eje</b>, pero al otro lado (aquí, por debajo).",pista:"Cuenta los cuadros hasta el eje y repite la cuenta al otro lado.",verify:()=>true};
+  }
+  const f=normCells(pick(POLI));
+  const cands=shuffle([["ok",espejo(f)],["tr",f],["gir",girar(f)]]);
+  if(keyCells(espejo(f))===keyCells(girar(f))||cands.some(c=>dimen(c[1])[0]>3)) return GEN.simetria(nv,escrito);
+  const capas=[{cells:mover(f,0,1),color:"#d0453a"}];const et=[];const letras=["A","B","C"];let ok="";
+  cands.forEach((c,i)=>{capas.push({cells:mover(c[1],4+i*4,1),color:"#2a7bc0"});et.push({x:4+i*4,y:0,t:letras[i]});if(c[0]==="ok")ok=letras[i]});
+  return {skill:"simetria",key:"si4"+keyCells(f)+ok,kind:"mc",enun:"Si pones un espejo al lado de la figura roja, ¿cuál de las azules verías? (Busca la <b>simétrica</b>).",visual:svgGrid(16,5,capas,{etiquetas:et}),options:letras,answer:ok,
+    why:`Es la <b>${ok}</b>: la simétrica está «dada la vuelta», como un reflejo. Una de las otras es igual (trasladada) y la otra está girada.`,pista:"La simétrica es como el reflejo en un espejo: lo de la derecha pasa a la izquierda.",verify:()=>true};
+},
+};
+
+/* ---------- Detective: el grumete lo ha resuelto así ---------- */
+function genDetective(){
+  const suma=Math.random()<.55;const units=suma&&Math.random()<.5?"gms":"gm";
+  const [a,b]=suma?parSuma(units):parResta(units);
+  const tot=suma?toSec(...a)+toSec(...b):toSec(...a)-toSec(...b);const r=fromSec(tot);
+  const errores=[];
+  if(suma){
+    const sinLlevar=[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+    if(sinLlevar[1]>=60||sinLlevar[2]>=60) errores.push(["No pasó los 60 a la unidad de la izquierda",sinLlevar]);
+    const olvida=[a[0]+b[0],r[1],r[2]];if(fA(olvida,units)!==fA(r,units)) errores.push(["Se olvidó de sumar lo que llevaba",olvida]);
+  }else{
+    if(a[1]<b[1]){const c=[a[0]-1-b[0],a[1]+100-b[1],r[2]];errores.push(["Al pedir prestado sumó 100 en vez de 60",c]);
+      errores.push(["Restó al revés (el número pequeño menos el grande)",[a[0]-b[0],b[1]-a[1],r[2]]]);}
+  }
+  const bien=Math.random()<.3||!errores.length;
+  const [motivo,mostrado]=bien?["Está bien",r]:pick(errores);
+  const opciones=["Está bien","No pasó los 60 a la unidad de la izquierda","Se olvidó de sumar lo que llevaba","Al pedir prestado sumó 100 en vez de 60","Restó al revés (el número pequeño menos el grande)"]
+    .filter(o=>suma?!/prestado|revés/.test(o):!/60 a la|llevaba/.test(o));
+  const n=pick(NOMBRES);
+  const q={skill:suma?"suma_sexa":"resta_sexa",key:"D"+fA(a)+fA(b)+motivo,kind:"mc",
+    enun:`🕵️ El grumete <b>${n}</b> ha hecho esta ${suma?"suma":"resta"} en la pizarra. ¿Está bien?`,
+    visual:cuentaHTML([a,b],suma?"+":"−",units,mostrado),
+    ...mc(motivo,opciones.filter(o=>o!==motivo),Math.min(4,opciones.length)),
+    why:(bien?"<b>¡Está bien!</b> ":`<b>Está mal:</b> ${motivo.toLowerCase()}. `)+`Lo correcto es <b>${fA(r,units)}</b>.<br>`+(suma?pasosSuma(a,b,units):pasosResta(a,b,units)),
+    pista:"Haz tú la operación en un papel y compara.",verify:()=>true};
+  if(!bien) q.seguir={skill:q.skill,key:q.key+"+",kind:"campos",ang:true,units,_total:tot,enun:"Ahora escríbelo <b>bien</b>:",visual:cuentaHTML([a,b],suma?"+":"−",units),campos:camposAng(r,units),why:`Resultado: <b>${fA(r,units)}</b>.`,pista:"Usa la regla de los 60.",verify:()=>true};
+  return q;
+}
+const SKILLS={
+  giros:"Giros y vueltas (360°, 180°, 90°)",tipos:"Tipos de ángulo",equiv:"1° = 60′ y 1′ = 60″",a_menor:"Pasar a unidad menor (× 60)",
+  a_mayor:"Pasar a unidad mayor (: 60) y escribir bien",suma_simple:"Sumar y restar en grados",suma_sexa:"Suma en grados, minutos y segundos",
+  resta_sexa:"Resta en grados, minutos y segundos",problemas:"Problemas con ángulos",traslacion:"Traslaciones",simetria:"Simetrías",
+};
+const CONTENIDO={giros:"Medida y tipos",tipos:"Medida y tipos",equiv:"Sistema sexagesimal",a_menor:"Sistema sexagesimal",a_mayor:"Sistema sexagesimal",
+  suma_simple:"Operaciones",suma_sexa:"Operaciones",resta_sexa:"Operaciones",problemas:"Operaciones",traslacion:"Traslaciones y simetrías",simetria:"Traslaciones y simetrías"};
+</script>
+<script>
+"use strict";
+/* ================= MISIONES ================= */
+const TODAS=Object.keys(SKILLS);
+const MISIONES=[
+ {id:"timon",nombre:"Isla del Timón",em:"☸️",enemigo:"Cangrejo Gigante",vs:"al Cangrejo Gigante",enemEm:"🦀",skills:["giros","tipos"],nv:1,N:10,vidas:5,
+  sub:"Giros y tipos de ángulo",recordar:"<b>360°</b> = vuelta completa · <b>180°</b> = media vuelta · <b>90°</b> = cuarto de vuelta.<br>Agudo &lt; 90° · Recto = 90° · Obtuso entre 90° y 180° · Llano = 180°."},
+ {id:"brujula",nombre:"Isla de la Brújula",em:"🧭",enemigo:"Gaviota Ladrona",vs:"a la Gaviota Ladrona",enemEm:"🐦",skills:["equiv","a_menor","a_mayor"],nv:1,N:10,vidas:5,
+  sub:"Grados, minutos y segundos",recordar:"1° = 60′ · 1′ = 60″ · 1° = 3.600″.<br>A una unidad <b>menor</b>: × 60. A una unidad <b>mayor</b>: : 60 (el resto es la unidad pequeña)."},
+ {id:"canon",nombre:"Bahía del Cañón",em:"💣",enemigo:"Tiburón Martillo",vs:"al Tiburón Martillo",enemEm:"🦈",skills:["suma_simple","suma_sexa","suma_sexa"],nv:1,N:12,vidas:5,
+  sub:"Sumar ángulos",recordar:"Suma por separado segundos, minutos y grados. Si los segundos o los minutos llegan a <b>60 o más</b>, quita 60 y <b>lleva 1</b> a la unidad de la izquierda.<br>Ejemplo: 43° 66′ = 44° 6′."},
+ {id:"kraken",nombre:"Cueva del Kraken",em:"🐙",enemigo:"Kraken",vs:"al Kraken",enemEm:"🐙",skills:["resta_sexa","resta_sexa","suma_sexa"],nv:1,N:12,vidas:5,
+  sub:"Restar ángulos",recordar:"Si arriba hay menos que abajo, <b>quita 1</b> a la unidad de la izquierda y <b>suma 60</b> (¡nunca 100!).<br>Ejemplo: 30° 10′ − 12° 25′ → 29° 70′ − 12° 25′ = 17° 45′."},
+ {id:"mapa",nombre:"Isla del Mapa",em:"🗺️",enemigo:"Loro Embustero",vs:"al Loro Embustero",enemEm:"🦜",skills:["traslacion"],nv:1,N:8,vidas:5,
+  sub:"Traslaciones",recordar:"Una figura es la <b>trasladada</b> de otra cuando está a cierta distancia de ella y las dos son <b>iguales</b>. Se desliza sin girar ni darse la vuelta."},
+ {id:"espejo",nombre:"Laguna del Espejo",em:"🪞",enemigo:"Sirena Bromista",vs:"a la Sirena Bromista",enemEm:"🧜",skills:["simetria"],nv:1,N:8,vidas:5,
+  sub:"Simetrías",recordar:"Dos figuras son <b>simétricas</b> respecto a una recta si al doblar por ella coinciden. Esa recta es el <b>eje de simetría</b>. Cada punto queda a la misma distancia del eje, al otro lado."},
+ {id:"taberna",nombre:"Taberna de los Acertijos",em:"📜",enemigo:"Pirata Tramposo",vs:"al Pirata Tramposo",enemEm:"🏴‍☠️",skills:["problemas","problemas","suma_sexa","resta_sexa"],nv:2,N:8,vidas:5,
+  sub:"Problemas",recordar:"Datos → operación → solución. «Más que» o «en total» → suma. «Cuánto falta» o «diferencia» → resta. Recto = 90°, llano = 180°, vuelta = 360°."},
+];
+const ESPECIALES={
+ fantasma:{id:"fantasma",nombre:"Barco Fantasma",em:"👻",enemigo:"Capitán Calavera",vs:"al Capitán Calavera",enemEm:"💀",skills:TODAS.concat(["suma_sexa","resta_sexa","a_mayor"]),nv:2,N:14,vidas:3,boss:true,
+  sub:"Jefe final: simulacro de examen",recordar:"¡Has repasado todo el tema! Revisa en la Enfermería lo que hayas fallado antes del examen."},
+ almirante:{id:"almirante",nombre:"Galeón del Almirante",em:"🔥",enemigo:"Almirante de Hielo",vs:"al Almirante de Hielo",enemEm:"🥶",skills:TODAS.concat(["suma_sexa","resta_sexa","problemas"]),nv:3,N:12,vidas:3,escrito:true,
+  sub:"Zona experto: todo escrito",recordar:"En el examen no hay opciones: escribe siempre el resultado bien (minutos y segundos menores que 60)."},
+ detective:{id:"detective",nombre:"Detective del Grumete",em:"🕵️",enemigo:"Grumete Despistado",vs:"al Grumete Despistado",enemEm:"🙃",tipo:"detective",N:8,vidas:4,
+  sub:"¿Está bien resuelto?",recordar:"Los fallos típicos: no pasar los 60 a la unidad de la izquierda, olvidarse de lo que se lleva y sumar 100 en vez de 60 al pedir prestado."},
+ reloj:{id:"reloj",nombre:"Contrarreloj de la Marea",em:"⏳",enemigo:"La Marea",vs:"a La Marea",enemEm:"🌊",tipo:"reloj",skills:["equiv","a_menor","suma_simple","tipos","giros","a_mayor"],nv:2,
+  sub:"60 segundos de preguntas rápidas",recordar:"¡Cuantas más aciertes en 60 segundos, mejor! Intenta batir tu récord."},
+ rumbo:{id:"rumbo",nombre:"Rumbo del Capitán",em:"🎯",enemigo:"Niebla",vs:"a la Niebla",enemEm:"🌫️",tipo:"entreno",N:10,vidas:5,
+  sub:"Entrena lo que más te cuesta",recordar:"El capitán elige las preguntas de lo que aún no dominas. ¡Repite hasta que todo esté en verde en la Bitácora!"},
+ enfermeria:{id:"enfermeria",nombre:"Enfermería del Barco",em:"🩹",enemigo:"Agujeros en el casco",vs:"a los Agujeros en el casco",enemEm:"🕳️",tipo:"repaso",
+  sub:"Repara las preguntas que fallaste",recordar:"Cada pregunta que aciertas aquí repara un agujero del barco."},
+};
+const MIS=id=>MISIONES.find(m=>m.id===id)||ESPECIALES[id];
+const RANGOS=[[0,"Grumete"],[100,"Marinero"],[250,"Vigía"],[450,"Contramaestre"],[700,"Timonel"],[1000,"Capitán"],[1400,"Almirante"],[2000,"Leyenda de los 7 Mares"]];
+const CROMOS=[
+ ["timon","Timón de roble","☸️"],["brujula","Brújula de plata","🧭"],["canon","Cañón de bronce","💣"],["kraken","Tentáculo del Kraken","🐙"],
+ ["mapa","Mapa del tesoro","🗺️"],["espejo","Espejo de la sirena","🪞"],["taberna","Botella con mensaje","🍾"],["fantasma","Bandera del Barco Fantasma","☠️"],
+ ["almirante","Corona del Almirante","👑"],["detective","Lupa de oro","🔍"],["rumbo","Sextante","📐"],["enfermeria","Botiquín del barco","🩹"],
+ ["reloj10","Reloj de arena (10 en la contrarreloj)","⏳"],["reloj18","Reloj de arena dorado (18 en la contrarreloj)","⌛"],
+];
+const TIENDA=[
+ {id:"m_loro",tipo:"mascota",em:"🦜",n:"Loro parlanchín",p:60,fases:["🥚","🐣","🦜"]},{id:"m_mono",tipo:"mascota",em:"🐒",n:"Mono grumete",p:90,fases:["🐵","🐒","🦍"]},
+ {id:"m_pulpo",tipo:"mascota",em:"🐙",n:"Pulpo cocinero",p:120,fases:["🫧","🦑","🐙"]},{id:"m_tortuga",tipo:"mascota",em:"🐢",n:"Tortuga sabia",p:150,fases:["🥚","🐢","🐉"]},
+ {id:"m_tiburon",tipo:"mascota",em:"🦈",n:"Tiburón guardián",p:220,fases:["🐟","🐬","🦈"]},{id:"m_dragon",tipo:"mascota",em:"🐉",n:"Dragón marino",p:400,fases:["🔥","🦎","🐲"]},
+ {id:"sobre",tipo:"sobre",em:"🎁",n:"Cofre misterioso: un tesoro raro al azar",p:40},
+ {id:"b_roja",tipo:"bandera",em:"🟥",n:"Bandera roja",p:50,c:"#7a1d15"},{id:"b_azul",tipo:"bandera",em:"🟦",n:"Bandera azul marino",p:80,c:"#0e3d6b"},
+ {id:"b_verde",tipo:"bandera",em:"🟩",n:"Bandera esmeralda",p:100,c:"#0f5c43"},{id:"b_morada",tipo:"bandera",em:"🟪",n:"Bandera morada",p:150,c:"#4b2266"},
+ {id:"b_oro",tipo:"bandera",em:"🟨",n:"Bandera dorada",p:300,c:"#8a6100"},
+ {id:"catalejo",tipo:"mejora",em:"🔭",n:"Catalejo dorado: las pistas cuestan 5 🪙",p:200},
+ {id:"ancla",tipo:"mejora",em:"⚓",n:"Ancla de la suerte: +1 vida en cada misión",p:300},
+];
+const FASES_MASCOTA=[0,25,60];   // aciertos con la mascota puesta para cada fase
+const CROMOS_RAROS=[["r1","Moneda del virrey","🪙"],["r2","Calavera de cristal","💀"],["r3","Perla negra","⚫"],["r4","Caracola cantarina","🐚"],["r5","Ancla de oro","⚓"],
+ ["r6","Loro de jade","🦜"],["r7","Diamante del Kraken","💎"],["r8","Catalejo antiguo","🔭"],["r9","Mapa de las estrellas","✨"],["r10","Corona de coral","🪸"]];
+function faseMascota(j,id){const n=(j.mascotas||{})[id]||0;let f=0;FASES_MASCOTA.forEach((u,i)=>{if(n>=u)f=i});return f}
+function emMascota(j){const t=TIENDA.find(x=>x.id===j.mascota);return t?t.fases[faseMascota(j,t.id)]:""}
+const AVATARES=["🏴‍☠️","🧑‍✈️","👩‍✈️","🦹","🧜","🧞","🐱","🦊"];
+
+/* ================= GUARDADO ================= */
+const APP="cuaderno-mates-tema4-angulos";
+const VERSION=1;
+let LS_OK=true;
+function cargar(){
+  let db=null,txt=null;
+  try{txt=localStorage.getItem(APP);localStorage.setItem(APP+"-test","1");localStorage.removeItem(APP+"-test")}catch(e){LS_OK=false}
+  if(txt){try{db=JSON.parse(txt)}catch(e){try{localStorage.setItem(APP+"-roto",txt)}catch(e2){}db=null}}
+  if(!db||typeof db!=="object")db={v:VERSION,actual:null,jugadores:{}};
+  return migrar(db);
+}
+function nuevoJugador(nombre,avatar){
+  return {nombre,avatar,creado:Date.now(),xp:0,oro:0,racha:0,mejorRacha:0,estrellas:{},ultima:{},stats:{},repaso:[],cromos:{},compras:{},mascota:"",bandera:"",
+    reloj:0,recientes:{},tiempo:{seg:0,sesiones:0,ultima:0},desbloqueoTotal:false,victorias:{},mascotas:{},raros:{},diario:{ultimo:"",racha:0}};
+}
+function migrar(db){
+  const js=Object.create(null);
+  for(const [n,j] of Object.entries(db.jugadores&&typeof db.jugadores==="object"?db.jugadores:{})){
+    if(!j||typeof j!=="object")continue;
+    const base=nuevoJugador(n,j.avatar||"🏴‍☠️");
+    for(const k of Object.keys(base)) if(j[k]===undefined||typeof j[k]!==typeof base[k]||Array.isArray(j[k])!==Array.isArray(base[k])) j[k]=base[k];
+    j.nombre=n;
+    for(const s of Object.values(j.stats)){for(const k of ["vistas","primeros","aciertosPrimero"]) if(typeof s[k]!=="number")s[k]=0;if(!Array.isArray(s.fallos))s.fallos=[]}
+    js[n]=j;
+  }
+  db.jugadores=js;if(db.actual&&!js[db.actual])db.actual=null;
+  db.v=VERSION;return db;
+}
+let DB=cargar();
+let AVISO_GUARDADO=false;
+function guardar(){try{localStorage.setItem(APP,JSON.stringify(DB))}catch(e){LS_OK=false;if(!AVISO_GUARDADO){AVISO_GUARDADO=true;toast("⚠️ No se puede guardar el progreso en este navegador.")}}}
+let PREFS={sonido:true};
+try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem(APP+"-prefs"))||{})}catch(e){}
+function guardarPrefs(){try{localStorage.setItem(APP+"-prefs",JSON.stringify(PREFS))}catch(e){}}
+const P=()=>DB.actual&&Object.hasOwn(DB.jugadores,DB.actual)?DB.jugadores[DB.actual]:null;
+
+/* ================= SONIDO Y EFECTOS ================= */
+let AC=null;
+function tono(f,d=.12,tipo="sine",cuando=0,vol=.15){
+  if(!PREFS.sonido) return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain();o.type=tipo;o.frequency.value=f;g.gain.value=vol;
+    o.connect(g);g.connect(AC.destination);const t=AC.currentTime+cuando;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02);}catch(e){}
+}
+const sOk=()=>{tono(660,.1,"triangle");tono(990,.15,"triangle",.09)};
+const sMal=()=>{tono(220,.25,"sawtooth",0,.08)};
+const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tono(f,.18,"triangle",i*.12))};
+function confeti(){
+  const cv=document.getElementById("confeti");if(!cv.getContext||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const ps=Array.from({length:120},()=>({x:Math.random()*cv.width,y:-20-Math.random()*200,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,c:pick(["#f2b632","#d0453a","#2a7bc0","#2f9e5b","#fff"]),r:4+Math.random()*5}));
+  let n=0;(function paso(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r)});
+    if(++n<110)requestAnimationFrame(paso);else cx.clearRect(0,0,cv.width,cv.height)})();
+}
+let toastT=null;
+function toast(t){let d=document.querySelector(".toast");if(!d){d=document.createElement("div");d.className="toast";document.body.appendChild(d)}
+  d.innerHTML=t;d.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>d.classList.add("hidden"),2600)}
+const COLA_MODAL=[];
+function modal(em,tit,txt){COLA_MODAL.push([em,tit,txt]);if(document.getElementById("modal").classList.contains("hidden"))sigModal()}
+function sigModal(){const m=COLA_MODAL.shift();const d=document.getElementById("modal");if(!m){d.classList.add("hidden");return}
+  $("#modEm").textContent=m[0];$("#modTit").innerHTML=m[1];$("#modTxt").innerHTML=m[2];d.classList.remove("hidden");$("#modOk").focus()}
+
+/* ================= NAVEGACIÓN ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let PANTALLA="inicio",TOKEN=0;
+function irA(p){
+  if(p!=="juego"&&run&&run.timer){clearInterval(run.timer)}
+  if(p!=="juego"&&p!=="fin") run=null;
+  if(!P()&&p!=="inicio") p="inicio";
+  PANTALLA=p;TOKEN++;
+  const mapa={inicio:"scrInicio",mapa:"scrMapa",juego:"scrJuego",fin:"scrFin",cofre:"scrCofre",tienda:"scrTienda",bitacora:"scrBitacora"};
+  Object.values(mapa).forEach(id=>$("#"+id).classList.add("hidden"));$("#"+mapa[p]).classList.remove("hidden");
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  ({inicio:pintaInicio,mapa:pintaMapa,cofre:pintaCofre,tienda:pintaTienda,bitacora:pintaBitacora}[p]||(()=>{}))();
+  cabecera();window.scrollTo(0,0);
+}
+function rango(xp){let r=RANGOS[0],sig=null;for(let i=0;i<RANGOS.length;i++){if(xp>=RANGOS[i][0]){r=RANGOS[i];sig=RANGOS[i+1]||null}}return {n:r[1],base:r[0],sig}}
+function cabecera(){
+  const j=P();document.documentElement.style.setProperty("--bandera",j&&j.bandera?(TIENDA.find(t=>t.id===j.bandera)||{}).c||"#1d1d1d":"#1d1d1d");
+  $("#bSonido").textContent=PREFS.sonido?"🔊":"🔇";
+  if(!j){$("#hJug").textContent="Sin jugador";$("#hOro").textContent="🪙 0";return}
+  const mas=emMascota(j);
+  $("#hJug").textContent=`${j.avatar}${mas} ${j.nombre}`;$("#hOro").textContent="🪙 "+j.oro;
+  const r=rango(j.xp);$("#hRango").firstChild.textContent=r.n+" ";
+  $("#hXp").style.width=r.sig?Math.round(100*(j.xp-r.base)/(r.sig[0]-r.base))+"%":"100%";
+}
+function ganar(oro,xp){
+  const j=P();const antes=rango(j.xp).n;j.oro+=oro;j.xp+=xp;const despues=rango(j.xp).n;
+  if(antes!==despues){toast(`⬆️ ¡Has subido de rango: <b>${despues}</b>!`);j._subida=despues;tono(880,.3,"square",0,.06)}
+  cabecera();
+}
+
+/* ================= INICIO / PERFILES ================= */
+let avatarSel=AVATARES[0];
+function pintaInicio(){
+  const js=Object.values(DB.jugadores);
+  $("#listaPerfiles").innerHTML=js.length?`<h3 style="margin:10px 0 6px">Elige tu pirata</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"";
+  $("#avatares").innerHTML=AVATARES.map(a=>`<button class="${a===avatarSel?"on":""}" data-av="${a}">${a}</button>`).join("");
+  $("#avisoLS").classList.toggle("hidden",LS_OK);
+}
+function crearJugador(nombre,avatar){
+  nombre=(nombre||"").trim().slice(0,18);if(!nombre){toast("Escribe tu nombre de pirata");return false}
+  if(Object.hasOwn(DB.jugadores,nombre)){toast("Ese pirata ya existe: elígelo en la lista de arriba");return false}
+  DB.jugadores[nombre]=nuevoJugador(nombre,avatar||avatarSel);
+  elegirJugador(nombre);return true;
+}
+function elegirJugador(n){
+  if(!Object.hasOwn(DB.jugadores,n))return;
+  DB.actual=n;const j=P();const ahora=Date.now();
+  if(ahora-(j.tiempo.ultima||0)>30*60*1000) j.tiempo.sesiones++;
+  j.tiempo.ultima=ahora;guardar();irA("mapa");
+}
+
+/* ================= MAPA ================= */
+const estrellasTxt=n=>"⭐".repeat(n||0)+"☆".repeat(3-(n||0));
+function islasHechas(j){return MISIONES.filter(m=>(j.estrellas[m.id]||0)>0).length}
+const bossAbierto=j=>j.desbloqueoTotal||islasHechas(j)===MISIONES.length;
+const expertoAbierto=j=>j.desbloqueoTotal||(j.estrellas.fantasma||0)>0;
+function siguienteReto(j){
+  const m=MISIONES.find(m=>!(j.estrellas[m.id]>0));if(m)return m.id;
+  if(!(j.estrellas.fantasma>0))return "fantasma";
+  if(j.repaso.length>=3)return "enfermeria";
+  if(!(j.estrellas.almirante>0))return "almirante";
+  if(!(j.estrellas.detective>0))return "detective";
+  return j.repaso.length?"enfermeria":"rumbo";
+}
+const hoy=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function retoDelDia(){const d=new Date();const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return MISIONES[(n*3+1)%MISIONES.length]}
+function pintaMapa(){
+  const j=P();const sig=siguienteReto(j);
+  const rd=retoDelDia();const hecho=j.diario.ultimo===hoy();
+  $("#mAv").textContent=j.avatar;
+  $("#mHola").textContent=`¡Ahoy, ${j.nombre}!`;
+  const faltan=MISIONES.length-islasHechas(j);
+  $("#mPend").innerHTML=[`Rango: <b>${rango(j.xp).n}</b> · 🪙 ${j.oro} doblones.`,
+    faltan?`Te quedan <b>${faltan}</b> isla${faltan>1?"s":""} por conquistar antes del <b>Barco Fantasma</b>.`:(j.estrellas.fantasma?"¡Has vencido al Barco Fantasma! La <b>zona experto</b> te espera.":"¡Todas las islas conquistadas! El <b>Barco Fantasma</b> te espera."),
+    `🌅 <b>Reto del día:</b> ${rd.em} ${rd.nombre} → ${hecho?"✅ ¡hecho hoy!":"botín doble"} · Días seguidos: <b>${j.diario.racha||0}</b> 🔥`,
+    j.repaso.length?`🩹 Tienes <b>${j.repaso.length}</b> pregunta${j.repaso.length>1?"s":""} para reparar en la Enfermería.`:""].filter(Boolean).join("<br>");
+  $("#bSiguiente").textContent="▶ Siguiente reto: "+MIS(sig).nombre;$("#bSiguiente").dataset.mis=sig;
+  $("#islas").innerHTML=MISIONES.map(m=>`<button class="isla ${m.id===sig?"sig":""}" data-mis="${m.id}"><span class="em">${m.em}</span><b>${m.nombre}</b><small>${m.sub}</small><span class="st">${estrellasTxt(j.estrellas[m.id])}</span></button>`).join("");
+  const E=ESPECIALES;const ab=bossAbierto(j),ex=expertoAbierto(j);
+  const card=(m,cls,abierta,extra)=>`<button class="isla ${cls} ${m.id===sig?"sig":""}" data-mis="${m.id}" ${abierta?"":"disabled"}><span class="em">${abierta?m.em:"🔒"}</span><b>${m.nombre}</b><small>${abierta?m.sub:extra}</small><span class="st">${m.tipo==="reloj"?"Récord: "+j.reloj:m.tipo==="repaso"?"Por reparar: "+j.repaso.length:m.tipo==="entreno"?"":estrellasTxt(j.estrellas[m.id])}</span></button>`;
+  $("#extras").innerHTML=[card(E.fantasma,"boss",ab,`Conquista las 7 islas (${islasHechas(j)}/7)`),card(E.almirante,"exp",ex,"Vence al Barco Fantasma"),card(E.detective,"exp",ex,"Vence al Barco Fantasma"),
+    card(E.enfermeria,"extra",true),card(E.rumbo,"extra",true),card(E.reloj,"extra",true)].join("");
+}
+
+/* ================= ESTADÍSTICAS ================= */
+function st(j,sk){return j.stats[sk]||(j.stats[sk]={vistas:0,primeros:0,aciertosPrimero:0,fallos:[]})}
+function estadoSkill(s){
+  if(!s||s.primeros<3) return {t:"falta",txt:`Faltan ${3-(s?s.primeros:0)} para medir`,p:null};
+  const p=Math.round(100*s.aciertosPrimero/s.primeros);
+  return p>=80?{t:"dom",txt:"Lo domina",p}:p>=60?{t:"casi",txt:"Casi",p}:{t:"rep",txt:"Repasar",p};
+}
+const quitaTags=h=>String(h||"").replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+function resumenQ(q){let t=quitaTags(q.enun);if(q.visual&&!q.visual.includes("<svg"))t+=" "+quitaTags(q.visual);return t.slice(0,160)}
+function correctaTxt(q){
+  if(q.kind==="mc")return q.answer;if(q.kind==="texto")return q.ans;
+  if(q.kind==="cuadricula")return "(dibujo en la cuadrícula)";
+  return q.campos.map(c=>c.ans+(c.suf||" "+c.label)).join(" ");
+}
+
+/* ================= PARTIDA ================= */
+let run=null;
+function empezar(id){
+  const m=MIS(id);const j=P();if(!m||!j)return;
+  if(m.boss&&!bossAbierto(j))return;
+  if((id==="almirante"||id==="detective")&&!expertoAbierto(j))return;
+  if(m.tipo==="repaso"&&!j.repaso.length){toast("🎉 ¡No hay nada que reparar! Tu barco está como nuevo.");return}
+  const extra=j.compras.ancla?1:0;
+  run={m,id,hechas:0,N:m.N||10,hp:m.N||10,hpMax:m.N||10,vidas:(m.vidas||5)+extra,vidasMax:(m.vidas||5)+extra,pend:[],cnt:{},prim:0,primOk:0,aciertos:0,desde:0,t0:Date.now(),q:null,bloq:false,cola:[]};
+  if(m.tipo==="repaso"){
+    run.cola=j.repaso.map(x=>Object.assign({},x));run.hp=run.hpMax=run.cola.length;run.vidas=run.vidasMax=99;
+  }
+  if(m.tipo==="reloj"){run.fin=Date.now()+60000;run.hp=run.hpMax=1;run.vidas=run.vidasMax=99;}
+  irA("juego");
+  $("#jEnemigo").textContent=m.enemigo;$("#jEnemEm").textContent=m.enemEm;
+  $("#jYo").textContent=j.avatar+emMascota(j);
+  $("#jReloj").classList.toggle("hidden",m.tipo!=="reloj");
+  if(m.tipo==="reloj"){const tk=TOKEN;run.timer=setInterval(()=>{if(tk!==TOKEN||!run){return}
+    const s=Math.max(0,Math.ceil((run.fin-Date.now())/1000));$("#jReloj").textContent="⏱ "+s;if(s<=0){clearInterval(run.timer);terminar(true)}},250)}
+  siguiente();
+}
+function nivelActual(){
+  const m=run.m;if(m.tipo==="reloj")return 2;
+  if(m.id==="fantasma")return run.hechas<run.N/2?2:3;
+  return Math.min(3,(m.nv||1)+(run.hechas>=Math.ceil(run.N*0.3)?1:0));
+}
+function elegirSkill(){
+  const m=run.m;const j=P();
+  if(m.tipo==="entreno"){
+    const pr=TODAS.map(sk=>{const e=estadoSkill(j.stats[sk]);const v=e.p===null?-1:e.p;return [sk,v+(run.cnt[sk]||0)*25+Math.random()*8]}).sort((a,b)=>a[1]-b[1]);
+    return pr[0][0];
+  }
+  const lista=m.skills;
+  const cuenta=sk=>(run.cnt[sk]||0)/lista.filter(x=>x===sk).length;
+  const min=Math.min(...lista.map(cuenta));
+  const cands=[...new Set(lista.filter(sk=>cuenta(sk)===min))];
+  cands.sort((a,b)=>{const pa=estadoSkill(j.stats[a]).p??-1,pb=estadoSkill(j.stats[b]).p??-1;return pa-pb});
+  return Math.random()<.7?cands[0]:pick(cands);
+}
+function generar(sk,nv,escrito){
+  const j=P();const rec=j.recientes[sk]||(j.recientes[sk]=[]);let q=null;
+  for(let i=0;i<25;i++){q=GEN[sk](nv,escrito);if(escrito&&q.kind==="mc"&&i<20)continue;if(!rec.includes(q.key))break}
+  rec.push(q.key);if(rec.length>25)rec.shift();
+  return q;
+}
+function siguiente(){
+  if(!run)return;
+  const m=run.m;
+  if(m.tipo!=="reloj"&&run.hp<=0)return terminar(true);
+  if(run.vidas<=0)return terminar(false);
+  let q;
+  if(run.cola.length&&m.tipo!=="repaso"){q=run.cola.shift()}          // pregunta encadenada (detective)
+  else if(m.tipo==="repaso"){q=run.cola.shift();q._rep=true;q._deRepaso=true}
+  else if(run.pend.length&&(run.hechas>=run.N||run.desde>=2)){q=run.pend.shift();q._rep=true;run.desde=0}
+  else{
+    if(m.tipo==="detective"){q=genDetective()}
+    else{const sk=elegirSkill();q=generar(sk,nivelActual(),!!m.escrito)}
+    run.hechas++;run.desde++;run.cnt[q.skill]=(run.cnt[q.skill]||0)+1;
+  }
+  q._intentos=0;q._pista=false;q._casiUsado=false;q._contada=false;
+  run.q=q;run.bloq=false;
+  st(P(),q.skill).vistas++;guardar();
+  pintaPregunta();
+}
+function pintaBarras(){
+  const m=run.m;
+  $("#jVidas").textContent=m.tipo==="reloj"||m.tipo==="repaso"?"":"❤️".repeat(Math.max(0,run.vidas))+"🖤".repeat(Math.max(0,run.vidasMax-run.vidas));
+  $("#jHp").style.width=m.tipo==="reloj"?"100%":Math.max(0,100*run.hp/run.hpMax)+"%";
+  $("#jProg").textContent=m.tipo==="reloj"?`Aciertos: ${run.aciertos}`:m.tipo==="repaso"?`Quedan ${run.hp} por reparar`:`${m.nombre} · racha ${P().racha}🔥`;
+}
+function pintaPregunta(){
+  const q=run.q;pintaBarras();
+  $("#qEnun").innerHTML=(q._rep&&!q._deRepaso?"🔁 <i>Vuelve una que fallaste:</i> ":"")+q.enun;
+  $("#qVisual").innerHTML=q.visual||"";
+  $("#qFb").innerHTML="";$("#bContinuar").classList.add("hidden");
+  const bC=$("#bComprobar"),bP=$("#bPista");bC.classList.remove("hidden");bP.classList.remove("hidden");bP.disabled=false;
+  $("#precioPista").textContent=precioPista();
+  const r=$("#qResp");
+  const attrs='autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+  if(q.kind==="mc"){
+    r.innerHTML=`<div class="ops">${q.options.map(o=>`<button data-op="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    bC.classList.add("hidden");
+  }else if(q.kind==="campos"){
+    r.innerHTML=`<div class="campos">${q.campos.map((c,i)=>`<label class="campo">${esc(c.label)}<span class="fila"><input data-i="${i}" inputmode="numeric" ${attrs} aria-label="${esc(c.label)}"><span class="suf">${c.suf||""}</span></span></label>`).join("")}</div>${q.ang?'<div class="mini" style="margin-top:6px">Si una casilla vale 0, puedes escribir 0 o dejarla vacía.</div>':""}`;
+  }else if(q.kind==="texto"){
+    r.innerHTML=`<div class="campos"><label class="campo">Tu respuesta<span class="fila"><input class="largo" data-i="0" ${attrs}></span></label></div>`;
+  }else{
+    const g=q.grid;r.innerHTML=`<div class="visual">${svgGrid(g.w,g.h,g.capas,{eje:g.eje,tappable:true})}</div><div class="mini">Toca un cuadro para pintarlo; vuelve a tocarlo para borrarlo.</div>`;
+    q._sel=new Set();
+  }
+  actualizaComprobar();
+  const primero=r.querySelector("input");if(primero)setTimeout(()=>{if(run&&run.q===q)primero.focus()},30);
+}
+function valores(){return $$("#qResp input").map(i=>i.value)}
+function actualizaComprobar(){
+  const q=run&&run.q;if(!q)return;const b=$("#bComprobar");
+  if(run.bloq){b.disabled=true;return}
+  if(q.kind==="campos"){const v=valores();b.disabled=q.ang?v.every(x=>x.trim()===""):v.some(x=>x.trim()==="")}
+  else if(q.kind==="texto")b.disabled=valores()[0].trim()==="";
+  else if(q.kind==="cuadricula")b.disabled=!q._sel.size;
+}
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function evaluar(q,resp){
+  if(q.kind==="mc")return {r:resp===q.answer?"ok":"mal",txt:resp};
+  if(q.kind==="texto"){const n=norm(resp);if(q.acepta.some(a=>norm(a)===n))return {r:"ok",txt:resp};
+    if(q.sufijo&&n.endsWith(" "+norm(q.sufijo))&&!/(^| )no( |$)/.test(n))return {r:"ok",txt:resp};
+    if(n.length>3&&q.acepta.some(a=>lev(norm(a),n)<=1))return {r:"casi",txt:resp,msg:"¡Casi! Revisa cómo se escribe."};return {r:"mal",txt:resp}}
+  if(q.kind==="cuadricula"){const obj=new Set(q.grid.objetivo.map(p=>p.join(",")));const sel=resp;
+    const ok=sel.size===obj.size&&[...sel].every(c=>obj.has(c));return {r:ok?"ok":"mal",txt:`${sel.size} cuadros`}}
+  const nums=resp.map(v=>q.ang&&v.trim()===""?0:parseNum(v));
+  const txt=q.campos.map((c,i)=>(resp[i]===""?(q.ang?"0":"_"):resp[i])+(c.suf||" "+c.label)).join(" ");
+  if(nums.some(x=>x===null))return {r:"mal",txt};
+  const bien=q.campos.every((c,i)=>nums[i]===c.ans);
+  if(bien)return {r:"ok",txt};
+  if(q.ang){const mul={g:3600,m:60,s:1};let t=0;[...q.units].forEach((u,i)=>t+=nums[i]*mul[u]);
+    let objetivo=q._total;
+    if(t===objetivo)return {r:"casi",txt,msg:"¡Casi! Es el mismo ángulo, pero está <b>mal escrito</b>: los minutos y los segundos tienen que ser <b>menos de 60</b>. Pasa cada 60 a la unidad de la izquierda."};}
+  return {r:"mal",txt};
+}
+function comprobar(resp){
+  const q=run&&run.q;if(!q||run.bloq||run.terminado||PANTALLA!=="juego")return;
+  if(resp===undefined){
+    if(q.kind==="campos"||q.kind==="texto")resp=valores();
+    if(q.kind==="texto")resp=resp[0];
+    if(q.kind==="cuadricula")resp=q._sel;
+  }
+  const ev=evaluar(q,resp);const j=P();const s=st(j,q.skill);
+  // estadística: solo el primer intento de una pregunta nueva
+  if(!q._contada&&!q._rep){q._contada=true;s.primeros++;run.prim++;
+    if(ev.r==="ok"&&!q._pista){s.aciertosPrimero++;run.primOk++}
+    if(ev.r!=="ok"){s.fallos.push({q:resumenQ(q),resp:ev.txt,correcta:correctaTxt(q),fecha:Date.now()});if(s.fallos.length>30)s.fallos.shift()}}
+  if(ev.r==="casi"&&!q._casiUsado){q._casiUsado=true;
+    $("#qFb").innerHTML=`<div class="fb casi">🟡 ${ev.msg}</div>`;tono(440,.12,"triangle");guardar();return}
+  run.bloq=true;actualizaComprobar();$("#bPista").disabled=true;
+  marcar(q,ev.r==="ok",resp);
+  if(ev.r==="ok"){
+    j.racha++;j.mejorRacha=Math.max(j.mejorRacha,j.racha);run.aciertos++;
+    let oro=q._pista?2:5;if(j.racha>=3)oro+=3;
+    run.hp-=(j.racha>=5&&run.m.tipo!=="repaso"&&run.m.tipo!=="reloj"&&run.hp>1&&Math.random()<.35)?2:1;
+    ganar(oro,10);sOk();
+    if(j.mascota){const f0=faseMascota(j,j.mascota);j.mascotas[j.mascota]=(j.mascotas[j.mascota]||0)+1;const f1=faseMascota(j,j.mascota);
+      if(f1>f0){const t=TIENDA.find(x=>x.id===j.mascota);j._evo=`${t.fases[f0]} → ${t.fases[f1]}`;toast(`✨ ¡Tu mascota está evolucionando! ${j._evo}`)}}
+    quitarRepaso(q.key);
+    if(q.seguir){run.cola.unshift(Object.assign({},q.seguir));if(run.m.tipo==="repaso"){run.hp++;run.hpMax++}}
+    const extra=j.racha>=3?` · racha ${j.racha}🔥 (+3 🪙)`:"";
+    $("#qFb").innerHTML=`<div class="fb ok">✅ <b>¡Correcto!</b> +${oro} 🪙${extra}${run.hp<=0&&run.m.tipo!=="reloj"?"":""}</div>`;
+  }else{
+    j.racha=0;if(run.m.tipo!=="repaso"&&run.m.tipo!=="reloj")run.vidas--;sMal();
+    if(!q._deRepaso){if(run.m.tipo!=="reloj"&&run.m.tipo!=="repaso")run.pend.push(q);if(run.m.tipo!=="reloj")anadirRepaso(q)}
+    else run.cola.push(q);
+    $("#qFb").innerHTML=`<div class="fb mal">❌ <b>No es correcto.</b> La respuesta es: <b>${esc(correctaTxt(q))}</b>.<br>${q.why}</div>`;
+  }
+  pintaBarras();guardar();
+  if(run.m.tipo==="reloj"&&ev.r==="ok"){const tk=TOKEN;setTimeout(()=>{if(tk===TOKEN&&run&&run.q===q)siguiente()},450);return}
+  $("#bContinuar").classList.remove("hidden");$("#bContinuar").focus();
+}
+function marcar(q,ok,resp){
+  if(q.kind==="mc")$$("#qResp .ops button").forEach(b=>{b.disabled=true;if(b.dataset.op===q.answer)b.classList.add("ok");else if(b.dataset.op===resp)b.classList.add("mal")});
+  if(q.kind==="campos")$$("#qResp input").forEach((inp,i)=>{inp.disabled=true;const v=q.ang&&inp.value.trim()===""?0:parseNum(inp.value);inp.classList.add(v===q.campos[i].ans?"ok":"mal")});
+  if(q.kind==="texto")$$("#qResp input").forEach(inp=>{inp.disabled=true;inp.classList.add(ok?"ok":"mal")});
+  if(q.kind==="cuadricula"){const obj=new Set(q.grid.objetivo.map(p=>p.join(",")));
+    $$("#qResp .celda").forEach(c=>{const k=c.dataset.c;c.classList.remove("sel");c.style.pointerEvents="none";
+      if(q._sel.has(k))c.classList.add(obj.has(k)?"okc":"malc");else if(obj.has(k))c.classList.add("falta")})}
+}
+function anadirRepaso(q){const j=P();if(j.repaso.some(x=>x.key===q.key))return;
+  const c=JSON.parse(JSON.stringify(q,(k,v)=>k.startsWith("_")&&!["_total"].includes(k)?undefined:v));j.repaso.push(c);if(j.repaso.length>30)j.repaso.shift()}
+function quitarRepaso(key){const j=P();const i=j.repaso.findIndex(x=>x.key===key);if(i>=0)j.repaso.splice(i,1)}
+function continuar(){if(!run||!run.bloq||run.terminado||PANTALLA!=="juego")return;$("#bContinuar").classList.add("hidden");siguiente()}
+function precioPista(){return P()&&P().compras.catalejo?5:10}
+function pista(){
+  const q=run&&run.q;const j=P();if(!q||run.bloq||q._pista)return;
+  const p=precioPista();if(j.oro<p){toast(`Necesitas ${p} 🪙 para una pista. ¡Gana doblones acertando!`);return}
+  j.oro-=p;q._pista=true;run.pistas=(run.pistas||0)+1;cabecera();guardar();$("#bPista").disabled=true;
+  $("#qFb").innerHTML=`<div class="fb pista">💡 ${q.pista}</div>`;
+}
+function terminar(victoria){
+  if(!run||run.terminado)return;run.terminado=true;if(run.timer)clearInterval(run.timer);
+  const j=P();const m=run.m;
+  j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));
+  const ratio=run.prim?run.primOk/run.prim:1;
+  let est=0,premios=[];
+  if(m.tipo==="reloj"){
+    victoria=true;const n=run.aciertos;if(n>j.reloj){j.reloj=n;premios.push(`🏆 ¡Nuevo récord: <b>${n}</b>!`)}
+    if(n>=10)premios.push(darCromo("reloj10",false));if(n>=18)premios.push(darCromo("reloj18",false));
+    ganar(n*2,n*3);
+  }else if(victoria){
+    est=m.tipo==="repaso"?3:(ratio===1&&!run.pistas)?3:ratio>=.75?2:1;
+    const previa=j.estrellas[m.id]||0;j.estrellas[m.id]=Math.max(previa,est);
+    j.ultima[m.id]={prim:run.prim,ok:run.primOk,est,fecha:Date.now()};
+    const oro=15*est;ganar(oro,30);premios.push(`🪙 +${oro} doblones de botín`);
+    if(retoDelDia().id===m.id&&j.diario.ultimo!==hoy()){const ayer=hoy(new Date(Date.now()-864e5));
+      j.diario.racha=j.diario.ultimo===ayer?(j.diario.racha||0)+1:1;j.diario.ultimo=hoy();ganar(oro,20);
+      premios.push(`🌅 ¡Reto del día cumplido! Botín doble (+${oro} 🪙) · ${j.diario.racha} día${j.diario.racha>1?"s":""} seguido${j.diario.racha>1?"s":""} 🔥`)}
+    if(m.id!=="enfermeria"||!j.repaso.length) premios.push(darCromo(m.id,est===3));
+    if(m.id==="fantasma"&&!previa)premios.push("🔓 ¡Se abre la <b>zona experto</b>: Galeón del Almirante y Detective del Grumete!");
+  }else{
+    j.ultima[m.id]={prim:run.prim,ok:run.primOk,est:0,fecha:Date.now()};
+  }
+  premios=premios.filter(Boolean);guardar();
+  PANTALLA="fin";TOKEN++;
+  $$("main>section").forEach(s=>s.classList.add("hidden"));$("#scrFin").classList.remove("hidden");window.scrollTo(0,0);
+  $("#fTit").textContent=m.tipo==="reloj"?`⏳ ¡Tiempo! ${run.aciertos} aciertos`:victoria?(m.tipo==="repaso"?"🩹 ¡Barco reparado!":`🏆 ¡Has vencido ${m.vs}!`):"⚓ ¡Has encallado!";
+  $("#fEst").textContent=m.tipo==="reloj"||!victoria?"":estrellasTxt(est);
+  $("#fRes").innerHTML=m.tipo==="reloj"?`Tu récord: <b>${j.reloj}</b>.`:victoria?(run.prim?`Acertaste <b>${run.primOk} de ${run.prim}</b> a la primera.`:"¡Barco reparado!"):"Te has quedado sin vidas. No pasa nada: las preguntas que fallaste te esperan en la 🩹 Enfermería. ¡Inténtalo otra vez!";
+  $("#fPremios").innerHTML=premios.map(p=>`<div>${p}</div>`).join("");
+  $("#fRecordar").innerHTML=`<b>📌 Para recordar</b><br>${m.recordar}`;
+  $("#fOtra").dataset.mis=m.id;
+  if(victoria){sWin();confeti()}
+  if(j._evo){modal("✨",`¡Tu mascota ha evolucionado!`,`${j._evo}<br>Sigue acertando con ella para que llegue a su forma final.`);delete j._evo}
+  if(j._subida){modal("🎖️",`¡Ahora eres <b>${j._subida}</b>!`,"Sigue acertando para subir de rango.");delete j._subida;guardar()}
+  cabecera();
+}
+function darCromo(id,shiny){
+  const j=P();const c=CROMOS.find(x=>x[0]===id);if(!c)return "";
+  const tenia=j.cromos[id];
+  if(!tenia){j.cromos[id]={shiny};modal(c[2],`¡Nuevo tesoro: ${c[1]}!`,shiny?"✨ ¡Y es DORADO por sacar 3 estrellas!":"Consigue 3 estrellas para que se vuelva dorado ✨.");return `💰 Nuevo tesoro: <b>${c[1]}</b> ${c[2]}${shiny?" ✨":""}`}
+  if(shiny&&!tenia.shiny){tenia.shiny=true;modal(c[2],`¡${c[1]} ahora es DORADO!`,"✨ ¡3 estrellas!");return `✨ Tu <b>${c[1]}</b> ahora es dorado`}
+  return "";
+}
+
+/* ================= COFRE Y TIENDA ================= */
+function pintaCofre(){
+  const j=P();
+  $("#album").innerHTML=CROMOS.concat(CROMOS_RAROS.map(c=>[c[0],c[1],c[2],"raro"])).map(([id,n,em])=>{const c=j.cromos[id]||(j.raros[id]?{shiny:true}:null);return `<div class="cromo ${c?(c.shiny?"shiny":""):"no"}"><div class="em">${c?em:"❔"}</div><b>${c?n:"???"}</b><div class="mini">${c?(c.shiny?"✨ Dorado":"Normal"):"Por descubrir"}</div></div>`}).join("");
+}
+function pintaTienda(){
+  const j=P();
+  $("#tiendaItems").innerHTML=TIENDA.map(t=>{const tiene=!!j.compras[t.id];const equip=j.mascota===t.id||j.bandera===t.id;
+    if(t.tipo==="sobre")return `<div class="item"><div class="em">${t.em}</div><b>${t.n}</b><span class="mini">Tienes ${Object.keys(j.raros).length} de ${CROMOS_RAROS.length} tesoros raros. Si sale uno repetido, te devuelve 15 🪙.</span><button class="btn" data-compra="${t.id}" ${j.oro<t.p?"disabled":""}>Abrir · ${t.p} 🪙</button></div>`;
+    const btn=tiene?(t.tipo==="mejora"?`<button class="btn2" disabled>✔ Comprado</button>`:`<button class="${equip?"btn2":"btnA"}" data-equip="${t.id}">${equip?"Quitar":"Usar"}</button>`)
+      :`<button class="btn" data-compra="${t.id}" ${j.oro<t.p?"disabled":""}>Comprar · ${t.p} 🪙</button>`;
+    return `<div class="item"><div class="em">${t.tipo==="mascota"&&tiene?t.fases[faseMascota(j,t.id)]:t.em}</div><b>${t.n}</b><span class="mini">${t.tipo==="mascota"?(tiene?`Aciertos con ella: ${j.mascotas[t.id]||0}. Evoluciona a los ${FASES_MASCOTA[1]} y a los ${FASES_MASCOTA[2]} (${t.fases.join(" → ")})`:`Te acompaña y evoluciona: ${t.fases.join(" → ")}`):t.tipo==="bandera"?"Cambia el color de tu barco":"Mejora permanente"}</span>${btn}</div>`}).join("");
+}
+function comprar(id){const j=P();const t=TIENDA.find(x=>x.id===id);if(!t||j.oro<t.p)return;
+  if(t.tipo==="sobre"){j.oro-=t.p;const c=pick(CROMOS_RAROS);
+    if(j.raros[c[0]]){j.oro+=15;toast(`${c[2]} ${c[1]}: ¡repetido! Te devuelven 15 🪙`)}else{j.raros[c[0]]=true;sWin();modal(c[2],`¡Tesoro raro: ${c[1]}!`,`Ya tienes ${Object.keys(j.raros).length} de ${CROMOS_RAROS.length}.`)}
+    guardar();pintaTienda();cabecera();return}
+  if(j.compras[id])return;
+  j.oro-=t.p;j.compras[id]=true;if(t.tipo==="mascota")j.mascota=id;if(t.tipo==="bandera")j.bandera=id;guardar();sWin();toast(`¡Has comprado: ${t.n}!`);pintaTienda();cabecera()}
+function equipar(id){const j=P();const t=TIENDA.find(x=>x.id===id);if(!t||!j.compras[id])return;
+  if(t.tipo==="mascota")j.mascota=j.mascota===id?"":id;if(t.tipo==="bandera")j.bandera=j.bandera===id?"":id;guardar();pintaTienda();cabecera()}
+
+/* ================= BITÁCORA (INFORME FAMILIA) ================= */
+function resumenInforme(j=P()){
+  const skills=TODAS.map(sk=>{const s=j.stats[sk]||{vistas:0,primeros:0,aciertosPrimero:0,fallos:[]};return {sk,nombre:SKILLS[sk],contenido:CONTENIDO[sk],...s,estado:estadoSkill(s)}});
+  const fallos=skills.flatMap(s=>s.fallos.map(f=>({...f,sk:s.sk}))).sort((a,b)=>b.fecha-a.fecha);
+  return {skills,fallos,misiones:[...MISIONES,ESPECIALES.fantasma,ESPECIALES.almirante,ESPECIALES.detective].map(m=>({id:m.id,nombre:m.nombre,est:j.estrellas[m.id]||0,ultima:j.ultima[m.id]||null}))};
+}
+const fecha=t=>t?new Date(t).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+function pintaBitacora(){
+  const j=P();const r=resumenInforme(j);
+  const grupos=[...new Set(TODAS.map(s=>CONTENIDO[s]))];
+  const tag=e=>`<span class="tag ${e.t}">${e.p!==null?e.p+"% · ":""}${e.txt}</span>`;
+  $("#bitacora").innerHTML=`<h2 style="margin:0">📒 Bitácora del capitán · ${esc(j.nombre)}</h2>
+  <p class="mini">Para la familia. Se mide solo el <b>primer intento</b> de cada pregunta nueva (sin contar lo que corrigió después ni las preguntas con pista), así se ve qué está firme y qué conviene repasar.</p>
+  <p>⏱ Tiempo jugado: <b>${Math.round(j.tiempo.seg/60)} min</b> · Sesiones: <b>${j.tiempo.sesiones}</b> · Última: <b>${fecha(j.tiempo.ultima)}</b> · Mejor racha: <b>${j.mejorRacha}</b> · Contrarreloj: <b>${j.reloj}</b></p>
+  <h3>Por contenidos</h3>
+  <table class="t"><tr><th>Habilidad</th><th>Primer intento</th><th>Estado</th></tr>
+  ${grupos.map(g=>`<tr><th colspan="3">${g}</th></tr>`+r.skills.filter(s=>s.contenido===g).map(s=>`<tr><td>${s.nombre}</td><td>${s.aciertosPrimero} de ${s.primeros}</td><td>${tag(s.estado)}</td></tr>`).join("")).join("")}
+  </table>
+  <h3>Por islas</h3>
+  <table class="t"><tr><th>Isla</th><th>Estrellas</th><th>Última partida (a la primera)</th></tr>
+  ${r.misiones.map(m=>`<tr><td>${m.nombre}</td><td>${estrellasTxt(m.est)}</td><td>${m.ultima?`${m.ultima.ok} de ${m.ultima.prim}${m.ultima.est?"":" (encalló)"} · ${fecha(m.ultima.fecha)}`:"—"}</td></tr>`).join("")}
+  </table>
+  <h3>Qué falló al primer intento (últimos 20)</h3>
+  ${r.fallos.length?`<table class="t"><tr><th>Pregunta</th><th>Respondió</th><th>Correcto</th></tr>${r.fallos.slice(0,20).map(f=>`<tr><td>${esc(f.q)}</td><td>${esc(f.resp)}</td><td><b>${esc(f.correcta)}</b></td></tr>`).join("")}</table>`:"<p>¡Aún no hay fallos!</p>"}
+  <div class="acciones">
+    <button class="btn" id="bCopiar">📋 Copiar informe</button>
+    <button class="btn2" id="bAbrirTodo">🔓 Abrir todas las islas</button>
+    <button class="btn2" id="bBorrar">🗑️ Borrar este jugador</button>
+  </div>
+  <textarea id="taInforme" class="hidden" style="width:100%;height:200px;margin-top:10px" readonly></textarea>
+  <p class="mini">Pega el informe a Claude para preparar un refuerzo con lo que más le cuesta.</p>`;
+}
+function textoInforme(j=P()){
+  const r=resumenInforme(j);const L=[];
+  L.push(`CUADERNO ${APP} v${VERSION} · ${j.nombre} · ${new Date().toLocaleString("es-ES")}`);
+  L.push(`Tiempo: ${Math.round(j.tiempo.seg/60)} min · Sesiones: ${j.tiempo.sesiones} · Rango: ${rango(j.xp).n} · Contrarreloj: ${j.reloj}`);
+  L.push("","POR HABILIDAD (primer intento):");
+  r.skills.forEach(s=>L.push(`- ${s.nombre} [${s.contenido}]: ${s.aciertosPrimero}/${s.primeros} · ${s.estado.txt}`));
+  L.push("","ISLAS:");r.misiones.forEach(m=>L.push(`- ${m.nombre}: ${m.est}★${m.ultima?` · última ${m.ultima.ok}/${m.ultima.prim}`:""}`));
+  L.push("","FALLOS AL PRIMER INTENTO (recientes):");r.fallos.slice(0,25).forEach(f=>L.push(`- [${f.sk}] ${f.q} → respondió: ${f.resp} · correcto: ${f.correcta}`));
+  const datos={stats:Object.fromEntries(r.skills.map(s=>[s.sk,[s.vistas,s.primeros,s.aciertosPrimero]])),estrellas:j.estrellas,xp:j.xp,oro:j.oro,reloj:j.reloj,repaso:j.repaso.length};
+  L.push("","DATOS: "+JSON.stringify(datos));
+  return L.join("\n");
+}
+function copiarInforme(){
+  const t=textoInforme();const ta=$("#taInforme");
+  const manual=()=>{ta.value=t;ta.classList.remove("hidden");ta.focus();ta.select();toast("Selecciona el texto y cópialo (Ctrl+C)")};
+  try{navigator.clipboard.writeText(t).then(()=>toast("📋 ¡Informe copiado! Pégalo a Claude."),manual)}catch(e){manual()}
+}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-c]");if(!b)return;
+  if(b.dataset.go){irA(b.dataset.go);return}
+  if(b.dataset.jug){elegirJugador(b.dataset.jug);return}
+  if(b.dataset.av){avatarSel=b.dataset.av;pintaInicio();return}
+  if(b.dataset.mis&&!b.disabled){empezar(b.dataset.mis);return}
+  if(b.dataset.op!==undefined&&run&&!run.bloq){comprobar(b.dataset.op);return}
+  if(b.dataset.c&&run&&run.q&&run.q.kind==="cuadricula"&&!run.bloq){const k=b.dataset.c;const q=run.q;
+    if(q._sel.has(k)){q._sel.delete(k);b.classList.remove("sel")}else{q._sel.add(k);b.classList.add("sel")}actualizaComprobar();return}
+  if(b.dataset.compra){comprar(b.dataset.compra);return}
+  if(b.dataset.equip){equipar(b.dataset.equip);return}
+  switch(b.id){
+    case "bCrear":crearJugador($("#inNombre").value,avatarSel);break;
+    case "bComprobar":if(!b.disabled)comprobar();break;
+    case "bContinuar":continuar();break;
+    case "bPista":pista();break;
+    case "bSalir":if(run){if(run.timer)clearInterval(run.timer);const j=P();if(j&&!run.terminado){j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));delete j._subida;delete j._evo;guardar()}}irA("mapa");break;
+    case "fMapa":irA("mapa");break;
+    case "bSiguiente":break;
+    case "bSonido":PREFS.sonido=!PREFS.sonido;guardarPrefs();cabecera();break;
+    case "modOk":sigModal();break;
+    case "bCopiar":copiarInforme();break;
+    case "bAbrirTodo":if(confirm("¿Abrir todas las islas, el Barco Fantasma y la zona experto para este jugador?")){P().desbloqueoTotal=true;guardar();toast("🔓 Todo abierto");}break;
+    case "bBorrar":if(confirm(`¿Borrar a ${P().nombre} y todo su progreso? No se puede deshacer.`)){delete DB.jugadores[DB.actual];DB.actual=null;guardar();irA("inicio")}break;
+  }
+});
+document.addEventListener("input",e=>{if(e.target.closest("#qResp"))actualizaComprobar()});
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return;
+  if(e.target.id==="inNombre"){crearJugador(e.target.value,avatarSel);return}
+  if(!run||PANTALLA!=="juego")return;
+  if(e.target.closest&&e.target.closest("#qResp")&&e.target.tagName==="INPUT"){
+    e.preventDefault();if(run.bloq)return;
+    const ins=$$("#qResp input");const i=ins.indexOf(e.target);
+    if(i<ins.length-1){ins[i+1].focus();return}          // Intro pasa al siguiente hueco
+    if(!$("#bComprobar").disabled){comprobar();return}   // solo comprueba si todo está listo
+    const v=ins.find(x=>x.value.trim()==="");if(v)v.focus();
+    return;
+  }
+});
+/* ================= ARRANQUE ================= */
+function arrancar(){
+  cabecera();
+  if(DB.actual&&DB.jugadores[DB.actual]){const j=P();if(Date.now()-(j.tiempo.ultima||0)>30*60*1000)j.tiempo.sesiones++;j.tiempo.ultima=Date.now();guardar();irA("mapa")}
+  else irA("inicio");
+}
+/* API para pruebas automáticas */
+function validar(n=400){
+  const err=[];
+  const chk=(q,tag)=>{
+    if(!q||!q.key||!q.skill||!q.enun)err.push(tag+" sin campos básicos");
+    if(q.kind==="mc"){if(new Set(q.options).size!==q.options.length)err.push(tag+" opciones repetidas: "+q.options.join("|"));if(!q.options.includes(q.answer))err.push(tag+" respuesta fuera de opciones "+q.answer);if(q.options.length<2)err.push(tag+" <2 opciones")}
+    if(q.kind==="campos"){q.campos.forEach(c=>{if(!Number.isInteger(c.ans)||c.ans<0)err.push(tag+" campo no entero "+c.ans+" "+q.key)});
+      if(q.ang){const v=q.campos.map(c=>c.ans);const u=q.units;[...u].forEach((x,i)=>{if(x!=="g"&&i>0&&v[i]>=60)err.push(tag+" sin normalizar "+v.join(",")+" "+q.key)});
+        const mul={g:3600,m:60,s:1};let t=0;[...u].forEach((x,i)=>t+=v[i]*mul[x]);if(t!==q._total)err.push(tag+" total no cuadra "+q.key)}}
+    if(q.kind==="texto"&&!(q.acepta&&q.acepta.length&&q.ans))err.push(tag+" texto sin aceptadas");
+    if(q.kind==="cuadricula"){const g=q.grid;if(g.objetivo.some(([x,y])=>x<0||y<0||x>=g.w||y>=g.h))err.push(tag+" objetivo fuera "+q.key);
+      const ocup=new Set(g.capas.flatMap(c=>c.cells.map(p=>p.join(","))));if(g.objetivo.some(p=>ocup.has(p.join(","))))err.push(tag+" objetivo pisa la figura "+q.key)}
+    if(q.verify&&!q.verify(q))err.push(tag+" verify falla "+q.key);
+    if(/undefined|NaN/.test(q.enun+(q.visual||"")+q.why+JSON.stringify(q.campos||q.options||"")))err.push(tag+" texto con undefined/NaN "+q.key);
+  };
+  for(const sk of TODAS)for(const nv of [1,2,3])for(const es of [false,true])for(let i=0;i<n;i++){
+    const q=GEN[sk](nv,es);chk(q,`${sk}/${nv}/${es}`);if(es&&q.kind==="mc"&&!["traslacion","simetria","equiv","giros","tipos"].includes(sk))err.push(`${sk} escrito pero mc`);
+  }
+  for(let i=0;i<n;i++){const q=genDetective();chk(q,"detective");if(q.seguir)chk(q.seguir,"detective+")}
+  return [...new Set(err)];
+}
+window.JUEGO={crearJugador,elegirJugador,empezar,siguiente,comprobar,continuar,terminar,pista,irA,estado:P,resumenInforme,textoInforme,cargar,guardar,
+  DB:()=>DB,setDB:d=>{DB=d},run:()=>run,MISIONES,ESPECIALES,GEN,genDetective,validar,
+  /* rellena la pregunta actual en la interfaz: bien (ok=true) o mal, y pulsa comprobar */
+  responder(ok){const q=run&&run.q;if(!q||run.bloq)return;
+    if(q.kind==="mc"){const o=ok?q.answer:q.options.find(x=>x!==q.answer);$$("#qResp .ops button").find(b=>b.dataset.op===o).click();return}
+    if(q.kind==="campos"){const ins=$$("#qResp input");ins.forEach((inp,i)=>inp.value=String(q.campos[i].ans+(!ok&&i===0?7:0)));actualizaComprobar();$("#bComprobar").click();return}
+    if(q.kind==="texto"){$("#qResp input").value=ok?q.ans:"zzzz";actualizaComprobar();$("#bComprobar").click();return}
+    if(q.kind==="cuadricula"){const obj=q.grid.objetivo.map(p=>p.join(","));const celdas=$$("#qResp .celda");
+      const pon=ok?obj:[obj[0]];pon.forEach(k=>celdas.find(c=>c.dataset.c===k).dispatchEvent(new MouseEvent("click",{bubbles:true})));$("#bComprobar").click();}
+  }};
+arrancar();
+</script>
+</body>
+</html>

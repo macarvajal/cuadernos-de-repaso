@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Begins! · Science Unit 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf8ec; --paper:#ffffff; --ink:#23263a; --muted:#6b6f86; --line:#d9e3f5;
+  --blue:#3b82f6; --teal:#14b8a6; --green:#22c55e; --pink:#ec4899; --purple:#8b5cf6;
+  --orange:#f97316; --yellow:#facc15; --red:#ef4444;
+  --female:#f9a8d4; --female-d:#db2777; --male:#93c5fd; --male-d:#2563eb;
+  --shadow:0 4px 0 rgba(35,38,58,.12), 0 10px 24px rgba(35,38,58,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  background-image:repeating-linear-gradient(0deg, transparent 0 31px, rgba(59,130,246,.08) 31px 32px);
+  color:var(--ink); font-family:"Baloo 2", "Trebuchet MS", system-ui, sans-serif; font-size:18px; line-height:1.45;
+  min-height:100vh;
+}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+.hand{font-family:"Patrick Hand","Comic Sans MS",cursive}
+.wrap{max-width:1040px; margin:0 auto; padding:0 16px 60px}
+
+/* ---------- HUD ---------- */
+header.hud{position:sticky; top:0; z-index:20; background:rgba(253,248,236,.94); backdrop-filter:blur(6px); border-bottom:3px dashed var(--line)}
+.hud-in{max-width:1040px; margin:0 auto; padding:10px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.brand{font-weight:800; font-size:22px; display:flex; align-items:center; gap:8px; cursor:pointer}
+.brand small{display:block; font-weight:500; font-size:13px; color:var(--muted); line-height:1}
+.lvl{flex:1; min-width:200px}
+.lvl-top{display:flex; justify-content:space-between; font-size:14px; font-weight:700}
+.bar{height:14px; background:#e7ebf5; border-radius:99px; overflow:hidden; border:2px solid var(--ink)}
+.bar>i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--green)); transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.chips{display:flex; gap:8px}
+.chip{background:var(--paper); border:2px solid var(--ink); border-radius:99px; padding:2px 12px; font-weight:800; font-size:15px; white-space:nowrap}
+.tog{background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:2px 10px; font-weight:700; font-size:14px}
+.tog[aria-pressed="true"]{background:var(--yellow)}
+
+/* ---------- Common ---------- */
+h1,h2,h3{line-height:1.1; margin:.2em 0 .4em}
+h1{font-size:clamp(30px,6vw,48px); font-weight:800}
+h2{font-size:clamp(24px,4.5vw,34px)}
+.card{background:var(--paper); border:3px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; margin:16px 0}
+.btn{border:3px solid var(--ink); border-radius:14px; padding:8px 18px; font-weight:800; background:var(--yellow); box-shadow:0 4px 0 var(--ink); transition:transform .08s, box-shadow .08s; color:var(--ink)}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--ink)}
+.btn.blue{background:var(--blue); color:#fff} .btn.green{background:var(--green)} .btn.pink{background:var(--pink); color:#fff} .btn.white{background:#fff}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.muted{color:var(--muted)}
+.sub-es{display:block; font-size:14px; color:var(--muted); font-weight:500}
+.tag{display:inline-block; font-size:13px; font-weight:800; padding:1px 10px; border-radius:99px; border:2px solid var(--ink); background:#fff}
+
+/* glossary word */
+.w{border-bottom:3px dotted var(--purple); cursor:help; font-weight:700; color:#4c1d95}
+#tip{position:fixed; z-index:100; pointer-events:none; background:var(--ink); color:#fff; padding:6px 12px; border-radius:10px; font-size:16px; font-weight:700; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s; max-width:260px}
+#tip.on{opacity:1; transform:none}
+#tip::before{content:"🇪🇸 "}
+
+/* Spanish explanation */
+details.es{margin-top:12px; background:#fff7d6; border:2px dashed #e0b400; border-radius:14px; padding:8px 14px}
+details.es summary{cursor:pointer; font-weight:800; color:#8a6a00}
+details.es p, details.es li{font-family:system-ui, sans-serif; font-size:16px}
+
+/* ---------- Map ---------- */
+.hero{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:center; margin-top:18px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+.speech{position:relative; background:#fff; border:3px solid var(--ink); border-radius:20px; padding:14px 18px; box-shadow:var(--shadow)}
+.missions{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-top:10px}
+.mission{position:relative; text-align:left; border:3px solid var(--ink); border-radius:22px; padding:16px; background:#fff; box-shadow:var(--shadow); transition:transform .15s; min-height:150px; display:flex; flex-direction:column; gap:4px; color:var(--ink)}
+.mission:hover{transform:translateY(-4px) rotate(-.6deg)}
+.mission .ico{font-size:42px; line-height:1}
+.mission b{font-size:21px; line-height:1.1}
+.mission .stars{margin-top:auto; font-size:22px; letter-spacing:2px}
+.mission .num{position:absolute; top:10px; right:12px; font-weight:800; font-size:14px; background:var(--ink); color:#fff; border-radius:99px; padding:0 10px}
+.mission.locked{filter:grayscale(1); opacity:.6}
+.mission.done{background:#ecfdf5}
+.badges{display:flex; flex-wrap:wrap; gap:10px}
+.badge{width:84px; text-align:center; font-size:12px; font-weight:700; line-height:1.1}
+.badge .b{width:64px; height:64px; margin:0 auto 4px; border-radius:50%; border:3px solid var(--ink); display:grid; place-items:center; font-size:30px; background:#fff}
+.badge.off .b{filter:grayscale(1); opacity:.3; border-style:dashed}
+.badge.off{color:var(--muted)}
+
+/* ---------- Mission view ---------- */
+.mhead{display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap}
+.tabs{display:flex; gap:8px; margin:12px 0}
+.tabs button{border:3px solid var(--ink); border-radius:14px 14px 0 0; padding:6px 18px; font-weight:800; background:#eef2fb; border-bottom-width:0}
+.tabs button[aria-selected="true"]{background:#fff; transform:translateY(3px)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.notes li{margin:4px 0}
+.arrow{font-weight:800; color:var(--orange)}
+.female-c{color:var(--female-d)} .male-c{color:var(--male-d)}
+.pill{display:inline-block; padding:0 10px; border-radius:99px; font-weight:800; border:2px solid var(--ink)}
+
+/* diagrams */
+.diagram{width:100%; height:auto; display:block; touch-action:manipulation}
+.part{cursor:pointer; transition:filter .15s}
+.part:hover{filter:brightness(1.12) drop-shadow(0 0 4px rgba(0,0,0,.25))}
+.part.hit-ok>*:not(.hitpad){stroke:var(--green)!important; stroke-width:5}
+.part.flash-bad{animation:bad .4s}
+@keyframes bad{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hitpad{fill:none; stroke:transparent; stroke-width:22; pointer-events:stroke}
+.plabel{font:800 15px "Baloo 2",sans-serif; paint-order:stroke; stroke:#fff; stroke-width:5px; fill:var(--ink); pointer-events:none; opacity:0; transition:opacity .3s}
+.plabel.show{opacity:1}
+.dgbox{position:relative; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:8px}
+.dgbox h3{margin:4px 6px; font-size:20px}
+
+.prompt{font-size:clamp(20px,4vw,28px); font-weight:800; text-align:center; background:var(--ink); color:#fff; border-radius:16px; padding:10px 14px; margin:10px 0}
+.prompt .target, .prompt .target .w{color:var(--yellow); border-color:var(--yellow)}
+.info{min-height:70px}
+
+/* sort */
+.sortcard{font-size:clamp(20px,4vw,26px); font-weight:800; text-align:center; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:26px 16px; box-shadow:var(--shadow); margin:12px auto; max-width:520px; transition:transform .3s, opacity .3s}
+.sortcard.out-l{transform:translateX(-120%) rotate(-12deg); opacity:0}
+.sortcard.out-r{transform:translateX(120%) rotate(12deg); opacity:0}
+.bins{display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:620px; margin:0 auto}
+.bin{border:3px solid var(--ink); border-radius:18px; padding:14px; font-size:22px; font-weight:800; box-shadow:0 5px 0 var(--ink)}
+.bin:active{transform:translateY(3px); box-shadow:0 2px 0 var(--ink)}
+.bin.egg{background:var(--female)} .bin.sperm{background:var(--male)}
+.bin small{display:block; font-size:14px; font-weight:600}
+
+/* order */
+.steps{display:flex; flex-direction:column; gap:10px; max-width:640px; margin:0 auto}
+.step{display:flex; gap:12px; align-items:center; text-align:left; border:3px solid var(--ink); border-radius:16px; padding:10px 14px; background:#fff; font-weight:700; box-shadow:0 4px 0 rgba(35,38,58,.2); color:var(--ink)}
+.step .n{flex:none; width:36px; height:36px; border-radius:50%; border:3px solid var(--ink); display:grid; place-items:center; font-weight:800; background:#eef2fb}
+.step.placed{background:#dcfce7} .step.placed .n{background:var(--green)}
+.step.wrong{animation:bad .4s; background:#fee2e2}
+
+/* blanks */
+.cloze{font-size:clamp(19px,3.6vw,24px); line-height:2.2}
+.blank{display:inline-block; min-width:110px; border:3px dashed var(--purple); border-radius:10px; padding:0 10px; text-align:center; background:#f5f3ff; font-weight:800; line-height:1.4; cursor:pointer; vertical-align:middle}
+.blank.filled{border-style:solid}
+.blank.ok{background:#dcfce7; border-color:var(--green)}
+.blank.bad{background:#fee2e2; border-color:var(--red); animation:bad .4s}
+.blank.active{box-shadow:0 0 0 4px var(--yellow)}
+.bank{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+.wordbtn{border:3px solid var(--ink); border-radius:12px; padding:4px 14px; font-weight:800; background:var(--yellow); box-shadow:0 3px 0 var(--ink); color:var(--ink)}
+.wordbtn.used{opacity:.25; pointer-events:none}
+
+/* quiz */
+.q{font-size:clamp(20px,4vw,26px); font-weight:800; margin:8px 0 14px}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left; border:3px solid var(--ink); border-radius:16px; padding:12px 16px; background:#fff; font-weight:700; box-shadow:0 4px 0 var(--ink); color:var(--ink)}
+.opt:hover{background:#f8fafc}
+.opt.ok{background:#bbf7d0} .opt.bad{background:#fecaca; animation:bad .4s}
+.opt.sel{background:#fef9c3}
+.hearts{font-size:28px; letter-spacing:4px}
+.feedback{min-height:56px; margin-top:12px; font-weight:700; border-radius:14px; padding:8px 14px}
+.feedback.ok{background:#dcfce7} .feedback.bad{background:#fee2e2}
+.qcount{font-weight:800; color:var(--muted)}
+
+/* flashcards */
+.flip{perspective:1000px; max-width:460px; margin:10px auto; height:270px; cursor:pointer}
+.flip-in{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:3px solid var(--ink); border-radius:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center}
+.face.front{background:linear-gradient(135deg,#e0e7ff,#fce7f3)}
+.face.back{background:#fffbea; transform:rotateY(180deg)}
+.face .big{font-size:clamp(30px,7vw,44px); font-weight:800; line-height:1.05}
+.face .emo{font-size:54px}
+.face .es{font-size:30px; font-weight:800; color:#b45309}
+
+/* result */
+.result{text-align:center}
+.result .bigstars{font-size:60px; letter-spacing:8px}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3); opacity:0}100%{transform:scale(1); opacity:1}}
+.xpfloat{position:fixed; z-index:90; font-weight:800; font-size:26px; color:var(--green); pointer-events:none; animation:float 1s ease-out forwards; text-shadow:0 2px 0 #fff}
+@keyframes float{to{transform:translateY(-70px); opacity:0}}
+#toast{position:fixed; left:50%; bottom:20px; transform:translateX(-50%) translateY(calc(100% + 40px)); visibility:hidden; background:var(--ink); color:#fff; padding:12px 20px; border-radius:16px; font-weight:800; z-index:95; transition:transform .35s cubic-bezier(.2,1.4,.4,1); max-width:calc(100% - 32px); text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0); visibility:visible}
+canvas#fx{position:fixed; inset:0; pointer-events:none; z-index:99}
+
+.swim{animation:swim 1.6s ease-in-out infinite}
+@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+.wiggle{animation:wig 1s ease-in-out infinite; transform-origin:left center}
+@keyframes wig{0%,100%{transform:skewY(0)}50%{transform:skewY(6deg)}}
+.journey-cap{text-align:center; font-weight:800; min-height:32px; font-size:20px}
+.eq{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; font-size:30px; font-weight:800}
+.eq .it{text-align:center; font-size:16px}
+.extra{background:#eef2ff; border:2px dashed var(--purple); border-radius:14px; padding:10px 14px; margin-top:12px}
+/* expert zone */
+.expert-head{background:linear-gradient(100deg,#1e1b4b,#7c2d12); color:#fff; border:3px solid var(--ink); border-radius:20px; padding:14px 18px; box-shadow:var(--shadow)}
+.expert-head .sub-es{color:#e2e8f0}
+.mission.expert{background:#1f2937; color:#fff}
+.mission.expert .sub-es{color:#cbd5e1}
+.mission.expert.done{background:#14532d}
+.ans{font:inherit; font-weight:700; color:var(--ink); border:3px solid var(--ink); border-radius:12px; padding:6px 12px; width:100%; background:#fff; outline:none}
+.ans:focus{box-shadow:0 0 0 4px var(--yellow)}
+.ans.ok{background:#dcfce7; border-color:var(--green)} .ans.bad{background:#fee2e2; border-color:var(--red)} .ans.close{background:#fef9c3; border-color:#eab308}
+.ans:disabled{opacity:1; color:var(--ink)}
+.ans.inline{display:inline-block; width:auto; padding:0 8px; line-height:1.5; vertical-align:middle; text-align:center}
+textarea.ans{min-height:120px; resize:vertical; font-weight:500}
+.labgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
+.labrow{display:flex; gap:8px; align-items:center}
+.lnum{flex:none; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:800}
+.detword{border:none; background:none; padding:2px 4px; border-radius:8px; font:inherit; font-weight:800; color:var(--ink); border-bottom:3px dashed #cbd5e1}
+.detword:hover{background:#fef9c3}
+.detword.found{background:#fecaca; text-decoration:line-through}
+.detword.nope{animation:bad .4s; background:#fee2e2}
+.checklist{padding-left:4px; margin:6px 0} .checklist li{list-style:none; margin:2px 0}
+footer{text-align:center; color:var(--muted); font-size:14px; margin-top:30px}
+</style>
+</head>
+<body>
+<header class="hud">
+  <div class="hud-in">
+    <div class="brand" id="home" title="Back to the map">🧬 <span>Life Begins!<small>Science · Unit 3</small></span></div>
+    <div class="lvl">
+      <div class="lvl-top"><span id="lvlName">Cell Rookie</span><span id="xpTxt">0 XP</span></div>
+      <div class="bar"><i id="xpBar"></i></div>
+    </div>
+    <div class="chips">
+      <span class="chip" title="Stars">⭐ <span id="starCount">0</span></span>
+      <span class="chip" title="Badges">🏅 <span id="badgeCount">0</span></span>
+    </div>
+    <button class="tog" id="esTog" aria-pressed="false" title="Show Spanish explanations always">🇪🇸 Español</button>
+    <button class="tog" id="sndTog" aria-pressed="true" title="Sound on/off">🔊</button>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+<div id="tip"></div>
+<div id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* =========================================================
+   GLOSSARY  (English → Spanish)  — words from the notebook
+   ========================================================= */
+const GLOSS = {
+  "reproductive system":"aparato reproductor", "offspring":"descendencia (hijos)", "produce offspring":"tener descendencia (hijos)",
+  "ovaries":"ovarios", "ovary":"ovario", "fallopian tubes":"trompas de Falopio", "fallopian tube":"trompa de Falopio",
+  "uterus":"útero", "vagina":"vagina", "vulva":"vulva", "testicles":"testículos", "testicle":"testículo",
+  "vas deferens":"conducto deferente", "vasa deferentia":"conductos deferentes", "prostate":"próstata",
+  "urethra":"uretra", "penis":"pene", "bladder":"vejiga",
+  "sex cells":"células sexuales", "male sex cells":"células sexuales masculinas", "female sex cells":"células sexuales femeninas",
+  "egg":"óvulo", "eggs":"óvulos", "ovum":"óvulo", "ova":"óvulos", "egg cell":"óvulo (célula huevo)",
+  "sperm":"espermatozoide(s)", "spermatozoa":"espermatozoides", "sperm cell":"espermatozoide",
+  "head":"cabeza", "tail":"cola", "very small":"muy pequeño", "large":"grande", "round":"redondo",
+  "formed":"formado", "to move":"para moverse", "mature":"maduro / madurar", "matures":"madura",
+  "released":"liberado / expulsado", "enters":"entra", "travels":"viaja",
+  "fertilisation":"fecundación", "internal process":"proceso interno", "internal":"interno (dentro)", "external":"externo (fuera)",
+  "muscle":"músculo", "organ":"órgano", "join":"unirse", "joins":"se une", "zygote":"cigoto", "human being":"ser humano", "grows into":"se convierte en (al crecer)",
+  "labour":"parto", "birth":"nacimiento", "dilation":"dilatación", "dilates":"se dilata (se abre)",
+  "neck of the uterus":"cuello del útero", "wall of the uterus":"pared del útero", "contracts":"se contrae (se aprieta)",
+  "approximately":"aproximadamente", "every 28 days":"cada 28 días", "after 14 days":"después de 14 días",
+  "function":"función", "male":"masculino", "female":"femenino", "placenta":"placenta", "expulsion":"expulsión"
+};
+const T = s => s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, shown, key) => {
+  const es = GLOSS[(key || shown).toLowerCase()] || "";
+  return es ? `<span class="w" data-es="${es}">${shown}</span>` : shown;
+});
+
+/* =========================================================
+   STATE (saved in this browser)
+   ========================================================= */
+const KEY = "lifeBegins-u3-v1";
+const LEVELS = [
+  [0,"🔬 Cell Rookie"],[120,"🧪 Lab Assistant"],[300,"🧭 Body Explorer"],[520,"🕵️ Life Detective"],[800,"🧬 Biology Pro"],[1100,"🏆 Science Master"],[1600,"🔥 Expert Scientist"],[2300,"🧠 Super Brain"],[3200,"🌟 Junior Nobel Prize"]
+];
+let S = {xp:0, stars:{}, badges:[], known:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+let SOUND = true;
+let AC = null;
+function tone(freqs, dur=.12, type="sine", gap=.09){
+  if (!SOUND) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i*gap;
+      o.type = type; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.18,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.start(t); o.stop(t+dur+.02);
+    });
+  }catch(e){}
+}
+const sGood = () => tone([660,880],.12,"triangle");
+const sBad  = () => tone([220,170],.16,"square",.11);
+const sWin  = () => tone([523,659,784,1046],.18,"triangle",.12);
+function say(text){
+  try{ const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+}
+
+function levelOf(xp){ let i=0; LEVELS.forEach((l,k)=>{ if (xp>=l[0]) i=k; }); return i; }
+function hud(){
+  const i = levelOf(S.xp), cur = LEVELS[i][0], nxt = LEVELS[i+1] ? LEVELS[i+1][0] : cur;
+  document.getElementById("lvlName").textContent = LEVELS[i][1];
+  document.getElementById("xpTxt").textContent = S.xp + " XP" + (LEVELS[i+1] ? " / " + nxt : " · MAX");
+  document.getElementById("xpBar").style.width = (LEVELS[i+1] ? (S.xp-cur)/(nxt-cur)*100 : 100) + "%";
+  document.getElementById("starCount").textContent = Object.values(S.stars).reduce((a,b)=>a+b,0);
+  document.getElementById("badgeCount").textContent = S.badges.length;
+}
+function addXP(n, el){
+  const before = levelOf(S.xp);
+  S.xp += n; save(); hud();
+  if (el){
+    const r = el.getBoundingClientRect(), f = document.createElement("div");
+    f.className = "xpfloat"; f.textContent = "+" + n + " XP";
+    f.style.left = (r.left + r.width/2 - 40) + "px"; f.style.top = (r.top) + "px";
+    document.body.appendChild(f); setTimeout(()=>f.remove(), 1000);
+  }
+  if (levelOf(S.xp) > before){ toast("⬆️ LEVEL UP! You are now " + LEVELS[levelOf(S.xp)][1]); confetti(); sWin(); }
+}
+function toast(msg){
+  const t = document.getElementById("toast"); t.innerHTML = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("on"), 2800);
+}
+function giveBadge(id){
+  if (S.badges.includes(id)) return;
+  S.badges.push(id); save(); hud();
+  const b = BADGES.find(x=>x.id===id); if (b) setTimeout(()=>toast(`🏅 New badge: ${b.ico} <b>${b.name}</b>`), 900);
+}
+
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+const fx = document.getElementById("fx"), ctx = fx.getContext("2d"); let parts = [];
+function sizeFx(){ fx.width = innerWidth; fx.height = innerHeight; } sizeFx(); addEventListener("resize", sizeFx);
+function confetti(){
+  const cols = ["#ec4899","#3b82f6","#22c55e","#facc15","#8b5cf6","#f97316"];
+  for (let i=0;i<140;i++) parts.push({x:innerWidth/2, y:innerHeight/3, vx:(Math.random()-.5)*16, vy:Math.random()*-14-3, r:Math.random()*6+4, c:cols[i%cols.length], a:Math.random()*6, life:120});
+  if (!confetti.run){ confetti.run = true; requestAnimationFrame(loop); }
+}
+function loop(){
+  ctx.clearRect(0,0,fx.width,fx.height);
+  parts.forEach(p=>{ p.vy += .4; p.x += p.vx; p.y += p.vy; p.a += .2; p.life--; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore(); });
+  parts = parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  if (parts.length) requestAnimationFrame(loop); else { confetti.run = false; ctx.clearRect(0,0,fx.width,fx.height); }
+}
+
+/* =========================================================
+   TOOLTIP (hover on computer, tap on tablet)
+   ========================================================= */
+const tip = document.getElementById("tip");
+function showTip(el){
+  tip.textContent = el.dataset.es; tip.classList.add("on");
+  const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+  let x = r.left + r.width/2 - tr.width/2; x = Math.max(8, Math.min(x, innerWidth - tr.width - 8));
+  let y = r.top - tr.height - 8; if (y < 70) y = r.bottom + 8;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+document.addEventListener("mouseover", e=>{ const w = e.target.closest(".w"); if (w) showTip(w); });
+document.addEventListener("mouseout", e=>{ if (e.target.closest(".w")) tip.classList.remove("on"); });
+document.addEventListener("click", e=>{ const w = e.target.closest(".w"); if (w){ showTip(w); clearTimeout(showTip._t); showTip._t = setTimeout(()=>tip.classList.remove("on"),1800);} });
+addEventListener("scroll", ()=>tip.classList.remove("on"), {passive:true});
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+const ES_EXPL = (html) => `<details class="es"><summary>🇪🇸 Explicación en español</summary>${html}</details>`;
+
+const PARTS = {
+  ovaries:      {sys:"female", name:"ovaries",         fn:"They produce the [[eggs]] ([[ova]]). Every month one egg [[matures]]."},
+  tubes:        {sys:"female", name:"fallopian tubes", fn:"Tubes that connect the ovaries with the uterus. The egg [[travels]] through them."},
+  uterus:       {sys:"female", name:"uterus",          fn:"The place where the baby grows. Its wall [[contracts]] during [[labour]]."},
+  vagina:       {sys:"female", name:"vagina",          fn:"It is [[internal]] and it is a [[muscle]]. It connects the uterus with the outside."},
+  vulva:        {sys:"female", name:"vulva",           fn:"It is the [[external]] part of the female reproductive system."},
+  testicles:    {sys:"male",   name:"testicles",       fn:"They produce [[sperm]] ([[spermatozoa]])."},
+  vas:          {sys:"male",   name:"vas deferens",    fn:"Tubes that carry the sperm from the testicles. (Plural: [[vasa deferentia]])"},
+  prostate:     {sys:"male",   name:"prostate",        fn:"It makes a liquid that helps the sperm move."},
+  urethra:      {sys:"male",   name:"urethra",         fn:"The tube that carries the sperm out through the penis."},
+  penis:        {sys:"male",   name:"penis",           fn:"It is the [[external]] organ of the male reproductive system."}
+};
+
+const FEMALE_SVG = `
+<svg class="diagram" viewBox="0 0 400 350" aria-label="Female reproductive system">
+  <g class="part" data-part="tubes">
+    <path d="M152,100 C122,82 96,68 70,80 C44,92 40,122 56,140" fill="none" stroke="#db2777" stroke-width="10" stroke-linecap="round"/>
+    <path d="M248,100 C278,82 304,68 330,80 C356,92 360,122 344,140" fill="none" stroke="#db2777" stroke-width="10" stroke-linecap="round"/>
+    <path d="M50,138 l-8,8 M56,142 l-4,11 M62,141 l2,11 M350,138 l8,8 M344,142 l4,11 M338,141 l-2,11" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+    <path class="hitpad" d="M152,100 C122,82 96,68 70,80 C44,92 40,122 56,140 M248,100 C278,82 304,68 330,80 C356,92 360,122 344,140"/>
+  </g>
+  <g class="part" data-part="ovaries">
+    <ellipse cx="88" cy="152" rx="24" ry="15" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+    <ellipse cx="312" cy="152" rx="24" ry="15" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+    <circle cx="82" cy="150" r="3" fill="#b45309"/><circle cx="95" cy="155" r="2.5" fill="#b45309"/><circle cx="318" cy="149" r="3" fill="#b45309"/><circle cx="305" cy="156" r="2.5" fill="#b45309"/>
+    <circle class="hitpad" cx="88" cy="152" r="18"/><circle class="hitpad" cx="312" cy="152" r="18"/>
+  </g>
+  <g class="part" data-part="uterus">
+    <path d="M148,92 C148,72 252,72 252,92 C254,140 236,180 216,202 L184,202 C164,180 146,140 148,92 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="3"/>
+    <path d="M172,100 L228,100 L203,178 L197,178 Z" fill="#fdf2f8" stroke="#9d174d" stroke-width="2"/>
+  </g>
+  <g class="part" data-part="vagina">
+    <path d="M186,204 L214,204 L222,290 L178,290 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>
+    <path d="M190,225 h20 M188,245 h24 M186,265 h28" stroke="#be185d" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+  <g class="part" data-part="vulva">
+    <path d="M168,292 Q200,286 232,292 Q226,318 200,322 Q174,318 168,292 Z" fill="#f472b6" stroke="#9d174d" stroke-width="3"/>
+    <path class="hitpad" d="M168,300 L232,300"/>
+  </g>
+  <text class="plabel" data-label="tubes" x="70" y="62" text-anchor="middle">fallopian tubes</text>
+  <text class="plabel" data-label="ovaries" x="312" y="190" text-anchor="middle">ovaries</text>
+  <text class="plabel" data-label="uterus" x="200" y="142" text-anchor="middle">uterus</text>
+  <text class="plabel" data-label="vagina" x="232" y="255" text-anchor="start">vagina</text>
+  <text class="plabel" data-label="vulva" x="200" y="342" text-anchor="middle">vulva</text>
+  <circle id="journeyEgg" r="7" fill="#fff" stroke="#7c3aed" stroke-width="3" opacity="0"/>
+  <path id="journeyPath" d="M312,140 C350,128 356,96 330,82 C304,68 278,84 250,100 C228,112 206,132 200,172 L200,300" fill="none" stroke="none"/>
+</svg>`;
+
+const MALE_SVG = `
+<svg class="diagram" viewBox="0 0 400 350" aria-label="Male reproductive system">
+  <g>
+    <circle cx="240" cy="95" r="48" fill="#eef2f7" stroke="#94a3b8" stroke-width="3"/>
+    <text x="240" y="100" text-anchor="middle" font-size="14" fill="#64748b" font-weight="700"><tspan class="w" data-es="vejiga">bladder</tspan></text>
+  </g>
+  <g class="part" data-part="vas">
+    <path d="M230,278 C300,262 322,200 316,130 C310,55 272,28 232,38 C192,48 184,84 198,118 C208,142 222,150 230,156" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    <path class="hitpad" d="M230,278 C300,262 322,200 316,130 C310,55 272,28 232,38 C192,48 184,84 198,118 C208,142 222,150 230,156"/>
+  </g>
+  <g class="part" data-part="penis">
+    <path d="M206,222 L82,222 Q60,222 60,238 Q60,254 82,254 L206,254 Z" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/>
+  </g>
+  <g class="part" data-part="urethra">
+    <path d="M240,170 L240,200 Q240,238 200,238 L64,238" fill="none" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+    <path class="hitpad" d="M240,170 L240,200 Q240,238 200,238 L64,238" style="stroke-width:14"/>
+  </g>
+  <g class="part" data-part="prostate">
+    <ellipse cx="240" cy="162" rx="24" ry="16" fill="#c4b5fd" stroke="#5b21b6" stroke-width="3"/>
+  </g>
+  <g class="part" data-part="testicles">
+    <ellipse cx="215" cy="292" rx="40" ry="32" fill="#fde7d4" stroke="#9a3412" stroke-width="2" stroke-dasharray="5 4"/>
+    <ellipse cx="215" cy="292" rx="24" ry="19" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>
+  </g>
+  <text class="plabel" data-label="vas" x="352" y="210" text-anchor="middle">vas deferens</text>
+  <text class="plabel" data-label="penis" x="120" y="278" text-anchor="middle">penis</text>
+  <text class="plabel" data-label="urethra" x="130" y="212" text-anchor="middle">urethra</text>
+  <text class="plabel" data-label="prostate" x="208" y="190" text-anchor="end">prostate</text>
+  <text class="plabel" data-label="testicles" x="300" y="318" text-anchor="middle">testicles</text>
+</svg>`;
+
+const EGG_SVG = `<svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" fill="#fbcfe8" stroke="#9d174d" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="#f9a8d4" stroke-width="6" stroke-dasharray="3 5"/><circle cx="64" cy="56" r="14" fill="#a21caf" opacity=".8"/></svg>`;
+const SPERM_SVG = `<svg viewBox="0 0 160 60" width="160" height="60"><g class="swim"><ellipse cx="22" cy="30" rx="15" ry="11" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/><g class="wiggle"><path d="M37,30 C55,14 70,46 90,30 C108,16 122,44 150,30" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/></g></g></svg>`;
+
+const SORT_ITEMS = [
+  ["[[large]]","egg"],["[[round]]","egg"],["[[formed]] in the [[ovaries]]","egg"],["Also called [[ova]]","egg"],["[[female sex cells]]","egg"],
+  ["[[very small]]","sperm"],["Has a [[head]] and a long [[tail]]","sperm"],["Uses its tail [[to move]]","sperm"],["[[formed]] in the [[testicles]]","sperm"],["Also called [[spermatozoa]]","sperm"],["[[male sex cells]]","sperm"]
+];
+
+const JOURNEY = [
+  "[[Approximately|approximately]] [[every 28 days]], an [[egg]] begins to [[mature]] in an [[ovary]].",
+  "[[After 14 days|after 14 days]], the mature egg is [[released]] from the ovary.",
+  "It [[enters]] the [[fallopian tube]].",
+  "The egg [[travels]] through the fallopian tube and reaches the [[uterus]].",
+  "If it is not fertilised, it leaves the body through the [[vagina]]."
+];
+
+const CLOZE = {
+  text: "[[Fertilisation|fertilisation]] is an {internal} process: it happens inside a {woman's} body. It is the process in which a {sperm} cell joins with an {egg} cell to produce a {zygote}. The zygote grows into a new {human being}.",
+  extra: ["external","man's","ovary","embryo","placenta"]
+};
+
+const QUIZ = [
+  {q:"What is the main [[function]] of the [[reproductive system]]?", a:"To produce offspring", w:["To digest food","To pump blood","To breathe"]},
+  {q:"Where are the [[eggs]] ([[ova]]) formed?", a:"In the ovaries", w:["In the testicles","In the vagina","In the prostate"]},
+  {q:"Where is [[sperm]] formed?", a:"In the testicles", w:["In the ovaries","In the uterus","In the vulva"]},
+  {q:"Which one is [[external]]?", a:"The vulva", w:["The vagina","The uterus","The ovaries"]},
+  {q:"The vagina is...", a:"internal, and it is a muscle", w:["external, and it is a bone","a sex cell","where eggs are formed"]},
+  {q:"Which sex cell is [[very small]] and has a [[tail]]?", a:"The sperm", w:["The egg","The zygote","The ovary"]},
+  {q:"[[female sex cells]] are...", a:"large and round", w:["very small with a tail","formed in the testicles","called spermatozoa"]},
+  {q:"What does the sperm use its tail for?", a:"To move", w:["To eat","To see","To grow into a baby"]},
+  {q:"Approximately how often does an egg begin to [[mature]]?", a:"Every 28 days", w:["Every 14 days","Every 7 days","Once a year"]},
+  {q:"After how many days is the mature egg [[released]] from the ovary?", a:"14 days", w:["28 days","2 days","100 days"]},
+  {q:"After leaving the ovary, the egg [[enters]] the...", a:"fallopian tube", w:["urethra","prostate","vas deferens"]},
+  {q:"The egg [[travels]] through the fallopian tube, the ___ and the vagina.", a:"uterus", w:["prostate","testicles","urethra"]},
+  {q:"[[Fertilisation|fertilisation]] is an ___ process.", a:"internal", w:["external","electric","invisible"]},
+  {q:"When a sperm cell [[joins]] with an egg cell, they produce a...", a:"zygote", w:["testicle","placenta","fallopian tube"]},
+  {q:"The [[zygote]] [[grows into]]...", a:"a new human being", w:["a sperm cell","an ovary","a fallopian tube"]},
+  {q:"In [[dilation]], the [[neck of the uterus]]...", a:"dilates (opens)", w:["closes","produces eggs","produces sperm"]},
+  {q:"In [[dilation]], the [[wall of the uterus]]...", a:"contracts", w:["produces a zygote","releases an egg","disappears"]},
+  {q:"Which organ is part of the MALE reproductive system?", a:"The prostate", w:["The uterus","The ovaries","The vulva"]},
+  {q:"Which organ is part of the FEMALE reproductive system?", a:"The fallopian tubes", w:["The vas deferens","The testicles","The urethra"]},
+  {q:"🇪🇸 “trompas de Falopio” in English is...", a:"fallopian tubes", w:["vas deferens","urethra","ovaries"], plain:true},
+  {q:"🇪🇸 “óvulos” in English is...", a:"eggs or ova", w:["sperm or spermatozoa","zygotes","testicles"], plain:true},
+  {q:"🇪🇸 “cigoto” in English is...", a:"zygote", w:["uterus","prostate","offspring"], plain:true},
+  {q:"🇪🇸 “parto” in English is...", a:"labour", w:["dilation","fertilisation","offspring"], plain:true},
+  {q:"🇪🇸 “conducto deferente” in English is...", a:"vas deferens", w:["urethra","fallopian tube","vagina"], plain:true}
+];
+
+const FLASH = [
+  ["reproductive system","🔁"],["offspring","👶"],["ovaries","🥚"],["fallopian tubes","〰️"],["uterus","🍐"],["vagina","🔻"],["vulva","🌸"],
+  ["testicles","🔵"],["vas deferens","🧵"],["prostate","🟣"],["urethra","🚿"],["penis","🔹"],
+  ["ova","⚪"],["spermatozoa","〽️"],["fertilisation","💞"],["zygote","🧫"],["human being","🧍"],
+  ["labour","🏥"],["dilation","↔️"],["neck of the uterus","⭕"],["contracts","💪"],["internal","⬇️"],["external","⬆️"]
+];
+
+const MISSIONS = [
+  {id:"words",   ico:"📚", name:"Word Lab",          es:"Vocabulario",                color:"#fde68a"},
+  {id:"body",    ico:"🗺️", name:"Body Map",          es:"El aparato reproductor",     color:"#fbcfe8"},
+  {id:"cells",   ico:"🔬", name:"Sex Cells",         es:"Células sexuales",           color:"#bfdbfe"},
+  {id:"journey", ico:"🚀", name:"The Egg's Journey", es:"El viaje del óvulo",         color:"#ddd6fe"},
+  {id:"fert",    ico:"💞", name:"Fertilisation",     es:"La fecundación",             color:"#bbf7d0"},
+  {id:"birth",   ico:"👶", name:"Labour and Birth",  es:"El parto",                   color:"#fed7aa"},
+  {id:"boss",    ico:"🐉", name:"BOSS: Final Test",  es:"Examen final",               color:"#fecaca"},
+  {id:"spell",     ico:"✍️", name:"Spelling Bee",       es:"Escribe las palabras en inglés",  zone:"expert"},
+  {id:"label",     ico:"🏷️", name:"Label it!",          es:"Rotula los dibujos sin ayuda",    zone:"expert"},
+  {id:"detective", ico:"🕵️", name:"Mistake Detective",  es:"Encuentra y corrige el error",    zone:"expert"},
+  {id:"gaps",      ico:"🧠", name:"Memory Gaps",        es:"Completa los apuntes de memoria", zone:"expert"},
+  {id:"exam",      ico:"📝", name:"Exam Questions",     es:"Preguntas de examen (escribir)",  zone:"expert"},
+  {id:"time",      ico:"⚡", name:"Time Attack",        es:"Contrarreloj: 60 segundos",       zone:"expert"},
+  {id:"mega",      ico:"🐲", name:"MEGA BOSS",          es:"Jefe final: todo escrito",        zone:"expert"}
+];
+const BADGES = [
+  {id:"words",ico:"📚",name:"Word Wizard"},{id:"body",ico:"🗺️",name:"Map Master"},{id:"cells",ico:"🔬",name:"Cell Spotter"},
+  {id:"journey",ico:"🚀",name:"Egg Pilot"},{id:"fert",ico:"💞",name:"Zygote Maker"},{id:"birth",ico:"👶",name:"Birth Expert"},
+  {id:"perfect",ico:"💎",name:"Perfect Mission"},{id:"boss",ico:"🐉",name:"Dragon Slayer"},{id:"all",ico:"👑",name:"Unit 3 Champion"},
+  {id:"spell",ico:"✍️",name:"Spelling Star"},{id:"label",ico:"🏷️",name:"Label Pro"},{id:"detective",ico:"🕵️",name:"Sherlock"},
+  {id:"gaps",ico:"🧠",name:"Memory Brain"},{id:"exam",ico:"📝",name:"Exam Ready"},{id:"time",ico:"⏱️",name:"Speedy"},
+  {id:"lightning",ico:"⚡",name:"Lightning (20+)"},{id:"mega",ico:"🐲",name:"Mega Slayer"},{id:"expert",ico:"🌟",name:"Expert Scientist"}
+];
+
+/* =========================================================
+   ROUTER / VIEWS
+   ========================================================= */
+const main = document.getElementById("main");
+const doneCount = () => ["body","cells","journey","fert","birth"].filter(id=>S.stars[id]).length;
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const starStr = n => "★".repeat(n) + "☆".repeat(3-n);
+
+function tile(m, label){
+  const lock = lockInfo(m.id), st = S.stars[m.id]||0;
+  return `<button class="mission ${m.zone||""} ${lock?"locked":""} ${st?"done":""}" data-go="${m.id}" style="${st||m.zone?"":"background:"+m.color}">
+    <span class="num">${label}</span>
+    <span class="ico">${lock?"🔒":m.ico}</span>
+    <b>${m.name}</b><span class="sub-es">${m.es}</span>
+    ${m.id==="time" && S.best ? `<span class="sub-es">🏆 Record: ${S.best}</span>` : ""}
+    <span class="stars" style="color:${st?"#eab308":"#9ca3af"}">${starStr(st)}</span>
+  </button>`;
+}
+function viewMap(){
+  const done = doneCount();
+  main.innerHTML = `
+  <section class="hero">
+    <div>
+      <h1>Life Begins! 🧬</h1>
+      <p class="hand" style="font-size:22px;margin:0">Human reproduction · <span class="muted">Revision notebook</span></p>
+      <div class="speech" style="margin-top:14px">
+        <b>Hi, scientist! 👋</b> Complete the missions, win ⭐ stars and 🏅 badges, and level up.
+        Words with a <span class="w" data-es="¡así! pasa el ratón o tócala">dotted line</span> show the Spanish translation when you touch them.
+        <span class="sub-es">¡Hola! Completa las misiones, gana estrellas y medallas. Las palabras subrayadas con puntitos te dicen su traducción.</span>
+      </div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:15px;font-weight:800" class="muted">MISSIONS COMPLETED</div>
+      <div style="font-size:56px;font-weight:800;line-height:1">${done}<span class="muted" style="font-size:28px"> / 5</span></div>
+      <div class="bar" style="margin:8px 0"><i style="width:${done/5*100}%"></i></div>
+      <div class="muted" style="font-size:15px">${done>=3 ? "🐉 The BOSS is awake! Are you ready?" : `Complete ${3-done} more to wake up the 🐉 BOSS`}</div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:26px">🗺️ Missions</h2>
+  <div class="missions">${MISSIONS.filter(m=>!m.zone).map((m,i)=>tile(m, m.id==="words"?"WARM-UP":m.id==="boss"?"FINAL":"MISSION "+i)).join("")}</div>
+
+  <h2 style="margin-top:30px">🔥 Expert Zone</h2>
+  <div class="expert-head">
+    ${S.stars.boss
+      ? `<b>Too easy? 😎</b> Here you have to <b>WRITE</b> in English, like in a real exam. Stars are harder to get! · <b>${EXPERT.filter(k=>S.stars[k]).length} / ${EXPERT.length}</b> completed
+         <span class="sub-es">¿Demasiado fácil? Aquí tienes que ESCRIBIR en inglés, como en un examen de verdad. ¡Las estrellas cuestan más!</span>`
+      : `🔒 <b>Defeat the 🐉 BOSS</b> to open the Expert Zone: spelling, labelling, exam questions and more!
+         <span class="sub-es">Vence al dragón para abrir la Zona Experto.</span>`}
+  </div>
+  <div class="missions">${MISSIONS.filter(m=>m.zone==="expert").map((m,i)=>tile(m, m.id==="mega"?"FINAL":"CHALLENGE "+(i+1))).join("")}</div>
+
+  <h2 style="margin-top:26px">🏅 Badges</h2>
+  <div class="card"><div class="badges">
+    ${BADGES.map(b=>`<div class="badge ${S.badges.includes(b.id)?"":"off"}"><div class="b">${b.ico}</div>${b.name}</div>`).join("")}
+  </div></div>
+  <footer>Progress is saved in this browser. <button class="tog" id="reset">↺ Start again</button></footer>`;
+  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    const id = b.dataset.go, lock = lockInfo(id);
+    if (lock){ sBad(); toast(lock); return; }
+    go(id);
+  });
+  document.getElementById("reset").onclick=()=>{ if (confirm("Delete all progress? / ¿Borrar todo el progreso?")){ S={xp:0,stars:{},badges:[],known:{},best:0}; save(); hud(); viewMap(); } };
+  scrollTo(0,0);
+}
+
+function go(id){ ({words:viewWords, body:viewBody, cells:viewCells, journey:viewJourney, fert:viewFert, birth:viewBirth, boss:viewBoss, spell:viewSpell, label:viewLabel, detective:viewDetective, gaps:viewGaps, exam:viewExam, time:viewTime, mega:viewMega})[id](); applyES(); scrollTo(0,0); }
+
+function shell(m, learnHTML, playLabel="🎮 Play"){
+  main.innerHTML = `
+    <div class="mhead">
+      <button class="btn white" id="back">← Map</button>
+      <span style="font-size:44px">${m.ico}</span>
+      <div><h2 style="margin:0">${m.name}</h2><span class="sub-es">${m.es}</span></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="learn">📖 Learn</button>
+      <button role="tab" aria-selected="false" data-tab="play">${playLabel}</button>
+    </div>
+    <section id="learn">${learnHTML}
+      <div style="text-align:center;margin:20px 0"><button class="btn pink" id="toPlay">I'm ready! ${playLabel} →</button></div>
+    </section>
+    <section id="play" hidden></section>`;
+  document.getElementById("back").onclick = viewMap;
+  const tabs = main.querySelectorAll("[data-tab]");
+  const setTab = t => { tabs.forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t)); document.getElementById("learn").hidden = t!=="learn"; document.getElementById("play").hidden = t!=="play"; scrollTo(0,0); };
+  tabs.forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  document.getElementById("toPlay").onclick=()=>setTab("play");
+  return {play:document.getElementById("play"), setTab};
+}
+
+function finish(id, mistakes, el, forced){
+  mistakes = Math.ceil(mistakes);
+  const stars = forced!==undefined ? forced : mistakes===0 ? 3 : mistakes<=2 ? 2 : 1;
+  if (!stars){
+    sBad();
+    el.innerHTML = `<div class="card result pop"><div style="font-size:60px">💪</div><h2>Not enough for a star yet!</h2>
+      <p>Practise a bit more and try again. <span class="sub-es">Practica un poco más y vuelve a intentarlo.</span></p>
+      <div class="row" style="justify-content:center"><button class="btn white" id="again">↻ Try again</button><button class="btn green" id="tomap">🗺️ Map</button></div></div>`;
+    el.querySelector("#again").onclick=()=>go(id); el.querySelector("#tomap").onclick=viewMap; return;
+  }
+  const prev = S.stars[id]||0;
+  if (stars>prev) S.stars[id] = stars;
+  save();
+  addXP(50 + stars*10);
+  giveBadge(id);
+  if (stars===3) giveBadge("perfect");
+  if (["body","cells","journey","fert","birth","boss"].every(k=>S.stars[k])) giveBadge("all");
+  if (EXPERT.every(k=>S.stars[k])) giveBadge("expert");
+  hud(); confetti(); sWin();
+  const msgs = ["Good job! Practise again to get 3 stars.","Great work! Almost perfect!","PERFECT! You are a genius! 🤩"];
+  el.innerHTML = `<div class="card result pop">
+    <div class="bigstars" style="color:#eab308">${starStr(stars)}</div>
+    <h2>${msgs[stars-1]}</h2>
+    <p class="muted">${forced===undefined ? "Mistakes: "+mistakes+" · " : ""}${stars===3?"¡Perfecto!":stars===2?"¡Muy bien!":"¡Bien! Repite para conseguir 3 estrellas."}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn white" id="again">↻ Play again</button>
+      <button class="btn green" id="tomap">🗺️ Back to the map</button>
+    </div></div>`;
+  el.querySelector("#again").onclick=()=>go(id);
+  el.querySelector("#tomap").onclick=viewMap;
+}
+
+/* ---------------- WORD LAB ---------------- */
+function viewWords(){
+  const m = MISSIONS[0];
+  const {play} = shell(m, `
+    <div class="card"><p>These are the key words of the unit. Learn them in <b>English</b> — this is how they appear in your exam!</p>
+    <p class="sub-es">Estas son las palabras clave del tema. Apréndelas en inglés: así aparecerán en el examen.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px">
+      ${FLASH.map(([w,e])=>`<div style="border:2px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;justify-content:space-between;gap:6px;align-items:center"><span>${e} <b>${w}</b><span class="sub-es">${GLOSS[w]}</span></span><button class="tog" data-say="${w}" title="Listen">🔊</button></div>`).join("")}
+    </div></div>`, "🃏 Flashcards");
+  main.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
+  let deck = shuffle(FLASH), mistakes = 0, i = 0;
+  function render(){
+    if (!deck.length){ finish("words", Math.min(mistakes,3), play); return; }
+    const [w,e] = deck[0];
+    play.innerHTML = `
+      <p style="text-align:center" class="muted">Cards left: <b>${deck.length}</b> · Tap the card to flip it <span class="sub-es">Toca la tarjeta para darle la vuelta. ¿Sabías lo que significa?</span></p>
+      <div class="flip" id="fc"><div class="flip-in">
+        <div class="face front"><div class="emo">${e}</div><div class="big">${w}</div><div class="muted">What does it mean in Spanish? 🤔</div></div>
+        <div class="face back"><div class="muted">${w}</div><div class="es">${GLOSS[w]}</div></div>
+      </div></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn white" id="listen">🔊 Listen</button>
+        <button class="btn pink" id="again" disabled>↻ Not yet</button>
+        <button class="btn green" id="know" disabled>✔ I knew it!</button>
+      </div>`;
+    const fc = play.querySelector("#fc");
+    fc.onclick = ()=>{ fc.classList.toggle("on"); play.querySelector("#again").disabled = play.querySelector("#know").disabled = false; };
+    play.querySelector("#listen").onclick = ()=>say(w);
+    play.querySelector("#again").onclick = ()=>{ mistakes++; deck.push(deck.shift()); sBad(); render(); };
+    play.querySelector("#know").onclick = (ev)=>{ sGood(); addXP(5, ev.currentTarget); deck.shift(); render(); };
+  }
+  render();
+}
+
+/* ---------------- BODY MAP ---------------- */
+function viewBody(){
+  const m = MISSIONS[1];
+  const {play} = shell(m, `
+    <div class="card">
+      <h3>🎯 What is it for?</h3>
+      <p>The main <span class="w" data-es="función">function</span> of the ${T("[[reproductive system]]")} is to ${T("[[produce offspring]]")} (to have babies).</p>
+      <h3 style="margin-top:14px">🔍 Explore! <span class="sub-es" style="display:inline">Toca cada parte para ver su nombre y su función</span></h3>
+      <div class="grid2">
+        <div class="dgbox"><h3 class="female-c">♀ Female</h3>${FEMALE_SVG}</div>
+        <div class="dgbox"><h3 class="male-c">♂ Male</h3>${MALE_SVG}</div>
+      </div>
+      <div class="card info" id="info" style="background:#f8fafc">👆 Tap a part of the diagram.</div>
+    </div>
+    <div class="card">
+      <h3>⚖️ Compare: how are they different?</h3>
+      <div class="grid2">
+        <div><span class="pill" style="background:var(--female)">${T("[[ovaries]]")}</span> <span class="arrow">→</span> produce ${T("[[ova]]")}<br>
+             <span class="pill" style="background:var(--male)">${T("[[testicles]]")}</span> <span class="arrow">→</span> produce ${T("[[sperm]]")}</div>
+        <div><span class="pill" style="background:#fff">${T("[[vagina]]")}</span> <span class="arrow">→</span> is ${T("[[internal]]")}, is a ${T("[[muscle]]")}<br>
+             <span class="pill" style="background:#fff">${T("[[vulva]]")}</span> <span class="arrow">→</span> is ${T("[[external]]")}, is an ${T("[[organ]]")}</div>
+      </div>
+      ${ES_EXPL(`<p>La función principal del <b>aparato reproductor</b> es tener descendencia (<i>produce offspring</i>).</p>
+      <ul><li><b>Femenino:</b> ovaries (ovarios), fallopian tubes (trompas de Falopio), uterus (útero), vagina, vulva.</li>
+      <li><b>Masculino:</b> testicles (testículos), vas deferens (conductos deferentes), prostate (próstata), urethra (uretra), penis (pene).</li>
+      <li>Los <b>ovarios</b> producen óvulos (<i>ova</i>) y los <b>testículos</b> producen espermatozoides (<i>sperm</i>).</li>
+      <li>La <b>vagina</b> es interna y es un músculo; la <b>vulva</b> es externa.</li></ul>`)}
+    </div>`, "🎯 Find it!");
+  const info = document.getElementById("info");
+  document.querySelectorAll("#learn .part").forEach(p=>p.addEventListener("click", ()=>{
+    const d = PARTS[p.dataset.part];
+    document.querySelectorAll("#learn .plabel").forEach(l=>l.classList.toggle("show", l.dataset.label===p.dataset.part));
+    info.innerHTML = `<b style="font-size:24px" class="${d.sys}-c">${T(`[[${d.name}]]`)}</b> <span class="tag">${d.sys}</span> <button class="tog" id="sp">🔊</button><br>${T(d.fn)}`;
+    info.querySelector("#sp").onclick=()=>say(d.name);
+  }));
+
+  // Game
+  const order = shuffle(Object.keys(PARTS)); let k = 0, mistakes = 0;
+  play.innerHTML = `
+    <div class="prompt" id="pr"></div>
+    <p style="text-align:center;margin:0" class="muted" id="prog"></p>
+    <div class="grid2">
+      <div class="dgbox"><h3 class="female-c">♀ Female</h3>${FEMALE_SVG}</div>
+      <div class="dgbox"><h3 class="male-c">♂ Male</h3>${MALE_SVG}</div>
+    </div><div id="res"></div>`;
+  const pr = play.querySelector("#pr");
+  function ask(){
+    if (k>=order.length){ finish("body", mistakes, play.querySelector("#res")); pr.textContent="🎉 All parts found!"; return; }
+    const d = PARTS[order[k]];
+    pr.innerHTML = `Tap the: <span class="target">${T(`[[${d.name}]]`)}</span>`;
+    play.querySelector("#prog").textContent = `Part ${k+1} of ${order.length} · Mistakes: ${mistakes}`;
+  }
+  play.querySelectorAll(".part").forEach(p=>p.addEventListener("click", ev=>{
+    if (k>=order.length || p.classList.contains("hit-ok")) return;
+    if (p.dataset.part===order[k]){
+      p.classList.add("hit-ok"); play.querySelectorAll(`.plabel[data-label="${p.dataset.part}"]`).forEach(l=>l.classList.add("show"));
+      sGood(); addXP(10, pr); k++; ask();
+    } else {
+      mistakes++; sBad(); p.classList.remove("flash-bad"); void p.getBBox(); p.classList.add("flash-bad");
+      toast(`❌ That is the <b>${PARTS[p.dataset.part].name}</b>. Try again!`); ask();
+    }
+  }));
+  ask();
+}
+
+/* ---------------- SEX CELLS ---------------- */
+function viewCells(){
+  const m = MISSIONS[2];
+  const {play} = shell(m, `
+    <div class="grid2">
+      <div class="card" style="background:#fdf2f8">
+        <h3 class="female-c">♀ ${T("[[female sex cells]]")}</h3>
+        <div style="text-align:center">${EGG_SVG}</div>
+        <p><b>${T("[[eggs]]")}</b> or <b>${T("[[ova]]")}</b> <span class="muted">(one ${T("[[ovum]]")})</span></p>
+        <p>They are:</p>
+        <ul class="notes"><li>${T("[[large]]")}</li><li>${T("[[round]]")}</li><li>${T("[[formed]] in the [[ovaries]]")}</li></ul>
+      </div>
+      <div class="card" style="background:#eff6ff">
+        <h3 class="male-c">♂ ${T("[[male sex cells]]")}</h3>
+        <div style="text-align:center;padding:30px 0">${SPERM_SVG}</div>
+        <p><b>${T("[[sperm]]")}</b> or <b>${T("[[spermatozoa]]")}</b></p>
+        <p>They are:</p>
+        <ul class="notes"><li>${T("[[very small]]")}</li><li>Have a ${T("[[head]]")} and a long ${T("[[tail]]")} ${T("[[to move]]")}</li><li>${T("[[formed]] in the [[testicles]]")}</li></ul>
+      </div>
+    </div>
+    <div class="card">💡 <b>Trick:</b> the egg is BIG and still like a ball 🥚. The sperm is TINY and swims like a tadpole 🐸.
+      ${ES_EXPL(`<ul><li>Las <b>células sexuales femeninas</b> son los <b>óvulos</b> (<i>eggs</i> u <i>ova</i>). Son grandes, redondos y se forman en los ovarios.</li>
+      <li>Las <b>células sexuales masculinas</b> son los <b>espermatozoides</b> (<i>sperm</i> o <i>spermatozoa</i>). Son muy pequeños, tienen cabeza (<i>head</i>) y una cola larga (<i>tail</i>) para moverse, y se forman en los testículos.</li></ul>`)}
+    </div>`, "🗂️ Sort it!");
+
+  const items = shuffle(SORT_ITEMS); let k=0, mistakes=0;
+  play.innerHTML = `
+    <p style="text-align:center" class="muted">Is it about the <b>egg</b> or the <b>sperm</b>? <span class="sub-es">¿Es del óvulo o del espermatozoide?</span></p>
+    <p style="text-align:center;font-weight:800" id="prog"></p>
+    <div class="sortcard" id="sc"></div>
+    <div class="bins">
+      <button class="bin egg" data-b="egg">🥚 EGG<small>ovum / ova</small></button>
+      <button class="bin sperm" data-b="sperm">〽️ SPERM<small>spermatozoa</small></button>
+    </div><div id="res"></div>`;
+  const sc = play.querySelector("#sc");
+  function render(){
+    if (k>=items.length){ sc.remove(); play.querySelector(".bins").remove(); play.querySelector("#prog").textContent=""; finish("cells", mistakes, play.querySelector("#res")); return; }
+    sc.className="sortcard pop"; sc.innerHTML = T(items[k][0]);
+    play.querySelector("#prog").textContent = `${k+1} / ${items.length} · Mistakes: ${mistakes}`;
+  }
+  let busy=false;
+  play.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{
+    if (busy || k>=items.length) return;
+    if (b.dataset.b===items[k][1]){
+      busy=true; sGood(); addXP(10,b); sc.classList.add(items[k][1]==="egg"?"out-l":"out-r");
+      setTimeout(()=>{ k++; busy=false; render(); },320);
+    } else { mistakes++; sBad(); sc.classList.remove("pop"); sc.style.animation="bad .4s"; setTimeout(()=>sc.style.animation="",400); play.querySelector("#prog").textContent = `${k+1} / ${items.length} · Mistakes: ${mistakes}`; }
+  });
+  render();
+}
+
+/* ---------------- EGG'S JOURNEY ---------------- */
+function viewJourney(){
+  const m = MISSIONS[3];
+  const {play} = shell(m, `
+    <div class="grid2">
+      <div class="dgbox">${FEMALE_SVG}
+        <div class="journey-cap" id="cap">Press ▶ to watch the egg travel!</div>
+        <div style="text-align:center;margin:6px 0"><button class="btn blue" id="playJ">▶ Watch the journey</button></div>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>📅 The monthly cycle</h3>
+        <ol class="notes">${JOURNEY.map(s=>`<li>${T(s)}</li>`).join("")}</ol>
+        <div class="row"><span class="pill" style="background:var(--yellow)">28 days</span><span class="muted">→ a new egg begins to mature</span></div>
+        <div class="row" style="margin-top:6px"><span class="pill" style="background:var(--teal);color:#fff">14 days</span><span class="muted">→ the egg is released</span></div>
+      </div>
+    </div>
+    <div class="card">
+      ${ES_EXPL(`<p>Aproximadamente <b>cada 28 días</b>, un óvulo empieza a madurar en un <b>ovario</b>. <b>Después de 14 días</b>, el óvulo maduro sale del ovario y entra en la <b>trompa de Falopio</b>. Después viaja por la trompa de Falopio, el <b>útero</b> y la <b>vagina</b> (si no ha sido fecundado).</p>`)}
+    </div>`, "🔢 Put in order");
+
+  // animation
+  const caps = ["🥚 The egg matures in the ovary…","🚀 Day 14: the egg is released!","〰️ It travels through the fallopian tube…","🍐 It reaches the uterus…","⬇️ …and leaves through the vagina."];
+  document.getElementById("playJ").onclick = ()=>{
+    const svg = document.querySelector("#learn svg"), path = svg.querySelector("#journeyPath"), egg = svg.querySelector("#journeyEgg"), cap = document.getElementById("cap");
+    const L = path.getTotalLength(), t0 = performance.now(), D = 6000;
+    egg.setAttribute("opacity",1); svg.querySelectorAll(".plabel").forEach(l=>l.classList.remove("show"));
+    const showL = id => svg.querySelector(`.plabel[data-label="${id}"]`).classList.add("show");
+    (function step(now){
+      const t = Math.min(1,(now-t0)/D), p = path.getPointAtLength(L*t);
+      egg.setAttribute("cx",p.x); egg.setAttribute("cy",p.y);
+      const stage = t<.1?0 : t<.2?1 : t<.55?2 : t<.8?3 : 4;
+      cap.textContent = caps[stage];
+      if (stage===0) showL("ovaries"); if (stage===2) showL("tubes"); if (stage===3) showL("uterus"); if (stage===4) showL("vagina");
+      if (t<1) requestAnimationFrame(step); else { sGood(); }
+    })(t0);
+  };
+
+  // game: ordering + 2 number questions
+  let next = 0, mistakes = 0;
+  const shuffled = shuffle(JOURNEY.map((s,i)=>({s,i})));
+  play.innerHTML = `
+    <p style="text-align:center" class="muted">Tap the steps in the <b>correct order</b> (1 → 5). <span class="sub-es">Toca los pasos en el orden correcto.</span></p>
+    <div class="steps" id="steps">${shuffled.map(o=>`<button class="step" data-i="${o.i}"><span class="n">?</span><span>${T(o.s)}</span></button>`).join("")}</div>
+    <div id="nums"></div><div id="res"></div>`;
+  play.querySelectorAll(".step").forEach(b=>b.onclick=(ev)=>{
+    if (ev.target.closest(".w")) return;
+    if (b.classList.contains("placed")) return;
+    if (+b.dataset.i===next){
+      b.classList.add("placed"); b.querySelector(".n").textContent = next+1; sGood(); addXP(10,b);
+      next++;
+      // move placed ones to the top in order
+      const box = play.querySelector("#steps"), placed = [...box.querySelectorAll(".placed")].sort((a,b)=>a.dataset.i-b.dataset.i);
+      placed.forEach(p=>box.insertBefore(p, box.querySelector(".step:not(.placed)")));
+      if (next===JOURNEY.length) numbers();
+    } else { mistakes++; sBad(); b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); }
+  });
+  function numbers(){
+    const qs = [
+      {q:"An egg begins to mature approximately every ___ days.", a:"28", w:["14","7","365"]},
+      {q:"After ___ days, the mature egg is released from the ovary.", a:"14", w:["28","2","50"]}
+    ];
+    let j=0; const box = play.querySelector("#nums");
+    function ask(){
+      if (j>=qs.length){ box.innerHTML=""; finish("journey", mistakes, play.querySelector("#res")); return; }
+      const q = qs[j];
+      box.innerHTML = `<div class="card pop"><div class="q">🔢 ${q.q}</div><div class="opts">${shuffle([q.a,...q.w]).map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")}</div></div>`;
+      box.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
+        if (o.dataset.o===q.a){ o.classList.add("ok"); sGood(); addXP(10,o); j++; setTimeout(ask,600); }
+        else { o.classList.add("bad"); mistakes++; sBad(); }
+      });
+      box.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    ask();
+  }
+}
+
+/* ---------------- FERTILISATION ---------------- */
+function viewFert(){
+  const m = MISSIONS[4];
+  const {play} = shell(m, `
+    <div class="card">
+      <div class="eq">
+        <div class="it">${SPERM_SVG}<br>${T("[[sperm cell]]")}</div><div>+</div>
+        <div class="it"><svg viewBox="0 0 120 120" width="90" height="90">${EGG_SVG.replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg><br>${T("[[egg cell]]")}</div><div>=</div>
+        <div class="it"><svg viewBox="0 0 120 120" width="90" height="90"><circle cx="60" cy="60" r="48" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/><circle cx="60" cy="60" r="16" fill="#15803d" opacity=".75"/></svg><br>${T("[[zygote]]")}</div>
+        <div>→</div><div class="it"><span style="font-size:64px">👶</span><br>${T("[[human being]]")}</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📝 My notes</h3>
+      <p><span class="pill" style="background:var(--green)">${T("[[Fertilisation|fertilisation]]")}</span> <span class="arrow">→</span> ${T("[[internal process]]")} <span class="arrow">→</span> inside a woman's body.</p>
+      <p>It is the process in which a ${T("[[sperm cell]]")} ${T("[[joins]]")} with an ${T("[[egg cell]]")} to produce a ${T("[[zygote]]")}.</p>
+      <p>The zygote ${T("[[grows into]]")} a new ${T("[[human being]]")}.</p>
+      ${ES_EXPL(`<p>La <b>fecundación</b> (<i>fertilisation</i>) es un <b>proceso interno</b>: ocurre dentro del cuerpo de la mujer. Es el proceso en el que un <b>espermatozoide</b> se une con un <b>óvulo</b> para formar un <b>cigoto</b> (<i>zygote</i>). El cigoto crece y se convierte en un nuevo <b>ser humano</b>.</p>`)}
+    </div>`, "✏️ Fill the gaps");
+
+  const answers = []; let html = T(CLOZE.text).replace(/\{([^}]+)\}/g,(m,a)=>{ answers.push(a); return `<span class="blank" data-k="${answers.length-1}">&nbsp;</span>`; });
+  const bank = shuffle([...answers, ...CLOZE.extra]);
+  let mistakes = 0, active = 0;
+  play.innerHTML = `
+    <p class="muted" style="text-align:center">Tap a word to put it in the <b>yellow</b> gap. <span class="sub-es">Toca una palabra para colocarla en el hueco amarillo.</span></p>
+    <div class="card cloze">${html}</div>
+    <div class="bank">${bank.map(w=>`<button class="wordbtn" data-w="${w}">${w}</button>`).join("")}</div>
+    <div id="res"></div>`;
+  const blanks = [...play.querySelectorAll(".blank")];
+  const setActive = i => { active = i; blanks.forEach((b,k)=>b.classList.toggle("active", k===i)); };
+  blanks.forEach((b,i)=>b.onclick=()=>{ if (!b.classList.contains("ok")) setActive(i); });
+  setActive(0);
+  play.querySelectorAll(".wordbtn").forEach(w=>w.onclick=()=>{
+    if (active<0) return;
+    const b = blanks[active];
+    if (w.dataset.w===answers[active]){
+      b.textContent = w.dataset.w; b.className="blank filled ok"; w.classList.add("used"); sGood(); addXP(10,w);
+      const nxt = blanks.findIndex(x=>!x.classList.contains("ok"));
+      if (nxt<0){ setActive(-1); finish("fert", mistakes, play.querySelector("#res")); } else setActive(nxt);
+    } else {
+      mistakes++; sBad(); b.textContent = w.dataset.w; b.classList.add("bad");
+      setTimeout(()=>{ b.innerHTML="&nbsp;"; b.classList.remove("bad"); },600);
+    }
+  });
+}
+
+/* ---------------- LABOUR & BIRTH ---------------- */
+function viewBirth(){
+  const m = MISSIONS[5];
+  const {play} = shell(m, `
+    <div class="grid2">
+      <div class="card">
+        <h3>🏥 ${T("[[Labour|labour]]")} and ${T("[[birth]]")}</h3>
+        <p>First stage: <span class="pill" style="background:var(--orange);color:#fff">${T("[[dilation]]")}</span></p>
+        <ul class="notes">
+          <li>The ${T("[[neck of the uterus]]")} ${T("[[dilates]]")} ↔️ (it opens).</li>
+          <li>The ${T("[[wall of the uterus]]")} ${T("[[contracts]]")} 💪 (it squeezes).</li>
+        </ul>
+        <div class="extra">📌 <b>Extra</b> <span class="muted">(not in your notes yet / todavía no está en tus apuntes)</span>: after dilation comes the ${T("[[expulsion]]")} (the baby comes out through the vagina) and then the ${T("[[placenta]]")} comes out.</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 220 220" width="220" height="220" aria-label="Uterus during dilation">
+          <path d="M40,40 C40,10 180,10 180,40 C185,110 150,160 130,178 L90,178 C70,160 35,110 40,40 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="4">
+            <animate attributeName="d" dur="1.6s" repeatCount="indefinite" values="M40,40 C40,10 180,10 180,40 C185,110 150,160 130,178 L90,178 C70,160 35,110 40,40 Z;M50,44 C50,18 170,18 170,44 C172,110 145,158 134,178 L86,178 C75,158 48,110 50,44 Z;M40,40 C40,10 180,10 180,40 C185,110 150,160 130,178 L90,178 C70,160 35,110 40,40 Z"/>
+          </path>
+          <text x="110" y="100" text-anchor="middle" font-size="40">👶</text>
+          <rect x="88" y="176" width="44" height="22" rx="6" fill="#fbcfe8" stroke="#9d174d" stroke-width="3">
+            <animate attributeName="width" dur="3s" repeatCount="indefinite" values="16;44;16"/>
+            <animate attributeName="x" dur="3s" repeatCount="indefinite" values="102;88;102"/>
+          </rect>
+          <text x="110" y="216" text-anchor="middle" font-size="13" font-weight="700">neck of the uterus</text>
+        </svg>
+        <p class="muted" style="font-size:15px">The wall contracts 💪 · the neck dilates ↔️</p>
+      </div>
+    </div>
+    <div class="card">${ES_EXPL(`<p>El <b>parto</b> (<i>labour</i>) empieza con la <b>dilatación</b> (<i>dilation</i>): el <b>cuello del útero</b> (<i>neck of the uterus</i>) se dilata (se abre) y la <b>pared del útero</b> (<i>wall of the uterus</i>) se contrae.</p><p><i>Extra:</i> después viene la expulsión (sale el bebé) y por último sale la placenta. Esto no está en tus apuntes todavía; pregunta a tu profe si entra.</p>`)}</div>`, "✅ True or False");
+
+  const qs = shuffle([
+    ["During dilation, the [[neck of the uterus]] [[dilates]].", true],
+    ["During dilation, the [[wall of the uterus]] [[contracts]].", true],
+    ["During dilation, the neck of the uterus closes.", false],
+    ["During dilation, the ovaries release an egg.", false],
+    ["[[Labour|labour]] is another word for [[fertilisation]].", false],
+    ["[[Dilation|dilation]] happens during [[labour]].", true]
+  ]);
+  let j=0, mistakes=0;
+  function ask(){
+    if (j>=qs.length){ play.innerHTML = `<div id="res"></div>`; finish("birth", mistakes, play.querySelector("#res")); return; }
+    const [q,a] = qs[j];
+    play.innerHTML = `<p class="qcount">Question ${j+1} / ${qs.length}</p><div class="card pop"><div class="q">${T(q)}</div>
+      <div class="opts"><button class="opt" data-v="true" style="text-align:center;font-size:24px">✅ TRUE</button><button class="opt" data-v="false" style="text-align:center;font-size:24px">❌ FALSE</button></div>
+      <div class="feedback" id="fb"></div></div>`;
+    let answered=false;
+    play.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
+      if (answered) return;
+      if ((o.dataset.v==="true")===a){ answered=true; o.classList.add("ok"); sGood(); addXP(10,o); setTimeout(()=>{ j++; ask(); },700); }
+      else { mistakes++; o.classList.add("bad"); sBad(); const fb=play.querySelector("#fb"); fb.className="feedback bad"; fb.textContent="Oops! Read it again carefully. / ¡Vuelve a leerlo con calma!"; }
+    });
+  }
+  ask();
+}
+
+/* ---------------- BOSS ---------------- */
+function viewBoss(){
+  const m = MISSIONS[6];
+  const {play, setTab} = shell(m, `
+    <div class="card" style="text-align:center;background:#fff1f2">
+      <div style="font-size:90px" class="pop">🐉</div>
+      <h2>The Final Test Dragon</h2>
+      <p>Answer <b>12 questions</b> about the whole unit. You have <b>3 lives</b> ❤️❤️❤️. Each correct answer hits the dragon!</p>
+      <p class="sub-es">Responde 12 preguntas de todo el tema. Tienes 3 vidas. ¡Cada acierto le quita vida al dragón!</p>
+    </div>`, "⚔️ Fight!");
+  const qs = shuffle(QUIZ).slice(0,12);
+  let j=0, lives=3, mistakes=0, hp=qs.length;
+  function ask(){
+    if (lives<=0){
+      sBad();
+      play.innerHTML = `<div class="card result pop"><div style="font-size:80px">🐉💨</div><h2>The dragon escaped!</h2><p>Don't worry — review the missions and try again. <span class="sub-es">¡No pasa nada! Repasa y vuelve a intentarlo.</span></p>
+      <div class="row" style="justify-content:center"><button class="btn pink" id="again">⚔️ Try again</button><button class="btn white" id="tomap">🗺️ Map</button></div></div>`;
+      play.querySelector("#again").onclick=()=>{ go("boss"); setTimeout(()=>document.querySelector('[data-tab="play"]').click(),0); };
+      play.querySelector("#tomap").onclick=viewMap; return;
+    }
+    if (j>=qs.length){ play.innerHTML=`<div style="text-align:center;font-size:80px" class="pop">🏆</div><div id="res"></div>`; finish("boss", mistakes, play.querySelector("#res")); return; }
+    const q = qs[j], opts = shuffle([q.a,...q.w]);
+    play.innerHTML = `
+      <div class="row" style="justify-content:space-between">
+        <span class="hearts">${"❤️".repeat(lives)}${"🖤".repeat(3-lives)}</span>
+        <span class="qcount">Question ${j+1} / ${qs.length}</span>
+      </div>
+      <div class="row" style="gap:8px"><span style="font-size:34px">🐉</span><div class="bar" style="flex:1;border-color:#991b1b"><i style="width:${hp/qs.length*100}%;background:linear-gradient(90deg,#ef4444,#f97316)"></i></div></div>
+      <div class="card pop"><div class="q">${T(q.q)}</div>
+      <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${q.plain?o:T(o)}</button>`).join("")}</div>
+      <div class="feedback" id="fb"></div></div>`;
+    let answered=false;
+    play.querySelectorAll(".opt").forEach(o=>o.onclick=(ev)=>{
+      if (answered) return;
+      answered=true;
+      const fb = play.querySelector("#fb");
+      if (o.dataset.o===q.a){ o.classList.add("ok"); sGood(); addXP(15,o); hp--; fb.className="feedback ok"; fb.innerHTML="💥 Correct! The dragon loses energy!"; }
+      else {
+        o.classList.add("bad"); lives--; mistakes++; sBad();
+        play.querySelectorAll(".opt").forEach(x=>{ if (x.dataset.o===q.a) x.classList.add("ok"); });
+        fb.className="feedback bad"; fb.innerHTML=`💔 The right answer is: <b>${q.a}</b>`;
+      }
+      setTimeout(()=>{ j++; ask(); }, o.dataset.o===q.a ? 900 : 2200);
+    });
+  }
+  document.querySelector('[data-tab="play"]').addEventListener("click", ()=>{ if (!play.dataset.started){ play.dataset.started=1; ask(); } });
+  document.getElementById("toPlay").addEventListener("click", ()=>{ if (!play.dataset.started){ play.dataset.started=1; ask(); } });
+}
+
+/* =========================================================
+   🔥 EXPERT ZONE — challenges where you have to WRITE
+   ========================================================= */
+const M = id => MISSIONS.find(m=>m.id===id);
+const EXPERT = ["spell","label","detective","gaps","exam","time","mega"];
+const INP = (attrs="", cls="") => `<input class="ans ${cls}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${attrs}>`;
+const onEnter = (el, fn) => el.addEventListener("keydown", e=>{ if (e.key==="Enter"){ e.preventDefault(); fn(); } });
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+const stripLead = s => { let p; do { p = s; s = s.replace(/^(in|into|the|a|an|it|its|they|is|are|to)\s+/,""); } while (s!==p); return s; };
+function lev(a,b){
+  const m=a.length, n=b.length; if (!m) return n; if (!n) return m;
+  let prev=[...Array(n+1).keys()];
+  for (let i=1;i<=m;i++){ const cur=[i]; for (let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; }
+  return prev[n];
+}
+/* ok = right · close = tiny spelling mistake · bad = wrong */
+function judge(input, accepted){
+  const x = stripLead(norm(input)); if (!x) return {r:"empty"};
+  if (accepted.some(a=>x===stripLead(norm(a)))) return {r:"ok"};
+  for (const a of accepted){ const y = stripLead(norm(a)), tol = y.length>=8 ? 2 : y.length>=5 ? 1 : 0; if (tol && lev(x,y)<=tol) return {r:"close"}; }
+  return {r:"bad"};
+}
+function hasKey(text, alts){
+  const n = norm(text), t = " "+n+" ", toks = n.split(" ");
+  return alts.some(a=>{ const y = norm(a); if (t.includes(" "+y+" ")) return true; if (y.includes(" ")) return false; return y.length>=5 && toks.some(w=>lev(w,y)<=(y.length>=8?2:1)); });
+}
+function lockInfo(id){
+  const m = M(id);
+  if (id==="boss" && doneCount()<3) return "🔒 Complete 3 missions first! / ¡Completa 3 misiones primero!";
+  if (m.zone==="expert" && !S.stars.boss) return "🔒 Defeat the 🐉 BOSS to open the Expert Zone! / ¡Vence al dragón para abrir la Zona Experto!";
+  if (id==="mega" && EXPERT.filter(k=>k!=="mega" && S.stars[k]).length<4) return "🔒 Complete 4 expert challenges first! / ¡Completa 4 retos expertos primero!";
+  return "";
+}
+
+/* ---------------- ✍️ SPELLING BEE ---------------- */
+function viewSpell(){
+  const {play} = shell(M("spell"), `
+    <div class="card"><h3>✍️ Spelling counts!</h3>
+    <p>In the exam you have to <b>write</b> the words. Look at the Spanish word and <b>type it in English</b>.</p>
+    <ul class="notes"><li>🔊 <b>Listen</b> to hear the word.</li><li>💡 <b>Hint</b> shows one letter — it counts as half a mistake.</li><li>🟡 <b>Almost</b> means a small spelling mistake: fix it!</li><li>❌ Wrong words come back at the end.</li></ul>
+    <p class="sub-es">En el examen hay que escribir las palabras bien. Mira la palabra en español y escríbela en inglés. Cada pista cuenta como medio fallo.</p></div>`, "✍️ Spell it!");
+  const pool = shuffle(FLASH.filter(([w])=>!["vagina","vulva"].includes(w))).slice(0,12);
+  const queue = pool.slice(); let mistakes = 0, done = 0;
+  function ask(){
+    if (!queue.length){ play.innerHTML = `<div id="res"></div>`; finish("spell", mistakes, play.querySelector("#res")); return; }
+    const [w,e] = queue[0]; let hints = 0, locked = false;
+    play.innerHTML = `<p class="qcount">Word ${done+1} / ${pool.length} · Mistakes: ${mistakes}</p>
+      <div class="card pop" style="text-align:center">
+        <div style="font-size:54px">${e}</div>
+        <div style="font-size:30px;font-weight:800;color:#b45309">🇪🇸 ${GLOSS[w]}</div>
+        <p class="muted" style="margin:4px 0 12px;letter-spacing:2px">${w.split(" ").map(x=>"_".repeat(x.length).split("").join(" ")).join("  ·  ")}</p>
+        <div style="max-width:420px;margin:0 auto">${INP('id="a" placeholder="Type it in English…"')}</div>
+        <div class="row" style="justify-content:center;margin-top:12px">
+          <button class="btn white" id="sp">🔊 Listen</button><button class="btn white" id="hint">💡 Hint</button><button class="btn green" id="ok">Check ✔</button></div>
+        <div class="feedback" id="fb"></div></div>`;
+    const a = play.querySelector("#a"), fb = play.querySelector("#fb");
+    if (!play.hidden) a.focus();
+    play.querySelector("#sp").onclick = ()=>say(w);
+    play.querySelector("#hint").onclick = ()=>{ if (locked || hints>=w.length-1) return; hints++; mistakes += .5; a.placeholder = w.slice(0,hints)+"…"; a.focus(); };
+    const check = ()=>{
+      if (locked) return;
+      const j = judge(a.value, [w]);
+      if (j.r==="empty") return;
+      if (j.r==="ok"){ locked = true; a.className = "ans ok"; sGood(); addXP(hints?10:15, a); fb.className = "feedback ok"; fb.textContent = "✔ Perfect spelling!"; done++; queue.shift(); setTimeout(ask, 800); }
+      else if (j.r==="close"){ mistakes += .5; a.className = "ans close"; sBad(); fb.className = "feedback bad"; fb.innerHTML = "🟡 Almost! There is a small spelling mistake. Fix it. <span class='sub-es'>¡Casi! Revisa cómo se escribe.</span>"; }
+      else { locked = true; mistakes++; a.className = "ans bad"; sBad(); fb.className = "feedback bad"; fb.innerHTML = `❌ It's <b>${w}</b>. This word will come back later. <span class='sub-es'>Esta palabra volverá a salir.</span>`; queue.push(queue.shift()); setTimeout(ask, 2500); }
+    };
+    play.querySelector("#ok").onclick = check; onEnter(a, check);
+  }
+  ask();
+}
+
+/* ---------------- 🏷️ LABEL IT ---------------- */
+const LABEL_ACCEPT = {
+  tubes:["fallopian tubes","fallopian tube"], ovaries:["ovaries","ovary"], uterus:["uterus","womb"], vagina:["vagina"], vulva:["vulva"],
+  vas:["vas deferens","vasa deferentia","sperm duct","sperm ducts"], prostate:["prostate","prostate gland"], urethra:["urethra"], penis:["penis"], testicles:["testicles","testicle","testes"]
+};
+const LABEL_POS = {tubes:[112,52], ovaries:[88,192], uterus:[200,140], vagina:[248,250], vulva:[252,308], vas:[344,170], prostate:[194,163], urethra:[264,200], penis:[100,278], testicles:[274,306]};
+function addMarkers(svg, nums){
+  Object.entries(nums).forEach(([k,n])=>{
+    if (!svg.querySelector(`.part[data-part="${k}"]`)) return;
+    const [x,y] = LABEL_POS[k];
+    svg.insertAdjacentHTML("beforeend", `<g class="marker"><circle cx="${x}" cy="${y}" r="14" fill="#23263a" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">${n}</text></g>`);
+  });
+}
+function viewLabel(){
+  const {play} = shell(M("label"), `
+    <div class="card"><h3>🏷️ No options this time!</h3>
+    <p>Each part of the diagrams has a <b>number</b>. Write the name of each part in English, like in your notebook exercise <i>“Draw and label the reproductive systems”</i>. You have <b>2 tries</b>.</p>
+    <p class="sub-es">Cada parte tiene un número. Escribe su nombre en inglés. Tienes 2 intentos.</p></div>`, "🏷️ Label it!");
+  const keys = shuffle(Object.keys(PARTS)), nums = {}; keys.forEach((k,i)=>nums[k]=i+1);
+  play.innerHTML = `
+    <div class="grid2"><div class="dgbox"><h3 class="female-c">♀ Female</h3>${FEMALE_SVG}</div><div class="dgbox"><h3 class="male-c">♂ Male</h3>${MALE_SVG}</div></div>
+    <div class="card"><div class="labgrid">${keys.map(k=>`<label class="labrow"><span class="lnum">${nums[k]}</span>${INP(`data-k="${k}" placeholder="…"`)}</label>`).join("")}</div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn green" id="ok">Check ✔</button></div><div class="feedback" id="fb"></div></div><div id="res"></div>`;
+  play.querySelectorAll("svg").forEach(s=>addMarkers(s, nums));
+  const inputs = [...play.querySelectorAll("input[data-k]")];
+  inputs.forEach((inp,i)=>onEnter(inp, ()=>{ const nx = inputs.slice(i+1).find(x=>!x.disabled); nx ? nx.focus() : play.querySelector("#ok").click(); }));
+  let attempt = 0, mistakes = 0;
+  play.querySelector("#ok").onclick = ()=>{
+    attempt++; let bad = 0;
+    inputs.forEach(inp=>{
+      if (inp.disabled) return;
+      const k = inp.dataset.k, j = judge(inp.value, LABEL_ACCEPT[k]);
+      if (j.r==="ok" || j.r==="close"){
+        inp.disabled = true; inp.className = "ans " + (j.r==="ok"?"ok":"close"); addXP(10);
+        if (j.r==="close"){ mistakes += .5; inp.value = LABEL_ACCEPT[k][0] + "  ✏️ (spelling!)"; }
+      } else {
+        bad++; mistakes++; inp.className = "ans bad";
+        if (attempt>=2){ inp.disabled = true; inp.value = "→ " + LABEL_ACCEPT[k][0]; }
+      }
+    });
+    const fb = play.querySelector("#fb");
+    if (bad && attempt<2){ sBad(); fb.className = "feedback bad"; fb.innerHTML = `${bad} wrong. Fix the red ones and check again! <span class="sub-es">Corrige las rojas y vuelve a comprobar.</span>`; inputs.find(x=>!x.disabled)?.focus(); }
+    else {
+      fb.className = "feedback " + (bad?"bad":"ok"); fb.innerHTML = bad ? "The red ones now show the right answer. Study them! 👀" : "🎉 Perfect labelling!";
+      play.querySelectorAll(".plabel").forEach(l=>l.classList.add("show")); play.querySelectorAll(".marker").forEach(m=>m.style.opacity=.25);
+      play.querySelector("#ok").remove(); finish("label", mistakes, play.querySelector("#res"));
+    }
+  };
+}
+
+/* ---------------- 🕵️ MISTAKE DETECTIVE ---------------- */
+const DETECT = [
+  {s:"Sperm cells are formed in the ovaries.", w:"ovaries", a:["testicles","testicle","testes"]},
+  {s:"Female sex cells are tiny and round.", w:"tiny", a:["large","big"]},
+  {s:"Approximately every 14 days, an egg begins to mature in an ovary.", w:"14", a:["28"]},
+  {s:"After 14 days, the mature egg is released from the uterus.", w:"uterus", a:["ovary"]},
+  {s:"Fertilisation is an external process.", w:"external", a:["internal"]},
+  {s:"A sperm cell joins with an egg cell to produce a placenta.", w:"placenta", a:["zygote"]},
+  {s:"The vulva is internal.", w:"internal", a:["external"]},
+  {s:"During dilation, the neck of the uterus closes.", w:"closes", a:["dilates","opens"]},
+  {s:"The testicles produce ova.", w:"ova", a:["sperm","spermatozoa"]},
+  {s:"Sperm have a head and a long tail to eat.", w:"eat", a:["move","swim"]},
+  {s:"During dilation, the wall of the uterus relaxes.", w:"relaxes", a:["contracts"]},
+  {s:"After leaving the ovary, the egg enters the urethra.", w:"urethra", a:["fallopian tube","fallopian tubes"]},
+  {s:"The main function of the reproductive system is to produce food.", w:"food", a:["offspring"]},
+  {s:"The zygote grows into a new ovary.", w:"ovary", a:["human being"]},
+  {s:"The prostate is part of the female reproductive system.", w:"female", a:["male"]}
+];
+function viewDetective(){
+  const {play} = shell(M("detective"), `
+    <div class="card"><h3>🕵️ Every sentence has ONE mistake</h3>
+    <p>1️⃣ Tap the <b>wrong word</b>. 2️⃣ <b>Write</b> the correct word. Be careful: a wrong tap is a mistake!</p>
+    <p class="sub-es">Cada frase tiene UN error. Toca la palabra equivocada y escribe la correcta. ¡Cuidado, tocar una palabra que está bien cuenta como fallo!</p></div>`, "🕵️ Investigate!");
+  const list = shuffle(DETECT).slice(0,8); let j = 0, mistakes = 0;
+  function ask(){
+    if (j>=list.length){ play.innerHTML = `<div id="res"></div>`; finish("detective", mistakes, play.querySelector("#res")); return; }
+    const d = list[j]; let tries = 0, found = false, solved = false;
+    play.innerHTML = `<p class="qcount">Case ${j+1} / ${list.length} · Mistakes: ${mistakes}</p>
+      <div class="card pop"><div class="q">🔎 ${d.s.split(" ").map(x=>`<button class="detword" data-w="${norm(x)}">${x}</button>`).join(" ")}</div>
+      <div id="fix" hidden><p style="margin:6px 0">✏️ Write the correct word: <span class="sub-es">Escribe la palabra correcta:</span></p>
+      <div class="row">${INP('id="a" style="max-width:300px"')}<button class="btn green" id="ok">Check ✔</button></div></div>
+      <div class="feedback" id="fb"></div></div>`;
+    const fb = play.querySelector("#fb"), a = play.querySelector("#a");
+    play.querySelectorAll(".detword").forEach(b=>b.onclick=()=>{
+      if (found) return;
+      if (b.dataset.w===norm(d.w)){ found = true; b.classList.add("found"); sGood(); play.querySelector("#fix").hidden = false; a.focus(); fb.className = "feedback"; fb.textContent = ""; }
+      else { mistakes++; sBad(); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); fb.className = "feedback bad"; fb.innerHTML = "That word is correct. Look again! <span class='sub-es'>Esa palabra está bien. ¡Busca otra!</span>"; }
+    });
+    const fixed = `${d.s.replace(d.w, "<b>"+d.a[0]+"</b>")}`;
+    const check = ()=>{
+      if (solved) return;
+      const r = judge(a.value, d.a);
+      if (r.r==="empty") return;
+      if (r.r!=="bad"){
+        solved = true; a.disabled = true; a.className = "ans " + (r.r==="ok"?"ok":"close"); sGood(); addXP(15, a);
+        if (r.r==="close") mistakes += .5;
+        fb.className = "feedback ok"; fb.innerHTML = `✔ Case solved! ${fixed}` + (r.r==="close" ? `<br>✏️ Watch the spelling: <b>${d.a[0]}</b>` : "");
+        j++; setTimeout(ask, 2000);
+      } else {
+        tries++; mistakes++; sBad(); a.className = "ans bad";
+        if (tries>=2){ solved = true; a.disabled = true; fb.className = "feedback bad"; fb.innerHTML = `The correct word is <b>${d.a[0]}</b>: ${fixed}`; j++; setTimeout(ask, 3200); }
+        else { fb.className = "feedback bad"; fb.innerHTML = "Not quite. Think again! <span class='sub-es'>Piénsalo otra vez.</span>"; }
+      }
+    };
+    play.querySelector("#ok").onclick = check; onEnter(a, check);
+  }
+  ask();
+}
+
+/* ---------------- 🧠 MEMORY GAPS (no word bank) ---------------- */
+const GAPS = [
+  {t:"🗺️ The reproductive system", s:"The main function of the reproductive system is to produce {offspring}. The {ovaries|ovary} produce ova and the {testicles|testicle|testes} produce sperm. The vagina is {internal} and it is a {muscle}. The vulva is {external}."},
+  {t:"🔬 Sex cells", s:"Female sex cells are called eggs or {ova}. They are {large|big} and {round}, and they are formed in the {ovaries}. Male sex cells are called sperm or {spermatozoa}. They are very {small|tiny} and have a {head} and a long {tail} to move."},
+  {t:"🚀 The egg's journey", s:"Approximately every {28} days, an egg begins to {mature} in an ovary. After {14} days, the mature egg is {released} from the ovary. It enters the {fallopian tube|fallopian tubes} and travels through the {uterus} and the vagina."},
+  {t:"💞 Fertilisation", s:"Fertilisation is an {internal} process. A {sperm} cell joins with an {egg} cell to produce a {zygote}. The zygote grows into a new {human being}."},
+  {t:"👶 Labour and birth", s:"In {dilation}, the {neck} of the uterus dilates and the {wall} of the uterus {contracts}."}
+];
+function viewGaps(){
+  const {play} = shell(M("gaps"), `
+    <div class="card"><h3>🧠 From memory!</h3>
+    <p>Complete your notes. There is <b>no word bank</b>: you have to remember and <b>write</b> the words. You have 2 tries per page.
+    💡 The hint shows the first letters (it counts as one mistake).</p>
+    <p class="sub-es">Completa los apuntes de memoria, sin lista de palabras. Tienes 2 intentos por página. La pista enseña las primeras letras, pero cuenta como un fallo.</p></div>`, "🧠 Remember!");
+  let p = 0, mistakes = 0;
+  function ask(){
+    if (p>=GAPS.length){ play.innerHTML = `<div id="res"></div>`; finish("gaps", mistakes, play.querySelector("#res")); return; }
+    const g = GAPS[p], ans = []; let attempt = 0, hinted = false, over = false;
+    const html = g.s.replace(/\{([^}]+)\}/g, (m,a)=>{ const alts = a.split("|"); ans.push(alts); return INP(`data-i="${ans.length-1}" style="width:${Math.max(5, alts[0].length+3)}ch"`, "inline"); });
+    play.innerHTML = `<p class="qcount">Page ${p+1} / ${GAPS.length} · Mistakes: ${mistakes}</p>
+      <div class="card pop"><h3>${g.t}</h3><div class="cloze">${html}</div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn white" id="hint">💡 Hint</button><button class="btn green" id="ok">Check ✔</button></div>
+      <div class="feedback" id="fb"></div></div>`;
+    const inputs = [...play.querySelectorAll("input[data-i]")], fb = play.querySelector("#fb"), ok = play.querySelector("#ok");
+    if (!play.hidden) inputs[0].focus();
+    inputs.forEach((inp,i)=>onEnter(inp, ()=>{ const nx = inputs.slice(i+1).find(x=>!x.disabled); nx ? nx.focus() : check(); }));
+    play.querySelector("#hint").onclick = ()=>{
+      if (hinted || over) return; hinted = true; mistakes++;
+      inputs.forEach(inp=>{ if (!inp.disabled){ const a = ans[inp.dataset.i][0]; inp.placeholder = a.slice(0, Math.max(1, Math.ceil(a.length/3))) + "…"; } });
+    };
+    function check(){
+      if (over) return;
+      attempt++; let bad = 0;
+      inputs.forEach(inp=>{
+        if (inp.disabled) return;
+        const alts = ans[inp.dataset.i], r = judge(inp.value, alts);
+        if (r.r==="ok" || r.r==="close"){ inp.disabled = true; inp.className = "ans inline " + (r.r==="ok"?"ok":"close"); if (r.r==="close"){ mistakes += .5; inp.value = alts[0]; } addXP(5); }
+        else { bad++; mistakes++; inp.className = "ans inline bad"; if (attempt>=2){ inp.disabled = true; inp.value = alts[0]; } }
+      });
+      if (bad && attempt<2){ sBad(); fb.className = "feedback bad"; fb.innerHTML = `${bad} wrong. Fix the red ones! <span class="sub-es">Corrige las rojas.</span>`; inputs.find(x=>!x.disabled)?.focus(); return; }
+      over = true; bad ? sBad() : sGood();
+      fb.className = "feedback " + (bad?"bad":"ok"); fb.innerHTML = bad ? "The red ones now show the right answer. Read them carefully! 👀" : "✔ Perfect page!";
+      play.querySelector("#hint").remove(); ok.textContent = "Next page →"; ok.onclick = ()=>{ p++; ask(); };
+    }
+    ok.onclick = check;
+  }
+  ask();
+}
+
+/* ---------------- 📝 EXAM QUESTIONS (open answers) ---------------- */
+const EXAM = [
+  {q:"Explain the function of the reproductive system.", es:"Explica la función del aparato reproductor.",
+   keys:[{d:"to produce offspring",k:["offspring","baby","babies","children","reproduce"]}],
+   model:"The function of the reproductive system is to produce offspring."},
+  {q:"Compare the ovaries and the testicles. How are they different?", es:"Compara los ovarios y los testículos. ¿En qué se diferencian?",
+   keys:[{d:"the ovaries produce ova (eggs)",k:["ova","ovum","egg","eggs"]},{d:"the testicles produce sperm",k:["sperm","spermatozoa"]},{d:"uses the verb “produce”",k:["produce","produces","make","makes"]}],
+   model:"The ovaries produce ova and the testicles produce sperm."},
+  {q:"Compare the vagina and the vulva. How are they different?", es:"Compara la vagina y la vulva. ¿En qué se diferencian?",
+   keys:[{d:"the vagina is internal",k:["internal","inside"]},{d:"the vulva is external",k:["external","outside"]},{d:"the vagina is a muscle",k:["muscle"]}],
+   model:"The vagina is internal and it is a muscle. The vulva is external."},
+  {q:"Describe the female sex cells.", es:"Describe las células sexuales femeninas.",
+   keys:[{d:"they are called eggs or ova",k:["egg","eggs","ova","ovum"]},{d:"they are large",k:["large","big"]},{d:"they are round",k:["round"]},{d:"they are formed in the ovaries",k:["ovaries","ovary"]}],
+   model:"The female sex cells are eggs or ova. They are large and round, and they are formed in the ovaries."},
+  {q:"Describe the male sex cells.", es:"Describe las células sexuales masculinas.",
+   keys:[{d:"they are called sperm or spermatozoa",k:["sperm","spermatozoa"]},{d:"they are very small",k:["small","tiny"]},{d:"they have a head and a long tail",k:["tail"]},{d:"the tail is to move",k:["move","moves","swim","swims"]},{d:"they are formed in the testicles",k:["testicles","testicle","testes"]}],
+   model:"The male sex cells are sperm or spermatozoa. They are very small and have a head and a long tail to move. They are formed in the testicles."},
+  {q:"What is fertilisation?", es:"¿Qué es la fecundación?",
+   keys:[{d:"it is an internal process",k:["internal","inside"]},{d:"a sperm cell…",k:["sperm"]},{d:"…joins with an egg cell",k:["egg","ovum","ova"]},{d:"they produce a zygote",k:["zygote"]},{d:"the zygote grows into a new human being",k:["human being","human","baby"]}],
+   model:"Fertilisation is an internal process in which a sperm cell joins with an egg cell to produce a zygote. The zygote grows into a new human being."},
+  {q:"Explain what happens to an egg every month.", es:"Explica qué le pasa a un óvulo cada mes.",
+   keys:[{d:"approximately every 28 days",k:["28"]},{d:"an egg begins to mature in an ovary",k:["mature","matures"]},{d:"after 14 days",k:["14"]},{d:"it is released from the ovary",k:["released","release","leaves"]},{d:"it enters the fallopian tube",k:["fallopian"]}],
+   model:"Approximately every 28 days, an egg begins to mature in an ovary. After 14 days, the mature egg is released from the ovary and enters the fallopian tube. It travels through the fallopian tube, the uterus and the vagina."},
+  {q:"What happens during dilation?", es:"¿Qué ocurre durante la dilatación?",
+   keys:[{d:"the neck of the uterus…",k:["neck"]},{d:"…dilates (opens)",k:["dilates","dilate","opens","open"]},{d:"the wall of the uterus contracts",k:["contracts","contract"]}],
+   model:"In dilation, the neck of the uterus dilates and the wall of the uterus contracts."}
+];
+function viewExam(){
+  const {play} = shell(M("exam"), `
+    <div class="card"><h3>📝 Like a real exam</h3>
+    <p>Answer with <b>full sentences in English</b>. The teacher-robot 🤖 checks if your answer has the <b>key ideas</b>.
+    If something is missing, it won't tell you what — you have <b>one more try</b> to improve it!</p>
+    <p>💡 Tip: start with the words of the question. Example: <i>“The female sex cells are…”</i></p>
+    <p class="sub-es">Responde con frases completas en inglés. El robot comprueba si has puesto las ideas clave. Si falta algo, no te dice qué: tienes otro intento para mejorarlo. Tu nota sale sobre 10.</p></div>`, "📝 Start the exam");
+  const list = shuffle(EXAM).slice(0,5); let j = 0, total = 0;
+  function ask(){
+    if (j>=list.length){
+      const pct = total/list.length;
+      play.innerHTML = `<div class="card result pop"><div style="font-size:60px">📝</div><h2>Your mark: ${Math.round(pct*100)/10} / 10</h2></div><div id="res"></div>`;
+      finish("exam", 0, play.querySelector("#res"), pct>=.9 ? 3 : pct>=.7 ? 2 : pct>=.5 ? 1 : 0); return;
+    }
+    const e = list[j]; let tries = 0, best = 0;
+    play.innerHTML = `<p class="qcount">Question ${j+1} / ${list.length}</p>
+      <div class="card pop"><div class="q">${e.q}</div><span class="sub-es" style="margin:-8px 0 10px">${e.es}</span>
+      <textarea class="ans" id="a" rows="4" spellcheck="false" placeholder="Write your answer in English…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn green" id="ok">Check my answer 🤖</button><span class="muted" id="cnt">0 words</span></div>
+      <div id="out"></div></div>`;
+    const a = play.querySelector("#a"), out = play.querySelector("#out"), ok = play.querySelector("#ok");
+    const words = () => norm(a.value).split(" ").filter(Boolean).length;
+    a.oninput = ()=>play.querySelector("#cnt").textContent = words() + " words";
+    const check = ()=>{
+      if (words()<4){ toast("✍️ Write a full sentence! / ¡Escribe una frase completa!"); return; }
+      tries++;
+      const res = e.keys.map(k=>hasKey(a.value, k.k)), got = res.filter(Boolean).length, score = got/res.length;
+      best = Math.max(best, score);
+      const final = score===1 || tries>=2;
+      out.innerHTML = `<div class="feedback ${score===1?"ok":"bad"}"><b>🤖 Key ideas: ${got} / ${res.length}</b>
+        <ul class="checklist">${e.keys.map((k,i)=>`<li>${res[i]?"✅":"❌"} ${res[i]||final ? k.d : "<i>??? — something is missing</i>"}</li>`).join("")}</ul></div>`;
+      if (final){
+        total += best; a.disabled = true; addXP(Math.round(30*best), ok); score===1 ? sGood() : sBad();
+        out.innerHTML += `<div class="extra"><b>⭐ Model answer:</b> ${e.model}</div>`;
+        ok.textContent = j+1<list.length ? "Next question →" : "See my mark →"; ok.onclick = ()=>{ j++; ask(); };
+      } else {
+        sBad(); out.innerHTML += `<p>🔁 Some key ideas are missing. <b>Improve your answer</b> and check again! <span class="sub-es">Faltan ideas clave. Mejora tu respuesta y vuelve a comprobar.</span></p>`;
+        ok.textContent = "Check again 🤖"; a.focus();
+      }
+    };
+    ok.onclick = check;
+  }
+  ask();
+}
+
+/* ---------------- ⚡ TIME ATTACK ---------------- */
+function buildFast(){
+  const mcq = QUIZ.map(q=>({q:q.q, a:q.a, opts:[q.a,...q.w]}));
+  const tf = DETECT.flatMap(d=>[{q:d.s, a:"FALSE", opts:["TRUE","FALSE"]},{q:d.s.replace(d.w, d.a[0]), a:"TRUE", opts:["TRUE","FALSE"]}]);
+  return shuffle([...mcq, ...tf]);
+}
+function viewTime(){
+  const {play} = shell(M("time"), `
+    <div class="card"><h3>⚡ 60 seconds!</h3>
+    <p>Answer as many questions as you can. ✅ = +1 point. ❌ = you lose <b>3 seconds</b>. Get 3 in a row for a 🔥 COMBO!</p>
+    <p><b>⭐ 8 points · ⭐⭐ 13 points · ⭐⭐⭐ 18 points</b> · ⚡ Secret badge at 20!</p>
+    <p class="sub-es">Responde todas las preguntas que puedas en 60 segundos. Cada fallo resta 3 segundos.</p>
+    <p style="font-size:22px"><b>🏆 Your record: ${S.best||0}</b></p></div>`, "⚡ GO!");
+  play.innerHTML = `<div style="text-align:center;margin:40px 0"><button class="btn pink" id="go" style="font-size:30px;padding:14px 40px">▶ START</button></div>`;
+  play.querySelector("#go").onclick = run;
+  function run(){
+    const pool = buildFast(); let i = 0, score = 0, combo = 0, end = performance.now()+60000, over = false;
+    play.innerHTML = `<div class="row" style="justify-content:space-between"><span class="chip" id="sc">⭐ 0</span><span class="chip" id="cb">🔥 x0</span><span class="chip" id="tm">60s</span></div>
+      <div class="bar" style="margin:10px 0"><i id="tb" style="width:100%;transition:none;background:linear-gradient(90deg,#f97316,#facc15)"></i></div><div id="qa"></div><div id="res"></div>`;
+    const tick = setInterval(()=>{
+      if (!document.body.contains(play)){ clearInterval(tick); return; }
+      const left = Math.max(0, end-performance.now());
+      play.querySelector("#tm").textContent = Math.ceil(left/1000) + "s"; play.querySelector("#tb").style.width = (left/600) + "%";
+      if (left<=0) stop();
+    }, 100);
+    function show(){
+      const q = pool[i % pool.length]; i++; let answered = false;
+      const opts = q.opts.length===2 ? q.opts : shuffle(q.opts);
+      play.querySelector("#qa").innerHTML = `<div class="card"><div class="q">${T(q.q)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}" style="${q.opts.length===2?"text-align:center;font-size:22px":""}">${o==="TRUE"?"✅ TRUE":o==="FALSE"?"❌ FALSE":o}</button>`).join("")}</div></div>`;
+      play.querySelectorAll("#qa .opt").forEach(b=>b.onclick=()=>{
+        if (over || answered) return; answered = true;
+        const right = b.dataset.o===q.a;
+        if (right){ score++; combo++; sGood(); b.classList.add("ok"); if (combo>=3 && combo%3===0) toast(`🔥 COMBO x${combo}!`); }
+        else { combo = 0; end -= 3000; sBad(); b.classList.add("bad"); play.querySelectorAll("#qa .opt").forEach(x=>{ if (x.dataset.o===q.a) x.classList.add("ok"); }); }
+        play.querySelector("#sc").textContent = "⭐ " + score; play.querySelector("#cb").textContent = "🔥 x" + combo;
+        setTimeout(()=>{ if (!over) show(); }, right ? 250 : 900);
+      });
+    }
+    function stop(){
+      if (over) return; over = true; clearInterval(tick);
+      const rec = score > (S.best||0); if (rec){ S.best = score; save(); }
+      if (score) addXP(score*3);
+      if (score>=20) giveBadge("lightning");
+      play.querySelector("#qa").innerHTML = `<div class="card result pop"><div style="font-size:60px">⏱️</div><h2>${score} points!</h2>${rec ? "<p style='font-size:22px'>🏆 NEW RECORD!</p>" : `<p class="muted">Your record: ${S.best}</p>`}</div>`;
+      finish("time", 0, play.querySelector("#res"), score>=18 ? 3 : score>=13 ? 2 : score>=8 ? 1 : 0);
+    }
+    show();
+  }
+}
+
+/* ---------------- 🐲 MEGA BOSS (typed answers) ---------------- */
+const TYPED = [
+  {q:"🇪🇸 ovarios → in English?", a:["ovaries"]},
+  {q:"🇪🇸 útero → in English?", a:["uterus"]},
+  {q:"🇪🇸 próstata → in English?", a:["prostate"]},
+  {q:"🇪🇸 parto → in English?", a:["labour","labor"]},
+  {q:"🇪🇸 cigoto → in English?", a:["zygote"]},
+  {q:"🇪🇸 trompas de Falopio → in English?", a:["fallopian tubes","fallopian tube"]},
+  {q:"🇪🇸 conducto deferente → in English?", a:["vas deferens"]},
+  {q:"🇪🇸 uretra → in English?", a:["urethra"]},
+  {q:"What is the main function of the reproductive system? To produce…", a:["offspring"]},
+  {q:"What are the female sex cells called? (write one of the two names)", a:["eggs","ova","egg","ovum","eggs or ova"]},
+  {q:"What are the male sex cells called? (write one of the two names)", a:["sperm","spermatozoa","sperm or spermatozoa"]},
+  {q:"Where are the male sex cells formed?", a:["testicles","testes"]},
+  {q:"Where are the female sex cells formed?", a:["ovaries","ovary"]},
+  {q:"What does a sperm cell use to move?", a:["tail","long tail","a long tail"]},
+  {q:"An egg begins to mature approximately every … days.", a:["28","twenty eight"]},
+  {q:"After how many days is the mature egg released?", a:["14","fourteen"]},
+  {q:"Where does the egg go after leaving the ovary?", a:["fallopian tube","fallopian tubes"]},
+  {q:"A sperm cell and an egg cell join to produce a…", a:["zygote"]},
+  {q:"The zygote grows into a new…", a:["human being"]},
+  {q:"Is fertilisation an internal or an external process?", a:["internal","internal process"]},
+  {q:"Is the vulva internal or external?", a:["external"]},
+  {q:"What is the stage of labour in which the neck of the uterus dilates?", a:["dilation","dilatation"]},
+  {q:"During dilation, what does the wall of the uterus do?", a:["contracts","contract"]}
+];
+function viewMega(){
+  const {play} = shell(M("mega"), `
+    <div class="card" style="text-align:center;background:#1e1b4b;color:#fff">
+      <div style="font-size:90px" class="pop">🐲</div><h2>The MEGA Dragon</h2>
+      <p>No options! <b>Write</b> every answer in English. 12 questions, 3 lives ❤️❤️❤️. Small spelling mistakes still hit, but they cost half a star point.</p>
+      <p style="opacity:.8;font-size:15px">¡Sin opciones! Escribe cada respuesta en inglés. 12 preguntas y 3 vidas.</p></div>`, "⚔️ Fight!");
+  const qs = shuffle(TYPED).slice(0,12); let j = 0, lives = 3, mistakes = 0, hp = qs.length, started = false;
+  function ask(){
+    if (lives<=0){
+      sBad();
+      play.innerHTML = `<div class="card result pop"><div style="font-size:80px">🐲💨</div><h2>The MEGA dragon escaped!</h2><p>Review the Spelling Bee and the Memory Gaps, then come back. <span class="sub-es">Repasa y vuelve a intentarlo.</span></p>
+      <div class="row" style="justify-content:center"><button class="btn pink" id="again">⚔️ Try again</button><button class="btn white" id="tomap">🗺️ Map</button></div></div>`;
+      play.querySelector("#again").onclick = ()=>{ go("mega"); setTimeout(()=>document.querySelector('[data-tab="play"]').click(), 0); };
+      play.querySelector("#tomap").onclick = viewMap; return;
+    }
+    if (j>=qs.length){ play.innerHTML = `<div style="text-align:center;font-size:80px" class="pop">👑</div><div id="res"></div>`; finish("mega", mistakes, play.querySelector("#res")); return; }
+    const q = qs[j]; let done = false;
+    play.innerHTML = `
+      <div class="row" style="justify-content:space-between"><span class="hearts">${"❤️".repeat(lives)}${"🖤".repeat(3-lives)}</span><span class="qcount">Question ${j+1} / ${qs.length}</span></div>
+      <div class="row" style="gap:8px"><span style="font-size:34px">🐲</span><div class="bar" style="flex:1;border-color:#1e1b4b"><i style="width:${hp/qs.length*100}%;background:linear-gradient(90deg,#7c3aed,#ec4899)"></i></div></div>
+      <div class="card pop"><div class="q">${q.q}</div>
+      <div class="row">${INP('id="a" style="flex:1;min-width:200px" placeholder="Write your answer…"')}<button class="btn green" id="ok">⚔️ Attack!</button></div>
+      <div class="feedback" id="fb"></div></div>`;
+    const a = play.querySelector("#a"), fb = play.querySelector("#fb"); a.focus();
+    const check = ()=>{
+      if (done) return;
+      const r = judge(a.value, q.a); if (r.r==="empty") return; done = true; a.disabled = true;
+      if (r.r!=="bad"){ hp--; sGood(); addXP(20, a); a.className = "ans " + (r.r==="ok"?"ok":"close"); fb.className = "feedback ok";
+        fb.innerHTML = r.r==="ok" ? "💥 Direct hit!" : `💥 Hit! But watch the spelling: <b>${q.a[0]}</b>`; if (r.r==="close") mistakes += .5; }
+      else { lives--; mistakes++; sBad(); a.className = "ans bad"; fb.className = "feedback bad"; fb.innerHTML = `💔 The answer is: <b>${q.a[0]}</b>`; }
+      setTimeout(()=>{ j++; ask(); }, r.r==="bad" ? 2600 : 1100);
+    };
+    play.querySelector("#ok").onclick = check; onEnter(a, check);
+  }
+  const start = ()=>{ if (!started){ started = true; ask(); } };
+  document.querySelector('[data-tab="play"]').addEventListener("click", start);
+  document.getElementById("toPlay").addEventListener("click", start);
+}
+
+/* =========================================================
+   TOGGLES + START
+   ========================================================= */
+let ES_ALWAYS = false;
+try { ES_ALWAYS = localStorage.getItem(KEY+"-es")==="1"; SOUND = localStorage.getItem(KEY+"-snd")!=="0"; } catch(e){}
+function applyES(){ document.querySelectorAll("details.es").forEach(d=>d.open = ES_ALWAYS); }
+const esTog = document.getElementById("esTog"), sndTog = document.getElementById("sndTog");
+function syncTogs(){ esTog.setAttribute("aria-pressed", ES_ALWAYS); sndTog.setAttribute("aria-pressed", SOUND); sndTog.textContent = SOUND ? "🔊" : "🔇"; }
+esTog.onclick = ()=>{ ES_ALWAYS=!ES_ALWAYS; try{localStorage.setItem(KEY+"-es", ES_ALWAYS?"1":"0");}catch(e){} syncTogs(); applyES(); toast(ES_ALWAYS?"🇪🇸 Spanish explanations: ON":"🇬🇧 Spanish explanations: OFF (tap to open)"); };
+sndTog.onclick = ()=>{ SOUND=!SOUND; try{localStorage.setItem(KEY+"-snd", SOUND?"1":"0");}catch(e){} syncTogs(); };
+document.getElementById("home").onclick = viewMap;
+syncTogs(); hud();
+(function start(){
+  const [id, tab] = location.hash.slice(1).split("-");
+  if (MISSIONS.some(m=>m.id===id) && !lockInfo(id)){ go(id); if (tab==="play") document.querySelector('[data-tab="play"]').click(); }
+  else viewMap();
+})();
+</script>
+</body>
+</html>

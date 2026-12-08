@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Cuadernillo de repaso · Tema 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: juego de una columna; mapa de 4 partes → retos con corrección inmediata → álbum de cromos; fondo de cuadrícula de cuaderno */
+:root{
+  --bg:#f3f7fc; --grid:#e1eaf5; --card:#ffffff; --ink:#1c2333; --soft:#5a6478; --line:#d3deec; --chip:#eaf0f9;
+  --blue:#2346a0; --blue-hi:#3a5fd0; --ok:#1f8452; --okbg:#e4f5ec; --bad:#c4342c; --badbg:#fdecea; --gold:#e9a400;
+  --w1:#2f7d55; --w2:#b46f08; --w3:#6c3a9c; --w4:#2346a0;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151e; --grid:#18202d; --card:#19212e; --ink:#e7ecf4; --soft:#9aa6ba; --line:#2c3a50; --chip:#222c3c;
+  --blue:#93b2ff; --blue-hi:#b5caff; --ok:#5fd39a; --okbg:#16302a; --bad:#ff8f86; --badbg:#3a1f1f; --gold:#ffc53d;
+  --w1:#6fcf9c; --w2:#f0b44c; --w3:#c39cf0; --w4:#93b2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151e; --grid:#18202d; --card:#19212e; --ink:#e7ecf4; --soft:#9aa6ba; --line:#2c3a50; --chip:#222c3c;
+  --blue:#93b2ff; --blue-hi:#b5caff; --ok:#5fd39a; --okbg:#16302a; --bad:#ff8f86; --badbg:#3a1f1f; --gold:#ffc53d;
+  --w1:#6fcf9c; --w2:#f0b44c; --w3:#c39cf0; --w4:#93b2ff; color-scheme:dark}
+
+body{background-color:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue-hi);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Barra superior */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--card);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{font:800 18px var(--f-display);background:none;border:0;padding:0;cursor:pointer}
+.brand span{color:var(--blue)}
+.stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stat{display:inline-flex;gap:5px;align-items:center;font-weight:700;font-size:14.5px;background:var(--chip);border-radius:999px;padding:4px 11px;font-variant-numeric:tabular-nums}
+.stat .ic{color:var(--gold)}
+.nav{display:flex;gap:6px}
+.nav button{font-weight:700;font-size:14px;background:transparent;border:2px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer}
+.nav button[aria-current="true"]{border-color:var(--blue);color:var(--blue)}
+
+main{padding-block:22px 120px}
+.screen{display:grid;gap:22px}
+
+/* Botones gordos */
+.btn{font:700 17px var(--f-body);border:0;border-radius:14px;padding:12px 22px;cursor:pointer;background:var(--blue);color:var(--card);
+  box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 60%,#000);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 60%,#000)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.okb{background:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 60%,#000)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Bienvenida */
+.hello{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px}
+.hello h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+.hello h1 span{color:var(--blue)}
+.namebox{display:flex;flex-wrap:wrap;gap:10px}
+.namebox input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.soft{color:var(--soft);font-size:15px}
+.bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+
+/* Mapa */
+.world{--wc:var(--w1);background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.world.w2{--wc:var(--w2)} .world.w3{--wc:var(--w3)} .world.w4{--wc:var(--w4)} .world.w5{--wc:var(--bad)} .world.w6{--wc:var(--bad)}
+details{border-top:1.5px solid var(--line);padding-block:8px}
+summary{cursor:pointer;font-weight:700}
+details ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+textarea.copybox{width:100%;box-sizing:border-box;min-height:160px;font:14px/1.4 var(--f-body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px}
+.world-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;padding:14px 18px;border-bottom:2px solid var(--line);border-top:6px solid var(--wc)}
+.world-head h2{font-size:22px}
+.lvl{font-weight:700;font-size:14px;color:var(--wc);letter-spacing:.04em}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:16px}
+.node{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;min-width:0}
+.node:hover{border-color:var(--wc)}
+.node .n{font:800 15px var(--f-display);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--wc);color:var(--card)}
+.node .tt{font-weight:700;font-size:15px;line-height:1.25}
+.node .tg{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.node.done{background:var(--card);border-color:var(--wc)}
+.st{color:var(--gold);letter-spacing:2px;font-size:17px}
+.st .off{color:var(--line)}
+.locked .nodes{opacity:.45;pointer-events:none}
+.lockmsg{padding:0 18px 16px;font-weight:700;color:var(--soft);font-size:15px}
+
+/* Ejercicio */
+.ex-head{display:grid;gap:6px}
+.back{justify-self:start;background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:0}
+.ex-head h1{font-size:clamp(26px,4.5vw,34px);font-weight:800}
+.ex-head .ins{font-size:17px}
+.pill{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wc);border:2px solid var(--wc);border-radius:999px;padding:1px 10px}
+.items{display:grid;gap:14px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.item.ok{border-color:var(--ok);background:var(--okbg)}
+.item.bad{border-color:var(--bad);background:var(--badbg);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.q{font-size:17.5px}
+.q em{font-style:italic}
+.ifb{font-weight:700;font-size:15px}
+.item.ok .ifb{color:var(--ok)} .item.bad .ifb{color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plabel{font-weight:700;margin-right:4px;min-width:5em}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 14px;cursor:pointer;font-weight:700;font-size:16px}
+.opt:hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--blue);color:var(--card)}
+.item.ok .opt{cursor:default}
+.item.ok .opt.sel{background:var(--ok);border-color:var(--ok)}
+.sentence{font-size:18px;line-height:2.1}
+.tok{border:0;background:none;padding:1px 3px;border-radius:7px;cursor:pointer;font-size:inherit;line-height:1.4}
+.tok:hover{background:var(--chip)}
+.tok.on{background:var(--blue);color:var(--card)}
+.item.ok .tok.on{background:var(--ok)}
+.tg{border:0;border-bottom:2.5px dotted var(--blue);background:var(--chip);border-radius:6px 6px 0 0;padding:0 4px;cursor:pointer;font-size:inherit;font-weight:700;line-height:1.4}
+.tg.ch{color:var(--blue)}
+.slot{display:inline-flex;gap:4px;vertical-align:middle}
+.slot button{border:2px solid var(--line);background:var(--bg);border-radius:9px;padding:0 9px;cursor:pointer;font-weight:700;font-size:16px;line-height:1.6}
+.slot button.sel{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.item.ok .slot button.sel{background:var(--ok);border-color:var(--ok)}
+input.ans{font:inherit;font-weight:700;color:var(--blue);width:13em;max-width:100%;border:0;border-bottom:2.5px solid var(--blue);background:transparent;padding:2px 4px}
+input.ans:focus{outline:none;background:var(--chip)}
+.item.ok input.ans{color:var(--ok);border-color:var(--ok)}
+.seq{display:grid;gap:6px;padding:0;margin:0;list-style:none;counter-reset:s}
+.seq li{counter-increment:s}
+.seq button,.pool button{width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:16px}
+.seq button::before{content:counter(s) ". ";font-weight:800;color:var(--blue)}
+.pool{display:grid;gap:6px}
+.pool:empty{display:none}
+.seqlbl{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+
+.dock{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:2px solid var(--line);margin-top:8px;
+  padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.dock .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.msg{font-weight:700;min-width:0;flex:1 1 220px}
+.msg.good{color:var(--ok)} .msg.bad{color:var(--bad)}
+
+/* Misión de escritura */
+textarea.mission{width:100%;box-sizing:border-box;min-height:300px;font:inherit;font-size:17px;line-height:1.7;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+.reqs{display:grid;gap:6px;list-style:none;padding:0;margin:0}
+.reqs li{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.reqs li.met{border-color:var(--ok);background:var(--okbg)}
+.reqs .mk{font-weight:800;color:var(--soft)}
+.reqs li.met .mk{color:var(--ok)}
+.reqs small{display:block;color:var(--soft)}
+
+/* Álbum */
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.cromo{--wc:var(--w1);aspect-ratio:3/4;max-width:100%;border-radius:14px;border:3px solid var(--wc);background:var(--card);display:grid;grid-template-rows:auto 1fr auto;padding:8px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.cromo .cn{font:800 12px var(--f-display);color:var(--wc);text-align:left}
+.cromo .em{font-size:46px;display:grid;place-items:center;line-height:1}
+.cromo .ct{font-weight:700;font-size:13.5px;line-height:1.2}
+.cromo.empty{border-style:dashed;border-color:var(--line);box-shadow:none;background:transparent}
+.cromo.empty .em{color:var(--line);font:800 40px var(--f-display)}
+.cromo.empty .ct{color:var(--soft)}
+
+/* Recompensa */
+.ov{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--ink) 45%,transparent);display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ovc{background:var(--card);border-radius:22px;padding:22px;max-width:440px;width:100%;max-height:100%;overflow:auto;display:grid;gap:14px;justify-items:center;text-align:center}
+.ovc .eyebrow{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--ok)}
+.bigstars{font-size:46px;letter-spacing:6px;color:var(--gold)}
+.bigstars .off{color:var(--line)}
+.bigstars span{display:inline-block;animation:pop .45s backwards}
+.bigstars span:nth-child(2){animation-delay:.15s} .bigstars span:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}}
+.ovc .cromo{width:130px;animation:flip .6s .35s backwards}
+@keyframes flip{from{transform:perspective(500px) rotateY(90deg)}}
+.learn{background:var(--chip);border-radius:12px;padding:10px 14px;text-align:left;font-size:15.5px;width:100%;box-sizing:border-box}
+.learn b{display:block;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.unlock{font-weight:800;color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:21;background:var(--ink);color:var(--card);font-weight:800;border-radius:999px;padding:8px 18px;animation:pop .4s}
+canvas#fx{position:fixed;inset:0;z-index:22;pointer-events:none;width:100%;height:100%}
+
+/* Familia */
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.topic{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center}
+.topic .bar i{background:var(--tc,var(--blue))}
+.verdict{font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.v-ok{background:var(--okbg);color:var(--ok)} .v-mid{background:var(--chip);color:var(--w2)} .v-bad{background:var(--badbg);color:var(--bad)} .v-none{background:var(--chip);color:var(--soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{border-bottom:1.5px solid var(--line);padding:7px 8px;text-align:left}
+th{font-family:var(--f-display);font-weight:600}
+.texto{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font-size:16px}
+
+@media (max-width:520px){ body{font-size:16px} .topic{grid-template-columns:1fr auto} .topic .bar{grid-column:1/-1;grid-row:2} }
+@media (prefers-reduced-motion:reduce){ *,*::before{animation:none!important;transition:none!important} }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <button class="brand" data-act="go-map" type="button">Repaso <span>Tema 3</span></button>
+    <div class="stats" id="stats"></div>
+    <nav class="nav" id="nav">
+      <button type="button" data-act="go-map">Mapa</button>
+      <button type="button" data-act="go-album">Álbum</button>
+      <button type="button" data-act="go-family">Familia</button>
+      <button type="button" data-act="mute" id="mute" aria-label="Sonido">🔊</button>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+(function(){
+"use strict";
+/* ============ CONTENIDO ============ */
+const TOP={lit:"Literatura",gram:"Gramática",orto:"Ortografía",voc:"Vocabulario",all:"Todo el tema",esc:"Escritura"};
+const WORLDS=[
+  {w:1,name:"Parte 1 · Recuerdo",lvl:"●○○ Fácil",sub:"Reconoce y clasifica."},
+  {w:2,name:"Parte 2 · Practico",lvl:"●●○ Medio",sub:"Completa, transforma y explica."},
+  {w:3,name:"Parte 3 · Aplico",lvl:"●●● Difícil",sub:"Caza errores y combina todo lo aprendido."},
+  {w:4,name:"Reto final",lvl:"★ Jefe final",sub:"Todo el tema en un solo texto."},
+  {w:5,name:"Parte 5 · Refuerzo",lvl:"✚ Extra",sub:"Lo que más te ha costado."},
+  {w:6,name:"Parte 6 · Refuerzo 2",lvl:"✚ Extra",sub:"Función paso a paso y tildes al escribir."}
+];
+const NARR=["cuento","novela","leyenda","fábula"];
+const FUN=["determinante","núcleo","complemento"];
+const CLS=["indefinido","numeral cardinal","numeral ordinal"];
+const GEN=["masculino","femenino"], NUM=["singular","plural"];
+const DET=["artículo","demostrativo","posesivo","numeral","indefinido"];
+const SC=["sustantivo","adjetivo","verbo"];
+const ch=(q,opts,a)=>({type:"choice",q,parts:[{opts,a}]});
+const tx=(q,a)=>({type:"text",q,a:[].concat(a)});
+const suf=(w,o,a,c)=>({type:"choice",q:"**"+w+"**",parts:[{l:"Sufijo",opts:o,a},{l:"Clase",opts:SC,a:c}]});
+const ind=(w,ctx,g,n)=>({type:"choice",q:"**"+w+"** en «"+ctx+"»",parts:[{l:"Clase",opts:CLS,a:"indefinido"},{l:"Género",opts:GEN,a:g},{l:"Número",opts:NUM,a:n}]});
+const numr=(w,ctx,c)=>({type:"choice",q:"**"+w+"** en «"+ctx+"»",parts:[{l:"Clase",opts:CLS,a:c}]});
+const dd=(s,a,b)=>{const w=s.split(" ");return {type:"choice",q:"**"+s+"**",parts:[{l:w[0],opts:DET,a},{l:w[1],opts:DET,a:b}]}};
+const S1="Muchas familias visitaron el séptimo pabellón durante dos días.";
+const S2="Ningún jugador marcó en la segunda parte.";
+const S3="Algunos invitados trajeron tres regalos.";
+const CUMPLE="El sábado pasado celebramos el octogésimo cumpleaños de mi abuela Carmen. Vinieron cuarenta invitados y algunos primos llegaron desde Galicia. Mi tía, que es una cocinera estupenda, preparó una tarta enorme y bastantes bocadillos. A mí me tocó dirigir los juegos de los pequeños, ¡y nadie se aburrió! Cuando la abuela abrió el álbum de fotos que le habíamos hecho, se le escapó alguna lágrima. Mi abuelo Tomás, muy nervioso, le preguntó si le había gustado, y ella dijo que sí con una sonrisa llena de felicidad. Luego él le dio un beso en la frente. Fue un día inolvidable.";
+const mark=(t,ws)=>{let s=t;ws.forEach(w=>{s=s.replace(new RegExp("(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])("+w+")(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])"),"$1["+w+"]")});return s};
+
+const EX=[
+/* ---------- PARTE 1 ---------- */
+{id:1,w:1,t:"lit",em:"📚",title:"¿Qué relato es?",ins:"Elige la forma narrativa de cada descripción.",items:[
+  ch("Relato breve, casi siempre con animales como protagonistas, que deja una enseñanza.",NARR,"fábula"),
+  ch("Relato largo, con personajes que piensan y sienten como personas reales y con varias historias que se cruzan.",NARR,"novela"),
+  ch("Relato corto, con personajes sencillos y una historia fácil de seguir.",NARR,"cuento"),
+  ch("Relato muy antiguo sobre un hecho prodigioso que explica algo de un lugar o de la naturaleza.",NARR,"leyenda")],
+ learn:"Cuento: breve y sencillo. Novela: extensa y compleja. Leyenda: antigua, prodigiosa, explica algo de un lugar. Fábula: animales y moraleja."},
+{id:2,w:1,t:"lit",em:"🦉",title:"¿Verdadero o falso?",ins:"Decide si cada frase es verdadera o falsa.",items:[
+  ch("Los personajes de una novela suelen ser más complejos que los de un cuento.",["Verdadero","Falso"],"Verdadero"),
+  ch("Las fábulas siempre están protagonizadas por personas.",["Verdadero","Falso"],"Falso"),
+  ch("Muchas leyendas se han transmitido de forma oral durante siglos.",["Verdadero","Falso"],"Verdadero"),
+  ch("Una novela policiaca cuenta viajes a otros planetas.",["Verdadero","Falso"],"Falso"),
+  ch("Los cuentos populares se han contado de boca en boca durante años.",["Verdadero","Falso"],"Verdadero")],
+ learn:"Las fábulas suelen tener animales como protagonistas. Los viajes a otros planetas son de ciencia ficción; la novela policiaca resuelve un delito."},
+{id:3,w:1,t:"gram",em:"🥇",title:"Ordinales con letras",ins:"Escribe con letras cada número ordinal. ¡Ojo con las tildes!",items:[
+  tx("9.º = ___","noveno"),tx("11.º = ___",["undécimo","decimoprimero"]),tx("14.º = ___",["decimocuarto","décimo cuarto"]),
+  tx("17.º = ___",["decimoséptimo","décimo séptimo"]),tx("19.º = ___",["decimonoveno","décimo noveno"]),
+  tx("25.º = ___",["vigesimoquinto","vigésimo quinto"]),tx("32.º = ___",["trigésimo segundo","trigesimosegundo"]),tx("50.º = ___","quincuagésimo")],
+ learn:"Del 13.º al 19.º se escriben en una palabra: decimotercero, decimonoveno… Del 21.º en adelante valen juntos o separados: vigesimoquinto o vigésimo quinto."},
+{id:4,w:1,t:"gram",em:"🔢",title:"Caza de numerales",ins:"Toca los numerales de cada oración. Después, di si son cardinales u ordinales.",items:[
+  {type:"tap",s:"El tren de las [nueve] salió desde el [cuarto] andén."},
+  {type:"tap",s:"Mi bisabuela cumplió [noventa] años en octubre."},
+  {type:"tap",s:"Llegué en [tercer] lugar después de [dos] horas de carrera."},
+  {type:"tap",s:"La [undécima] canción del disco dura [cinco] minutos."},
+  ch("**nueve** (las nueve)",["Cardinal","Ordinal"],"Cardinal"),
+  ch("**cuarto** (el cuarto andén)",["Cardinal","Ordinal"],"Ordinal"),
+  ch("**tercer** (tercer lugar)",["Cardinal","Ordinal"],"Ordinal"),
+  ch("**cinco** (cinco minutos)",["Cardinal","Ordinal"],"Cardinal")],
+ learn:"Los cardinales dicen cuántos hay (dos, cinco). Los ordinales dicen qué lugar ocupa algo (tercer, undécima)."},
+{id:5,w:1,t:"gram",em:"🔍",title:"Caza de indefinidos",ins:"Toca los indefinidos de cada oración.",items:[
+  {type:"tap",s:"[Varios] alumnos trajeron [bastantes] libros para el mercadillo."},
+  {type:"tap",s:"[Nadie] encontró [ninguna] pista en el desván."},
+  {type:"tap",s:"Tengo [algunas] canicas y [pocas] cartas repetidas."},
+  {type:"tap",s:"[Cualquier] tarde iremos a [otro] parque."}],
+ learn:"Los indefinidos expresan cantidad o existencia sin precisar: varios, bastantes, nadie, ninguna, algunas, pocas, cualquier, otro…"},
+{id:6,w:1,t:"orto",em:"✏️",title:"¿Con tilde o sin tilde?",ins:"Elige la forma correcta en cada hueco.",items:[
+  {type:"pick",s:"{El*|Él} perro de Lucía ladra cuando {el|él*} sale de casa."},
+  {type:"pick",s:"¿Quieres {te|té*} con limón? Ahora {te*|té} lo preparo."},
+  {type:"pick",s:"Para {mi|mí*}, {mi*|mí} mejor recuerdo es la excursión al río."},
+  {type:"pick",s:"¿{Tu|Tú*} sabes dónde dejé {tu*|tú} mochila?"},
+  {type:"pick",s:"{Si*|Sí} me lo pides, te diré que {si|sí*}."},
+  {type:"pick",s:"Ojalá me {de|dé*} un trozo {de*|dé} bizcocho."}],
+ learn:"Con tilde: él, mí, tú (pronombres), té (bebida), sí (afirmación o pronombre), dé (verbo dar). Sin tilde: el (artículo), mi y tu (posesivos), te (pronombre), si (condición), de (preposición)."},
+{id:7,w:1,t:"voc",em:"🧩",title:"Cazasufijos",ins:"Elige el sufijo de cada palabra y qué clase de palabra forma.",items:[
+  suf("cartero",["-ero","-ista","-dad"],"-ero","sustantivo"),
+  suf("felicidad",["-ción","-dad","-eza"],"-dad","sustantivo"),
+  suf("futbolista",["-ismo","-ero","-ista"],"-ista","sustantivo"),
+  suf("rocoso",["-oso","-ico","-al"],"-oso","adjetivo"),
+  suf("lavable",["-ble","-al","-ino"],"-ble","adjetivo"),
+  suf("anual",["-ano","-al","-oso"],"-al","adjetivo"),
+  suf("golpear",["-ear","-ecer","-izar"],"-ear","verbo"),
+  suf("enrojecer",["-ificar","-ear","-ecer"],"-ecer","verbo"),
+  suf("simplificar",["-izar","-ificar","-ear"],"-ificar","verbo")],
+ learn:"Sustantivos: -ción, -dad, -ero, -eza, -ista, -ismo. Adjetivos: -al, -ble, -ico, -ino, -oso. Verbos: -ear, -ecer, -ificar, -izar."},
+/* ---------- PARTE 2 ---------- */
+{id:8,w:2,t:"lit",em:"🕵️",title:"Detective de relatos",ins:"Lee cada fragmento. ¿Qué tipo de relato es? ¿Qué pista te lo dice?",items:[
+  {type:"choice",q:"*«Un gato presumido se reía de un ratón por ser tan pequeño. Un día el gato cayó en un pozo, y fue el ratón quien trepó por la cuerda para avisar a los demás. Moraleja: nadie es tan pequeño que no pueda ayudar.»*",
+   parts:[{l:"Es",opts:NARR,a:"fábula"},{l:"Pista",opts:["Pasa junto a un pozo","Animales y moraleja","Es muy largo"],a:"Animales y moraleja"}]},
+  {type:"choice",q:"*«Cuentan los ancianos del valle que el lago nació de las lágrimas de una pastora que esperó a su amado durante cien inviernos.»*",
+   parts:[{l:"Es",opts:NARR,a:"leyenda"},{l:"Pista",opts:["Tiene moraleja","Explica el origen de un lugar con un prodigio","Tiene capítulos"],a:"Explica el origen de un lugar con un prodigio"}]},
+  {type:"choice",q:"*«Capítulo 14. La inspectora Ríos repasó por tercera vez las huellas del museo. Ahora sabía que el ladrón no actuó solo y que su compañero de comisaría le ocultaba algo…»*",
+   parts:[{l:"Es",opts:NARR,a:"novela"},{l:"Pista",opts:["Capítulos y personajes complejos","Los protagonistas son animales","Explica cómo nació un lago"],a:"Capítulos y personajes complejos"}]},
+  {type:"choice",q:"*«Había una vez un sastre que cosía tan rápido que el rey le encargó un traje para el día siguiente. El sastre trabajó toda la noche y el rey quedó contento.»*",
+   parts:[{l:"Es",opts:NARR,a:"cuento"},{l:"Pista",opts:["Tiene moraleja","Explica el origen de un lugar","Breve, con personajes sencillos"],a:"Breve, con personajes sencillos"}]}],
+ learn:"Busca las pistas: moraleja y animales → fábula; origen de un lugar y algo prodigioso → leyenda; capítulos e historias cruzadas → novela; breve y sencillo → cuento."},
+{id:9,w:2,t:"lit",em:"🗺️",title:"Tipos de novela",ins:"¿Qué tipo de novela es cada argumento?",items:[
+  ch("Un grupo de amigos busca el tesoro de un barco hundido en una isla sin mapa.",["aventuras","policiaca","histórica","ciencia ficción","terror"],"aventuras"),
+  ch("En el año 2350, una niña viaja a Marte para reparar un robot.",["aventuras","policiaca","histórica","ciencia ficción","terror"],"ciencia ficción"),
+  ch("Un aprendiz de cantero ayuda a construir la Alhambra en tiempos de los nazaríes.",["aventuras","policiaca","histórica","ciencia ficción","terror"],"histórica"),
+  ch("Una detective averigua quién se llevó el collar de la duquesa.",["aventuras","policiaca","histórica","ciencia ficción","terror"],"policiaca"),
+  ch("Cada medianoche salen ruidos del sótano de una casa abandonada.",["aventuras","policiaca","histórica","ciencia ficción","terror"],"terror")],
+ learn:"Según su tema, las novelas pueden ser de aventuras, policiacas, históricas, de ciencia ficción, de terror…"},
+{id:10,w:2,t:"gram",em:"🎯",title:"¿Qué función hace?",ins:"¿La palabra destacada es determinante, núcleo o complemento?",items:[
+  ch("Compré **cuatro** sobres de cromos.",FUN,"determinante"),
+  ch("Leímos el capítulo **sexto** en voz alta.",FUN,"complemento"),
+  ch("De todas las camisetas, me quedo con **dos**.",FUN,"núcleo"),
+  ch("**Nadie** contestó al teléfono.",FUN,"núcleo"),
+  ch("**Muchos** vecinos aplaudieron desde el balcón.",FUN,"determinante"),
+  ch("Me sirve un lápiz **cualquiera**.",FUN,"complemento")],
+ learn:"Delante del sustantivo → determinante (cuatro sobres). Solo, sin sustantivo → núcleo (Nadie contestó). Detrás del sustantivo → complemento (capítulo sexto)."},
+{id:11,w:2,t:"gram",em:"🔬",title:"Análisis exprés",ins:"Analiza cada palabra. Los indefinidos llevan clase, género y número; los numerales, solo la clase.",items:[
+  ind("Muchas",S1,"femenino","plural"),numr("séptimo",S1,"numeral ordinal"),numr("dos",S1,"numeral cardinal"),
+  ind("Ningún",S2,"masculino","singular"),numr("segunda",S2,"numeral ordinal"),
+  ind("Algunos",S3,"masculino","plural"),numr("tres",S3,"numeral cardinal")],
+ learn:"Modelos: «pocos» → indefinido, masculino, plural. «primer» → numeral ordinal."},
+{id:12,w:2,t:"gram",em:"🔁",title:"Transformador de números",ins:"Cambia de ordinal a cardinal y de cardinal a ordinal. Escríbelo con letras.",items:[
+  tx("decimonoveno → ___","diecinueve"),tx("vigesimoséptimo → ___","veintisiete"),
+  tx("trigésimo octavo → ___","treinta y ocho"),tx("quincuagésimo segundo → ___","cincuenta y dos"),
+  tx("trece → ___",["decimotercero","décimo tercero"]),tx("veintiuno → ___",["vigesimoprimero","vigésimo primero"]),
+  tx("cuarenta → ___","cuadragésimo"),tx("treinta y seis → ___",["trigésimo sexto","trigesimosexto"])],
+ learn:"20.º vigésimo · 30.º trigésimo · 40.º cuadragésimo · 50.º quincuagésimo. Después se añade la unidad: trigésimo sexto."},
+{id:13,w:2,t:"orto",em:"💡",title:"El interruptor de tildes",ins:"Toca los monosílabos subrayados para poner o quitar la tilde. ¡No todos la necesitan!",items:[
+  {type:"tilde",s:"Mi hermano dice que el no se va sin ti.",c:"Mi hermano dice que él no se va sin ti."},
+  {type:"tilde",s:"Si quieres, te invito a un te en mi casa.",c:"Si quieres, te invito a un té en mi casa."},
+  {type:"tilde",s:"Pregúntale a el si le parece bien que le de las llaves.",c:"Pregúntale a él si le parece bien que le dé las llaves."},
+  {type:"tilde",s:"Tu tranquila: a mi no me molesta que traigas a tu primo.",c:"Tú tranquila: a mí no me molesta que traigas a tu primo."},
+  {type:"tilde",s:"Ese niño solo habla de si mismo, ¿si o no?",c:"Ese niño solo habla de sí mismo, ¿sí o no?"},
+  {type:"tilde",s:"Para ti es fácil, pero para mi no.",c:"Para ti es fácil, pero para mí no."}],
+ learn:"«ti» nunca lleva tilde. Pregúntate qué función hace la palabra: ¿pronombre (él, tú, mí) o artículo y posesivo (el, tu, mi)?"},
+{id:14,w:2,t:"orto",em:"⚖️",title:"¿Por qué lleva tilde?",ins:"¿Qué es cada palabra destacada?",items:[
+  ch("**Él** me dijo que el autobús llegaba tarde.",["pronombre","artículo","preposición"],"pronombre"),
+  ch("Él me dijo que **el** autobús llegaba tarde.",["pronombre","artículo","preposición"],"artículo"),
+  ch("**Si** vienes a la fiesta, dime que sí.",["conjunción","adverbio de afirmación","pronombre"],"conjunción"),
+  ch("Si vienes a la fiesta, dime que **sí**.",["conjunción","adverbio de afirmación","pronombre"],"adverbio de afirmación"),
+  ch("Quiero que me **dé** la receta.",["preposición","verbo dar","sustantivo"],"verbo dar"),
+  ch("**Te** espero a las cinco.",["pronombre","sustantivo (bebida)","verbo"],"pronombre")],
+ learn:"La tilde diacrítica distingue palabras que se escriben igual pero hacen funciones distintas."},
+{id:15,w:2,t:"voc",em:"🏭",title:"Fábrica de palabras",ins:"Escribe la palabra que corresponde a cada definición.",items:[
+  tx("Persona que toca la guitarra: ___","guitarrista"),tx("Que se puede beber: ___","bebible"),
+  tx("Propio del invierno: ___","invernal"),tx("Lleno de arena: ___","arenoso"),
+  tx("Hacer que algo sea moderno: ___","modernizar"),tx("Ponerse rojo: ___","enrojecer"),
+  tx("Cualidad de la persona amable: ___","amabilidad"),tx("Persona que vende fruta: ___",["frutero","frutera"])],
+ learn:"guitarr-ista · bebi-ble · invern-al · aren-oso · modern-izar · enroj-ecer · amabili-dad · frut-ero."},
+{id:16,w:2,t:"voc",em:"👽",title:"El intruso",ins:"En cada serie, toca la palabra que NO está formada con sufijo.",items:[
+  {type:"tap",s:"jardinero · zapatero · [cordero] · frutero"},
+  {type:"tap",s:"rocoso · [oso] · mentiroso · sabroso"},
+  {type:"tap",s:"nacional · semanal · [animal] · invernal"},
+  {type:"tap",s:"amable · [cable] · lavable · bebible"}],
+ learn:"Truco: si quitas el «sufijo» y no queda una palabra con sentido (cord-, o-, anim-, ca-), no es un sufijo."},
+/* ---------- PARTE 3 ---------- */
+{id:17,w:3,t:"gram",em:"🔎",title:"Detective de numerales",ins:"Cada oración tiene un numeral mal usado. Escribe la forma correcta.",items:[
+  tx("Mi equipo quedó en el onceavo puesto. → ___",["undécimo","decimoprimero","decimoprimer"]),
+  tx("Celebramos la doceava edición del festival. → ___",["duodécima","decimosegunda"]),
+  tx("¡Es la veinteava vez que te lo digo! → ___","vigésima"),
+  tx("Hoy es el treceavo aniversario del club. → ___",["decimotercer","decimotercero"]),
+  tx("Quedan sitios libres en el primero vagón. → ___","primer")],
+ learn:"Las palabras en -avo (onceavo, doceavo…) indican partes de un todo: «un doceavo de la tarta». Para el orden se usan los ordinales. Delante de un sustantivo masculino: primer vagón, tercer piso."},
+{id:18,w:3,t:"gram",em:"🎭",title:"Doble determinante",ins:"Cada sintagma tiene dos determinantes. ¿De qué clase es cada uno?",items:[
+  dd("estos tres bocadillos","demostrativo","numeral"),dd("mis dos bicicletas","posesivo","numeral"),
+  dd("los otros vecinos","artículo","indefinido"),dd("todas las mañanas","indefinido","artículo"),
+  dd("aquellas dos torres","demostrativo","numeral"),dd("todos mis amigos","indefinido","posesivo")],
+ learn:"Un sustantivo puede llevar varios determinantes a la vez: estos tres bocadillos, todas las mañanas."},
+{id:19,w:3,t:"orto",em:"🏹",title:"A la caza de la tilde",ins:"El mensaje de Nora tiene 8 errores en monosílabos: faltan tildes y sobra alguna. Toca las palabras subrayadas para arreglarlas.",items:[
+  {type:"tilde",count:true,
+   s:"¡Hola, Leo! Mañana es la excursión al castillo y mi madre ya me ha dicho que si. ¿Te vienes conmigo en el autobús dé las nueve? Si quieres, te guardo un sitio al lado de mí. El profe dice que llevemos un termo de te caliente, porque allí arriba hace frío. Tu no te preocupes por la comida: a mi me sobra un bocadillo. ¿Has visto a Hugo? Dile que el también puede sentarse con nosotros; ayer preguntó por tí. ¡NO TE OLVIDES DEL TE! Un abrazo, Nora.",
+   c:"¡Hola, Leo! Mañana es la excursión al castillo y mi madre ya me ha dicho que sí. ¿Te vienes conmigo en el autobús de las nueve? Si quieres, te guardo un sitio al lado de mí. El profe dice que llevemos un termo de té caliente, porque allí arriba hace frío. Tú no te preocupes por la comida: a mí me sobra un bocadillo. ¿Has visto a Hugo? Dile que él también puede sentarse con nosotros; ayer preguntó por ti. ¡NO TE OLVIDES DEL TÉ! Un abrazo, Nora."}],
+ learn:"Las mayúsculas también llevan tilde: TÉ. Y «ti» nunca la lleva."},
+{id:20,w:3,t:"voc",em:"🌳",title:"Familias de palabras",ins:"Forma un sustantivo y un verbo a partir de cada adjetivo.",items:[
+  tx("normal → sustantivo: ___",["normalidad","normalización"]),tx("normal → verbo: ___","normalizar"),
+  tx("oscuro → sustantivo: ___",["oscuridad","oscurecimiento"]),tx("oscuro → verbo: ___","oscurecer"),
+  tx("útil → sustantivo: ___",["utilidad","utilización"]),tx("útil → verbo: ___","utilizar"),
+  tx("simple → sustantivo: ___",["simpleza","simplicidad","simplificación"]),tx("simple → verbo: ___","simplificar"),
+  tx("fuerte → sustantivo: ___",["fortaleza","fuerza"]),tx("fuerte → verbo: ___","fortalecer")],
+ learn:"normali-dad / normal-izar · oscuri-dad / oscur-ecer · utili-dad / util-izar · simpl-eza / simpl-ificar · fortal-eza / fortal-ecer."},
+{id:21,w:3,t:"lit",em:"🐿️",title:"Ordena la fábula",ins:"Toca las partes en el orden correcto. Después, elige la moraleja.",items:[
+  {type:"order",perm:[3,1,4,0,2],parts:[
+    "En otoño, una ardilla y un erizo vivían junto a un viejo castaño.",
+    "La ardilla se comía todas las castañas que encontraba y se reía del erizo, que guardaba algunas bajo las hojas.",
+    "—¿Para qué guardas tantas? —le decía—. ¡Hay castañas de sobra!",
+    "Llegó el invierno, la nieve cubrió el bosque y la ardilla no encontró nada que comer.",
+    "El erizo, sin decir nada, compartió con ella su despensa."]},
+  ch("¿Cuál es la moraleja?",["Las ardillas corren más que los erizos.","Quien guarda cuando tiene, encuentra cuando necesita.","En invierno siempre nieva en el bosque."],"Quien guarda cuando tiene, encuentra cuando necesita."),
+  ch("¿Por qué es una fábula y no una leyenda?",["Porque explica el origen del castaño","Porque los protagonistas son animales y deja una enseñanza","Porque es muy larga"],"Porque los protagonistas son animales y deja una enseñanza")],
+ learn:"Una fábula: relato breve, protagonistas animales, y una moraleja que enseña algo."},
+/* ---------- RETO FINAL ---------- */
+{id:22,w:4,t:"all",em:"🎂",title:"Ochenta velas",ins:"Una página del álbum de Pablo. Supera las seis pruebas sobre el mismo texto.",items:[
+  {type:"tilde",t:"orto",count:true,q:"**Prueba 1.** Faltan 3 tildes en monosílabos. Arréglalas.",
+   s:CUMPLE.replace("A mí","A mi").replace("que sí","que si").replace("Luego él","Luego el"),c:CUMPLE},
+  {type:"tap",t:"gram",q:"**Prueba 2.** Toca los 2 numerales.",s:mark(CUMPLE,["octogésimo","cuarenta"])},
+  {type:"tap",t:"gram",q:"**Prueba 3.** Toca los 4 indefinidos.",s:mark(CUMPLE,["algunos","bastantes","nadie","alguna"])},
+  {type:"tap",t:"voc",q:"**Prueba 4.** Toca las 4 palabras formadas con los sufijos -era, -oso, -dad y -ble.",s:mark(CUMPLE,["cocinera","nervioso","felicidad","inolvidable"])},
+  {type:"choice",t:"lit",q:"**Prueba 5.** Si Pablo convirtiera este recuerdo en un relato muy largo, con muchos personajes complejos y varias historias cruzadas, escribiría…",parts:[{opts:["una fábula","una novela","una leyenda"],a:"una novela"}]},
+  {type:"choice",t:"lit",q:"**Prueba 6.** Y si los protagonistas fueran animales y terminara con una enseñanza, sería…",parts:[{opts:["un cuento popular","una leyenda","una fábula"],a:"una fábula"}]}],
+ learn:"«una tarta» o «una cocinera» llevan artículo, no numeral. Y el «si» de «le preguntó si» es una condición o pregunta: va sin tilde."},
+{id:23,w:4,t:"esc",em:"🖼️",title:"Mi página del álbum",mission:true,
+ ins:"Escribe una página de tu propio álbum de recuerdos: un cumpleaños, una competición, una excursión o una fiesta de tu pueblo. Cuenta dónde estabas, con quién, qué hacías y cómo te sentías. La lista se marca sola mientras escribes.",
+ learn:"¡Página terminada! Tu familia puede leerla en la sección Familia."},
+/* ---------- REFUERZO ---------- */
+{id:24,w:5,t:"gram",em:"🧭",title:"¿Delante, solo o detrás?",ins:"Truco: delante del sustantivo → determinante. Solo, sin sustantivo → núcleo. Detrás del sustantivo → complemento.",items:[
+  ch("Hemos visto **tres** películas este fin de semana.",FUN,"determinante"),
+  ch("De los pasteles, me comí **dos**.",FUN,"núcleo"),
+  ch("Vivo en el piso **octavo**.",FUN,"complemento"),
+  ch("**Algunos** prefieren la playa.",FUN,"núcleo"),
+  ch("Ponte en la fila **primera**.",FUN,"complemento"),
+  ch("**Pocas** personas llegaron a tiempo.",FUN,"determinante"),
+  ch("Tráeme un vaso **cualquiera**.",FUN,"complemento"),
+  ch("**Ninguno** quiso salir al patio.",FUN,"núcleo")],
+ learn:"Busca el sustantivo. Si la palabra va delante, es determinante (tres películas). Si va detrás, complemento (piso octavo). Si no hay sustantivo, es el núcleo (Ninguno quiso salir)."},
+{id:25,w:5,t:"gram",em:"🔬",title:"Análisis exprés 2",ins:"Fíjate en la terminación: -a/-as es femenino; -os/-as es plural. Los numerales solo llevan la clase.",items:[
+  ind("Pocas","Pocas alumnas llegaron en el primer autobús.","femenino","plural"),
+  numr("primer","Pocas alumnas llegaron en el primer autobús.","numeral ordinal"),
+  ind("Mucho","Mucho público aplaudió a los cuatro finalistas.","masculino","singular"),
+  numr("cuatro","Mucho público aplaudió a los cuatro finalistas.","numeral cardinal"),
+  ind("Varias","Varias tardes jugamos el segundo partido.","femenino","plural"),
+  numr("segundo","Varias tardes jugamos el segundo partido.","numeral ordinal"),
+  ind("Algún","Algún vecino vive en la décima planta.","masculino","singular"),
+  numr("décima","Algún vecino vive en la décima planta.","numeral ordinal")],
+ learn:"El indefinido tiene el mismo género y número que su sustantivo: Pocas alumnas (femenino, plural), Algún vecino (masculino, singular)."},
+{id:26,w:5,t:"orto",em:"🏀",title:"¿Él o el?",ins:"Toca los monosílabos subrayados para poner o quitar la tilde. Truco: si justo después viene un sustantivo (árbitro, balón, equipo), no lleva tilde.",items:[
+  {type:"tilde",s:"Él árbitro pitó el final del partido.",c:"El árbitro pitó el final del partido."},
+  {type:"tilde",s:"El dijo que el entrenador estaba contento.",c:"Él dijo que el entrenador estaba contento."},
+  {type:"tilde",s:"Pásale el balón a el, que está solo.",c:"Pásale el balón a él, que está solo."},
+  {type:"tilde",s:"Tú equipo ganó porque tu defendiste muy bien.",c:"Tu equipo ganó porque tú defendiste muy bien."},
+  {type:"tilde",s:"Si marcas, el público dirá que si.",c:"Si marcas, el público dirá que sí."}],
+ learn:"el árbitro, tu equipo, mi balón → sin tilde, porque acompañan a un sustantivo. Él dijo, tú defendiste, a mí → con tilde, porque son pronombres."},
+{id:27,w:5,t:"orto",em:"📝",title:"Corrige tu crónica",ins:"Es tu página del baloncesto. Tiene 10 errores: tildes, mayúsculas, espacios y una palabra mal escrita. Toca las palabras subrayadas para cambiarlas. ¡Cuidado, alguna ya está bien!",items:[
+  {type:"cycle",count:true,s:"MI COMPETICIÓN DE BALONCESTO. En la {ultima|última*} {competición*|competicion} de baloncesto nos tocaba jugar con los primeros de la clasificación. En el primer tiempo nos machacaron y nadie {defendía*|defendia} la canasta. {entonces|Entonces*} dije: «{Tú*|Tu}, defiende allí». {Él|El*} {arbitro|árbitro*} {marco|marcó*} el inicio del {segun|según|segundo*} {tiempo.Yo|tiempo. Yo*} estaba {nervioso*|nervióso}, pero {meconcentre|me concentre|me concentré*} y {marque|marqué*} un {triple*|tríple} decisivo. Foto: mis amigos y yo después del partido. Fue un {dia|día*} estupendo."}],
+ learn:"última y árbitro son esdrújulas: siempre llevan tilde. marcó, marqué y concentré son agudas acabadas en vocal: llevan tilde. En día, la tilde separa la í de la a. Y después de un punto, siempre mayúscula."},
+/* ---------- REFUERZO 2 ---------- */
+{id:28,w:6,t:"gram",em:"🪜",title:"Función paso a paso",ins:"Paso 1: ¿la palabra acompaña a un sustantivo? Si no, es núcleo. Paso 2: si acompaña al sustantivo y abre el grupo (tres películas), es determinante. Si va detrás (el piso octavo) o es un ordinal entre el artículo y el sustantivo (la quinta fila), es complemento.",items:[
+  {type:"choice",q:"Quedan **cinco** minutos para el recreo.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"Sí"},{l:"Paso 2 · Función",opts:FUN,a:"determinante"}]},
+  {type:"choice",q:"**Muchos** se quedaron sin entrada.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"No"},{l:"Paso 2 · Función",opts:FUN,a:"núcleo"}]},
+  {type:"choice",q:"Llegó en el puesto **noveno**.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"Sí"},{l:"Paso 2 · Función",opts:FUN,a:"complemento"}]},
+  {type:"choice",q:"De esas pegatinas, regálame **tres**.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"No"},{l:"Paso 2 · Función",opts:FUN,a:"núcleo"}]},
+  {type:"choice",q:"**Bastantes** niños vinieron disfrazados.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"Sí"},{l:"Paso 2 · Función",opts:FUN,a:"determinante"}]},
+  {type:"choice",q:"Elige un color **cualquiera**.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"Sí"},{l:"Paso 2 · Función",opts:FUN,a:"complemento"}]},
+  {type:"choice",q:"**Alguien** ha dejado la puerta abierta.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"No"},{l:"Paso 2 · Función",opts:FUN,a:"núcleo"}]},
+  {type:"choice",q:"Vivimos en la **tercera** planta.",parts:[{l:"Paso 1 · ¿Acompaña a un sustantivo?",opts:["Sí","No"],a:"Sí"},{l:"Paso 2 · Función",opts:FUN,a:"complemento"}]}],
+ learn:"Sin sustantivo → núcleo (Alguien ha dejado…). Abriendo el grupo → determinante (Bastantes niños). Detrás del sustantivo, o un ordinal después del artículo → complemento (un color cualquiera, la tercera planta)."},
+{id:29,w:6,t:"orto",em:"🚫",title:"Tildes por si acaso",ins:"Toca las palabras subrayadas para cambiarlas. Ojo: vi, fue, dio y vio nunca llevan tilde. Y mi y tu tampoco cuando acompañan a un sustantivo, aunque haya otra palabra en medio.",items:[
+  {type:"cycle",s:"Ayer {ví|vi*} a {mí|mi*} prima en el parque."},
+  {type:"cycle",s:"{Mí|Mi*} mejor amigo me {dió|dio*} un balón nuevo."},
+  {type:"cycle",s:"{Tú*|Tu} y {tú|tu*} gran equipo jugasteis muy bien."},
+  {type:"cycle",s:"Ese regalo es para {mí*|mi}; {fué|fue*} una sorpresa."},
+  {type:"cycle",s:"{Él*|El} {vió|vio*} al nuevo entrenador en {el*|él} pabellón."},
+  {type:"cycle",s:"Ayer {fuí|fui*} con {tú|tu*} hermano mayor al partido."}],
+ learn:"vi, fui, fue, dio y vio son monosílabos sin pareja: nunca llevan tilde. mi mejor amigo, tu gran equipo: posesivos sin tilde aunque haya un adjetivo en medio."},
+{id:30,w:6,t:"orto",em:"⏱️",title:"Esdrújulas y pasados",ins:"Las esdrújulas (ár-bi-tro, úl-ti-mo) siempre llevan tilde. Los pasados como empezó o grité también. Toca las palabras subrayadas para arreglarlas. ¡Alguna ya está bien!",items:[
+  {type:"cycle",s:"El {arbitro|árbitro*} pitó el {ultimo|último*} {minuto*|minúto}."},
+  {type:"cycle",s:"{Empezo|Empezó*} el partido y {grite|grité*} de emoción."},
+  {type:"cycle",s:"Mi entrenador me {pregunto|preguntó*} si estaba {cansado*|cansádo}."},
+  {type:"cycle",s:"Nadie {defendia|defendía*} la {canasta*|cánasta}."},
+  {type:"cycle",s:"{Marque|Marqué*} un {triple*|tríple} en el partido más {rapido|rápido*}."},
+  {type:"cycle",s:"La {musica|música*} {sono|sonó*} y todos {saltamos*|saltámos}."}],
+ learn:"Esdrújulas: árbitro, último, rápido, música → siempre tilde. Pasados agudos acabados en vocal: empezó, grité, preguntó, marqué, sonó → tilde. Y en defendía la tilde separa la í de la a."},
+{id:31,w:6,t:"orto",em:"📰",title:"Tu crónica 2",ins:"Tu segunda página del baloncesto. Tiene 11 errores. Toca las palabras subrayadas para arreglarlas. ¡Muchas ya están bien!",items:[
+  {type:"cycle",count:true,s:"EL PARTIDO DE BALONCESTO. En el {ultimo|último*} partido jugamos contra los primeros de la clasificación. {Empezo|Empezó*} el partido y nos metieron algunas canastas. El partido {siguió*|siguio} y {ví|vi*} que nadie {defendia|defendía*} la canasta. Entonces {grite|grité*}: «{Tú*|Tu}, cubre la canasta». {El*|Él} {arbitro|árbitro*} {marcó*|marco} el inicio del segundo tiempo. Yo estaba {nervioso*|nervióso} y {mí|mi*} mejor amigo estaba triste. Entonces el árbitro le {pregunto|preguntó*} a un compañero: «{Si*|Sí} quieres, puedes descansar». «{Si|Sí*}, por favor». Entonces me {concentre|concentré*} y marqué un triple decisivo. {foto|Foto*}: mis compañeros y yo celebrando el triple."}],
+ learn:"¡Fíjate en lo que ya haces bien: el árbitro, Tú, cubre…, siguió, marcó! Lo que falta: esdrújulas (último, árbitro), pasados (empezó, grité, preguntó, concentré), vi sin tilde y mi mejor amigo sin tilde."}
+];
+const N=EX.length;
+
+/* ============ ESTADO ============ */
+const KEY="repaso-tema3-juego-v1";
+let S;
+function blank(){return {name:"",ex:{},pts:0,streak:0,best:0,mission:"",mute:false}}
+try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+S=Object.assign(blank(),S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const byId=id=>EX.find(e=>e.id===id);
+const done=id=>!!S.ex[id];
+const worldOpen=w=>w===1||EX.filter(e=>e.w===w-1).every(e=>done(e.id));
+const totalStars=()=>Object.values(S.ex).reduce((s,r)=>s+r.stars,0);
+
+/* ============ UTILIDADES ============ */
+const L="A-Za-zÁÉÍÓÚÜÑáéíóúüñ";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?¡¿]+$/,"");
+const flat=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const stars=n=>"<span class='st' aria-label='"+n+" de 3 estrellas'>"+[1,2,3].map(i=>i<=n?"★":"<span class='off'>★</span>").join("")+"</span>";
+const PAIR={el:"él",mi:"mí",tu:"tú",te:"té",si:"sí",de:"dé",ti:"tí"};
+const BASE={};Object.keys(PAIR).forEach(k=>{BASE[k]=k;BASE[PAIR[k]]=k});
+function flip(w){const lo=w.toLowerCase(),b=BASE[lo],n=lo===b?PAIR[b]:b;
+  if(w.length>1&&w===w.toUpperCase())return n.toUpperCase();
+  if(w[0]===w[0].toUpperCase())return n[0].toUpperCase()+n.slice(1);return n}
+const words=s=>s.match(new RegExp("["+L+"]+|[^"+L+"]+","g"))||[];
+
+/* ============ SONIDO Y EFECTOS ============ */
+let AC=null;
+function tone(fs,d){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;
+  const t=AC.currentTime+i*d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d*1.6);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d*1.8)})}catch(e){}}
+const sGood=()=>tone([660,880],.09), sBad=()=>tone([220,180],.12), sWin=()=>tone([523,659,784,1047],.11);
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.id="fx";document.body.appendChild(c);const x=c.getContext("2d");
+  const W=c.width=innerWidth,H=c.height=innerHeight;const cs=getComputedStyle(document.documentElement);
+  const col=["--gold","--blue","--ok","--w2","--w3","--bad"].map(v=>cs.getPropertyValue(v).trim());
+  const P=Array.from({length:110},()=>({x:W/2,y:H/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,s:6+Math.random()*6,r:Math.random()*6,c:col[Math.floor(Math.random()*col.length)]}));
+  let f=0;(function step(){x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+  if(++f<90)requestAnimationFrame(step);else c.remove()})()}
+
+/* ============ VISTAS ============ */
+const app=document.getElementById("app");
+let view="map", cur=null;
+function drawStats(){
+  document.getElementById("stats").innerHTML=
+    "<span class='stat'><span class='ic'>★</span>"+totalStars()+"/"+N*3+"</span>"+
+    "<span class='stat'>🃏 "+Object.keys(S.ex).length+"/"+N+"</span>"+
+    "<span class='stat'>"+S.pts+" pts</span>"+(S.streak>=3?"<span class='stat'>🔥 "+S.streak+"</span>":"");
+  document.querySelectorAll("#nav button[data-act]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.act==="go-"+view)));
+  document.getElementById("mute").textContent=S.mute?"🔇":"🔊";
+}
+function nextEx(){return EX.find(e=>!done(e.id)&&worldOpen(e.w))}
+function go(v){view=v;cur=null;if(v==="map")drawMap();if(v==="album")drawAlbum();if(v==="family")drawFamily();drawStats();scrollTo(0,0)}
+
+function drawMap(){
+  const n=Object.keys(S.ex).length, nx=nextEx();
+  let h="<section class='screen'><div class='hello'>";
+  if(!S.name){h+="<h1>¡Hola! Vamos a repasar el <span>Tema 3</span></h1><p>Supera los retos, gana estrellas y completa el álbum de "+N+" cromos. ¿Cómo te llamas?</p>"+
+    "<div class='namebox'><input id='name-in' type='text' maxlength='24' placeholder='Tu nombre' autocomplete='off'><button class='btn' type='button' data-act='setname'>¡A jugar!</button></div>";}
+  else{h+="<h1>¡Hola, <span>"+esc(S.name)+"</span>!</h1><p>"+(n===N?"¡Has completado el álbum entero! Puedes repetir cualquier reto para conseguir 3 estrellas.":nx&&nx.w>=5&&!EX.some(e=>e.w===nx.w&&done(e.id))?"¡Retos nuevos! Tienes cromos de refuerzo esperándote en la "+WORLDS[nx.w-1].name+".":n?"Llevas "+n+" de "+N+" cromos. ¡Sigue así!":"Empieza por la Parte 1. Cada reto superado te da un cromo.")+"</p>"+
+    "<div class='bar' aria-hidden='true'><i style='width:"+Math.round(n/N*100)+"%'></i></div>"+
+    (nx?"<div><button class='btn' type='button' data-act='open' data-id='"+nx.id+"'>Siguiente reto: "+esc(nx.title)+" →</button></div>":"");}
+  h+="</div>";
+  WORLDS.forEach(W=>{const open=worldOpen(W.w);
+    h+="<section class='world w"+W.w+(open?"":" locked")+"'><div class='world-head'><h2>"+W.name+"</h2><span class='lvl'>"+W.lvl+"</span></div>";
+    if(!open)h+="<p class='lockmsg' style='padding-top:14px'>🔒 Completa todos los retos de «"+WORLDS[W.w-2].name+"» para abrir esta parte.</p>";
+    h+="<div class='nodes'>";
+    EX.filter(e=>e.w===W.w).forEach(e=>{const r=S.ex[e.id];
+      h+="<button type='button' class='node"+(r?" done":"")+"' data-act='open' data-id='"+e.id+"'"+(open?"":" tabindex='-1'")+"><span class='n'>"+e.id+"</span><span class='tg'>"+TOP[e.t]+"</span><span class='tt'>"+esc(e.title)+"</span>"+stars(r?r.stars:0)+"</button>"});
+    h+="</div></section>"});
+  app.innerHTML=h+"</section>";
+}
+
+function cromo(e,on){return "<div class='cromo"+(on?"":" empty")+"' style='--wc:var(--w"+(e.w>4?3:e.w)+")'><span class='cn'>"+e.id+"/"+N+"</span><span class='em'>"+(on?e.em:"?")+"</span><span class='ct'>"+esc(on?e.title:"Reto "+e.id)+"</span></div>"}
+function drawAlbum(){
+  app.innerHTML="<section class='screen'><div class='ex-head'><h1>Mi álbum de cromos</h1><p class='soft'>"+Object.keys(S.ex).length+" de "+N+" cromos. Cada reto superado pega uno nuevo.</p></div><div class='album'>"+EX.map(e=>cromo(e,done(e.id))).join("")+"</div></section>";
+}
+
+function reportText(){
+  const agg={lit:[0,0],gram:[0,0],orto:[0,0],voc:[0,0]};
+  Object.values(S.ex).forEach(r=>Object.entries(r.byT||{}).forEach(([t,v])=>{if(agg[t]){agg[t][0]+=v[0];agg[t][1]+=v[1]}}));
+  let t="INFORME · Repaso Tema 3"+(S.name?" · "+S.name:"")+" · "+new Date().toLocaleDateString("es-ES")+"\n\nPOR CONTENIDOS (acierto al primer intento)\n";
+  Object.entries(agg).forEach(([k,[o,n]])=>{t+="- "+TOP[k]+": "+(n?Math.round(o/n*100)+"% ("+o+" de "+n+")":"sin datos")+"\n"});
+  t+="\nRETOS\n";
+  EX.forEach(e=>{const r=S.ex[e.id];t+=e.id+". "+e.title+": "+(!r?"sin hacer":e.mission?"hecho":r.first+" de "+r.total+" al primer intento")+"\n";
+    if(r&&r.fails)r.fails.forEach(f=>{t+="    · "+f+"\n"});
+    if(r&&!r.fails&&!e.mission&&r.first<r.total)t+="    · (sin detalle de fallos)\n"});
+  t+="\nPÁGINA DEL ÁLBUM\n"+(S.mission.trim()||"(sin escribir)")+"\n";
+  return t;
+}
+function drawFamily(){
+  const agg={lit:[0,0],gram:[0,0],orto:[0,0],voc:[0,0]};
+  Object.values(S.ex).forEach(r=>Object.entries(r.byT||{}).forEach(([t,v])=>{if(agg[t]){agg[t][0]+=v[0];agg[t][1]+=v[1]}}));
+  const tc={lit:"var(--w1)",gram:"var(--w3)",orto:"var(--bad)",voc:"var(--w2)"};
+  let h="<section class='screen'><div class='ex-head'><h1>Informe para la familia</h1><p class='soft'>Se calcula solo con las respuestas acertadas <b>al primer intento</b>, sin contar lo que se corrigió después. Así se ve qué contenidos están firmes y cuáles conviene repasar.</p></div><div class='panel'><h2>Por contenidos</h2>";
+  Object.entries(agg).forEach(([t,[ok,tot]])=>{const p=tot?Math.round(ok/tot*100):0;
+    const v=!tot?["v-none","Sin datos"]:p>=80?["v-ok","Lo domina"]:p>=55?["v-mid","Casi"]:["v-bad","Repasar"];
+    h+="<div class='topic' style='--tc:"+tc[t]+"'><b>"+TOP[t]+"</b><div class='bar'><i style='width:"+p+"%'></i></div><span class='verdict "+v[0]+"'>"+(tot?p+"% · ":"")+v[1]+"</span></div>"});
+  h+="</div><div class='panel'><h2>Retos</h2><div class='tbl'><table><tr><th>Reto</th><th>Contenido</th><th>Estrellas</th><th>Al primer intento</th></tr>";
+  EX.forEach(e=>{const r=S.ex[e.id];h+="<tr><td>"+e.id+". "+esc(e.title)+"</td><td>"+TOP[e.t]+"</td><td>"+(r?stars(r.stars):"—")+"</td><td>"+(r&&!e.mission?r.first+" de "+r.total:"—")+"</td></tr>"});
+  h+="</table></div><p class='soft'>Las estrellas muestran la mejor partida, porque los retos se pueden repetir. La columna «Al primer intento» recoge siempre la primera vez y es la que mejor indica qué conviene repasar.</p></div>";
+  const fl=EX.filter(e=>S.ex[e.id]&&!e.mission&&S.ex[e.id].first<S.ex[e.id].total);
+  h+="<div class='panel'><h2>Qué falló al primer intento</h2>"+(fl.length?fl.map(e=>{const r=S.ex[e.id];
+    return "<details><summary>"+e.id+". "+esc(e.title)+" · "+(r.total-r.first)+" "+(r.total-r.first===1?"fallo":"fallos")+"</summary>"+
+      (r.fails?"<ul>"+r.fails.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>":"<p class='soft'>Sin detalle: este reto se jugó antes de que el informe guardara los fallos.</p>")+"</details>"}).join(""):"<p class='soft'>Ningún fallo al primer intento. ¡Genial!</p>")+"</div>";
+  h+="<div class='panel'><h2>Compartir el informe</h2><p class='soft'>Copia todo el informe en texto (con el detalle de los fallos y su página del álbum) para pegarlo en un chat o un correo.</p><div><button class='btn' type='button' data-act='copy'>Copiar informe</button></div><textarea class='copybox' id='copybox' readonly hidden aria-label='Informe en texto'></textarea></div>";
+  h+="<div class='panel'><h2>Su página del álbum</h2>"+(S.mission.trim()?"<div class='texto'>"+esc(S.mission)+"</div><p class='soft'>La lista de comprobación del juego detecta las palabras, pero no si están bien usadas. Merece la pena leerla juntos.</p>":"<p class='soft'>Todavía no ha escrito nada en el reto 23.</p>")+"</div>";
+  h+="<div class='panel'><h2>Empezar de cero</h2><p class='soft'>El progreso se guarda en este navegador. Este botón lo borra todo.</p><div><button class='btn ghost' type='button' data-act='reset' id='reset'>Borrar todo el progreso</button></div></div></section>";
+  app.innerHTML=h;
+}
+
+/* ============ EJERCICIO ============ */
+function open(id){const e=byId(id);if(!worldOpen(e.w))return;view="ex";
+  cur={ex:e,tries:0,items:(e.items||[]).map(it=>{const c=Object.assign({},it,{ok:false,first:false,bad:false,miss:false,fb:""});init(c);return c})};
+  drawEx();drawStats();scrollTo(0,0)}
+function init(it){
+  if(it.type==="choice")it.sel=it.parts.map(()=>-1);
+  if(it.type==="text")it.v="";
+  if(it.type==="tap"){it.toks=(it.s.match(new RegExp("\\[[^\\]]+\\]|["+L+"]+|[^"+L+"\\[]+","g"))||[]).map(t=>t[0]==="["?{w:t.slice(1,-1),word:1,tg:1}:{w:t,word:new RegExp("^["+L+"]").test(t)});it.on=new Set()}
+  if(it.type==="pick"){it.segs=it.s.split(/(\{[^}]+\})/).filter(Boolean).map(p=>{if(p[0]!=="{")return {txt:p};const o=p.slice(1,-1).split("|");return {opts:o.map(x=>x.replace("*","")),a:o.findIndex(x=>x.endsWith("*"))}});it.sel=it.segs.map(()=>-1)}
+  if(it.type==="tilde"){const a=words(it.s),b=words(it.c);it.toks=a.map((w,i)=>({w,cur:w,t:b[i],tg:!!BASE[w.toLowerCase()]}))}
+  if(it.type==="order")it.seq=[];
+  if(it.type==="cycle"){it.segs=it.s.split(/(\{[^}]+\})/).filter(Boolean).map(p=>{if(p[0]!=="{")return {txt:p};const o=p.slice(1,-1).split("|");return {opts:o.map(x=>x.replace("*","")),a:o.findIndex(x=>x.endsWith("*"))}});it.cur=it.segs.map(()=>0)}
+}
+function itemHTML(it,i){
+  let h="<div class='item"+(it.ok?" ok":it.bad?" bad":"")+"' id='it"+i+"'>";
+  if(it.q&&it.type!=="text")h+="<p class='q'>"+md(it.q)+"</p>";
+  const dis=it.ok?" disabled":"";
+  if(it.type==="choice")it.parts.forEach((p,pi)=>{h+="<div class='opts' role='group'>"+(p.l?"<span class='plabel'>"+esc(p.l)+"</span>":"")+
+    p.opts.map((o,oi)=>"<button type='button' class='opt"+(it.sel[pi]===oi?" sel":"")+"' data-act='opt' data-i='"+i+"' data-p='"+pi+"' data-o='"+oi+"' aria-pressed='"+(it.sel[pi]===oi)+"'"+dis+">"+esc(o)+"</button>").join("")+"</div>"});
+  if(it.type==="text"){const [a,b]=it.q.split("___");h+="<p class='q'>"+md(a)+"<input class='ans' data-i='"+i+"' type='text' value='"+esc(it.v)+"' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Respuesta'"+(it.ok?" readonly":"")+">"+md(b||"")+"</p>"}
+  if(it.type==="tap")h+="<p class='sentence'>"+it.toks.map((t,ti)=>t.word?"<button type='button' class='tok"+(it.on.has(ti)?" on":"")+"' data-act='tap' data-i='"+i+"' data-t='"+ti+"' aria-pressed='"+it.on.has(ti)+"'"+dis+">"+esc(t.w)+"</button>":esc(t.w)).join("")+"</p>";
+  if(it.type==="pick")h+="<p class='sentence'>"+it.segs.map((s,si)=>s.txt!==undefined?esc(s.txt):"<span class='slot'>"+s.opts.map((o,oi)=>"<button type='button' class='"+(it.sel[si]===oi?"sel":"")+"' data-act='pick' data-i='"+i+"' data-s='"+si+"' data-o='"+oi+"' aria-pressed='"+(it.sel[si]===oi)+"'"+dis+">"+esc(o)+"</button>").join("")+"</span>").join("")+"</p>";
+  if(it.type==="tilde")h+="<p class='sentence'>"+it.toks.map((t,ti)=>t.tg?"<button type='button' class='tg"+(t.cur!==t.w?" ch":"")+"' data-act='tilde' data-i='"+i+"' data-t='"+ti+"'"+dis+">"+esc(t.cur)+"</button>":esc(t.cur)).join("")+"</p>";
+  if(it.type==="cycle")h+="<p class='sentence'>"+it.segs.map((s,si)=>s.txt!==undefined?esc(s.txt):"<button type='button' class='tg"+(it.cur[si]?" ch":"")+"' data-act='cycle' data-i='"+i+"' data-s='"+si+"'"+dis+">"+esc(s.opts[it.cur[si]])+"</button>").join("")+"</p>";
+  if(it.type==="order"){h+="<span class='seqlbl'>Tu fábula</span><ol class='seq'>"+it.seq.map((k,si)=>"<li><button type='button' data-act='seqrm' data-i='"+i+"' data-s='"+si+"'"+dis+">"+esc(it.parts[k])+"</button></li>").join("")+"</ol>";
+    const pool=it.perm.filter(k=>!it.seq.includes(k));h+=(pool.length?"<span class='seqlbl'>Toca la siguiente parte</span>":"")+"<div class='pool'>"+pool.map(k=>"<button type='button' data-act='pool' data-i='"+i+"' data-k='"+k+"'>"+esc(it.parts[k])+"</button>").join("")+"</div>"}
+  h+="<p class='ifb' aria-live='polite'>"+esc(it.fb)+"</p></div>";return h;
+}
+function redraw(i){const el=document.getElementById("it"+i);if(el)el.outerHTML=itemHTML(cur.items[i],i)}
+function drawEx(){const e=cur.ex;
+  let h="<section class='screen' style='--wc:var("+(e.w>4?"--bad":"--w"+e.w)+")'><div class='ex-head'><button class='back' type='button' data-act='go-map'>← Mapa</button><span class='pill'>Reto "+e.id+" · "+TOP[e.t]+"</span><h1>"+e.em+" "+esc(e.title)+"</h1><p class='ins'>"+esc(e.ins)+"</p></div>";
+  if(e.mission){h+="<textarea class='mission' id='mission' spellcheck='false' placeholder='Título de tu página&#10;&#10;Escribe aquí tu recuerdo…&#10;&#10;Foto: …'>"+esc(S.mission)+"</textarea><ul class='reqs' id='reqs'></ul></section>";
+    app.innerHTML=h+dock(true);updReqs();return}
+  h+="<div class='items'>"+cur.items.map(itemHTML).join("")+"</div></section>";
+  app.innerHTML=h+dock(false);
+}
+function dock(m){return "<div class='dock'><div class='wrap'><p class='msg' id='msg' aria-live='polite'>"+(m?"Cuando la lista esté completa, pega tu cromo.":"Responde todo y pulsa Comprobar.")+"</p><span id='rev'></span>"+
+  (m?"<button class='btn okb' type='button' data-act='mission-done' id='mdone' disabled>Pegar mi cromo</button>":"<button class='btn' type='button' data-act='check'>Comprobar</button>")+"</div></div>"}
+
+function test(it){
+  if(it.type==="choice")return it.parts.every((p,pi)=>p.opts[it.sel[pi]]===p.a);
+  if(it.type==="text"){const v=norm(it.v);if(it.a.some(a=>norm(a)===v))return true;if(v&&it.a.some(a=>flat(norm(a))===flat(v)))it.fb="¡Casi! Revisa las tildes.";else it.fb=v?"No es correcto. Inténtalo otra vez.":"Escribe tu respuesta.";return false}
+  if(it.type==="tap"){const ok=it.toks.every((t,ti)=>!!t.tg===it.on.has(ti));if(!ok)it.fb=it.on.size?"Revisa las palabras que has tocado.":"Toca alguna palabra.";return ok}
+  if(it.type==="pick")return it.segs.every((s,si)=>s.txt!==undefined||it.sel[si]===s.a);
+  if(it.type==="tilde"){const n=it.toks.filter(t=>t.cur!==t.t).length;if(n)it.fb=it.count?(n===1?"Queda 1 palabra por arreglar.":"Quedan "+n+" palabras por arreglar."):"Todavía hay algo que arreglar.";return !n}
+  if(it.type==="cycle"){const n=it.segs.filter((s,si)=>s.txt===undefined&&it.cur[si]!==s.a).length;if(n)it.fb=n===1?"Queda 1 palabra por arreglar.":"Quedan "+n+" palabras por arreglar.";return !n}
+  if(it.type==="order"){const ok=it.seq.length===it.parts.length&&it.seq.every((k,i)=>k===i);if(!ok)it.fb=it.seq.length<it.parts.length?"Coloca todas las partes.":"El orden no es correcto. Toca una parte para quitarla.";return ok}
+}
+function isEmpty(it){
+  if(it.type==="choice"||it.type==="pick")return it.sel.some((v,k)=>v<0&&!(it.segs&&it.segs[k].txt!==undefined));
+  if(it.type==="text")return !it.v.trim();
+  if(it.type==="tap")return !it.on.size;
+  if(it.type==="order")return it.seq.length<it.parts.length;
+  return false;
+}
+const plain=s=>String(s).replace(/\*/g,"");
+const cut=s=>s.length>110?s.slice(0,107)+"…":s;
+function describe(it){
+  const lab=(p,k)=>it.parts.length>1&&p.l?p.l.replace(/^Paso \d · /,"")+": ":"";
+  if(it.type==="choice")return cut(plain(it.q))+" → eligió «"+it.parts.map((p,k)=>lab(p,k)+(p.opts[it.sel[k]]||"—")).join(" · ")+"»; era «"+it.parts.map((p,k)=>lab(p,k)+p.a).join(" · ")+"»";
+  if(it.type==="text")return plain(it.q).replace("___","…")+" → escribió «"+it.v.trim()+"»; era «"+it.a[0]+"»";
+  if(it.type==="tap")return (it.q?plain(it.q)+" ":"")+cut(it.toks.map(t=>t.w).join(""))+" → marcó: "+(it.toks.filter((t,k)=>it.on.has(k)).map(t=>t.w).join(", ")||"nada")+"; eran: "+it.toks.filter(t=>t.tg).map(t=>t.w).join(", ");
+  if(it.type==="pick")return it.segs.map((s,k)=>s.txt!==undefined?s.txt:(s.opts[it.sel[k]]||"?")).join("")+" → era: "+it.segs.map(s=>s.txt!==undefined?s.txt:s.opts[s.a]).join("");
+  if(it.type==="tilde"){const e=it.toks.filter(t=>t.w!==t.t).length,b=it.toks.filter(t=>t.cur!==t.t);
+    return "Arregló "+Math.max(0,e-b.length)+" de "+e+" errores. Quedaron mal: "+b.map(t=>"«"+t.cur+"» (era «"+t.t+"»)").join(", ")}
+  if(it.type==="cycle"){const sg=it.segs.map((s,k)=>({s,k})).filter(x=>x.s.txt===undefined),e=sg.filter(x=>x.s.a!==0).length,b=sg.filter(x=>it.cur[x.k]!==x.s.a);
+    return "Arregló "+Math.max(0,e-b.length)+" de "+e+" errores. Quedaron mal: "+b.map(x=>"«"+x.s.opts[it.cur[x.k]]+"» (era «"+x.s.opts[x.s.a]+"»)").join(", ")}
+  if(it.type==="order")return "Ordenó mal las partes de la fábula.";
+  return "";
+}
+function check(){
+  const empty=cur.items.findIndex(it=>!it.ok&&isEmpty(it));
+  if(empty>=0){const m=document.getElementById("msg");m.className="msg bad";m.textContent="Te falta alguna respuesta. Complétalo todo antes de comprobar.";
+    const el=document.getElementById("it"+empty);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});const f=el.querySelector("input,button");if(f)f.focus({preventScroll:true})}return}
+  const first=cur.tries===0;let good=0,bad=0;
+  cur.items.forEach((it,i)=>{if(it.ok)return;it.fb="";
+    if(test(it)){it.ok=true;it.bad=false;it.first=first;it.fb=first?"¡Perfecto!":"¡Ahora sí!";good++;
+      if(first){S.streak++;if(S.streak>S.best)S.best=S.streak;if(S.streak%5===0)setTimeout(()=>toast("🔥 ¡Racha de "+S.streak+"!"),300)}}
+    else{if(first)it.desc=describe(it);it.bad=true;bad++;if(!it.fb)it.fb="No es correcto. Inténtalo otra vez.";if(!it.miss){it.miss=true;S.streak=0}}
+    redraw(i)});
+  cur.tries++;save();drawStats();
+  const left=cur.items.filter(i=>!i.ok).length,msg=document.getElementById("msg");
+  if(!left){sWin();return setTimeout(()=>finish(false),450)}
+  bad?sBad():sGood();
+  msg.className="msg bad";msg.textContent="Tienes "+(cur.items.length-left)+" de "+cur.items.length+" bien. ¡Arregla las rojas!";
+  if(cur.tries>=3)document.getElementById("rev").innerHTML="<button class='btn ghost' type='button' data-act='reveal'>Ver la solución</button>";
+  const fb=document.querySelector(".item.bad");if(fb)fb.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function reveal(){cur.items.forEach((it,i)=>{if(it.ok)return;
+  if(it.type==="choice")it.sel=it.parts.map(p=>p.opts.indexOf(p.a));
+  if(it.type==="text")it.v=it.a[0];
+  if(it.type==="tap")it.on=new Set(it.toks.map((t,ti)=>t.tg?ti:-1).filter(x=>x>=0));
+  if(it.type==="pick")it.sel=it.segs.map(s=>s.a);
+  if(it.type==="tilde")it.toks.forEach(t=>t.cur=t.t);
+  if(it.type==="order")it.seq=it.parts.map((_,k)=>k);
+  if(it.type==="cycle")it.cur=it.segs.map(s=>s.txt===undefined?s.a:0);
+  it.ok=true;it.bad=false;it.shown=true;it.fb="Esta es la respuesta correcta.";redraw(i)});
+  document.getElementById("rev").innerHTML="";
+  const m=document.getElementById("msg");m.className="msg";m.textContent="Fíjate bien en las soluciones.";
+  const d=document.querySelector(".dock .btn[data-act='check']");d.textContent="Continuar";d.dataset.act="finish-rev";
+}
+function finish(revealed){
+  const e=cur.ex,prev=S.ex[e.id],wasOpen=WORLDS.map(W=>worldOpen(W.w));
+  const st=revealed?1:cur.tries<=1?3:cur.tries===2?2:1;
+  const byT={};cur.items.forEach(it=>{const t=it.t||e.t;byT[t]=byT[t]||[0,0];byT[t][1]++;if(it.first)byT[t][0]++});
+  let gained=0;
+  if(!prev){gained=cur.items.reduce((s,it)=>s+(it.first?10:it.shown?0:5),0)+st*5;S.pts+=gained;
+    S.ex[e.id]={stars:st,first:cur.items.filter(i=>i.first).length,total:cur.items.length,byT,fails:cur.items.filter(i=>i.desc).map(i=>i.desc)}}
+  else if(st>prev.stars)prev.stars=st;
+  save();drawStats();
+  const opened=WORLDS.find((W,k)=>!wasOpen[k]&&worldOpen(W.w));
+  const nx=nextEx();
+  const ov=document.createElement("div");ov.className="ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+  ov.innerHTML="<div class='ovc'><p class='eyebrow'>"+(revealed?"Reto completado":"¡Reto superado!")+"</p><h2>"+esc(e.title)+"</h2>"+
+    "<div class='bigstars'>"+[1,2,3].map(i=>"<span"+(i<=st?"":" class='off'")+">★</span>").join("")+"</div>"+
+    (prev?"<p class='soft'>"+(st>prev.stars?"¡Has mejorado tu marca!":"Tu mejor marca: "+prev.stars+" ★")+"</p>":"<p><b>+"+gained+" puntos</b> · ¡Cromo nuevo!</p>"+cromo(e,true))+
+    (opened?"<p class='unlock'>🔓 ¡Has abierto la "+esc(opened.name)+"!</p>":"")+
+    "<div class='learn'><b>Para recordar</b>"+esc(e.learn)+"</div><div class='row'><button class='btn ghost' type='button' data-act='go-map'>Mapa</button>"+
+    (nx?"<button class='btn' type='button' data-act='open' data-id='"+nx.id+"'>Siguiente reto →</button>":"<button class='btn' type='button' data-act='go-album'>Ver mi álbum</button>")+"</div></div>";
+  document.body.appendChild(ov);ov.querySelector(".btn:last-child").focus();
+  if(!prev||st===3)confetti();
+}
+
+/* ============ MISIÓN DE ESCRITURA ============ */
+const IND=new Set("algún alguno alguna algunos algunas ningún ninguno ninguna poco poca pocos pocas mucho mucha muchos muchas demasiado demasiada demasiados demasiadas todo toda todos todas varios varias bastante bastantes cualquier cualquiera otro otra otros otras nadie alguien nada algo".split(" "));
+const CARD=new Set("dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintiún veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos quinientos mil".split(" "));
+const ORD=/^(primer|primer[oa]s?|segund[oa]s?|tercer|tercer[oa]s?|cuart[oa]s?|quint[oa]s?|sext[oa]s?|s[ée]ptim[oa]s?|octav[oa]s?|noven[oa]s?|d[ée]cim[oa]s?|und[ée]cim[oa]s?|duod[ée]cim[oa]s?|decimo\S+|vig[ée]sim\S*|trig[ée]sim\S*|cuadrag[ée]sim\S*|quincuag[ée]sim\S*)$/;
+const SUF=/(ción|ciones|dad|dades|eros?|eras?|ezas?|istas?|ismos?|ales|al|bles?|icos?|icas?|inos?|inas?|osos?|osas?|ear|ecer|ificar|izar)$/;
+const NOSUF=new Set(["primero","primera","tercero","tercera","dinero","entero","entera","primeros","primeras"]);
+const TIL=["él","mí","tú","té","sí","dé"],PLN=["el","mi","tu","te","si","de"];
+const uniq=a=>[...new Set(a)];
+function updReqs(){
+  const t=S.mission,lines=t.split("\n").map(s=>s.trim()).filter(Boolean),tk=(t.toLowerCase().match(/[a-záéíóúüñ]+/g)||[]);
+  const ord=uniq(tk.filter(w=>ORD.test(w))),car=uniq(tk.filter(w=>CARD.has(w))),inds=uniq(tk.filter(w=>IND.has(w)));
+  const til=tk.filter(w=>TIL.includes(w)),pair=TIL.filter((w,k)=>tk.includes(w)&&tk.includes(PLN[k])).map((w,k)=>w);
+  const sfx=uniq(tk.filter(w=>w.length>=6&&SUF.test(w)&&!ORD.test(w)&&!NOSUF.has(w)));
+  const R=[
+    [lines.length>=2&&lines[0].split(/\s+/).length<=10,"Un título en la primera línea",lines[0]?"«"+lines[0].slice(0,40)+"»":""],
+    [tk.length>=50,"Al menos 50 palabras",tk.length+" palabras"],
+    [ord.length>=1&&ord.length+car.length>=2,"Dos numerales, uno de ellos ordinal",ord.concat(car).join(", ")],
+    [inds.length>=2,"Dos indefinidos",inds.join(", ")],
+    [til.length>=2,"Dos monosílabos con tilde (él, mí, tú, té, sí, dé)",uniq(til).join(", ")],
+    [pair.length>=1,"Una pareja completa: con tilde y sin tilde (por ejemplo, tú y tu)",pair.map(w=>w+" / "+PLN[TIL.indexOf(w)]).join(", ")],
+    [sfx.length>=3,"Tres palabras con sufijo",sfx.join(", ")],
+    [/^\s*(foto|dibujo|pie de foto)\s*:/im.test(t),"Un pie de foto: una línea que empiece por «Foto:» o «Dibujo:»",""]];
+  document.getElementById("reqs").innerHTML=R.map(r=>"<li class='"+(r[0]?"met":"")+"'><span class='mk'>"+(r[0]?"✔":"○")+"</span><span>"+esc(r[1])+(r[2]?"<small>He encontrado: "+esc(r[2])+"</small>":"")+"</span></li>").join("");
+  const all=R.every(r=>r[0]),b=document.getElementById("mdone"),m=document.getElementById("msg");
+  b.disabled=!all;m.className="msg"+(all?" good":"");m.textContent=all?"¡Lista completa! Ya puedes pegar tu cromo.":(R.filter(r=>r[0]).length+" de "+R.length+" cosas conseguidas.");
+}
+
+/* ============ EVENTOS ============ */
+let armed=null;
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i,it=cur&&cur.items[i];
+  if(a!=="reset"&&armed){clearTimeout(armed);armed=null}
+  if(["go-map","go-album","go-family","open"].includes(a)){const o=document.querySelector(".ov");if(o)o.remove()}
+  if(a==="go-map")return go("map");
+  if(a==="go-album")return go("album");
+  if(a==="go-family")return go("family");
+  if(a==="open")return open(+b.dataset.id);
+  if(a==="mute"){S.mute=!S.mute;save();return drawStats()}
+  if(a==="setname"){const v=document.getElementById("name-in").value.trim();if(!v)return document.getElementById("name-in").focus();S.name=v;save();return go("map")}
+  if(a==="reset"){if(!armed){b.textContent="¿Seguro? Pulsa otra vez para borrarlo todo";armed=setTimeout(()=>{armed=null;b.textContent="Borrar todo el progreso"},5000);return}
+    clearTimeout(armed);armed=null;S=blank();save();return go("map")}
+  if(a==="copy"){const txt=reportText(),box=document.getElementById("copybox");box.value=txt;
+    const fallback=()=>{box.hidden=false;box.focus();box.select();b.textContent="Selecciona el texto de abajo y cópialo"};
+    try{navigator.clipboard.writeText(txt).then(()=>{b.textContent="¡Copiado! Ya puedes pegarlo";box.hidden=true},fallback)}catch(e){fallback()}
+    return}
+  if(a==="check")return check();
+  if(a==="reveal")return reveal();
+  if(a==="finish-rev")return finish(true);
+  if(a==="mission-done"){cur.items=Array.from({length:8},()=>({first:true,t:"esc"}));cur.tries=1;sWin();return finish(false)}
+  if(!it||it.ok)return;
+  it.bad=false;it.fb="";
+  if(a==="opt"){it.sel[+b.dataset.p]=+b.dataset.o}
+  if(a==="tap"){const t=+b.dataset.t;it.on.has(t)?it.on.delete(t):it.on.add(t)}
+  if(a==="pick"){it.sel[+b.dataset.s]=+b.dataset.o}
+  if(a==="tilde"){const t=it.toks[+b.dataset.t];t.cur=flip(t.cur)}
+  if(a==="pool"){it.seq.push(+b.dataset.k)}
+  if(a==="seqrm"){it.seq.splice(+b.dataset.s,1)}
+  if(a==="cycle"){const s=+b.dataset.s;it.cur[s]=(it.cur[s]+1)%it.segs[s].opts.length}
+  tone([520],.04);redraw(i);
+  const sel=a==="opt"?"[data-act=opt][data-p='"+b.dataset.p+"'][data-o='"+b.dataset.o+"']":a==="tap"||a==="tilde"?"[data-t='"+b.dataset.t+"']":a==="pick"?"[data-s='"+b.dataset.s+"'][data-o='"+b.dataset.o+"']":a==="cycle"?"[data-s='"+b.dataset.s+"']":null;
+  const n=sel&&document.querySelector("#it"+i+" "+sel);if(n)n.focus();
+});
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.matches("input.ans")){const it=cur.items[+t.dataset.i];it.v=t.value;if(it.bad){it.bad=false;it.fb="";const el=document.getElementById("it"+t.dataset.i);el.classList.remove("bad");el.querySelector(".ifb").textContent=""}}
+  if(t.id==="mission"){S.mission=t.value;save();updReqs()}
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Enter"&&ev.target.matches("input.ans")){ev.preventDefault();
+    const all=[...document.querySelectorAll("input.ans:not([readonly])")],k=all.indexOf(ev.target);
+    if(k<all.length-1)all[k+1].focus();else check()}
+  if(ev.key==="Enter"&&ev.target.id==="name-in")document.querySelector("[data-act=setname]").click();
+});
+go("map");
+})();
+</script>
+
+</body>
+</html>

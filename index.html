@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Biblioteca de cuadernos de repaso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#fff8ec;--tinta:#2d2a26;--suave:#6f6a62;--tarjeta:#fff}
+@media (prefers-color-scheme:dark){:root{--fondo:#1d1b19;--tinta:#f3efe8;--suave:#b8b1a6;--tarjeta:#2a2725}}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,"Segoe UI",sans-serif;background:var(--fondo);color:var(--tinta)}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font-family:"Baloo 2",sans-serif;font-size:clamp(30px,6vw,46px);margin:0}
+h2{font-family:"Baloo 2",sans-serif;font-size:28px;margin:34px 0 10px}
+.intro{color:var(--suave);font-size:17px;max-width:680px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cuaderno{display:flex;flex-direction:column;gap:4px;background:var(--tarjeta);color:var(--tinta);text-decoration:none;border-radius:18px;padding:16px;
+  border-top:8px solid var(--c);box-shadow:0 4px 14px rgba(0,0,0,.1);transition:transform .15s}
+.cuaderno:hover,.cuaderno:focus{transform:translateY(-3px);outline:none;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.em{font-size:40px;line-height:1}.tema{color:var(--suave);font-weight:800;font-size:14px}
+.cuaderno b{font-family:"Baloo 2",sans-serif;font-size:22px;line-height:1.15}.desc{color:var(--suave);font-size:14px}
+.jugar{margin-top:auto;padding-top:8px;color:var(--c);font-weight:800}
+.nuevo{background:#f2b632;color:#3b2600;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:4px}
+.nota{margin-top:40px;color:var(--suave);font-size:14px;border-top:1px solid rgba(128,128,128,.3);padding-top:14px}
+@media (prefers-reduced-motion:reduce){.cuaderno{transition:none}}
+</style></head><body><div class="wrap">
+<h1>📚 Biblioteca de cuadernos de repaso</h1>
+<p class="intro">Elige tu asignatura y tu tema, ¡y a jugar! Tu progreso se guarda solo en este ordenador. Usa siempre el mismo navegador.</p>
+<section><h2 style="color:#2f9e5b">🔬 Ciencias</h2><div class="rejilla"><a class="cuaderno" href="cuadernos/ciencias/unit-3-life-begins.html" style="--c:#2f9e5b">
+  <span class="em">🧬</span>
+  <span class="tema">Unit 3 · Life Begins <span class="nuevo">¡Nuevo!</span></span>
+  <b>Life Begins!</b>
+  <span class="desc">Reproducción humana: aparato reproductor, células sexuales y fecundación (en inglés).</span>
+  <span class="jugar">Jugar ▶</span></a></div></section><section><h2 style="color:#d35400">🇫🇷 Francés</h2><div class="rejilla"><a class="cuaderno" href="cuadernos/frances/tema-1.html" style="--c:#d35400">
+  <span class="em">🏰</span>
+  <span class="tema">Tema 1 <span class="nuevo">¡Nuevo!</span></span>
+  <b>Misión Disneyland Paris</b>
+  <span class="desc">Être y avoir, números del 1 al 40, colores, saludos y vocabulario.</span>
+  <span class="jugar">Jugar ▶</span></a></div></section><section><h2 style="color:#7d3c98">🇬🇧 Inglés</h2><div class="rejilla"><a class="cuaderno" href="cuadernos/ingles/unit-2-let-s-be-green.html" style="--c:#7d3c98">
+  <span class="em">⚡</span>
+  <span class="tema">Unit 2 · Let&#x27;s be green <span class="nuevo">¡Nuevo!</span></span>
+  <b>Poké English</b>
+  <span class="desc">Comparativos, superlativos, too y enough con Pokémon.</span>
+  <span class="jugar">Jugar ▶</span></a></div></section><section><h2 style="color:#c0392b">📖 Lengua</h2><div class="rejilla"><a class="cuaderno" href="cuadernos/lengua/tema-3.html" style="--c:#c0392b">
+  <span class="em">✏️</span>
+  <span class="tema">Tema 3 <span class="nuevo">¡Nuevo!</span></span>
+  <b>Cuadernillo de repaso</b>
+  <span class="desc">Relatos, numerales e indefinidos, monosílabos y sufijos.</span>
+  <span class="jugar">Jugar ▶</span></a></div></section><section><h2 style="color:#2a7bc0">📐 Matemáticas</h2><div class="rejilla"><a class="cuaderno" href="cuadernos/matematicas/tema-3-numeros-enteros.html" style="--c:#2a7bc0">
+  <span class="em">🐉</span>
+  <span class="tema">Tema 3 · Números enteros <span class="nuevo">¡Nuevo!</span></span>
+  <b>Reino de Enteria</b>
+  <span class="desc">Enteros, recta numérica, sumas y restas y problemas.</span>
+  <span class="jugar">Jugar ▶</span></a><a class="cuaderno" href="cuadernos/matematicas/tema-4-angulos.html" style="--c:#2a7bc0">
+  <span class="em">🧭</span>
+  <span class="tema">Tema 4 · Ángulos <span class="nuevo">¡Nuevo!</span></span>
+  <b>La Brújula del Capitán</b>
+  <span class="desc">Medida y tipos de ángulos, grados-minutos-segundos, traslaciones y simetrías.</span>
+  <span class="jugar">Jugar ▶</span></a></div></section>
+<p class="nota">6 cuadernos · Actualizado el 08/12/2026</p>
+</div></body></html>

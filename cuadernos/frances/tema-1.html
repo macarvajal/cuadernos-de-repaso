@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Misión Disneyland Paris</title>
+<style>
+  :root {
+    --ink: #1f2a44; --muted: #625c7c; --bg: #f7f4ff; --card: #ffffff;
+    --purple: #5b3cc4; --purple-dark: #3a237e; --gold: #f6c453; --gold-soft: #fff6d6;
+    --pink: #e84a8a; --mint: #1f9e7a; --mint-soft: #e6f8f1; --amber: #a86a12; --amber-soft: #fff4dc;
+    --red: #d64545; --red-soft: #fdeaea; --line: #e6def8; --shadow: 0 8px 24px rgba(58,35,126,0.10);
+    --hero: linear-gradient(135deg, #3a237e, #6a4fd6 60%, #b86adf);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Tahoma, Verdana, sans-serif; color: var(--ink);
+    background: radial-gradient(1200px 500px at 10% -10%, #ffeef7 0%, transparent 60%),
+      radial-gradient(900px 400px at 90% 0%, #e8f0ff 0%, transparent 60%), var(--bg);
+    min-height: 100vh; line-height: 1.45; overflow-x: hidden;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 14px 16px 60px; }
+  button { font-family: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+  h2.sec { font-family: Georgia, serif; color: var(--purple-dark); margin: 20px 4px 6px; font-size: 24px; }
+  p.sub { color: var(--muted); margin: 0 4px 14px; }
+
+  /* Barra superior */
+  .topbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--hero); color: #fff;
+    border-radius: 20px; padding: 12px 16px; box-shadow: var(--shadow); }
+  .brand { font-weight: 800; font-size: 19px; flex: 1; min-width: 190px; }
+  .brand small { display: block; font-weight: 400; font-size: 13px; opacity: .9; }
+  .pill { background: rgba(255,255,255,.18); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .iconbtn { background: rgba(255,255,255,.18); color: #fff; border: 0; border-radius: 999px; min-width: 44px; min-height: 40px; padding: 6px 10px; font-size: 16px; font-weight: 700; }
+  .xpbar { flex-basis: 100%; height: 8px; background: rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; }
+  .xpbar > div { height: 100%; background: var(--gold); width: 0; transition: width .4s; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .nav button { flex: 1; min-width: 92px; min-height: 44px; border: 0; border-radius: 12px; background: #fff; color: var(--purple-dark);
+    font-weight: 800; font-size: 15px; box-shadow: var(--shadow); }
+  .nav button.on { background: var(--purple); color: #fff; }
+  .warn { background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 8px 12px; margin-top: 10px; font-size: 14px; }
+
+  /* Inputs y botones */
+  input[type=text] { font-family: inherit; font-size: 20px; padding: 11px 14px; border: 2px solid #d9d0ef; border-radius: 12px;
+    outline: none; width: min(440px, 100%); background: #fcfbff; color: var(--ink); min-height: 48px; }
+  input[type=text]:focus { border-color: #8a6fe0; box-shadow: 0 0 0 3px rgba(138,111,224,.15); }
+  input.ok { border-color: var(--mint); background: var(--mint-soft); }
+  input.almost { border-color: var(--amber); background: var(--amber-soft); }
+  input.bad { border-color: var(--red); background: var(--red-soft); }
+  .btn { border: 0; border-radius: 12px; padding: 11px 18px; min-height: 46px; font-size: 17px; font-weight: 800;
+    background: var(--purple); color: #fff; box-shadow: 0 4px 0 var(--purple-dark); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--purple-dark); }
+  .btn.gold { background: var(--gold); color: #4a3400; box-shadow: 0 4px 0 #c99a2a; }
+  .btn.ghost { background: #efeafb; color: var(--purple-dark); box-shadow: 0 4px 0 #d6cdee; }
+  .btn.small { font-size: 15px; padding: 8px 12px; min-height: 44px; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .card { margin-top: 14px; background: var(--card); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+
+  /* Inicio / perfiles */
+  .center { text-align: center; }
+  .castle { font-size: 60px; line-height: 1; }
+  .start h1 { font-family: Georgia, serif; color: var(--purple-dark); margin: 10px 0 6px; font-size: 28px; }
+  .start p { color: var(--muted); max-width: 600px; margin: 6px auto; }
+  .profiles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+  .profile { border: 2px solid #ddd3f3; background: #fcfbff; border-radius: 16px; padding: 10px 16px; min-height: 56px; font-size: 18px; font-weight: 800; color: var(--purple-dark); }
+  .profile small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .companions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+  .comp { font-size: 34px; width: 64px; height: 64px; border-radius: 16px; border: 3px solid #ddd3f3; background: #fff; }
+  .comp.on { border-color: var(--purple); background: #f3effb; }
+
+  /* Mapa */
+  .hello { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .hello .face { font-size: 46px; }
+  .hello .txt { flex: 1; min-width: 200px; }
+  .map { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .land { position: relative; text-align: left; border: 0; border-radius: 18px; padding: 14px; background: var(--card); box-shadow: var(--shadow);
+    display: flex; gap: 12px; align-items: center; border-left: 8px solid var(--c, var(--purple)); color: var(--ink); min-height: 96px; }
+  .land:hover:not(.locked) { transform: translateY(-2px); }
+  .land.locked { filter: grayscale(1); opacity: .55; cursor: not-allowed; }
+  .land .ico { font-size: 34px; width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #f3effb; flex-shrink: 0; }
+  .land .num { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .land .t { font-weight: 800; font-size: 17px; color: var(--purple-dark); }
+  .land .s { font-size: 13px; color: var(--muted); }
+  .land .stars { margin-top: 3px; font-size: 17px; letter-spacing: 2px; }
+  .land .lock { position: absolute; top: 8px; right: 10px; font-size: 16px; }
+  .land.special { border-left-color: var(--gold); background: linear-gradient(135deg, #fff, #fff8e3); }
+  .diploma { margin-top: 16px; border-radius: 20px; padding: 18px; text-align: center; background: linear-gradient(135deg, #fff6d6, #ffe7f1); border: 3px dashed var(--gold); }
+  .diploma h3 { font-family: Georgia, serif; color: var(--purple-dark); margin: 6px 0; font-size: 22px; }
+
+  /* Juego */
+  .playhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .playhead h2 { margin: 0; font-family: Georgia, serif; color: var(--purple-dark); font-size: 21px; flex: 1; min-width: 170px; }
+  .progress { height: 14px; background: #e9e2f7; border-radius: 999px; overflow: hidden; margin: 12px 0 4px; }
+  .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--gold)); transition: width .3s; }
+  .meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); font-weight: 700; gap: 8px; flex-wrap: wrap; }
+  .combo { color: #c2410c; }
+  details.guide { margin-top: 12px; background: var(--gold-soft); border-radius: 16px; padding: 10px 16px; border: 1px solid #f3dfa0; }
+  details.guide summary { font-weight: 800; color: #7a5a00; cursor: pointer; min-height: 28px; }
+  .guide table { border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+  .guide td, .guide th { padding: 3px 10px 3px 0; text-align: left; vertical-align: top; }
+  .cols { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+  .tip { background: #fff; border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
+  b.fr { color: var(--purple-dark); }
+  .numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 14px; font-size: 14px; }
+  .qtag { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px; background: #f0ebfa; color: var(--purple); }
+  .qtag.w { background: #ffe8f1; color: #a52a5c; }
+  .qtag.d { background: #e4edff; color: #2b4a9a; }
+  .prompt { font-size: 21px; margin: 12px 0 8px; overflow-wrap: anywhere; }
+  .blank { display: inline-block; min-width: 64px; border-bottom: 3px solid var(--purple); margin: 0 4px; }
+  .visual { font-size: 60px; text-align: center; margin: 6px 0; line-height: 1.1; }
+  .visual .big { font-size: 54px; font-weight: 800; color: var(--purple-dark); font-family: Georgia, serif; }
+  .visual .quote { font-size: 26px; font-weight: 800; color: var(--purple-dark); background: #f6f2ff; border-radius: 14px; padding: 10px 16px; display: inline-block; }
+  .swatch { display: inline-block; width: 110px; height: 70px; border-radius: 14px; border: 3px solid #cfc5ea; vertical-align: middle; }
+  .hint { font-size: 15px; color: var(--muted); margin: 4px 0 8px; }
+  .say { border: 0; background: #e4edff; border-radius: 999px; min-height: 44px; padding: 8px 14px; font-size: 18px; font-weight: 700; color: #2b4a9a; vertical-align: middle; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+  .opt { border: 2px solid #ddd3f3; background: #fcfbff; border-radius: 14px; padding: 13px; min-height: 54px; font-size: 19px; font-weight: 700; color: var(--ink); }
+  .opt:hover:not(:disabled) { border-color: #8a6fe0; background: #f6f2ff; }
+  .opt.ok { border-color: var(--mint); background: var(--mint-soft); }
+  .opt.bad { border-color: var(--red); background: var(--red-soft); }
+  .opt:disabled { cursor: default; }
+  .opt .swatch { width: 100%; height: 46px; }
+  .writerow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .keys span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .key { border: 1px solid #d9d0ef; background: #fff; border-radius: 10px; min-width: 44px; min-height: 44px; font-size: 19px; font-weight: 700; color: var(--purple-dark); }
+  .key:hover { background: #f3effb; }
+  .feedback { margin-top: 14px; border-radius: 14px; padding: 12px 14px; font-size: 17px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--mint-soft); color: #13664f; }
+  .feedback.almost { background: var(--amber-soft); color: #6f4600; }
+  .feedback.bad { background: var(--red-soft); color: #8a1f1f; }
+  .feedback .ans { font-weight: 800; font-size: 19px; }
+  .feedback .why { display: block; margin-top: 6px; font-size: 15px; }
+  .feedback .mini { border: 0; background: rgba(255,255,255,.75); border-radius: 999px; padding: 4px 12px; margin-left: 6px; font-size: 15px; min-height: 34px; }
+  .nextrow { margin-top: 14px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .timer { font-size: 28px; font-weight: 800; color: var(--pink); }
+
+  /* Resultado */
+  .bigstars { font-size: 52px; letter-spacing: 6px; margin: 8px 0; }
+  .row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .remember { text-align: left; background: var(--gold-soft); border-radius: 14px; padding: 10px 14px; margin-top: 14px; }
+  .review { text-align: left; margin-top: 14px; font-size: 15px; }
+  .review li { margin: 4px 0; }
+  .cromo-new { display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 16px; background: #f3effb; font-weight: 800; color: var(--purple-dark); }
+
+  /* Tienda y álbum */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .item { background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); text-align: center; }
+  .item .e { font-size: 44px; }
+  .item .n { font-weight: 800; color: var(--purple-dark); }
+  .item .p { font-size: 14px; color: var(--muted); margin: 4px 0 8px; }
+  .cromo { border-radius: 18px; padding: 14px 10px; text-align: center; background: #fff; box-shadow: var(--shadow); border: 3px solid #eee; min-height: 150px; }
+  .cromo.got { border-color: var(--c, var(--purple)); }
+  .cromo.shiny { background: linear-gradient(135deg, #fff6d6, #ffe7f1, #e8f0ff); border-color: var(--gold); }
+  .cromo.no { filter: grayscale(1); opacity: .45; }
+  .cromo .e { font-size: 44px; }
+  .cromo .n { font-weight: 800; color: var(--purple-dark); font-size: 15px; }
+  .cromo .d { font-size: 13px; color: var(--muted); }
+
+  /* Familia */
+  table.rep { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.rep th, table.rep td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.rep th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+  .tablewrap { overflow-x: auto; }
+  .st { font-weight: 800; border-radius: 999px; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
+  .st.dom { background: var(--mint-soft); color: #13664f; }
+  .st.casi { background: var(--amber-soft); color: #6f4600; }
+  .st.rep { background: var(--red-soft); color: #8a1f1f; }
+  .st.fal { background: #eee; color: #555; }
+  textarea#copyArea { width: 100%; height: 160px; margin-top: 10px; font-family: monospace; font-size: 12px; }
+
+  .toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%) translateY(-140px); background: #fff; color: var(--purple-dark);
+    font-weight: 800; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 30px rgba(0,0,0,.18); transition: transform .3s; z-index: 50; font-size: 17px; max-width: 92vw; text-align: center; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .confetti { position: fixed; top: -30px; font-size: 22px; pointer-events: none; z-index: 40; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+  .pop { animation: pop .5s ease; }
+  @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media (max-width: 520px) {
+    .prompt { font-size: 18px; } .visual { font-size: 50px; } .opt { font-size: 17px; }
+    .brand { font-size: 17px; } .nav button { min-width: 0; font-size: 14px; }
+    .visual .quote { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar" id="topbar">
+    <div class="brand">🏰 Misión Disneyland Paris<small>Repaso de francés · Tema 1</small></div>
+    <span class="pill" id="hudName">🎟️ —</span>
+    <span class="pill" id="hudLevel" title="Nivel">Nv 1</span>
+    <span class="pill" title="Monedas">🪙 <span id="hudCoins">0</span></span>
+    <span class="pill" title="Estrellas">⭐ <span id="hudStars">0</span></span>
+    <button class="iconbtn" id="soundBtn" title="Sonido">🔊</button>
+    <button class="iconbtn" id="switchBtn" title="Cambiar de jugador">👥</button>
+    <div class="xpbar" title="Experiencia"><div id="xpFill"></div></div>
+  </div>
+  <div id="storageWarn" class="warn hidden">⚠️ El progreso no se guardará en este navegador (modo privado o almacenamiento bloqueado).</div>
+  <nav class="nav hidden" id="nav">
+    <button data-s="mapa">🗺️ Mapa</button>
+    <button data-s="repaso">🎯 Repaso</button>
+    <button data-s="tienda">🛍️ Tienda</button>
+    <button data-s="album">📒 Álbum</button>
+    <button data-s="familia">👨‍👩‍👦 Familia</button>
+  </nav>
+
+  <section id="inicio" class="card start center hidden">
+    <div class="castle">🏰✨🎆</div>
+    <h1>Bienvenue à Disneyland Paris !</h1>
+    <p>Recorre las <b>8 zonas</b> del parque, vence al <b>Gran Desfile</b> (examen final) y abre la <b>Zona Experto</b>. Cada zona empieza fácil y acaba con respuestas <b>escritas</b>.</p>
+    <p>Fíjate en las <b>tildes</b> (é è ê ç ë…), los <b>apóstrofes</b> (j'ai, m'appelle) y los <b>guiones</b> (dix-sept). Si fallas solo en eso, verás un <b>🟡 ¡Casi!</b></p>
+    <div id="profileList"></div>
+    <div class="card" style="box-shadow:none;border:2px dashed #ddd3f3">
+      <b>Nuevo jugador</b>
+      <div style="margin:10px 0;font-size:20px;font-weight:700;color:var(--purple-dark)">Je m'appelle <input type="text" id="nameInput" placeholder="tu nombre" maxlength="20" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" style="width:200px"></div>
+      <div>Elige tu compañero de aventura:</div>
+      <div class="companions" id="compPick"></div>
+      <button class="btn gold" id="startBtn">¡Entrar al parque! 🎟️</button>
+    </div>
+  </section>
+
+  <section id="mapa" class="hidden">
+    <div class="card hello" id="hello"></div>
+    <h2 class="sec">🗺️ Mapa del parque</h2>
+    <p class="sub">Abre la <b>📜 Chuleta</b> dentro de cada zona para repasar. Hay dos zonas abiertas a la vez; al terminar una se abre otra.</p>
+    <div class="map" id="mapGrid"></div>
+    <h2 class="sec">🎪 Atracciones especiales</h2>
+    <div class="map" id="specialGrid"></div>
+    <div id="diploma"></div>
+  </section>
+
+  <section id="juego" class="hidden">
+    <div class="playhead">
+      <button class="btn ghost small" id="backBtn">← Salir</button>
+      <h2 id="playTitle"></h2>
+      <span class="pill" style="background:#fff;color:var(--purple-dark);box-shadow:var(--shadow)">🪙 <span id="runCoins">0</span></span>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="meta"><span id="qCount"></span><span class="combo" id="comboTxt"></span></div>
+    <details class="guide" id="guide"><summary>📜 Chuleta: repasa antes de responder</summary><div id="guideBody"></div></details>
+    <div class="card" id="qCard"></div>
+  </section>
+
+  <section id="resultado" class="hidden"><div class="card center" id="resultCard"></div></section>
+  <section id="repaso" class="hidden"></section>
+  <section id="tienda" class="hidden"></section>
+  <section id="album" class="hidden"></section>
+  <section id="familia" class="hidden"></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* =========================================================
+   DATOS DEL TEMA (ver referencia-frances-tema1.md)
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const BL = '<span class="blank"></span>';
+
+const SKILLS = {
+  saludos: 'Saludos', identite: "Je m'appelle / carte d'identité", couleurs: 'Colores', nombres20: 'Números 1–20',
+  nombres40: 'Números 21–40', etre: 'Verbo être', avoir: 'Verbo avoir', halloween: 'Vocabulario Halloween',
+  noel: 'Vocabulario Navidad', frases: 'Frases completas'
+};
+const RULES = {
+  saludos: '<b>Bonjour</b> = buenos días · <b>Salut</b> = hola (amigos) · <b>Bonsoir</b> = buenas tardes/noches · <b>Au revoir</b> = adiós.',
+  identite: "<b>Je m'appelle</b> lleva apóstrofe (me + appelle → m'appelle), doble p y doble l. prénom = nombre, nom = apellido, âge = edad, adresse = dirección.",
+  couleurs: 'bleu, jaune, rouge, vert, gris, marron, orange, rose, noir, blanc, violet, beige. Ojo: ma<b>rr</b>on, blan<b>c</b>, ver<b>t</b>.',
+  nombres20: '17, 18 y 19 llevan guion: dix<b>-</b>sept, dix<b>-</b>huit, dix<b>-</b>neuf. No confundas deux (2) y douze (12), quatre (4) y quatorze (14).',
+  nombres40: '21 y 31 llevan «et»: vingt <b>et</b> un, trente <b>et</b> un. Los demás, guion: vingt<b>-</b>deux, trente<b>-</b>cinq. 40 = quarante.',
+  etre: 'je suis · tu es · il/elle est · nous sommes · vous <b>êtes</b> (con ê) · ils/elles sont.',
+  avoir: "<b>j'ai</b> (nunca «je ai») · tu as · il/elle a · nous avons · vous avez · ils/elles ont. La edad va con avoir: J'ai onze ans.",
+  halloween: "fant<b>ô</b>me, sorci<b>è</b>re, araign<b>é</b>e, <b>l'</b>araignée, chauve<b>-</b>souris. ¡Des bonbons ou un sort !",
+  noel: "No<b>ë</b>l, p<b>è</b>re Noël, <b>l'é</b>toile, tra<b>î</b>neau, bo<b>nh</b>o<b>mm</b>e de neige. Joyeux Noël !",
+  frases: "Repasa cada pieza: pronombre + verbo (je suis / j'ai), número, color y vocabulario. Las tildes y apóstrofes cuentan."
+};
+
+const UNITS = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+function numWord(n) {
+  if (n < 20) return UNITS[n];
+  if (n === 20) return 'vingt';
+  if (n < 30) return n === 21 ? 'vingt et un' : 'vingt-' + UNITS[n - 20];
+  if (n === 30) return 'trente';
+  if (n < 40) return n === 31 ? 'trente et un' : 'trente-' + UNITS[n - 30];
+  return 'quarante';
+}
+const numAnswers = n => { const w = numWord(n); return w.includes(' et ') ? [w, w.replace(/ /g, '-')] : [w]; };
+function nearNums(n, lo, hi) {
+  const cand = [n - 1, n + 1, n - 10, n + 10, n - 2, n + 2, n + 20, n - 20, n + 3].filter(x => x >= lo && x <= hi && x !== n);
+  return shuffle([...new Set(cand)]).slice(0, 3);
+}
+
+const COLORS = [
+  ['bleu', 'azul', '#3b8fe0'], ['jaune', 'amarillo', '#f7d21e'], ['rouge', 'rojo', '#e03131'],
+  ['vert', 'verde', '#2f9e44'], ['gris', 'gris', '#8a9097'], ['marron', 'marrón', '#7b4a26'],
+  ['orange', 'naranja', '#f08c00'], ['rose', 'rosa', '#f4a6c6'], ['noir', 'negro', '#151515'],
+  ['blanc', 'blanco', '#ffffff'], ['violet', 'morado / violeta', '#8e5bd1'], ['beige', 'beige', '#e2cba6']
+];
+const swatch = hex => `<span class="swatch" style="background:${hex}"></span>`;
+
+const HALLO = [
+  ['🎃', 'la citrouille', 'citrouille', 'la calabaza'], ['🧙‍♀️', 'la sorcière', 'sorcière', 'la bruja'],
+  ['👻', 'le fantôme', 'fantôme', 'el fantasma'], ['🦇', 'la chauve-souris', 'chauve-souris', 'el murciélago'],
+  ['🕷️', "l'araignée", 'araignée', 'la araña'], ['💀', 'le squelette', 'squelette', 'el esqueleto'],
+  ['🍬', 'les bonbons', 'bonbons', 'los caramelos'], ['🧹', 'le balai', 'balai', 'la escoba'],
+  ['🧛', 'le vampire', 'vampire', 'el vampiro'], ['🐈‍⬛', 'le chat noir', 'chat noir', 'el gato negro'],
+  ['🕸️', "la toile d'araignée", "toile d'araignée", 'la telaraña']
+];
+const NOEL = [
+  ['🎅', 'le père Noël', 'père Noël', 'Papá Noel'], ['🎄', 'le sapin de Noël', 'sapin de Noël', 'el árbol de Navidad'],
+  ['🎁', 'le cadeau', 'cadeau', 'el regalo'], ['⭐', "l'étoile", 'étoile', 'la estrella'],
+  ['❄️', 'la neige', 'neige', 'la nieve'], ['⛄', 'le bonhomme de neige', 'bonhomme de neige', 'el muñeco de nieve'],
+  ['🦌', 'le renne', 'renne', 'el reno'], ['🕯️', 'la bougie', 'bougie', 'la vela'],
+  ['🔔', 'la cloche', 'cloche', 'la campana'], ['🛷', 'le traîneau', 'traîneau', 'el trineo']
+];
+const ETRE = [['je', 'suis'], ['tu', 'es'], ['il', 'est'], ['elle', 'est'], ['on', 'est'], ['nous', 'sommes'], ['vous', 'êtes'], ['ils', 'sont'], ['elles', 'sont']];
+const AVOIR = [['tu', 'as'], ['il', 'a'], ['elle', 'a'], ['on', 'a'], ['nous', 'avons'], ['vous', 'avez'], ['ils', 'ont'], ['elles', 'ont']];
+const ES_PRON = { je: 'yo', tu: 'tú', il: 'él', elle: 'ella', nous: 'nosotros', vous: 'vosotros', ils: 'ellos', elles: 'ellas' };
+const ES_ETRE = { je: 'soy', tu: 'eres', il: 'es', elle: 'es', nous: 'somos', vous: 'sois', ils: 'son', elles: 'son' };
+const ES_AVOIR = { tu: 'tienes', il: 'tiene', elle: 'tiene', nous: 'tenemos', vous: 'tenéis', ils: 'tienen', elles: 'tienen' };
+const NAMES = ['Léa', 'Hugo', 'Chloé', 'Paul', 'Zoé', 'Théo', 'Inès', 'Lucas'];
+
+/* Constructores: C = elegir, W = escribir */
+const C = (sk, prompt, visual, opts, answer, x = {}) => ({ sk, type: 'choice', prompt, visual, opts: [...new Set(opts)], answer, ...x });
+const W = (sk, prompt, visual, answers, x = {}) => ({ sk, type: 'write', prompt, visual, answers, ...x });
+const optsFrom = (correct, pool, n = 4) => [correct, ...shuffle([...new Set(pool.filter(x => x !== correct))]).slice(0, n - 1)];
+
+/* Bancos por habilidad: devuelven { easy: [...], hard: [...] } */
+const BANK = {
+  saludos: () => ({
+    easy: [
+      C('saludos', '¿Cómo saludas a un amigo? <i>(¡Hola!)</i>', '👋', ['Salut', 'Bonsoir', 'Merci', 'Au revoir'], 'Salut'),
+      C('saludos', 'Llegas a Disneyland por la <b>mañana</b>. Saludas diciendo…', '🌅', ['Bonjour', 'Bonsoir', 'Au revoir'], 'Bonjour'),
+      C('saludos', 'Vuelves al hotel por la <b>tarde-noche</b>. Saludas diciendo…', '🌙', ['Bonsoir', 'Bonjour', 'Au revoir'], 'Bonsoir'),
+      C('saludos', 'Te despides al salir del parque. Dices…', '👋', ['Au revoir', 'Bonjour', 'Bonsoir', 'Salut'], 'Au revoir'),
+      C('saludos', '«<b>Salut</b>» significa…', '💬', ['hola', 'adiós', 'gracias', 'buenas noches'], 'hola', { say: 'Salut' }),
+      C('saludos', '«<b>Bonjour</b>» significa…', '💬', ['buenos días', 'buenas noches', 'hola amigo', 'adiós'], 'buenos días', { say: 'Bonjour' }),
+      C('saludos', '«<b>Bonsoir</b>» significa…', '💬', ['buenas tardes / noches', 'buenos días', 'adiós', 'hasta mañana'], 'buenas tardes / noches', { say: 'Bonsoir' }),
+      C('saludos', '«<b>Au revoir</b>» significa…', '💬', ['adiós', 'hola', 'buenos días', 'por favor'], 'adiós', { say: 'Au revoir' }),
+      C('saludos', 'Ves a tu profesora por la mañana. Le dices…', '👩‍🏫', ['Bonjour', 'Bonsoir', 'Au revoir'], 'Bonjour'),
+      C('saludos', '¿Cuál está bien escrito? <i>(buenos días)</i>', '✍️', ['bonjour', 'bonjur', 'bonyour', 'bonjoir'], 'bonjour'),
+      C('saludos', '¿Cuál está bien escrito? <i>(buenas tardes)</i>', '✍️', ['bonsoir', 'bonsoar', 'bonsuar', 'bonsior'], 'bonsoir'),
+      C('saludos', '¿Cuál está bien escrito? <i>(adiós)</i>', '✍️', ['au revoir', 'o revoir', 'au revoar', 'au rebuar'], 'au revoir')
+    ],
+    hard: [
+      W('saludos', 'Escribe en francés: <b>¡Hola!</b> (a un amigo)', '👋', ['salut']),
+      W('saludos', 'Escribe en francés: <b>Buenos días</b>', '🌅', ['bonjour']),
+      W('saludos', 'Escribe en francés: <b>Buenas tardes / noches</b>', '🌙', ['bonsoir']),
+      W('saludos', 'Escribe en francés: <b>Adiós</b>', '👋', ['au revoir']),
+      W('saludos', 'Saludas a tu amiga Léa: <b>¡Hola, Léa!</b>', '👧', ['salut léa']),
+      W('saludos', 'Llegas a la cena del hotel. ¿Qué dices? <i>(buenas noches al llegar)</i>', '🍽️', ['bonsoir']),
+      W('saludos', 'Entras al colegio por la mañana. ¿Qué dices?', '🏫', ['bonjour'])
+    ]
+  }),
+  identite: (name) => {
+    const n1 = pick(NAMES, 3);
+    return {
+      easy: [
+        C('identite', "«<b>Je m'appelle Miguel</b>» significa…", '🪪', ['Me llamo Miguel', 'Tengo a Miguel', 'Soy de Miguel', 'Miguel me llama'], 'Me llamo Miguel'),
+        C('identite', "«<b>Comment tu t'appelles ?</b>» significa…", '❓', ['¿Cómo te llamas?', '¿Cuántos años tienes?', '¿Dónde vives?', '¿Cómo estás?'], '¿Cómo te llamas?'),
+        C('identite', "En la carte d'identité, «<b>prénom</b>» significa…", '🪪', ['nombre', 'apellido', 'edad', 'dirección'], 'nombre'),
+        C('identite', "En la carte d'identité, «<b>nom</b>» significa…", '🪪', ['apellido', 'nombre', 'edad', 'dirección'], 'apellido'),
+        C('identite', "En la carte d'identité, «<b>âge</b>» significa…", '🎂', ['edad', 'nombre', 'apellido', 'dirección'], 'edad'),
+        C('identite', "En la carte d'identité, «<b>adresse</b>» significa…", '🏠', ['dirección', 'apellido', 'edad', 'nombre'], 'dirección'),
+        C('identite', '¿Cómo se dice <b>apellido</b>?', '🪪', ['nom', 'prénom', 'âge', 'adresse'], 'nom'),
+        C('identite', '¿Cómo se dice <b>nombre</b> (de pila)?', '🪪', ['prénom', 'nom', 'âge', 'adresse'], 'prénom'),
+        C('identite', '¿Cómo se dice <b>dirección</b>?', '🏠', ['adresse', 'âge', 'nom', 'prénom'], 'adresse'),
+        C('identite', '¿Cuál está <b>bien escrito</b>?', '✍️', ["Je m'appelle", 'Je mappelle', 'Je me appelle', "Je m'apelle"], "Je m'appelle"),
+        C('identite', '¿Cuál está bien escrito? <i>(edad)</i>', '✍️', ['âge', 'age', 'agé', 'àge'], 'âge'),
+        C('identite', '¿Cuál está bien escrito? <i>(nombre de pila)</i>', '✍️', ['prénom', 'prenom', 'prènom', 'prênom'], 'prénom'),
+        C('identite', '¿Cuál está bien escrito? <i>(dirección)</i>', '✍️', ['adresse', 'adress', 'addresse', 'adrese'], 'adresse')
+      ],
+      hard: [
+        W('identite', `Escribe en francés: <b>Me llamo ${esc(name)}</b>`, '🪪', [`je m'appelle ${name.toLowerCase()}`], { fixed: true }),
+        ...n1.map(n => W('identite', `Escribe en francés: <b>Me llamo ${n}</b>`, '🙂', [`je m'appelle ${n.toLowerCase()}`])),
+        W('identite', 'Escribe en francés la palabra <b>edad</b>', '🎂', ['âge', "l'âge"]),
+        W('identite', 'Escribe en francés <b>nombre</b> (de pila)', '🪪', ['prénom', 'le prénom']),
+        W('identite', 'Escribe en francés <b>apellido</b>', '🪪', ['nom', 'le nom']),
+        W('identite', 'Escribe en francés <b>dirección</b>', '🏠', ['adresse', "l'adresse"]),
+        W('identite', "Completa la pregunta: Comment tu t'" + BL + ' ? <i>(¿Cómo te llamas?)</i>', '❓', ['appelles'])
+      ]
+    };
+  },
+  couleurs: () => ({
+    easy: [
+      ...COLORS.map(([fr, , hex]) => C('couleurs', '¿De qué color es? <i>(en francés)</i>', swatch(hex), optsFrom(fr, COLORS.map(c => c[0])), fr, { fr })),
+      ...COLORS.map(([fr, es]) => C('couleurs', `¿Qué significa <b>${fr}</b>?`, '🎨', optsFrom(es, COLORS.map(c => c[1])), es, { say: fr })),
+      ...COLORS.map(([fr]) => C('couleurs', `Toca el color <b>${fr}</b>`, '👆', optsFrom(fr, COLORS.map(c => c[0])), fr, { swatchOpts: true, say: fr }))
+    ],
+    hard: [
+      ...COLORS.map(([fr, , hex]) => W('couleurs', 'Escribe este color en francés', swatch(hex), [fr])),
+      W('couleurs', `La citrouille est ${BL}. <i>(naranja)</i>`, '🎃', ['orange']),
+      W('couleurs', `Le sapin est ${BL}. <i>(verde)</i>`, '🎄', ['vert']),
+      W('couleurs', `Le château de la Belle au Bois Dormant est ${BL}. <i>(rosa)</i>`, '🏰', ['rose']),
+      W('couleurs', `Le bonhomme de neige est ${BL}. <i>(blanco)</i>`, '⛄', ['blanc']),
+      W('couleurs', `Le soleil est ${BL}. <i>(amarillo)</i>`, '☀️', ['jaune']),
+      W('couleurs', `Le chat de la sorcière est ${BL}. <i>(negro)</i>`, '🐈‍⬛', ['noir']),
+      W('couleurs', `Le chocolat est ${BL}. <i>(marrón)</i>`, '🍫', ['marron'])
+    ]
+  }),
+  nombres20: () => {
+    const easy = [], hard = [];
+    for (let n = 1; n <= 20; n++) {
+      easy.push(C('nombres20', '¿Cómo se escribe el número?', `<span class="big">${n}</span>`, [numWord(n), ...nearNums(n, 1, 20).map(numWord)], numWord(n), { say: numWord(n) }));
+      easy.push(C('nombres20', `¿Qué número es <b>${numWord(n)}</b>?`, '🔢', [String(n), ...nearNums(n, 1, 20).map(String)], String(n), { say: numWord(n) }));
+      hard.push(W('nombres20', 'Escribe el número en francés', `<span class="big">${n}</span>`, numAnswers(n)));
+    }
+    [2, 4, 12, 13, 14, 15, 16, 17, 19].forEach(n => hard.push(W('nombres20', '🎧 Escucha y escribe el número <b>con cifras</b>', '', [String(n)], { listen: numWord(n), fr: numWord(n), num: true })));
+    hard.push(W('nombres20', 'Corrige el error: <b>dix huit</b>', '🛠️', ['dix-huit']));
+    hard.push(W('nombres20', 'Corrige el error: <b>catorze</b>', '🛠️', ['quatorze']));
+    hard.push(W('nombres20', 'Corrige el error: <b>dix sept</b>', '🛠️', ['dix-sept']));
+    return { easy, hard };
+  },
+  nombres40: () => {
+    const easy = [], hard = [];
+    for (let n = 21; n <= 40; n++) {
+      easy.push(C('nombres40', `¿Qué número es <b>${numWord(n)}</b>?`, '🔢', [String(n), ...nearNums(n, 11, 40).map(String)], String(n), { say: numWord(n) }));
+      easy.push(C('nombres40', '¿Cómo se escribe el número?', `<span class="big">${n}</span>`, [numWord(n), ...nearNums(n, 11, 40).map(numWord)], numWord(n), { say: numWord(n) }));
+      hard.push(W('nombres40', 'Escribe el número en francés', `<span class="big">${n}</span>`, numAnswers(n)));
+    }
+    easy.push(C('nombres40', '¿Cuál está bien escrito? <b>22</b>', '✍️', ['vingt-deux', 'vingt et deux', 'vingt deux', 'vint-deux'], 'vingt-deux'));
+    easy.push(C('nombres40', '¿Cuál está bien escrito? <b>21</b>', '✍️', ['vingt et un', 'vingt-un', 'vingt un', 'vint et un'], 'vingt et un'));
+    easy.push(C('nombres40', '¿Cuál está bien escrito? <b>31</b>', '✍️', ['trente et un', 'trente-un', 'trent et un', 'trente un'], 'trente et un'));
+    easy.push(C('nombres40', '¿Cuál está bien escrito? <b>40</b>', '✍️', ['quarante', 'quatrante', 'carante', 'quarente'], 'quarante'));
+    const sums = [[20, 10], [20, 20], [15, 10], [19, 2], [30, 5], [12, 12], [16, 16], [11, 22], [10, 17], [14, 14]];
+    sums.forEach(([a, b]) => hard.push(W('nombres40', `🎢 Calcula y escríbelo en francés: <b>${numWord(a)} + ${numWord(b)}</b>`, '➕', numAnswers(a + b))));
+    const ctx = [['En la cola del barco pirata hay', '🏴‍☠️'], ['En el desfile bailan', '💃'], ['En la tienda quedan', '🧸'], ['En el tren de la mina caben', '🚂']];
+    ctx.forEach(([t, e]) => { const n = 21 + Math.floor(Math.random() * 19); hard.push(W('nombres40', `${t} <b>${n}</b> personas. Escríbelo en francés.`, e, numAnswers(n))); });
+    hard.push(W('nombres40', 'Corrige el error: <b>vingt et deux</b>', '🛠️', ['vingt-deux']));
+    hard.push(W('nombres40', 'Corrige el error: <b>trente cinq</b>', '🛠️', ['trente-cinq']));
+    [23, 26, 33, 35, 39].forEach(n => hard.push(W('nombres40', '🎧 Escucha y escribe el número <b>con cifras</b>', '', [String(n)], { listen: numWord(n), fr: numWord(n), num: true })));
+    return { easy, hard };
+  },
+  etre: () => {
+    const all = ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'];
+    const easy = ETRE.map(([p, v]) => C('etre', `Elige la forma correcta de <b>être</b>:<br><b>${cap(p)} ${BL}</b>`, '🤠', optsFrom(v, all), v, { fr: `${p} ${v}` }));
+    easy.push(C('etre', '¿Cuál está bien escrito? <i>(vosotros sois)</i>', '✍️', ['vous êtes', 'vous etes', 'vous ètes', 'vous étes'], 'vous êtes'));
+    easy.push(C('etre', '«<b>Nous sommes contents</b>» significa…', '😄', ['Estamos contentos', 'Somos cantantes', 'Tenemos contentos', 'Sois contentos'], 'Estamos contentos'));
+    easy.push(C('etre', '«<b>Elle est étudiante</b>» significa…', '📚', ['Ella es estudiante', 'Ella tiene estudiante', 'Él es estudiante', 'Ellas son estudiantes'], 'Ella es estudiante'));
+    easy.push(C('etre', '«<b>Je suis suisse</b>» significa…', '🇨🇭', ['Soy suizo', 'Tengo un suizo', 'Eres suizo', 'Somos suizos'], 'Soy suizo'));
+    easy.push(C('etre', '¿Qué verbo es «<b>sommes</b>»?', '🤔', ['être', 'avoir'], 'être'));
+    easy.push(C('etre', '¿Cuál es el infinitivo de «ser / estar»?', '✍️', ['être', 'etre', 'ètre', 'étre'], 'être'));
+    const sent = [['Tu', 'es', 'professeur.'], ['Elle', 'est', 'étudiante.'], ['Elle', 'est', 'française.'], ['Nous', 'sommes', 'contents.'],
+      ['Ils', 'sont', 'canadiens.'], ['Je', 'suis', 'suisse.'], ['Tu', 'es', 'chanteur.'], ['Il', 'est', 'informaticien.'],
+      ['Elles', 'sont', 'françaises.'], ['Vous', 'êtes', 'américains.'], ['Nous', 'sommes', 'à Disneyland.'], ['Vous', 'êtes', 'contents ?']];
+    const hard = sent.map(([p, v, r]) => W('etre', `Completa con <b>être</b>:<br>${p} ${BL} ${r}`, '🤠', [v, `${p.toLowerCase()} ${v}`], { fr: `${p} ${v} ${r}` }));
+    Object.keys(ES_ETRE).forEach(p => { const v = ETRE.find(e => e[0] === p)[1]; hard.push(W('etre', `Escribe en francés: <b>${ES_PRON[p]} ${ES_ETRE[p]}</b>`, '🗣️', [`${p} ${v}`])); });
+    hard.push(W('etre', 'Corrige el error: <b>Vous etes américains.</b>', '🛠️', ['vous êtes américains']));
+    return { easy, hard };
+  },
+  avoir: () => {
+    const all = ['ai', 'as', 'a', 'avons', 'avez', 'ont'];
+    const easy = AVOIR.map(([p, v]) => C('avoir', `Elige la forma correcta de <b>avoir</b>:<br><b>${cap(p)} ${BL}</b>`, '🎬', optsFrom(v, all), v, { fr: `${p} ${v}` }));
+    easy.push(C('avoir', '¿Cuál está bien escrito? <i>(yo tengo)</i>', '✍️', ["J'ai", 'Je ai', 'Jai', 'Je a'], "J'ai"));
+    easy.push(C('avoir', 'Tengo once años:', '🎂', ["J'ai onze ans", 'Je suis onze ans', 'Je ai onze ans', "J'ai onze année"], "J'ai onze ans"));
+    easy.push(C('avoir', '«<b>Tu as un vélo très rapide</b>» significa…', '🚲', ['Tienes una bici muy rápida', 'Eres una bici muy rápida', 'Tengo una bici muy rápida', 'Tiene una bici rápida'], 'Tienes una bici muy rápida'));
+    easy.push(C('avoir', `¿<b>être</b> o <b>avoir</b>? Elle ${BL} française.`, '🤔', ['est', 'a'], 'est'));
+    easy.push(C('avoir', `¿<b>être</b> o <b>avoir</b>? Elle ${BL} un chat.`, '🤔', ['a', 'est'], 'a'));
+    easy.push(C('avoir', `¿<b>être</b> o <b>avoir</b>? Ils ${BL} des profs sympas.`, '🤔', ['ont', 'sont'], 'ont'));
+    easy.push(C('avoir', `¿<b>être</b> o <b>avoir</b>? Tu ${BL} chanteur.`, '🤔', ['es', 'as'], 'es'));
+    const sent = [['Robert', 'a', 'une belle guitare.'], ['Simone', 'a', 'des amies intéressantes.'], ['Ils', 'ont', 'des profs sympas.'],
+      ['Tu', 'as', 'un vélo très rapide.'], ['Nous', 'avons', 'des disques.'], ['Vous', 'avez', 'un lecteur de CD.'],
+      ['Tu', 'as', 'un livre de français ?'], ['Elles', 'ont', 'des billets pour Disneyland.'], ['Le père Noël', 'a', 'un traîneau.'], ['Nous', 'avons', 'un chat noir.']];
+    const hard = sent.map(([p, v, r]) => W('avoir', `Completa con <b>avoir</b>:<br>${p} ${BL} ${r}`, '🎬', [v, `${p.toLowerCase()} ${v}`], { fr: `${p} ${v} ${r}` }));
+    hard.push(W('avoir', `Completa: ${BL} beaucoup d'amis. <i>(yo tengo)</i>`, '👫', ["j'ai"]));
+    hard.push(W('avoir', 'Escribe en francés: <b>yo tengo</b>', '🗣️', ["j'ai"]));
+    hard.push(W('avoir', 'Escribe en francés: <b>Tengo once años</b>', '🎂', ["j'ai onze ans"]));
+    hard.push(W('avoir', 'Escribe en francés: <b>Tengo doce años</b>', '🎂', ["j'ai douze ans"]));
+    Object.keys(ES_AVOIR).forEach(p => { const v = AVOIR.find(e => e[0] === p)[1]; hard.push(W('avoir', `Escribe en francés: <b>${ES_PRON[p]} ${ES_AVOIR[p]}</b>`, '🗣️', [`${p} ${v}`])); });
+    hard.push(W('avoir', 'Corrige el error: <b>Je ai un chat.</b>', '🛠️', ["j'ai un chat"]));
+    return { easy, hard };
+  },
+  halloween: () => ({
+    easy: [
+      ...HALLO.map(([e, fr]) => C('halloween', '¿Qué es en francés?', e, optsFrom(fr, HALLO.map(h => h[1])), fr, { fr })),
+      ...HALLO.map(([e, fr, , es]) => C('halloween', `¿Qué significa <b>${fr}</b>?`, '🎃', optsFrom(es, HALLO.map(h => h[3])), es, { say: fr })),
+      C('halloween', '¿Cuál está bien escrito?', '👻', ['le fantôme', 'le fantome', 'le fantòme', 'le fantóme'], 'le fantôme'),
+      C('halloween', '¿Cuál está bien escrito?', '🧙‍♀️', ['la sorcière', 'la sorciere', 'la sorcièré', 'la sorcíere'], 'la sorcière'),
+      C('halloween', '¿Cuál está bien escrito?', '🕷️', ["l'araignée", 'la araignée', "l'araignee", 'laraignée'], "l'araignée"),
+      C('halloween', '¿Cuál está bien escrito?', '🦇', ['la chauve-souris', 'la chauve souris', 'la chauvesouris', 'la chove-souris'], 'la chauve-souris'),
+      C('halloween', '¿Cómo se dice «¡Truco o trato!»?', '🍬', ['Des bonbons ou un sort !', 'Joyeux Halloween !', 'Bonsoir les bonbons !', 'Au revoir fantôme !'], 'Des bonbons ou un sort !')
+    ],
+    hard: [
+      ...HALLO.map(([e, fr, bare, es]) => W('halloween', `Escribe en francés: <b>${es}</b>`, e, [fr, bare])),
+      W('halloween', `La sorcière ${BL} un balai. <i>(tiene)</i>`, '🧹', ['a']),
+      W('halloween', `Les fantômes ${BL} blancs. <i>(son)</i>`, '👻', ['sont']),
+      W('halloween', `${BL} des bonbons ! <i>(yo tengo)</i>`, '🍬', ["j'ai"]),
+      W('halloween', 'Escribe en francés: <b>¡Feliz Halloween!</b>', '🎃', ['joyeux halloween']),
+      W('halloween', 'Escribe en francés: <b>¡Truco o trato!</b>', '🍬', ['des bonbons ou un sort'])
+    ]
+  }),
+  noel: () => ({
+    easy: [
+      ...NOEL.map(([e, fr]) => C('noel', '¿Qué es en francés?', e, optsFrom(fr, NOEL.map(h => h[1])), fr, { fr })),
+      ...NOEL.map(([e, fr, , es]) => C('noel', `¿Qué significa <b>${fr}</b>?`, '🎄', optsFrom(es, NOEL.map(h => h[3])), es, { say: fr })),
+      C('noel', '¿Cuál está bien escrito?', '🎅', ['Joyeux Noël', 'Joyeux Noel', 'Joyeu Noël', 'Joyeux Nöel'], 'Joyeux Noël'),
+      C('noel', '¿Cuál está bien escrito?', '⭐', ["l'étoile", 'la étoile', "l'etoile", 'létoile'], "l'étoile"),
+      C('noel', '¿Cuál está bien escrito?', '⛄', ['le bonhomme de neige', 'le bonome de neige', 'le bonhome de neige', 'le bonhomme de nege'], 'le bonhomme de neige'),
+      C('noel', '¿Cuál está bien escrito?', '🎅', ['le père Noël', 'le pére Noël', 'le pere Noël', 'le père Nöel'], 'le père Noël'),
+      C('noel', '«<b>Bonne année !</b>» significa…', '🎆', ['¡Feliz año nuevo!', '¡Feliz Navidad!', '¡Buenas noches!', '¡Buen viaje!'], '¡Feliz año nuevo!')
+    ],
+    hard: [
+      ...NOEL.map(([e, fr, bare, es]) => W('noel', `Escribe en francés: <b>${es}</b>`, e, [fr, bare, ...(e === '🎄' ? ['le sapin', 'sapin'] : [])])),
+      W('noel', 'Escribe en francés: <b>¡Feliz Navidad!</b>', '🎄', ['joyeux noël']),
+      W('noel', 'Escribe en francés: <b>¡Feliz año nuevo!</b>', '🎆', ['bonne année']),
+      W('noel', `Le père Noël ${BL} neuf rennes. <i>(tiene)</i>`, '🦌', ['a']),
+      W('noel', `Le père Noël a ${BL} rennes. <i>(9)</i>`, '🦌', ['neuf']),
+      W('noel', `Nous ${BL} des cadeaux. <i>(tenemos)</i>`, '🎁', ['avons']),
+      W('noel', 'Escribe <b>25</b> en francés (¡el día de Navidad!)', '📅', ['vingt-cinq'])
+    ]
+  }),
+  frases: (name) => ({
+    easy: [],
+    hard: [
+      W('frases', 'Traduce: <b>Hola, me llamo Léa.</b>', '🪪', ["salut je m'appelle léa", "bonjour je m'appelle léa"]),
+      W('frases', 'Traduce: <b>Buenos días, me llamo Hugo.</b>', '🪪', ["bonjour je m'appelle hugo"]),
+      W('frases', 'Traduce: <b>Tengo once años.</b>', '🎂', ["j'ai onze ans"]),
+      W('frases', 'Traduce: <b>Ella tiene doce años.</b>', '🎂', ['elle a douze ans']),
+      W('frases', 'Traduce: <b>Nosotros somos franceses.</b>', '🇫🇷', ['nous sommes français']),
+      W('frases', 'Traduce: <b>Ellas son francesas.</b>', '🇫🇷', ['elles sont françaises']),
+      W('frases', 'Traduce: <b>Vosotros sois españoles.</b> <i>(españoles = espagnols)</i>', '🇪🇸', ['vous êtes espagnols']),
+      W('frases', 'Traduce: <b>Yo soy suizo.</b>', '🇨🇭', ['je suis suisse']),
+      W('frases', 'Traduce: <b>Tú tienes un gato negro.</b>', '🐈‍⬛', ['tu as un chat noir']),
+      W('frases', 'Traduce: <b>Ella es estudiante.</b>', '📚', ['elle est étudiante']),
+      W('frases', 'Traduce: <b>El fantasma es blanco.</b>', '👻', ['le fantôme est blanc']),
+      W('frases', 'Traduce: <b>La calabaza es naranja.</b>', '🎃', ['la citrouille est orange']),
+      W('frases', 'Traduce: <b>Ellos tienen treinta y dos caramelos.</b>', '🍬', ['ils ont trente-deux bonbons']),
+      W('frases', 'Traduce: <b>Buenas noches, soy una bruja.</b>', '🧙‍♀️', ['bonsoir je suis une sorcière']),
+      W('frases', 'Traduce: <b>Tenemos veintiún regalos.</b>', '🎁', ['nous avons vingt et un cadeaux', 'nous avons vingt-et-un cadeaux']),
+      W('frases', 'Traduce: <b>El árbol de Navidad es verde.</b>', '🎄', ['le sapin est vert', 'le sapin de noël est vert']),
+      W('frases', 'Traduce: <b>Vosotros tenéis una estrella amarilla.</b> <i>(una = une)</i>', '⭐', ['vous avez une étoile jaune']),
+      W('frases', `Traduce: <b>Me llamo ${esc(name)} y tengo once años.</b> <i>(y = et)</i>`, '🎟️', [`je m'appelle ${name.toLowerCase()} et j'ai onze ans`])
+    ]
+  })
+};
+
+/* Chuletas */
+const G_SAL = `<div class="cols">
+  <table><tr><th colspan="2">👋 Saludos</th></tr><tr><td><b class="fr">Bonjour</b></td><td>buenos días</td></tr><tr><td><b class="fr">Salut</b></td><td>hola (amigos)</td></tr><tr><td><b class="fr">Bonsoir</b></td><td>buenas tardes / noches</td></tr><tr><td><b class="fr">Au revoir</b></td><td>adiós</td></tr></table>
+  <table><tr><th colspan="2">🪪 Carte d'identité</th></tr><tr><td><b class="fr">le nom</b></td><td>apellido</td></tr><tr><td><b class="fr">le prénom</b></td><td>nombre</td></tr><tr><td><b class="fr">l'âge</b></td><td>edad</td></tr><tr><td><b class="fr">l'adresse</b></td><td>dirección</td></tr></table></div>
+  <div class="tip">✍️ <b class="fr">Je m'appelle Miguel</b> = Me llamo Miguel. Apóstrofe (m'), <b>doble p</b> y <b>doble l</b>: m'a<b>pp</b>e<b>ll</b>e.<br><b class="fr">Comment tu t'appelles ?</b> = ¿Cómo te llamas?</div>
+  <div class="tip">⚠️ prénom → <b>é</b> · âge → <b>â</b> · adresse → una sola <b>d</b> y dos <b>s</b>.</div>`;
+const G_COL = `<div class="cols">${COLORS.map(([fr, es, hex]) => `<div><span class="swatch" style="width:22px;height:16px;border-width:1px;border-radius:4px;background:${hex}"></span> <b class="fr">${fr}</b> – ${es}</div>`).join('')}</div><div class="tip">${RULES.couleurs}</div>`;
+const G_N20 = `<div class="numgrid">${Array.from({ length: 20 }, (_, i) => `<div><b>${i + 1}</b> – <b class="fr">${numWord(i + 1)}</b></div>`).join('')}</div><div class="tip">⚠️ ${RULES.nombres20}</div>`;
+const G_N40 = `<div class="numgrid">${Array.from({ length: 20 }, (_, i) => `<div><b>${i + 21}</b> – <b class="fr">${numWord(i + 21)}</b></div>`).join('')}</div><div class="tip">⭐ ${RULES.nombres40}<br>❌ Nunca «vingt et deux».</div>`;
+const G_ETRE = `<table>${[['je', 'suis'], ['tu', 'es'], ['il / elle / on', 'est'], ['nous', 'sommes'], ['vous', 'êtes'], ['ils / elles', 'sont']].map(([p, v], i) => `<tr><td><b class="fr">${p} ${v}</b></td><td>${['yo soy/estoy', 'tú eres/estás', 'él/ella es/está', 'nosotros somos/estamos', 'vosotros sois/estáis', 'ellos/ellas son/están'][i]}</td></tr>`).join('')}</table><div class="tip">⚠️ <b>vous êtes</b> lleva circunflejo: <b>ê</b> (también <b>être</b>). tu <b>es</b> (con s) · il <b>est</b> (con t).</div>`;
+const G_AVOIR = `<table>${[["j'ai", 'yo tengo'], ['tu as', 'tú tienes'], ['il / elle / on a', 'él/ella tiene'], ['nous avons', 'nosotros tenemos'], ['vous avez', 'vosotros tenéis'], ['ils / elles ont', 'ellos/ellas tienen']].map(([a, b]) => `<tr><td><b class="fr">${a}</b></td><td>${b}</td></tr>`).join('')}</table><div class="tip">✍️ <b>je + ai = j'ai</b>. Nunca «je ai».</div><div class="tip">🎂 La edad va con <b>avoir</b>: <b>J'ai onze ans</b> (¡no «je suis»!).</div>`;
+const G_HAL = `<div class="cols">${HALLO.map(([e, fr, , es]) => `<div>${e} <b class="fr">${fr}</b> – ${es}</div>`).join('')}</div><div class="tip">🍬 <b class="fr">Des bonbons ou un sort !</b> = ¡Truco o trato! · <b class="fr">Joyeux Halloween !</b></div><div class="tip">⚠️ ${RULES.halloween}</div>`;
+const G_NOEL = `<div class="cols">${NOEL.map(([e, fr, , es]) => `<div>${e} <b class="fr">${fr}</b> – ${es}</div>`).join('')}</div><div class="tip">🎄 <b class="fr">Joyeux Noël !</b> = ¡Feliz Navidad! · <b class="fr">Bonne année !</b> = ¡Feliz año nuevo!</div><div class="tip">⚠️ ${RULES.noel}</div>`;
+
+/* Misiones: e = preguntas fáciles, h = difíciles (escritas) */
+const MISIONES = [
+  { id: 'main', icon: '🎈', title: 'Main Street', sub: "Saludos y «Je m'appelle»", c: '#e84a8a', sks: ['saludos', 'identite'], e: 5, h: 5, guide: G_SAL, cromo: ['🎈', 'Globo de Main Street'] },
+  { id: 'colors', icon: '🎨', title: 'Fantasyland', sub: 'Les couleurs', c: '#b86adf', sks: ['couleurs'], e: 5, h: 5, guide: G_COL, cromo: ['🎠', 'Carrusel mágico'] },
+  { id: 'n20', icon: '🚀', title: 'Discoveryland', sub: 'Nombres 1 – 20', c: '#3b8fe0', sks: ['nombres20'], e: 5, h: 6, guide: G_N20, cromo: ['🚀', 'Cohete espacial'] },
+  { id: 'n40', icon: '🏴‍☠️', title: 'Adventureland', sub: 'Nombres 21 – 40', c: '#2f9e44', sks: ['nombres40'], e: 5, h: 6, guide: G_N40, cromo: ['🏴‍☠️', 'Barco pirata'] },
+  { id: 'etre', icon: '🤠', title: 'Frontierland', sub: 'Verbe ÊTRE', c: '#b7791f', sks: ['etre'], e: 5, h: 6, guide: G_ETRE, cromo: ['🚂', 'Tren de la mina'] },
+  { id: 'avoir', icon: '🎬', title: 'Studios', sub: 'Verbe AVOIR', c: '#e03131', sks: ['avoir'], e: 5, h: 6, guide: G_AVOIR, cromo: ['🎬', 'Claqueta de cine'] },
+  { id: 'hallo', icon: '🎃', title: 'Mansión encantada', sub: 'Halloween', c: '#f08c00', sks: ['halloween'], e: 5, h: 6, guide: G_HAL, cromo: ['🏚️', 'Mansión encantada'] },
+  { id: 'noel', icon: '🎄', title: 'Castillo de Navidad', sub: 'Noël', c: '#2f9e44', sks: ['noel'], e: 5, h: 6, guide: G_NOEL, cromo: ['🎄', 'Árbol gigante'] }
+];
+const JEFE = { id: 'jefe', icon: '🎆', title: 'Gran Desfile', sub: 'Examen final: ¡de todo!', c: '#5b3cc4', special: true,
+  sks: ['saludos', 'identite', 'couleurs', 'nombres20', 'nombres40', 'etre', 'avoir', 'halloween', 'noel', 'frases'], e: 4, h: 10,
+  guide: `<div class="tip">Simulacro de examen: sale <b>de todo</b>. No hace falta la mayúscula ni el punto final, pero <b>sí</b> las tildes, apóstrofes y guiones.</div><div class="tip">Pistas: <b class="fr">et</b> = y · <b class="fr">un chat</b> = un gato · <b class="fr">ans</b> = años</div>`,
+  cromo: ['🎆', 'Fuegos del castillo'] };
+const EXPERTO = { id: 'experto', icon: '🧠', title: 'Zona Experto', sub: 'Todo escrito + modo detective', c: '#1f2a44', special: true,
+  sks: ['saludos', 'identite', 'couleurs', 'nombres20', 'nombres40', 'etre', 'avoir', 'halloween', 'noel', 'frases'], e: 0, h: 10, det: 5,
+  guide: `<div class="tip">🕵️ <b>Modo detective:</b> un compañero ha escrito una respuesta. Decide si está bien. Si está mal, escríbela bien.</div><div class="tip">Aquí no hay opciones: todo se escribe.</div>`,
+  cromo: ['👑', 'Corona de experto'] };
+const ALL_MISSIONS = [...MISIONES, JEFE, EXPERTO];
+const EXTRA_CROMOS = [['⏱️', 'Reloj contrarreloj', 'Haz 12 o más en la contrarreloj'], ['🎯', 'Diana de repaso', 'Vacía el Centro de repaso']];
+
+/* Tienda */
+const COMPANIONS = [
+  ['🦊', 'Zorro', 0], ['🐻', 'Osito', 0], ['🐰', 'Conejo', 0], ['🦜', 'Loro pirata', 80], ['🐉', 'Dragón', 120],
+  ['🦄', 'Unicornio', 160], ['🧚', 'Hada', 200], ['🦁', 'León', 260], ['🧞', 'Genio', 320], ['🐘', 'Elefante volador', 400]
+];
+const THEMES = [
+  ['clasico', 'Pase clásico', 0, 'linear-gradient(135deg, #3a237e, #6a4fd6 60%, #b86adf)'],
+  ['noche', 'Pase nocturno', 120, 'linear-gradient(135deg, #0b1a3a, #23407a 60%, #3b6fc4)'],
+  ['halloween', 'Pase Halloween', 100, 'linear-gradient(135deg, #3b1d0b, #a84b0c 60%, #f08c00)'],
+  ['navidad', 'Pase Navidad', 100, 'linear-gradient(135deg, #0f3d22, #1f7a3f 60%, #c92a2a)'],
+  ['oro', 'Pase dorado', 500, 'linear-gradient(135deg, #6b4a00, #b8860b 60%, #e0b43a)']
+];
+const TITLES = ['Visitante', 'Turista', 'Explorador', 'Aventurero', 'Pirata', 'Mago', 'Héroe', 'Leyenda del parque'];
+</script>
+<script>
+/* =========================================================
+   MOTOR DEL JUEGO
+   ========================================================= */
+const APP = 'cuaderno-frances-tema1-disneyland';
+const VERSION = 1;
+let STORAGE_OK = true;
+
+/* ---------- Guardado: perfiles, versión y migración ---------- */
+function nuevoJugador(nombre, comp) {
+  return { nombre, comp, coins: 0, xp: 0, misiones: {}, stats: {}, repaso: [], cromos: {}, owned: { comps: [comp], themes: ['clasico'] },
+    theme: 'clasico', recientes: {}, tiempo: 0, sesiones: 1, sesionTs: Date.now(), ultima: new Date().toISOString(), record: 0, creado: new Date().toISOString() };
+}
+function migrar(db) {
+  db.jugadores = db.jugadores || {};
+  db.prefs = db.prefs || { sound: true };
+  for (const j of Object.values(db.jugadores)) {
+    j.coins ??= 0; j.xp ??= 0; j.misiones ??= {}; j.stats ??= {}; j.repaso ??= []; j.cromos ??= {};
+    j.owned ??= { comps: [j.comp || '🦊'], themes: ['clasico'] }; j.theme ??= 'clasico'; j.recientes ??= {};
+    j.tiempo ??= 0; j.sesiones ??= 1; j.record ??= 0; j.unlockAll ??= false;
+  }
+  db.v = VERSION;
+  return db;
+}
+function cargar() {
+  let db = null;
+  try { db = JSON.parse(localStorage.getItem(APP)); } catch (e) { STORAGE_OK = false; }
+  try { localStorage.setItem(APP + '-test', '1'); localStorage.removeItem(APP + '-test'); } catch (e) { STORAGE_OK = false; }
+  return migrar(db || { v: VERSION, actual: null, jugadores: {}, prefs: { sound: true } });
+}
+function guardar() { try { localStorage.setItem(APP, JSON.stringify(DB)); } catch (e) { STORAGE_OK = false; } }
+let DB = cargar();
+const P = () => DB.jugadores[DB.actual];
+
+/* ---------- Medición ---------- */
+function statOf(sk) { const s = P().stats[sk]; return s || { vistas: 0, primeros: 0, aciertosPrimero: 0, fallos: [] }; }
+function estadoSkill(sk) {
+  const s = statOf(sk);
+  if (s.primeros < 3) return { n: s.primeros, pct: s.primeros ? Math.round(100 * s.aciertosPrimero / s.primeros) : null, label: `Faltan ${3 - s.primeros} para medir`, cls: 'fal', rank: -1 };
+  const pct = Math.round(100 * s.aciertosPrimero / s.primeros);
+  if (pct >= 80) return { n: s.primeros, pct, label: 'Lo domina', cls: 'dom', rank: 2 };
+  if (pct >= 60) return { n: s.primeros, pct, label: 'Casi', cls: 'casi', rank: 1 };
+  return { n: s.primeros, pct, label: 'Repasar', cls: 'rep', rank: 0 };
+}
+const plain = html => String(html).replace(/<span class="blank"><\/span>/g, '___').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const correctOf = q => q.type === 'choice' ? q.answer : q.answers[0];
+const qid = q => q.sk + '|' + plain(q.prompt) + '|' + correctOf(q) + '|' + (q.visual && q.visual.length < 20 ? q.visual : '');
+function registrar(q, ok, given) {
+  if (run && (run.mode === 'contrarreloj' || q.retry)) return;
+  const p = P();
+  const s = p.stats[q.sk] = p.stats[q.sk] || { vistas: 0, primeros: 0, aciertosPrimero: 0, fallos: [] };
+  s.primeros++;
+  if (ok) {
+    s.aciertosPrimero++;
+    if (run.mode === 'repaso') p.repaso = p.repaso.filter(r => qid(r) !== qid(q));
+  } else {
+    s.fallos.push({ q: plain(q.type === 'detective' ? q.prompt + ' «' + q.shown + '»' : q.prompt), respuesta: String(given || '—'), correcta: correctOf(q), fecha: new Date().toISOString() });
+    if (s.fallos.length > 30) s.fallos = s.fallos.slice(-30);
+    const base = q.type === 'detective' ? q.base : q;
+    if (base && !p.repaso.some(r => qid(r) === qid(base))) { const c = Object.assign({}, base); delete c.retry; delete c.tries; delete c.locked; p.repaso.push(c); }
+    if (p.repaso.length > 60) p.repaso = p.repaso.slice(-60);
+  }
+  run.first.push(ok);
+}
+function tick() {
+  const p = P(), now = Date.now();
+  if (p.lastT && now - p.lastT < 120000) p.tiempo += now - p.lastT;
+  p.lastT = now; p.ultima = new Date().toISOString();
+}
+function nuevaSesion() {
+  const p = P(); if (!p) return;
+  if (!p.sesionTs || Date.now() - p.sesionTs > 30 * 60000) { p.sesiones++; }
+  p.sesionTs = Date.now(); guardar();
+}
+
+/* ---------- Corrección: tildes, apóstrofes y guiones cuentan ---------- */
+function canon(s) {
+  return String(s || '').normalize('NFC').toLowerCase()
+    .replace(/[’‘`´]/g, "'").replace(/[‐‑–—]/g, '-')
+    .replace(/[.,!?¿¡;:«»"]/g, ' ')
+    .replace(/\s*'\s*/g, "'").replace(/\s*-\s*/g, '-')
+    .replace(/\s+/g, ' ').trim();
+}
+const noAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function parseNum(s) { const t = String(s).replace(/[−–—]/g, '-').replace(/\s/g, '').replace(/^\+/, '').replace(',', '.'); return t === '' || isNaN(+t) ? null : +t; }
+function compare(user, answers, isNum) {
+  const u = canon(user);
+  if (!u) return { kind: 'empty' };
+  if (isNum) { const n = parseNum(user); return n !== null && answers.some(a => +a === n) ? { kind: 'ok' } : { kind: 'bad' }; }
+  for (const a of answers) if (canon(a) === u) return { kind: 'ok' };
+  for (const a0 of answers) {
+    const a = canon(a0);
+    const loose = s => noAcc(s).replace(/['\-\s]/g, '');
+    if (loose(u) !== loose(a)) continue;
+    const accent = u.replace(/['\-\s]/g, '') !== a.replace(/['\-\s]/g, '');
+    const apos = noAcc(u).replace(/[-\s]/g, '') !== noAcc(a).replace(/[-\s]/g, '');
+    const hyph = noAcc(u).replace(/['\s]/g, '') !== noAcc(a).replace(/['\s]/g, '');
+    const msgs = [];
+    if (accent) msgs.push('revisa las <b>tildes</b> (é, è, ê, â, ç, ë…)');
+    if (apos) msgs.push("te falta o sobra un <b>apóstrofe</b> ( ' )");
+    if (hyph) msgs.push('revisa el <b>guion</b> ( - )');
+    if (!msgs.length) msgs.push('revisa los <b>espacios</b> entre palabras');
+    const clue = accent ? a.split('').map(ch => noAcc(ch) !== ch ? '<b style="color:#a52a5c">?</b>' : esc(ch)).join('') : '';
+    return { kind: 'almost', msg: msgs.join(' y '), clue };
+  }
+  for (const a of answers) if (lev(u, canon(a)) === 1) return { kind: 'almost', msg: 'te falta, sobra o cambia <b>una letra</b>', clue: '' };
+  return { kind: 'bad' };
+}
+
+/* ---------- Detective: estropea una respuesta correcta ---------- */
+function corrupt(ans) {
+  const opts = [];
+  if (noAcc(ans) !== ans) opts.push(noAcc(ans));
+  if (ans.includes("j'")) opts.push(ans.replace("j'", 'je '));
+  if (ans.includes("'")) opts.push(ans.replace("'", ''));
+  if (ans.includes('-')) opts.push(ans.replace('-', ' '));
+  if (/^vingt-|^trente-/.test(ans)) opts.push(ans.replace('-', ' et '));
+  if (ans.includes('pp')) opts.push(ans.replace('pp', 'p'));
+  if (ans.includes('ll')) opts.push(ans.replace('ll', 'l'));
+  if (ans.includes('mm')) opts.push(ans.replace('mm', 'm'));
+  if (ans.includes('ss')) opts.push(ans.replace('ss', 's'));
+  if (ans.includes('ê')) opts.push(ans.replace('ê', 'é'));
+  if (ans.includes('é')) opts.push(ans.replace('é', 'è'));
+  if (/\bsuis\b/.test(ans)) opts.push(ans.replace(/\bsuis\b/, 'es'));
+  if (/\bont\b/.test(ans)) opts.push(ans.replace(/\bont\b/, 'sont'));
+  if (/\bai\b/.test(ans) && ans.includes("j'ai")) opts.push(ans.replace("j'ai", 'je suis'));
+  if (ans.includes('qu')) opts.push(ans.replace('qu', 'c'));
+  if (!opts.length) opts.push(ans.slice(0, -1));
+  return shuffle(opts)[0];
+}
+function makeDetective(base) {
+  const right = Math.random() < 0.3;
+  const good = base.answers[0];
+  let shown = right ? good : corrupt(good);
+  if (!right && base.answers.some(a => canon(a) === canon(shown))) shown = good + 's';
+  return { sk: base.sk, type: 'detective', prompt: `🕵️ ${base.prompt}<br><span class="hint">Un compañero ha escrito esto. ¿Está bien?</span>`, visual: `<span class="quote">«${esc(shown)}»</span>`,
+    shown, isRight: right, answers: base.answers, base, fr: good };
+}
+
+/* ---------- Selección equilibrada y sin repetir ---------- */
+function choose(pool, n, counts, taken) {
+  const p = P(), out = [];
+  const bySk = {};
+  pool.forEach(q => (bySk[q.sk] = bySk[q.sk] || []).push(q));
+  for (let i = 0; i < n; i++) {
+    const sks = Object.keys(bySk).filter(sk => bySk[sk].some(q => !taken.has(qid(q))));
+    if (!sks.length) break;
+    sks.sort((a, b) => (counts[a] || 0) - (counts[b] || 0) || (estadoSkill(a).pct ?? 0) - (estadoSkill(b).pct ?? 0) || Math.random() - 0.5);
+    const sk = sks[0];
+    const free = bySk[sk].filter(q => !taken.has(qid(q)));
+    const rec = p.recientes[sk] = p.recientes[sk] || [];
+    let cand = free.filter(q => !rec.includes(qid(q)));
+    if (!cand.length) { p.recientes[sk] = []; cand = free; }
+    const q = cand[Math.floor(Math.random() * cand.length)];
+    taken.add(qid(q)); out.push(q); counts[sk] = (counts[sk] || 0) + 1;
+    p.recientes[sk].push(qid(q));
+    const cap = Math.max(4, Math.floor(bySk[sk].length * 0.6));
+    if (p.recientes[sk].length > cap) p.recientes[sk] = p.recientes[sk].slice(-cap);
+  }
+  return out;
+}
+function bankFor(sks) {
+  const name = P().nombre, easy = [], hard = [];
+  sks.forEach(sk => { const b = BANK[sk](name); easy.push(...b.easy); hard.push(...b.hard); });
+  return { easy, hard };
+}
+function buildMission(m) {
+  const { easy, hard } = bankFor(m.sks);
+  const counts = {}, taken = new Set();
+  const fixed = m.id === 'main' ? hard.filter(q => q.fixed) : [];
+  fixed.forEach(q => taken.add(qid(q)));
+  const e = choose(easy, m.e, counts, taken);
+  const h = choose(hard.filter(q => !q.fixed), m.h - fixed.length, counts, taken);
+  if (m.det) {
+    const det = choose(hard.filter(q => !q.listen && !q.num), m.det, counts, taken).map(makeDetective);
+    return shuffle([...h, ...det]);
+  }
+  return [...e, ...h, ...fixed];
+}
+function buildEntreno() {
+  const sks = Object.keys(SKILLS).sort((a, b) => estadoSkill(a).rank - estadoSkill(b).rank || (estadoSkill(a).pct ?? 0) - (estadoSkill(b).pct ?? 0));
+  const top = sks.slice(0, 3);
+  const { easy, hard } = bankFor(top);
+  const counts = {}, taken = new Set();
+  return [...choose(easy, 4, counts, taken), ...choose(hard, 6, counts, taken)];
+}
+
+/* ---------- Sonido, voz, efectos ---------- */
+let actx;
+function beep(freqs, dur = 0.12) {
+  if (!DB.prefs.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      const t = actx.currentTime + i * dur;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    });
+  } catch (e) {}
+}
+const sfx = { ok: () => beep([660, 880]), almost: () => beep([520, 520]), bad: () => beep([300, 220], 0.16), win: () => beep([523, 659, 784, 1046], 0.14), coin: () => beep([988, 1319], 0.08) };
+const canSpeak = 'speechSynthesis' in window;
+function speak(t) {
+  if (!canSpeak || !t) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function toast(t) { const el = $('toast'); el.innerHTML = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1900); }
+const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti() {
+  if (reduced()) return;
+  const items = ['⭐', '✨', '🎉', '🎆', '🏰', '💜'];
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = items[i % items.length];
+    s.style.left = Math.random() * 96 + 'vw'; s.style.animationDuration = 2 + Math.random() * 2 + 's'; s.style.animationDelay = Math.random() * 0.6 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 5000);
+  }
+}
+
+/* ---------- XP, monedas, estrellas ---------- */
+const levelOf = xp => 1 + Math.floor(xp / 150);
+const titleOf = lv => TITLES[Math.min(lv - 1, TITLES.length - 1)];
+function addCoins(n) {
+  const p = P(); const before = levelOf(p.xp);
+  p.coins += n; p.xp += n;
+  const after = levelOf(p.xp);
+  if (after > before) { setTimeout(() => { toast(`🆙 ¡Subes a nivel ${after}: ${titleOf(after)}!`); sfx.win(); confetti(); }, 400); }
+  hud();
+}
+const starsOf = id => (P().misiones[id] && P().misiones[id].stars) || 0;
+const totalStars = () => ALL_MISSIONS.reduce((s, m) => s + starsOf(m.id), 0);
+const starStr = n => '⭐'.repeat(n) + '☆'.repeat(3 - n);
+function unlocked(m) {
+  const p = P();
+  if (p.unlockAll) return true;
+  if (m.id === 'jefe') return MISIONES.every(x => starsOf(x.id) > 0);
+  if (m.id === 'experto') return starsOf('jefe') > 0;
+  const i = MISIONES.indexOf(m);
+  let c = 0; while (c < MISIONES.length && starsOf(MISIONES[c].id) > 0) c++;
+  return i <= c + 1;
+}
+const crUnlocked = () => P().unlockAll || MISIONES.filter(m => starsOf(m.id) > 0).length >= 2;
+
+/* ---------- Pantallas ---------- */
+const SCREENS = ['inicio', 'mapa', 'juego', 'resultado', 'repaso', 'tienda', 'album', 'familia'];
+function irA(s) {
+  if (run && s !== 'juego' && run.timer) { clearInterval(run.timer); }
+  SCREENS.forEach(x => $(x).classList.toggle('hidden', x !== s));
+  $('nav').classList.toggle('hidden', s === 'inicio' || s === 'juego' || !P());
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  if (s === 'mapa') renderMapa();
+  if (s === 'repaso') renderRepaso();
+  if (s === 'tienda') renderTienda();
+  if (s === 'album') renderAlbum();
+  if (s === 'familia') renderFamilia();
+  if (s === 'inicio') renderInicio();
+  hud(); window.scrollTo(0, 0);
+}
+function hud() {
+  const p = P();
+  $('storageWarn').classList.toggle('hidden', STORAGE_OK);
+  $('soundBtn').textContent = DB.prefs.sound ? '🔊' : '🔈';
+  if (!p) { $('hudName').textContent = '🎟️ —'; return; }
+  const th = THEMES.find(t => t[0] === p.theme) || THEMES[0];
+  $('topbar').style.setProperty('--hero', th[3]); $('topbar').style.background = th[3];
+  $('hudName').textContent = `${p.comp} ${p.nombre}`;
+  const lv = levelOf(p.xp);
+  $('hudLevel').textContent = `Nv ${lv} · ${titleOf(lv)}`;
+  $('hudCoins').textContent = p.coins;
+  $('hudStars').textContent = `${totalStars()}/${ALL_MISSIONS.length * 3}`;
+  $('xpFill').style.width = ((p.xp % 150) / 150 * 100) + '%';
+}
+
+/* Inicio y perfiles */
+let compSel = '🦊';
+function renderInicio() {
+  const js = Object.values(DB.jugadores);
+  $('profileList').innerHTML = js.length ? `<p><b>¿Quién juega?</b></p><div class="profiles">${js.map(j => `<button class="profile" data-n="${esc(j.nombre)}">${j.comp} ${esc(j.nombre)}<small>Nv ${levelOf(j.xp)} · ⭐ ${ALL_MISSIONS.reduce((s, m) => s + ((j.misiones[m.id] || {}).stars || 0), 0)}</small></button>`).join('')}</div>` : '';
+  $('profileList').querySelectorAll('.profile').forEach(b => b.onclick = () => elegirJugador(b.dataset.n));
+  $('compPick').innerHTML = COMPANIONS.filter(c => c[2] === 0).map(c => `<button class="comp ${c[0] === compSel ? 'on' : ''}" data-c="${c[0]}" title="${c[1]}">${c[0]}</button>`).join('');
+  $('compPick').querySelectorAll('.comp').forEach(b => b.onclick = () => { compSel = b.dataset.c; renderInicio(); });
+}
+function crearJugador(nombre, comp) {
+  nombre = String(nombre || '').trim().slice(0, 20);
+  if (!nombre) { toast('✍️ Escribe tu nombre'); return false; }
+  if (!DB.jugadores[nombre]) DB.jugadores[nombre] = nuevoJugador(nombre, comp || compSel);
+  DB.actual = nombre; guardar(); nuevaSesion(); irA('mapa'); sfx.win(); return true;
+}
+function elegirJugador(n) { DB.actual = n; guardar(); nuevaSesion(); irA('mapa'); }
+
+/* Mapa */
+function nextChallenge() {
+  const m = MISIONES.find(m => unlocked(m) && !starsOf(m.id));
+  if (m) return m.id;
+  if (unlocked(JEFE) && !starsOf('jefe')) return 'jefe';
+  if (unlocked(EXPERTO) && !starsOf('experto')) return 'experto';
+  return 'entreno';
+}
+function renderMapa() {
+  const p = P(), lv = levelOf(p.xp);
+  const done = MISIONES.filter(m => starsOf(m.id) > 0).length;
+  const nx = nextChallenge();
+  const nxName = nx === 'entreno' ? '🧭 Entrenamiento inteligente' : (ALL_MISSIONS.find(m => m.id === nx).icon + ' ' + ALL_MISSIONS.find(m => m.id === nx).title);
+  const pend = done < MISIONES.length ? `Te quedan <b>${MISIONES.length - done}</b> zonas para abrir el Gran Desfile.` : (starsOf('jefe') ? '¡Has vencido al Gran Desfile! Mejora tus estrellas o entrena tus puntos débiles.' : '¡El <b>Gran Desfile</b> (examen final) está abierto!');
+  $('hello').innerHTML = `<div class="face pop">${p.comp}</div><div class="txt"><b style="font-size:20px">Bonjour, ${esc(p.nombre)} !</b><br>Nivel ${lv} · ${titleOf(lv)}. ${pend}${p.repaso.length ? `<br>🎯 Tienes <b>${p.repaso.length}</b> preguntas en el Centro de repaso.` : ''}</div>
+    <button class="btn gold" id="nextBtnMap">▶ Siguiente reto: ${nxName}</button>`;
+  $('nextBtnMap').onclick = () => empezar(nx);
+  const card = (m, i, label) => {
+    const lock = !unlocked(m);
+    return `<button class="land ${lock ? 'locked' : ''} ${m.special ? 'special' : ''}" style="--c:${m.c}" data-id="${m.id}">
+      <div class="ico">${m.icon}</div><div><div class="num">${label}</div><div class="t">${m.title}</div><div class="s">${m.sub}</div><div class="stars">${starStr(starsOf(m.id))}</div></div>
+      ${lock ? '<span class="lock">🔒</span>' : ''}</button>`;
+  };
+  $('mapGrid').innerHTML = MISIONES.map((m, i) => card(m, i, 'Zona ' + (i + 1))).join('');
+  $('specialGrid').innerHTML = card(JEFE, 8, 'Jefe final') + card(EXPERTO, 9, 'Se abre al vencer al jefe') +
+    `<button class="land special ${crUnlocked() ? '' : 'locked'}" data-id="contrarreloj" style="--c:#e84a8a"><div class="ico">⏱️</div><div><div class="num">60 segundos</div><div class="t">Contrarreloj</div><div class="s">Récord: ${p.record} aciertos</div></div>${crUnlocked() ? '' : '<span class="lock">🔒</span>'}</button>
+     <button class="land special" data-id="entreno" style="--c:#1f9e7a"><div class="ico">🧭</div><div><div class="num">10 preguntas</div><div class="t">Entrenamiento inteligente</div><div class="s">Practica lo que más te cuesta</div></div></button>`;
+  document.querySelectorAll('#mapGrid .land, #specialGrid .land').forEach(b => b.onclick = () => {
+    const id = b.dataset.id;
+    const m = ALL_MISSIONS.find(x => x.id === id);
+    if (m && !unlocked(m)) { toast(m.id === 'jefe' ? '🔒 Termina las 8 zonas para abrir el desfile' : m.id === 'experto' ? '🔒 Vence antes al Gran Desfile' : '🔒 Termina una de las zonas anteriores'); sfx.bad(); return; }
+    if (id === 'contrarreloj' && !crUnlocked()) { toast('🔒 Termina 2 zonas para abrir la contrarreloj'); sfx.bad(); return; }
+    empezar(id);
+  });
+  const all = MISIONES.every(m => starsOf(m.id) > 0) && starsOf('jefe') > 0;
+  $('diploma').innerHTML = all ? `<div class="diploma"><div style="font-size:44px">🏆🏰🎆</div><h3>Diplôme de français</h3>
+    <p><b>${esc(p.nombre)}</b> ha recorrido todo Disneyland Paris con <b>${totalStars()}/${ALL_MISSIONS.length * 3} ⭐</b>.</p>
+    <p>${totalStars() === ALL_MISSIONS.length * 3 ? '¡PERFECTO! 👑 Bravo !' : 'Consigue todas las estrellas para el diploma perfecto 👑'}</p></div>` : '';
+}
+
+/* ---------- Partida ---------- */
+let run = null;
+function empezar(id) {
+  const p = P();
+  let qs, title, guide = '', mode = 'mision', mission = ALL_MISSIONS.find(m => m.id === id);
+  if (mission) { qs = buildMission(mission); title = `${mission.icon} ${mission.title} · ${mission.sub}`; guide = mission.guide; }
+  else if (id === 'entreno') { mode = 'entreno'; qs = buildEntreno(); title = '🧭 Entrenamiento inteligente'; guide = `<div class="tip">Preguntas de lo que <b>aún no está medido</b> o de lo que más te cuesta.</div>`; }
+  else if (id === 'repaso') {
+    mode = 'repaso'; if (!p.repaso.length) { toast('🎯 No tienes preguntas pendientes'); return; }
+    qs = shuffle(p.repaso).slice(0, 10).map(q => Object.assign({}, q)); title = '🎯 Centro de repaso'; guide = `<div class="tip">Son preguntas que fallaste. Si las aciertas a la primera, desaparecen de la lista.</div>`;
+  } else if (id === 'contrarreloj') {
+    mode = 'contrarreloj'; const { easy } = bankFor(Object.keys(SKILLS)); qs = shuffle(easy).slice(0, 60); title = '⏱️ Contrarreloj'; guide = `<div class="tip">60 segundos. ¡Contesta todas las que puedas! No hay segunda oportunidad.</div>`;
+  }
+  run = { id, mode, mission, qs, k: 0, pts: 0, coins: 0, streak: 0, wrongs: [], first: [], finished: false, retried: new Set(), lastAdv: 0, crScore: 0 };
+  p.lastT = Date.now();
+  $('playTitle').textContent = title;
+  $('guideBody').innerHTML = guide;
+  $('guide').open = mode === 'mision' && window.innerWidth > 640 && !(p.misiones[id] && p.misiones[id].jugadas);
+  irA('juego');
+  if (mode === 'contrarreloj') {
+    run.left = 60; run.timer = setInterval(() => { run.left--; updateBar(); if (run.left <= 0) { clearInterval(run.timer); finish(); } }, 1000);
+  }
+  renderQ();
+}
+const preguntaActual = () => run && !run.finished ? run.qs[run.k] : null;
+
+function updateBar() {
+  if (run.mode === 'contrarreloj') {
+    $('bar').style.width = (run.left / 60 * 100) + '%';
+    $('qCount').innerHTML = `<span class="timer">⏱️ ${run.left}s</span>`;
+    $('comboTxt').textContent = `✅ ${run.crScore} aciertos`;
+  } else {
+    $('bar').style.width = (run.k / run.qs.length * 100) + '%';
+    $('qCount').textContent = `Pregunta ${Math.min(run.k + 1, run.qs.length)} de ${run.qs.length}`;
+    $('comboTxt').textContent = run.streak >= 3 ? `🔥 Racha x${run.streak}: +5 🪙 por acierto` : (run.streak === 2 ? '🔥 ¡Una más y empieza la racha!' : '');
+  }
+  $('runCoins').textContent = run.coins;
+}
+
+const KEYS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'ë', 'î', 'ô', 'û', "'", '-'];
+function writeBox() {
+  return `<div class="writerow"><input type="text" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí…">
+    <button class="btn" id="checkBtn" disabled>Comprobar</button></div>
+    <div class="keys"><span>Letras especiales:</span>${KEYS.map(c => `<button class="key" data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="nextrow" style="justify-content:flex-start"><button class="btn ghost small" id="hintBtn">💡 Pista (5 🪙)</button><button class="btn ghost small hidden" id="solBtn">👀 Ver la solución</button></div>`;
+}
+function renderQ() {
+  updateBar();
+  const q = run.qs[run.k];
+  q.tries = 0; q.locked = false; q.phase = 1;
+  const listen = q.listen && canSpeak;
+  const promptHtml = q.listen && !canSpeak ? `Escribe con cifras el número <b>${q.listen}</b>` : q.prompt;
+  const visual = listen ? `<button class="say" id="sayBtn" style="font-size:26px;padding:12px 24px">🔊 Escuchar</button>` : (q.visual || '') + (q.say ? ` <button class="say" id="sayBtn">🔊</button>` : '');
+  let body = '', tag = '';
+  if (q.type === 'choice') {
+    tag = '<span class="qtag">👆 Elige</span>';
+    body = `<div class="opts">${shuffle(q.opts).map(o => {
+      const col = q.swatchOpts && COLORS.find(c => c[0] === o);
+      return `<button class="opt" data-v="${esc(o)}">${col ? swatch(col[2]) : esc(o)}</button>`;
+    }).join('')}</div>`;
+  } else if (q.type === 'write') {
+    tag = '<span class="qtag w">✍️ Escribe</span>';
+    body = writeBox();
+  } else {
+    tag = '<span class="qtag d">🕵️ Detective</span>';
+    body = `<div class="opts" id="detOpts"><button class="opt" data-v="bien">✅ Está bien</button><button class="opt" data-v="mal">❌ Está mal</button></div><div id="detWrite"></div>`;
+  }
+  const level = run.mode === 'mision' && run.mission && run.mission.e ? (run.k < run.mission.e ? ' · Nivel fácil' : ' · Nivel difícil') : '';
+  $('qCard').innerHTML = `${tag}<span class="qtag" style="background:transparent">${q.retry ? '🔁 Otra vez' : ''}${level}</span>
+    <div class="prompt">${promptHtml}</div>
+    <div class="visual">${visual}</div>
+    ${q.hint ? `<div class="hint">💡 ${q.hint}</div>` : ''}
+    ${body}
+    <div class="feedback" id="fb"></div>
+    <div class="nextrow"><button class="btn gold hidden" id="nextBtn">${run.k + 1 < run.qs.length || run.mode === 'contrarreloj' ? 'Siguiente →' : '¡Ver resultado! 🎆'}</button></div>`;
+  if ($('sayBtn')) $('sayBtn').onclick = () => speak(q.listen || q.say || q.fr);
+  if (listen) setTimeout(() => { if (preguntaActual() === q) speak(q.listen); }, 300);
+  $('nextBtn').onclick = continuar;
+  if (q.type === 'choice') $('qCard').querySelectorAll('.opt').forEach(b => b.onclick = () => responder(b.dataset.v));
+  else if (q.type === 'write') wireWrite(q);
+  else $('detOpts').querySelectorAll('.opt').forEach(b => b.onclick = () => responder(b.dataset.v));
+}
+function wireWrite(q) {
+  const inp = $('ans'), chk = $('checkBtn');
+  inp.focus();
+  inp.oninput = () => { chk.disabled = !inp.value.trim() || q.locked; };
+  inp.onkeydown = e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (q.locked) continuar(); else if (inp.value.trim()) responder(inp.value);
+  };
+  chk.onclick = () => { if (inp.value.trim()) responder(inp.value); };
+  $('qCard').querySelectorAll('.key').forEach(k => k.onclick = () => {
+    if (q.locked) return;
+    const s = inp.selectionStart ?? inp.value.length, e2 = inp.selectionEnd ?? inp.value.length;
+    inp.value = inp.value.slice(0, s) + k.dataset.c + inp.value.slice(e2);
+    inp.focus(); inp.setSelectionRange(s + 1, s + 1); chk.disabled = false;
+  });
+  $('hintBtn').onclick = () => {
+    if (q.locked || q.hinted) return;
+    if (P().coins < 5) { toast('🪙 Necesitas 5 monedas para una pista'); return; }
+    P().coins -= 5; q.hinted = true; hud(); guardar();
+    const a = q.answers[0];
+    const pat = q.num ? `Es un número entre ${Math.max(0, +a - 3)} y ${+a + 3}` : a.split(' ').map(w => w.split('').map((ch, i) => i === 0 || "'-".includes(ch) ? esc(ch) : '_').join(' ')).join(' &nbsp; ');
+    $('hintBtn').outerHTML = `<span class="hint">💡 Pista: <b>${pat}</b> (${a.replace(/[\s'-]/g, '').length} letras)</span>`;
+  };
+  $('solBtn').onclick = () => { if (!q.locked) reveal(q, $('ans').value); };
+}
+
+function frOf(q) { return q.fr || (q.type !== 'choice' ? q.answers[0] : null); }
+function feedback(kind, html, q) {
+  const fb = $('fb');
+  const fr = q && q.locked ? frOf(q) : null;
+  fb.className = 'feedback show ' + kind;
+  fb.innerHTML = html + (fr && canSpeak ? ` <button class="mini" id="fbSay">🔊 escuchar</button>` : '');
+  if ($('fbSay')) $('fbSay').onclick = () => speak(fr);
+}
+const why = q => `<span class="why">📌 ${RULES[q.sk]}</span>`;
+const companionCheer = () => `${P().comp} `;
+
+function lockQ(q) {
+  q.locked = true;
+  $('qCard').querySelectorAll('.opt, .key, #checkBtn, #hintBtn, #solBtn').forEach(b => { b.disabled = true; });
+  if ($('solBtn')) $('solBtn').classList.add('hidden');
+  if ($('ans')) $('ans').readOnly = true;
+  $('nextBtn').classList.remove('hidden');
+  if (run.mode !== 'contrarreloj') $('nextBtn').focus({ preventScroll: true });
+  if ($('ans')) $('ans').focus({ preventScroll: true });
+}
+function win(q, firstTry, extraMsg = '') {
+  let pts = run.mode === 'contrarreloj' ? 2 : q.retry ? 3 : firstTry ? 10 : 5;
+  if (firstTry && run.mode !== 'contrarreloj') { run.streak++; if (run.streak >= 3) pts += 5; } else run.streak = 0;
+  if (!q.retry) run.pts += firstTry ? 10 : 5;
+  run.coins += pts; addCoins(pts); sfx.ok();
+  return pts;
+}
+function queueRetry(q) {
+  if (run.mode === 'contrarreloj' || q.retry || run.retried.has(qid(q))) return;
+  run.retried.add(qid(q));
+  const c = Object.assign({}, q.type === 'detective' ? q.base : q, { retry: true });
+  delete c.tries; delete c.locked; delete c.hinted;
+  run.qs.push(c);
+}
+function afterAnswer() { tick(); guardar(); updateBar(); }
+
+/* Responder: valor de la opción, texto escrito o «bien»/«mal» en detective */
+function responder(val) {
+  const q = preguntaActual();
+  if (!q || q.locked) return false;
+  if (q.type === 'choice') {
+    const ok = val === q.answer;
+    lockQ(q);
+    $('qCard').querySelectorAll('.opt').forEach(b => { if (b.dataset.v === q.answer) b.classList.add('ok'); else if (b.dataset.v === val && !ok) b.classList.add('bad'); });
+    registrar(q, ok, val);
+    if (run.mode === 'contrarreloj') {
+      if (ok) { run.crScore++; win(q, true); feedback('ok', '✅'); } else { sfx.bad(); feedback('bad', `❌ ${esc(q.answer)}`); }
+      afterAnswer();
+      setTimeout(() => { if (preguntaActual() === q) continuar(); }, ok ? 350 : 1100);
+      return ok;
+    }
+    if (ok) { const pts = win(q, true); feedback('ok', `${companionCheer()}✅ <b>Bravo !</b> +${pts} 🪙`, q); }
+    else { sfx.bad(); run.streak = 0; run.wrongs.push({ q, given: val }); queueRetry(q); feedback('bad', `❌ La respuesta correcta es: <span class="ans">${esc(q.answer)}</span>${why(q)}`, q); }
+    afterAnswer(); return ok;
+  }
+  if (q.type === 'detective' && q.phase === 1) {
+    $('detOpts').querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.dataset.v === val) b.classList.add(((val === 'bien') === q.isRight) ? 'ok' : 'bad'); });
+    if (q.isRight) {
+      const ok = val === 'bien';
+      lockQ(q); registrar(q, ok, ok ? 'está bien' : 'dijo que estaba mal');
+      if (ok) { const pts = win(q, true); feedback('ok', `${companionCheer()}✅ ¡Correcto, estaba bien escrito! +${pts} 🪙`, q); }
+      else { sfx.bad(); run.streak = 0; run.wrongs.push({ q, given: 'dijo que estaba mal' }); queueRetry(q); feedback('bad', `❌ ¡Estaba bien! <span class="ans">${esc(q.answers[0])}</span>${why(q)}`, q); }
+      afterAnswer(); return ok;
+    }
+    if (val === 'bien') {
+      lockQ(q); registrar(q, false, `dijo que «${q.shown}» estaba bien`);
+      sfx.bad(); run.streak = 0; run.wrongs.push({ q, given: q.shown }); queueRetry(q);
+      feedback('bad', `❌ Tenía un error. Lo correcto es: <span class="ans">${esc(q.answers[0])}</span>${why(q)}`, q);
+      afterAnswer(); return false;
+    }
+    q.phase = 2; sfx.coin();
+    $('detWrite').innerHTML = `<p style="font-weight:700;margin:12px 0 0">¡Bien visto! 🔍 Ahora escríbelo <b>bien</b>:</p>` + writeBox();
+    wireWrite(q);
+    return true;
+  }
+  /* Escribir (o detective fase 2) */
+  const r = compare(val, q.answers, q.num);
+  if (r.kind === 'empty') { toast('✍️ Escribe tu respuesta'); return false; }
+  q.tries++;
+  const inp = $('ans');
+  inp.classList.remove('ok', 'almost', 'bad');
+  if (q.tries === 1) registrar(q, r.kind === 'ok', val);
+  if (r.kind === 'ok') {
+    inp.classList.add('ok'); lockQ(q);
+    const pts = win(q, q.tries === 1);
+    feedback('ok', `${companionCheer()}✅ <b>${q.tries === 1 ? 'Parfait !' : '¡Muy bien, corregido!'}</b> +${pts} 🪙`, q);
+    if (q.tries > 1) { run.wrongs.push({ q, given: q.firstGiven }); queueRetry(q); }
+    afterAnswer(); return true;
+  }
+  if (q.tries === 1) q.firstGiven = val;
+  run.streak = 0;
+  if (q.tries >= 3) { reveal(q, val); return false; }
+  inp.classList.add(r.kind === 'almost' ? 'almost' : 'bad');
+  if (r.kind === 'almost') { sfx.almost(); feedback('almost', `🟡 <b>¡Casi!</b> ${r.msg}.${r.clue ? `<br>Pista: <span class="ans">${r.clue}</span>` : ''}<br>Corrígelo y vuelve a comprobar.`); }
+  else { sfx.bad(); feedback('bad', q.tries === 1 ? '❌ No es correcto. ¡Inténtalo otra vez! <i>(puedes mirar la 📜 Chuleta)</i>' : `❌ Todavía no.${why(q)}`); }
+  if (q.tries >= 2) $('solBtn').classList.remove('hidden');
+  $('checkBtn').disabled = true;
+  inp.focus(); inp.select();
+  afterAnswer(); return false;
+}
+function reveal(q, val) {
+  if (q.locked) return;
+  if (q.tries === 0) { registrar(q, false, val || '(sin responder)'); q.firstGiven = val; }
+  lockQ(q); sfx.bad(); run.streak = 0;
+  if ($('ans')) $('ans').classList.add('bad');
+  run.wrongs.push({ q, given: q.firstGiven || val }); queueRetry(q);
+  feedback('bad', `La respuesta correcta es: <span class="ans">${esc(q.answers[0])}</span>${why(q)}`, q);
+  afterAnswer();
+}
+function correcta() {
+  const q = preguntaActual(); if (!q) return null;
+  if (q.type === 'choice') return q.answer;
+  if (q.type === 'detective' && q.phase === 1) return q.isRight ? 'bien' : 'mal';
+  return q.answers[0];
+}
+function continuar() {
+  const q = preguntaActual();
+  if (!q || !q.locked) return false;
+  const now = Date.now(); if (now - run.lastAdv < 200) return false; run.lastAdv = now;
+  run.k++;
+  if (run.mode === 'contrarreloj' && run.k >= run.qs.length) { run.qs.push(...shuffle(bankFor(Object.keys(SKILLS)).easy).slice(0, 30)); }
+  if (run.k < run.qs.length) renderQ(); else finish();
+  return true;
+}
+
+/* ---------- Final de partida ---------- */
+function finish() {
+  if (run.finished) return; run.finished = true;
+  if (run.timer) clearInterval(run.timer);
+  const p = P();
+  let html = '', stars = 0, newCromo = null, unlockMsg = '';
+  const firstOk = run.first.filter(Boolean).length, firstN = run.first.length;
+  if (run.mode === 'contrarreloj') {
+    const rec = run.crScore > p.record; if (rec) p.record = run.crScore;
+    if (run.crScore >= 12 && !p.cromos.contrarreloj) { p.cromos.contrarreloj = 'n'; newCromo = EXTRA_CROMOS[0]; }
+    html = `<div style="font-size:48px">⏱️</div><h2>¡Tiempo!</h2><p style="font-size:22px"><b>${run.crScore}</b> aciertos ${rec ? '· 🏆 ¡NUEVO RÉCORD!' : `· récord: ${p.record}`}</p><p>Has ganado <b>${run.coins} 🪙</b></p>`;
+  } else {
+    const pct = firstN ? firstOk / firstN : 0;
+    if (run.mission) {
+      stars = pct >= 0.9 ? 3 : pct >= 0.65 ? 2 : 1;
+      const m = p.misiones[run.id] = p.misiones[run.id] || { stars: 0, best: 0, total: firstN, jugadas: 0 };
+      const firstTimeStars = !m.stars;
+      const before = new Set(ALL_MISSIONS.filter(unlocked).map(x => x.id));
+      m.jugadas++; m.total = firstN;
+      if (stars > m.stars) m.stars = stars;
+      if (firstOk > m.best) m.best = firstOk;
+      const c = p.cromos[run.id];
+      if (!c) { p.cromos[run.id] = stars === 3 ? 's' : 'n'; newCromo = [run.mission.cromo[0], run.mission.cromo[1] + (stars === 3 ? ' ✨ brillante' : '')]; }
+      else if (c === 'n' && stars === 3) { p.cromos[run.id] = 's'; newCromo = [run.mission.cromo[0], run.mission.cromo[1] + ' ✨ brillante']; }
+      const bonus = firstTimeStars ? 20 : 0; if (bonus) { addCoins(bonus); run.coins += bonus; }
+      const opened = ALL_MISSIONS.filter(x => unlocked(x) && !before.has(x.id));
+      if (opened.length) unlockMsg = `<p style="font-weight:800;color:var(--mint)">🔓 ¡Nueva zona abierta: ${opened.map(o => o.icon + ' ' + o.title).join(', ')}!</p>`;
+    }
+    if (run.mode === 'repaso' && !p.repaso.length && !p.cromos.repaso) { p.cromos.repaso = 'n'; newCromo = EXTRA_CROMOS[1]; }
+    const msgs = ['', '¡Superado! Repasa la chuleta y vuelve a por más estrellas. 💪', '¡Muy bien! Casi perfecto. 🌟', '¡PARFAIT ! ¡Eres un crack del francés! 🏆'];
+    const sks = [...new Set(run.qs.map(q => q.sk))];
+    html = `<div style="font-size:48px">${run.mission ? run.mission.icon : run.mode === 'repaso' ? '🎯' : '🧭'}</div>
+      <h2>${run.mission ? run.mission.title + ' superado' : run.mode === 'repaso' ? 'Repaso terminado' : 'Entrenamiento terminado'}</h2>
+      ${run.mission ? `<div class="bigstars pop">${starStr(stars)}</div><p>${msgs[stars]}</p>` : ''}
+      <p>Al primer intento: <b>${firstOk} de ${firstN}</b> · has ganado <b>${run.coins} 🪙</b></p>
+      ${unlockMsg}
+      ${run.mode === 'repaso' ? `<p>Quedan <b>${p.repaso.length}</b> preguntas en el Centro de repaso.</p>` : ''}
+      <div class="remember"><b>📌 Para recordar</b><br>${sks.map(sk => '• ' + RULES[sk]).join('<br>')}</div>
+      ${run.wrongs.length ? `<div class="review"><b>📝 Lo que falló:</b><ul>${run.wrongs.filter(w => !w.q.retry).map(w => `<li>${esc(plain(w.q.prompt))}${w.q.type === 'detective' ? ' «' + esc(w.q.shown) + '»' : ''} → <b>${esc(correctOf(w.q))}</b> <span style="color:#8a1f1f">(pusiste: ${esc(w.given || '—')})</span></li>`).join('')}</ul></div>` : ''}`;
+  }
+  if (newCromo) html += `<div class="cromo-new pop">📒 ¡Nuevo cromo! <span style="font-size:30px;vertical-align:middle">${newCromo[0]}</span> ${newCromo[1]}</div>`;
+  const nx = nextChallenge();
+  html += `<div class="row"><button class="btn ghost" id="rMap">🗺️ Mapa</button><button class="btn ghost" id="rAgain">🔁 Otra vez (preguntas nuevas)</button>
+    ${nx !== run.id ? `<button class="btn gold" id="rNext">▶ Siguiente reto</button>` : ''}</div>`;
+  tick(); guardar(); hud();
+  $('resultCard').innerHTML = html;
+  irA('resultado');
+  if (stars >= 2 || newCromo || run.mode === 'contrarreloj') { sfx.win(); confetti(); }
+  $('rMap').onclick = () => irA('mapa');
+  $('rAgain').onclick = () => empezar(run.id);
+  if ($('rNext')) $('rNext').onclick = () => empezar(nx);
+}
+
+/* ---------- Centro de repaso ---------- */
+function renderRepaso() {
+  const p = P();
+  const weak = Object.keys(SKILLS).map(sk => [sk, estadoSkill(sk)]);
+  $('repaso').innerHTML = `<h2 class="sec">🎯 Centro de repaso</h2>
+    <p class="sub">Aquí vuelven las preguntas que fallaste hasta que las aciertes a la primera.</p>
+    <div class="card"><p style="font-size:18px">Tienes <b>${p.repaso.length}</b> preguntas pendientes.</p>
+      <button class="btn gold" id="goRep" ${p.repaso.length ? '' : 'disabled'}>🎯 Repasar mis fallos (hasta 10)</button>
+      <button class="btn" id="goEnt">🧭 Entrenamiento inteligente</button>
+      <p class="hint">El entrenamiento elige primero lo que aún no está medido, luego lo que está en «Repasar» y después lo que está en «Casi».</p></div>
+    <div class="card"><b>Cómo vas en cada tema</b><div class="tablewrap"><table class="rep"><tr><th>Contenido</th><th>Primer intento</th><th>Estado</th></tr>
+      ${weak.map(([sk, e]) => `<tr><td>${SKILLS[sk]}</td><td>${e.pct === null ? '—' : e.pct + '%'} <span class="hint">(${statOf(sk).aciertosPrimero}/${statOf(sk).primeros})</span></td><td><span class="st ${e.cls}">${e.label}</span></td></tr>`).join('')}</table></div></div>`;
+  $('goRep').onclick = () => empezar('repaso');
+  $('goEnt').onclick = () => empezar('entreno');
+}
+
+/* ---------- Tienda ---------- */
+function renderTienda() {
+  const p = P();
+  $('tienda').innerHTML = `<h2 class="sec">🛍️ Tienda del parque</h2><p class="sub">Tienes <b>${p.coins} 🪙</b>. Gana monedas acertando (¡las rachas dan +5!). También puedes gastar 5 🪙 en una pista.</p>
+    <div class="card"><b>Compañeros</b><p class="hint">Tu compañero te acompaña en el mapa y te anima en cada acierto.</p><div class="grid">${COMPANIONS.map(([e, n, c]) => {
+      const own = p.owned.comps.includes(e) || c === 0, on = p.comp === e;
+      return `<div class="item"><div class="e">${e}</div><div class="n">${n}</div><div class="p">${c ? c + ' 🪙' : 'Gratis'}</div>
+        <button class="btn small ${on ? 'ghost' : own ? '' : 'gold'}" data-comp="${e}" ${on ? 'disabled' : ''}>${on ? 'Contigo' : own ? 'Elegir' : 'Comprar'}</button></div>`;
+    }).join('')}</div></div>
+    <div class="card"><b>Pases (color de la barra)</b><div class="grid">${THEMES.map(([id, n, c, g]) => {
+      const own = p.owned.themes.includes(id) || c === 0, on = p.theme === id;
+      return `<div class="item"><div style="height:44px;border-radius:12px;background:${g}"></div><div class="n" style="margin-top:6px">${n}</div><div class="p">${c ? c + ' 🪙' : 'Gratis'}</div>
+        <button class="btn small ${on ? 'ghost' : own ? '' : 'gold'}" data-theme="${id}" ${on ? 'disabled' : ''}>${on ? 'Puesto' : own ? 'Poner' : 'Comprar'}</button></div>`;
+    }).join('')}</div></div>`;
+  $('tienda').querySelectorAll('[data-comp]').forEach(b => b.onclick = () => comprar('comp', b.dataset.comp));
+  $('tienda').querySelectorAll('[data-theme]').forEach(b => b.onclick = () => comprar('theme', b.dataset.theme));
+}
+function comprar(kind, id) {
+  const p = P();
+  const item = kind === 'comp' ? COMPANIONS.find(c => c[0] === id) : THEMES.find(t => t[0] === id);
+  const list = kind === 'comp' ? p.owned.comps : p.owned.themes;
+  if (!list.includes(id) && item[2] > 0) {
+    if (p.coins < item[2]) { toast(`🪙 Te faltan ${item[2] - p.coins} monedas`); sfx.bad(); return; }
+    p.coins -= item[2]; list.push(id); sfx.coin(); toast(`🎉 ¡Conseguido: ${item[1]}!`); confetti();
+  }
+  if (kind === 'comp') p.comp = id; else p.theme = id;
+  guardar(); hud(); renderTienda();
+}
+
+/* ---------- Álbum ---------- */
+function renderAlbum() {
+  const p = P();
+  const cards = [...ALL_MISSIONS.map(m => ({ id: m.id, e: m.cromo[0], n: m.cromo[1], d: `${m.title}: ✨ brillante con 3 ⭐`, c: m.c })),
+    { id: 'contrarreloj', e: EXTRA_CROMOS[0][0], n: EXTRA_CROMOS[0][1], d: EXTRA_CROMOS[0][2], c: '#e84a8a' },
+    { id: 'repaso', e: EXTRA_CROMOS[1][0], n: EXTRA_CROMOS[1][1], d: EXTRA_CROMOS[1][2], c: '#1f9e7a' }];
+  const got = cards.filter(c => p.cromos[c.id]).length, sh = cards.filter(c => p.cromos[c.id] === 's').length;
+  $('album').innerHTML = `<h2 class="sec">📒 Álbum de cromos</h2><p class="sub">Tienes <b>${got}/${cards.length}</b> cromos y <b>${sh}</b> brillantes ✨. Los brillantes se ganan con 3 estrellas.</p>
+    <div class="grid">${cards.map(c => { const s = p.cromos[c.id]; return `<div class="cromo ${s ? 'got' : 'no'} ${s === 's' ? 'shiny' : ''}" style="--c:${c.c}"><div class="e">${s ? c.e : '❔'}</div><div class="n">${s ? c.n : '???'}${s === 's' ? ' ✨' : ''}</div><div class="d">${c.d}</div></div>`; }).join('')}</div>`;
+}
+
+/* ---------- Familia (informe) ---------- */
+function resumenInforme() {
+  const p = P();
+  const skills = Object.keys(SKILLS).map(sk => { const s = statOf(sk), e = estadoSkill(sk); return { id: sk, nombre: SKILLS[sk], aciertos: s.aciertosPrimero, respondidas: s.primeros, pct: e.pct, estado: e.label }; });
+  const retos = ALL_MISSIONS.map(m => { const r = p.misiones[m.id] || {}; return { id: m.id, nombre: m.title, estrellas: r.stars || 0, mejor: r.best || 0, total: r.total || 0, jugadas: r.jugadas || 0 }; });
+  const fallos = Object.keys(SKILLS).flatMap(sk => statOf(sk).fallos.map(f => Object.assign({ sk }, f))).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  return { jugador: p.nombre, minutos: Math.round(p.tiempo / 60000), sesiones: p.sesiones, ultima: p.ultima, skills, retos, fallos };
+}
+function textoInforme() {
+  const r = resumenInforme(), p = P();
+  const L = [`CUADERNO ${APP} v${VERSION} · ${r.jugador} · ${new Date().toLocaleString('es-ES')}`,
+    `Tiempo jugado: ${r.minutos} min · Sesiones: ${r.sesiones} · Última: ${new Date(r.ultima).toLocaleString('es-ES')}`,
+    `Nivel ${levelOf(p.xp)} · ${p.coins} monedas · ${totalStars()}/${ALL_MISSIONS.length * 3} estrellas · ${p.repaso.length} preguntas en repaso`, '',
+    'CONTENIDOS (acierto al primer intento):', ...r.skills.map(s => `- ${s.nombre}: ${s.aciertos}/${s.respondidas}${s.pct !== null ? ` (${s.pct}%)` : ''} · ${s.estado}`), '',
+    'RETOS:', ...r.retos.map(x => `- ${x.nombre}: ${'★'.repeat(x.estrellas)}${'☆'.repeat(3 - x.estrellas)} · mejor ${x.mejor} de ${x.total} al primer intento · jugado ${x.jugadas} veces`), '',
+    'QUÉ FALLÓ AL PRIMER INTENTO (más recientes):', ...r.fallos.slice(0, 25).map(f => `- [${SKILLS[f.sk]}] ${f.q} → respondió «${f.respuesta}» · correcta «${f.correcta}»`), '',
+    'DATOS: ' + JSON.stringify(Object.fromEntries(Object.keys(SKILLS).map(sk => { const s = statOf(sk); return [sk, [s.aciertosPrimero, s.primeros]]; })))];
+  return L.join('\n');
+}
+function renderFamilia() {
+  const r = resumenInforme(), p = P();
+  $('familia').innerHTML = `<h2 class="sec">👨‍👩‍👦 Informe para la familia</h2>
+    <p class="sub">Se mide el <b>primer intento</b> de cada pregunta: lo que se corrigió después no cuenta como acierto. Con menos de 3 respuestas todavía no se puede medir.</p>
+    <div class="card"><b>${esc(r.jugador)}</b> · ${r.minutos} min jugados · ${r.sesiones} sesiones · última: ${new Date(r.ultima).toLocaleString('es-ES')}
+      <div class="row" style="justify-content:flex-start"><button class="btn gold" id="copyBtn">📋 Copiar informe</button>
+      <button class="btn ghost small" id="unlockBtn">${p.unlockAll ? '🔒 Volver a bloquear zonas' : '🔓 Desbloquear todas las zonas'}</button>
+      <button class="btn ghost small" id="delBtn">🗑️ Borrar este jugador</button></div><div id="copyOut"></div></div>
+    <div class="card"><b>Por contenido</b><div class="tablewrap"><table class="rep"><tr><th>Contenido</th><th>Primer intento</th><th>Estado</th></tr>
+      ${r.skills.map(s => `<tr><td>${s.nombre}</td><td>${s.aciertos}/${s.respondidas}${s.pct !== null ? ` (${s.pct}%)` : ''}</td><td><span class="st ${estadoSkill(s.id).cls}">${s.estado}</span></td></tr>`).join('')}</table></div></div>
+    <div class="card"><b>Por reto</b><div class="tablewrap"><table class="rep"><tr><th>Reto</th><th>Estrellas</th><th>Mejor partida</th><th>Jugadas</th></tr>
+      ${r.retos.map(x => `<tr><td>${x.nombre}</td><td>${starStr(x.estrellas)}</td><td>${x.total ? `${x.mejor} de ${x.total}` : '—'}</td><td>${x.jugadas}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><b>Qué falló al primer intento</b>${r.fallos.length ? `<div class="tablewrap"><table class="rep"><tr><th>Pregunta</th><th>Respondió</th><th>Correcta</th></tr>
+      ${r.fallos.slice(0, 30).map(f => `<tr><td><span class="hint">${SKILLS[f.sk]}</span><br>${esc(f.q)}</td><td>${esc(f.respuesta)}</td><td><b>${esc(f.correcta)}</b></td></tr>`).join('')}</table></div>` : '<p class="hint">Todavía no hay fallos registrados.</p>'}</div>`;
+  $('copyBtn').onclick = () => {
+    const t = textoInforme();
+    const fallback = () => { $('copyOut').innerHTML = '<p class="hint">Copia este texto a mano:</p><textarea id="copyArea" readonly></textarea>'; $('copyArea').value = t; $('copyArea').select(); };
+    if (navigator.clipboard && window.isSecureContext !== false) navigator.clipboard.writeText(t).then(() => toast('📋 Informe copiado'), fallback); else fallback();
+  };
+  $('unlockBtn').onclick = () => { p.unlockAll = !p.unlockAll; guardar(); renderFamilia(); toast(p.unlockAll ? '🔓 Todas las zonas abiertas' : '🔒 Zonas bloqueadas'); };
+  $('delBtn').onclick = () => { if (!confirm(`¿Borrar todo el progreso de ${p.nombre}?`)) return; delete DB.jugadores[p.nombre]; DB.actual = null; guardar(); irA('inicio'); };
+}
+
+/* ---------- Arranque ---------- */
+$('soundBtn').onclick = () => { DB.prefs.sound = !DB.prefs.sound; guardar(); hud(); };
+$('switchBtn').onclick = () => { if (run && !run.finished && !$('juego').classList.contains('hidden') && !confirm('¿Salir de la partida?')) return; if (run && run.timer) clearInterval(run.timer); irA('inicio'); };
+$('backBtn').onclick = () => { if (run && !run.finished && run.k > 0 && !confirm('¿Salir? Lo que llevas contestado ya cuenta en el informe, pero no ganarás las estrellas de esta partida.')) return; if (run && run.timer) clearInterval(run.timer); run.finished = true; irA('mapa'); };
+$('startBtn').onclick = () => crearJugador($('nameInput').value, compSel);
+$('nameInput').onkeydown = e => { if (e.key === 'Enter') $('startBtn').click(); };
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => irA(b.dataset.s));
+if (canSpeak) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {} }
+
+window.JUEGO = { crearJugador, elegirJugador, empezar, preguntaActual, correcta, responder, continuar, resumenInforme, textoInforme, cargar, migrar, compare, irA, BANK, MISIONES, ALL_MISSIONS, estado: () => P(), run: () => run, DB: () => DB, setDB: d => { DB = d; } };
+if (P()) { nuevaSesion(); irA('mapa'); } else irA('inicio');
+</script>
+</body>
+</html>

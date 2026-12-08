@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Reino de Enteria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: one centred column; a map of zones, then full-width battle screens. Single night-dungeon look. */
+:root{
+  --bg:#17142e; --bg2:#1e1a3d; --panel:#26214d; --panel2:#312b63; --line:#463f85;
+  --ink:#f4eedd; --muted:#b9b2dc; --gold:#f5bd4f; --ruby:#ef5d75; --emerald:#45d19f; --sky:#74c7ff;
+  --gold-ink:#2a1d00; --tubo:#e9e4f7;
+  --f-display:"Pixelify Sans", "Courier New", monospace;
+  --f-body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%),radial-gradient(1px 1px at 72% 8%, #ffffff44 50%, transparent 51%),radial-gradient(1.5px 1.5px at 40% 60%, #ffffff33 50%, transparent 51%),radial-gradient(1px 1px at 88% 70%, #ffffff44 50%, transparent 51%);
+  background-attachment:fixed}
+.wrap{max-width:980px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.02em;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2rem;color:var(--gold)}
+h2{font-size:1.45rem}
+h3{font-size:1.15rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.topbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:12px}
+.marca small{display:block;color:var(--muted);font-size:.85rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{background:transparent;border:2px solid var(--line);border-radius:6px;padding:6px 12px;font-weight:700;color:var(--muted)}
+.tab[aria-current="page"]{background:var(--panel2);color:var(--ink);border-color:var(--gold)}
+
+/* hero panel */
+.heroe{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:16px}
+.heroe .datos{min-width:0;display:flex;flex-direction:column;gap:6px}
+.heroe .nombre{font-family:var(--f-display);font-size:1.35rem}
+.barra{height:14px;background:var(--bg);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.contadores{display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:.9rem;font-weight:700}
+.cuenta{text-align:center;background:var(--bg2);border:2px dashed var(--ruby);border-radius:8px;padding:8px 14px}
+.cuenta b{display:block;font-family:var(--f-display);font-size:2rem;color:var(--ruby);line-height:1}
+.cuenta span{font-size:.8rem;color:var(--muted)}
+@media (max-width:620px){.heroe{grid-template-columns:auto 1fr}.cuenta{grid-column:1/-1}}
+
+.sabio{background:var(--bg2);border-left:4px solid var(--sky);padding:10px 14px;border-radius:0 8px 8px 0}
+.sabio b{color:var(--sky)}
+
+/* big actions */
+.acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.accion{text-align:left;border-radius:10px;padding:14px 16px;border:2px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px;min-width:0}
+.accion strong{font-family:var(--f-display);font-size:1.2rem}
+.accion span{color:var(--muted);font-size:.92rem}
+.accion.reco{border-color:var(--gold);background:linear-gradient(160deg,#3a2f12 0%,var(--panel) 70%)}
+.accion.reco strong{color:var(--gold)}
+.accion.caza strong{color:var(--emerald)}
+.accion.jefe{border-color:var(--ruby)}
+.accion.jefe strong{color:var(--ruby)}
+.accion:hover{border-color:var(--ink)}
+.accion.crono{border-color:var(--sky)}
+.accion.crono strong{color:var(--sky)}
+.vs.crono{font-size:2.6rem;color:var(--gold);padding-bottom:20px;min-width:2.5ch;text-align:center;font-variant-numeric:tabular-nums}
+.tienda{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.articulo{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.articulo.puesto{border-color:var(--gold)}
+.articulo .precio{color:var(--gold);font-weight:800}
+
+/* map */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.zona{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.zona header{display:flex;gap:12px;align-items:center}
+.zona header div{min-width:0}
+.zona .lema{color:var(--muted);font-size:.9rem}
+.estrellas{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+.estrellas .off{color:var(--line)}
+.habs{display:flex;flex-wrap:wrap;gap:6px}
+.hab{font-size:.8rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-weight:700}
+.hab.ok{background:#173d33;border-color:var(--emerald);color:var(--emerald)}
+.hab.casi{background:#3d3416;border-color:var(--gold);color:var(--gold)}
+.hab.flojo{background:#40192a;border-color:var(--ruby);color:#ff9aab}
+.hab.nuevo{color:var(--muted)}
+.btn{border:none;border-radius:8px;padding:10px 16px;font-weight:800;background:var(--gold);color:var(--gold-ink);box-shadow:0 4px 0 #a9761d}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a9761d}
+.btn.sec{background:var(--panel2);color:var(--ink);box-shadow:0 4px 0 #120f27;border:2px solid var(--line)}
+.btn.peligro{background:var(--ruby);color:#2b0710;box-shadow:0 4px 0 #8e2a3b}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* battle */
+.arena{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;background:linear-gradient(180deg,var(--bg2),var(--panel));border:2px solid var(--line);border-radius:10px;padding:14px 16px}
+.luchador{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
+.luchador .nom{font-family:var(--f-display);font-size:1.05rem}
+.vs{font-family:var(--f-display);color:var(--muted);font-size:1.3rem;padding-bottom:30px}
+.vidas{font-size:1.3rem;letter-spacing:2px;color:var(--ruby);min-height:1.5em}
+.vidas .perdida{color:var(--line)}
+.hp{width:min(180px,100%)}
+.hp .barra>i{background:var(--ruby)}
+canvas.sprite{image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%}
+.golpe{animation:golpe .35s}
+.herido{animation:herido .45s}
+@keyframes golpe{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-4deg)}50%{transform:translateX(8px) rotate(4deg);filter:brightness(2.2)}75%{transform:translateX(-4px)}}
+@keyframes herido{0%,100%{transform:none}30%{transform:translateY(-6px);filter:hue-rotate(-40deg) brightness(1.6)}60%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.golpe,.herido{animation:none}.barra>i{transition:none}}
+.estado-mision{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-weight:700}
+.estado-mision .combo{color:var(--gold)}
+
+.tarjeta{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tarjeta .skill{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sky);font-weight:800}
+.tarjeta .titulo{font-size:1.25rem;font-weight:800}
+.tarjeta .texto{font-size:1.1rem;max-width:62ch}
+.grande{font-family:var(--f-display);font-size:2.4rem;text-align:center;letter-spacing:.04em;padding:6px 0}
+.respuesta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.respuesta input{font:inherit;font-size:1.5rem;font-weight:800;width:9ch;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.respuesta input.mal{border-color:var(--ruby)}
+.opciones{display:flex;flex-wrap:wrap;gap:10px}
+.op{background:var(--panel2);border:2px solid var(--line);border-radius:8px;padding:10px 18px;font-size:1.15rem;font-weight:800;min-width:56px}
+.op:hover{border-color:var(--ink)}
+.op.sel{background:var(--sky);color:#06223a;border-color:var(--sky)}
+.op.signo{font-family:var(--f-display);font-size:2rem;min-width:80px;padding:4px 18px}
+.orden-dest{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:2px dashed var(--line);border-radius:8px;align-items:center}
+.orden-dest:empty::before{content:"Toca los números en orden…";color:var(--muted)}
+.aviso{color:var(--ruby);font-weight:700;min-height:1.4em}
+
+.visual{background:var(--bg2);border-radius:8px;padding:10px;overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+.recta .eje{stroke:var(--ink);stroke-width:3}
+.recta .tick{stroke:var(--ink);stroke-width:2}
+.recta text{fill:var(--ink);font:700 15px var(--f-body);text-anchor:middle}
+.recta text.neg{fill:#ff9aab}
+.recta text.pos{fill:#8fe6c5}
+.recta .hit{fill:transparent;cursor:pointer}
+.recta .hit:hover{fill:#ffffff14}
+.recta .selc{fill:var(--sky)}
+.recta .punto{fill:var(--gold);stroke:var(--bg);stroke-width:2}
+.recta .arco{fill:none;stroke:var(--sky);stroke-width:2.5}
+.recta .ini{fill:var(--ruby)}
+.recta .fin{fill:var(--emerald)}
+.recta .lab{fill:var(--sky);font-size:16px}
+.termo .tubo{fill:var(--tubo)}
+.termo .rojo{fill:#e2384f}
+.termo text{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+.termo .t{stroke:#5b5680;stroke-width:1.5}
+.termo .t.l{stroke:#2b2750;stroke-width:2.5}
+.escena text{font:700 13px var(--f-body);fill:var(--ink)}
+.escena .esc{fill:var(--muted);text-anchor:end}
+.placas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.placa{display:flex;flex-direction:column;gap:3px;padding:8px 6px;border-radius:6px;align-items:center}
+.placa b{font-size:.75rem;margin-bottom:4px}
+.placa span{width:34px;height:24px;border-radius:12px;background:#ffffffcc;color:#222;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+table.datos{border-collapse:collapse;width:100%;min-width:420px}
+table.datos th,table.datos td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.datos th{background:var(--panel2);font-size:.9rem}
+table.datos td{font-weight:800;font-variant-numeric:tabular-nums}
+
+.feedback{border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px solid}
+.feedback.bien{background:#123329;border-color:var(--emerald)}
+.feedback.mal{background:#3a1522;border-color:var(--ruby)}
+.feedback h3{font-size:1.3rem}
+.feedback.bien h3{color:var(--emerald)}
+.feedback.mal h3{color:#ff9aab}
+.fila-botones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* end screen, medals, report */
+.final{text-align:center;align-items:center}
+.final .grande{color:var(--gold)}
+.medallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.medalla{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.medalla .ico{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:1.2rem;background:var(--bg);color:var(--line);border:3px solid var(--line)}
+.medalla.si .ico{background:var(--gold);color:var(--gold-ink);border-color:#ffe3a3}
+.medalla.no{opacity:.6}
+.medalla small{display:block;color:var(--muted)}
+.tabla-wrap{overflow-x:auto}
+table.informe{border-collapse:collapse;width:100%;min-width:560px}
+table.informe th,table.informe td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.informe th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+table.informe td.n{font-variant-numeric:tabular-nums;text-align:right}
+.mini{display:inline-flex;gap:2px}
+.mini i{width:9px;height:14px;border-radius:2px;background:var(--line)}
+.mini i.a{background:var(--emerald)}
+.mini i.f{background:var(--ruby)}
+.errores{display:flex;flex-direction:column;gap:8px}
+.error{background:var(--bg2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.error small{color:var(--muted)}
+.pergaminos{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.pergamino{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pergamino h3{color:var(--gold)}
+.pergamino ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.clave{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.clave div{background:var(--bg2);border-radius:8px;padding:8px}
+.modal{position:fixed;inset:0;background:#0b0920dd;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .tarjeta{max-width:440px;width:100%}
+.pie{color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+.guardado.ok{color:var(--emerald)}
+.guardado.mal{color:var(--ruby)}
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="marca">
+      <canvas id="logo" class="sprite" width="48" height="48" aria-hidden="true"></canvas>
+      <div><h1>Reino de Enteria</h1><small>Repaso del tema 3 · Números enteros · 6.º de primaria</small></div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab" data-vista="mapa" aria-current="page">Mapa</button>
+      <button class="tab" data-vista="pergaminos">Pergaminos</button>
+      <button class="tab" data-vista="tienda">Tienda</button>
+      <button class="tab" data-vista="medallas">Medallas</button>
+      <button class="tab" data-vista="informe">Informe familia</button>
+    </nav>
+  </header>
+
+  <main id="vista"></main>
+
+  <footer class="pie">
+    <span id="guardado" class="guardado">Conectando con el cofre de guardado…</span>
+    <button class="tab" id="btn-sonido" type="button">Sonido: no</button>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============ utilidades ============ */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const S=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+const miles=n=>(n<0?"−":"")+String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const T=t=>t<0?`${-t} grados bajo cero`:t>0?`${t} grados`:"0 grados";
+const ORD=["","primer","segundo","tercer","cuarto","quinto","sexto","séptimo","octavo","noveno"];
+const ORDP=["","primera","segunda","tercera","cuarta","quinta","sexta","séptima","octava","novena"];
+const planta=p=>p>0?(p<=9?`la ${ORDP[p]} planta`:`la planta ${p}`):p===0?"la planta baja":(-p<=9?`el ${ORD[-p]} sótano`:`el sótano ${-p}`);
+function parseNum(str){
+  if(str==null)return NaN;
+  let s=String(str).trim().replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/^\+/,"");
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^-?\d+$/.test(s))return NaN;
+  const n=parseInt(s,10);return n===0?0:n;
+}
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;
+    else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}
+  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c instanceof Node?c:document.createTextNode(String(c)));}
+  return e;
+}
+const hoy=()=>new Date();
+
+/* ============ habilidades, zonas ============ */
+const SKILLS={
+  identificar:{nombre:"Reconocer y clasificar enteros",corto:"Clasificar"},
+  situaciones:{nombre:"Enteros en situaciones reales",corto:"Situaciones"},
+  recta:{nombre:"La recta numérica",corto:"Recta"},
+  comparar:{nombre:"Comparar enteros (< >)",corto:"Comparar"},
+  ordenar:{nombre:"Ordenar enteros",corto:"Ordenar"},
+  operar:{nombre:"Sumar y restar enteros",corto:"Sumar/restar"},
+  opuestos:{nombre:"Números opuestos",corto:"Opuestos"},
+  problemas:{nombre:"Problemas con enteros",corto:"Problemas"},
+  mental:{nombre:"Cálculo mental (1.001, 2.001…)",corto:"Cálculo mental"},
+  razonar:{nombre:"Razonar: siempre, nunca o depende",corto:"Razonar"},
+};
+
+/* ============ sprites ============ */
+const SPR={
+heroe:{map:["....HHHH....","...HHHHHH...","...HSSSSH...","...HSKSKH...","....SSSS....","..BBBBBBBB.W",".SBBBYYBBBSW",".SBBBYYBBBSW","..BBBBBBBB.Y","..LL....LL..","..LL....LL..",".LLL....LLL."],pal:{H:"#9aa3b8",S:"#f2c69b",K:"#1b1530",B:"#3f7be0",Y:"#f5bd4f",L:"#7a4b2a",W:"#e8eef8"}},
+limo:{map:["....GGGG....","..GGGGGGGG..",".GGGGGGGGGG.",".GGWKGGWKGG.","GGGWKGGWKGGG","GGGGGGGGGGGG","GGGGRRRRGGGG","GGGGGGGGGGGG",".GGGGGGGGGG.","..DDDDDDDD.."],pal:{G:"#45d19f",D:"#23866a",W:"#ffffff",K:"#1b1530",R:"#ef5d75"}},
+murcielago:{map:["P............P","PP..........PP","PPP..PPPP..PPP","PPPPPPPPPPPPPP","PPPPPWKPWKPPPP",".PPPPPPPPPPPP.","..PP.PRRP.PP..","..P...PP...P.."],pal:{P:"#9b6cf0",W:"#ffffff",K:"#1b1530",R:"#ef5d75"}},
+esqueleto:{map:["...SSSSSS...","..SSSSSSSS..","..SKKSSKKS..","..SKKSSKKS..","..SSSSSSSS..","...SKSKSKS..","....SSSSS...","..SSSSSSSS..",".S.SSSSSS.S.",".S.S.SS.S.S.","...S....S...","..SS....SS.."],pal:{S:"#e9e2c8",K:"#1b1530"}},
+fantasma:{map:["....WWWW....","..WWWWWWWW..",".WWWWWWWWWW.",".WWKKWWKKWW.","WWWKKWWKKWWW","WWWWWWWWWWWW","WWWWWKKWWWWW","WWWWWKKWWWWW","WWWWWWWWWWWW","WWWWWWWWWWWW","WW.WWW.WWW.W","W...W...W..."],pal:{W:"#bfe3ff",K:"#1b1530"}},
+cofre:{map:["..BBBBBBBBBB..",".BYYYYYYYYYYB.","BYYKYYYYYYKYYB","BBBBBBBBBBBBBB","BWKWKWKWKWKWKB","BRRRRRRRRRRRRB","BYYYYYGGYYYYYB","BYYYYYGGYYYYYB","BBBBBBBBBBBBBB"],pal:{B:"#7a4b2a",Y:"#f5bd4f",K:"#1b1530",W:"#ffffff",R:"#ef5d75",G:"#3c3c3c"}},
+buho:{map:["..B......B..","..BBBBBBBB..",".BWWBBBBWWB.",".BWKBBBBKWB.",".BBBBYYBBBB.","BBBBBYYBBBBB","BBCCCCCCCCBB","BBCCCCCCCCBB",".BCCCCCCCCB.","..BBBBBBBB..","...Y....Y..."],pal:{B:"#8a6a4a",W:"#ffffff",K:"#1b1530",Y:"#f5bd4f",C:"#d9c3a1"}},
+dragon:{map:["..O.........O...","..OO.......OO...","...RRRRRRRRR....","..RRRRRRRRRRR...","..RRWKRRRWKRR...","..RRKKRRRKKRR...","..RRRRRRRRRRR...","...RYRYRYRYR....","....RRRRRRR.....",".AA.RRRRRRR.AA..","AAAARRYYYRRAAAA.",".AA.RRYYYRR.AA..","....RR...RR.....","...RRR...RRR...."],pal:{O:"#f5bd4f",R:"#e2384f",W:"#ffffff",K:"#1b1530",Y:"#ffd27a",A:"#9b2a3c"}},
+};
+SPR.reloj={map:["GGGGGGGG","GSSSSSSG",".GYYYYG.","..GYYG..","...GG...","..GSYG..",".GSYYYG.","GSYYYYSG","GGGGGGGG"],pal:{G:"#9a6a3a",S:"#cfe9ff",Y:"#f5bd4f"}};
+const SKINS=[
+  {id:"base",nombre:"Caballero azul",precio:0,pal:{}},
+  {id:"fuego",nombre:"Capa de fuego",precio:60,pal:{B:"#d8433b",Y:"#ffd27a"}},
+  {id:"bosque",nombre:"Guardabosques",precio:60,pal:{B:"#2f9a59",H:"#3c6b3c",Y:"#c9a227"}},
+  {id:"mago",nombre:"Túnica de mago",precio:100,pal:{H:"#7a4bd8",B:"#5b34b0",Y:"#f5bd4f",L:"#3a2a6a"}},
+  {id:"hielo",nombre:"Armadura de hielo",precio:100,pal:{B:"#9fe3ff",H:"#e8f7ff",Y:"#3f7be0",L:"#74c7ff"}},
+  {id:"ninja",nombre:"Ninja de las sombras",precio:120,pal:{H:"#1b1530",B:"#2b2750",Y:"#ef5d75",L:"#1b1530",W:"#b9b2dc"}},
+  {id:"oro",nombre:"Armadura dorada",precio:180,pal:{B:"#f5bd4f",H:"#ffd27a",Y:"#ffffff",L:"#a9761d"}},
+  {id:"dragon",nombre:"Armadura del Dragón",precio:0,medalla:"jefe",pal:{B:"#e2384f",H:"#9b2a3c",Y:"#f5bd4f",L:"#5a1622"}},
+];
+function skinPal(id){const s=SKINS.find(x=>x.id===(id||estado.tienda?.equipado));return s?s.pal:{};}
+function sprite(nombre,escala,skinId){
+  const base=SPR[nombre];const s=nombre==="heroe"?{map:base.map,pal:Object.assign({},base.pal,skinPal(skinId))}:base;const h=s.map.length,w=s.map[0].length;
+  const c=el("canvas",{class:"sprite",width:w*escala,height:h*escala,"aria-hidden":"true"});
+  const g=c.getContext("2d");
+  s.map.forEach((fila,y)=>[...fila].forEach((ch,x)=>{if(ch!=="."&&s.pal[ch]){g.fillStyle=s.pal[ch];g.fillRect(x*escala,y*escala,escala,escala);}}));
+  return c;
+}
+
+const ZONAS=[
+  {id:"aldea",nombre:"Aldea del Cero",lema:"Qué son los enteros y dónde aparecen: plantas, deudas, temperaturas, años.",skills:["identificar","situaciones"],gens:["esEntero","clasificar","contarGrupo","situacion","situacion","termometro","placas","anios"],monstruo:{sprite:"limo",nombre:"Limo Bajocero"}},
+  {id:"puente",nombre:"Puente de la Recta",lema:"Situar en la recta, distancias, anterior y posterior, comparar y ordenar.",skills:["recta","comparar","ordenar"],gens:["lineaClick","lineaLeer","anteriorPosterior","huecoRecta","distancia","comparar","comparar","compararPueblos","ordenar","ordenarLibro","entre"],monstruo:{sprite:"murcielago",nombre:"Murciélago Menorque"}},
+  {id:"minas",nombre:"Minas de Sumar y Restar",lema:"Moverse por la recta, cazar errores ajenos y números opuestos.",skills:["operar","opuestos"],gens:["operacion","operacion","operacion3","hueco","mismoResultado","detective","detective","opuesto","sumaOpuesto"],monstruo:{sprite:"esqueleto",nombre:"Esqueleto Restón"}},
+  {id:"torre",nombre:"Torre de los Problemas",lema:"Cohetes, Marte, fútbol, minas de bloques, ascensores… y problemas encadenados.",skills:["problemas"],gens:["problema","problema","problema","problema","cadena","cadena","traducir","libro","escenaMar"],monstruo:{sprite:"fantasma",nombre:"Fantasma del Sótano"}},
+  {id:"taberna",nombre:"Taberna del Cálculo",lema:"Sumar y restar 1.001, 2.001… y cuánto falta para llegar a 100.",skills:["mental"],gens:["sumar1001","restar1001","inverso1001","falta"],monstruo:{sprite:"cofre",nombre:"Cofre Tragón"}},
+  {id:"biblio",nombre:"Biblioteca del Sabio",lema:"Preguntas para pensar: ¿siempre, nunca o depende? ¿Es posible?",skills:["razonar"],gens:["signoResultado","mayorMenorTermino","frases","siempre","reglas","reglas","deudas"],monstruo:{sprite:"buho",nombre:"Búho Enredador"}},
+];
+const JEFE={id:"jefe",nombre:"Castillo del Examen",monstruo:{sprite:"dragon",nombre:"Dragón del Examen"}};
+
+/* ============ generadores de preguntas ============ */
+const G={};
+function def(id,skill,fn){G[id]={id,skill,fn};}
+function crear(id){const q=G[id].fn();q.gen=id;q.skill=q.skill||G[id].skill;q.uid=Math.random().toString(36).slice(2,9);return q;}
+
+def("esEntero","identificar",()=>{
+  const pool=[["+1",1],["1,2",0],["0",1],["1/2",0],["5/3",0],["−4",1],["0,5",0],["−7",1],["6 2/3",0],["8",1],["2,114",0],["−15",1],["3/4",0],["−2,5",0],["+20",1],["−0,3",0],["−100",1],["9/2",0],["+6",1],["3,5",0]];
+  const ent=shuffle(pool.filter(p=>p[1])).slice(0,R(3,5));
+  const no=shuffle(pool.filter(p=>!p[1])).slice(0,8-ent.length);
+  const items=shuffle([...ent,...no]);
+  return {tipo:"multi",titulo:"Toca TODOS los números que son enteros",opciones:items.map(i=>i[0]),respuesta:items.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),
+    explica:`Un número entero no tiene decimales ni fracciones. Aquí son enteros: ${items.filter(x=>x[1]).map(x=>x[0]).join(", ")}. El 0 también es entero.`,
+    pista:"Los enteros son …, −2, −1, 0, +1, +2… Sin comas ni fracciones."};
+});
+def("clasificar","identificar",()=>{
+  let n=Math.random()<.18?0:R(1,30)*(Math.random()<.55?-1:1);
+  const r=n>0?"Positivo":n<0?"Negativo":"Ni positivo ni negativo";
+  return {tipo:"opciones",titulo:"¿Cómo es este número entero?",grande:S(n),opciones:["Positivo","Negativo","Ni positivo ni negativo"],respuesta:r,
+    explica:n===0?"El 0 es un número entero, pero no es positivo ni negativo.":n>0?`${S(n)} es mayor que 0: es positivo (también se puede escribir sin el signo: ${n}).`:`${S(n)} lleva el signo menos: es negativo, está a la izquierda del 0.`};
+});
+def("contarGrupo","identificar",()=>{
+  const grupos=[[-3,4,7,-10,-5,0,-2,9,-12],[8,-6,12,15,-25,-7,7,-14,0,1]];
+  const g=Math.random()<.5?pick(grupos):shuffle([0,...Array.from({length:8},()=>R(1,20)*(Math.random()<.5?-1:1))]);
+  const queNeg=Math.random()<.5;
+  const sel=g.filter(n=>queNeg?n<0:n>0);
+  return {tipo:"num",formato:"plano",titulo:`¿Cuántos números ${queNeg?"NEGATIVOS":"POSITIVOS"} hay en este grupo?`,grande:g.map(S).join("  "),respuesta:sel.length,
+    explica:`Los ${queNeg?"negativos":"positivos"} son: ${sel.map(S).join(", ")||"ninguno"}. Total: ${sel.length}. Recuerda que el 0 no cuenta: no es ni positivo ni negativo.`,
+    pista:"El 0 no es positivo ni negativo."};
+});
+const SIT=[
+  ()=>{const k=R(1,9);return [`La consulta médica está en la ${ORDP[k]} planta.`,k];},
+  ()=>{const k=R(1,5);return [`El trastero está en el ${ORD[k]} sótano.`,-k];},
+  ()=>[`La planta baja de un edificio.`,0],
+  ()=>{const x=R(2,60)*10;return [`Debes ${x} euros.`,-x];},
+  ()=>{const x=R(2,60)*5;return [`Tienes ${x} euros ahorrados.`,x];},
+  ()=>{const t=R(1,15);return [`La temperatura mínima fue de ${t} grados bajo cero.`,-t];},
+  ()=>{const t=R(1,40);return [`Hace ${t} grados sobre cero.`,t];},
+  ()=>[`El nivel del mar.`,0],
+  ()=>{const d=R(1,30)*10;return [`Una tortuga nada a ${d} m de profundidad.`,-d];},
+  ()=>{const a=R(1,9)*100;return [`Una avioneta vuela a ${a} m de altitud.`,a];},
+  ()=>{const p=R(2,30);return [`En un juego pierdes ${p} puntos.`,-p];},
+  ()=>{const p=R(2,30);return [`En un juego ganas ${p} puntos.`,p];},
+  ()=>{const d=R(1,9)*10;return [`Un submarinista bucea a ${d} m de profundidad.`,-d];},
+  ()=>{const d=R(1,9)*5;return [`Un pájaro vuela a ${d} m sobre el nivel del mar.`,d];},
+  ()=>{const k=R(1,4);return [`El aparcamiento del centro comercial está en el ${ORD[k]} sótano.`,-k];},
+];
+def("situacion","situaciones",()=>{
+  const [f,v]=pick(SIT)();
+  return {tipo:"num",titulo:"¿Qué número entero representa esta situación?",texto:f,respuesta:v,
+    explica:v===0?"Es el punto de referencia: se representa con 0.":v>0?`Está por encima del punto de referencia (o es algo que tienes/ganas): ${S(v)}.`:`Está por debajo del punto de referencia (o es algo que debes/pierdes): ${S(v)}.`,
+    pista:"Sótanos, deudas, bajo cero y profundidad → negativo. Plantas, dinero que tienes, sobre cero y altitud → positivo."};
+});
+def("anios","situaciones",()=>{
+  const fijos=[["Aristóteles nació en el año 322 antes de Cristo. ¿Cómo lo escribes con un entero?",-322],["Hipatia nació en el año 355 después de Cristo. ¿Cómo lo escribes con un entero?",355]];
+  let f,v;
+  if(Math.random()<.5)[f,v]=pick(fijos);else{const y=R(20,900);const ac=Math.random()<.5;f=`Una ciudad se fundó en el año ${y} ${ac?"antes":"después"} de Cristo. ¿Cómo lo escribes con un entero?`;v=ac?-y:y;}
+  return {tipo:"num",titulo:"Años con números enteros",texto:f,respuesta:v,explica:`Antes de Cristo → negativo; después de Cristo → positivo. Respuesta: ${S(v)}.`};
+});
+def("termometro","situaciones",()=>{
+  let v=R(-14,14);if(v===0)v=-3;
+  return {tipo:"num",titulo:"¿Qué temperatura marca el termómetro? (en °C)",visual:{tipo:"termometro",v},respuesta:v,
+    explica:`La barra roja llega hasta ${S(v)} °C${v<0?": está a la izquierda del 0, bajo cero":""}.`,pista:"Cada rayita es 1 grado. Las rayas largas van de 5 en 5: −15, −10, −5, 0, +5…"};
+});
+const PLACAS_Q=[
+  {k:"pl1",titulo:"Mira las placas de los ascensores",texto:"La placa AZUL: ¿cuántas plantas de habitaciones (por encima de la planta baja) tiene?",respuesta:6,formato:"plano",explica:"Va de +1 a +6: 6 plantas de habitaciones. Los negativos (−1, −2, −3) son el aparcamiento."},
+  {k:"pl2",titulo:"Mira las placas de los ascensores",texto:"Conforta y Relaxio tienen las mismas plantas de habitaciones, pero Conforta tiene MENOS plantas de aparcamiento. ¿De qué color es la placa de Conforta?",tipo:"opciones",opciones:["Azul","Verde","Rosa","Amarilla"],respuesta:"Azul",explica:"La azul y la rosa tienen 6 plantas de habitaciones. La azul llega a −3 y la rosa a −4: Conforta es la azul (3 de aparcamiento) y Relaxio la rosa (4)."},
+  {k:"pl3",titulo:"Mira las placas de los ascensores",texto:"La placa con 7 plantas de habitaciones es la del hotel Tranquilum. ¿Cuántas plantas de aparcamiento tiene?",respuesta:3,formato:"plano",explica:"La verde va de +7 a −3: tiene 3 plantas de aparcamiento (−1, −2, −3)."},
+  {k:"pl4",titulo:"Mira las placas de los ascensores",texto:"Casa Calmada es la placa AMARILLA. Si tuviera una planta más de aparcamiento, ¿qué número nuevo aparecería?",respuesta:-6,explica:"Ahora baja hasta −5. Una planta más por debajo sería −6."},
+  {k:"pl5",titulo:"Mira las placas de los ascensores",texto:"Casa Calmada es la placa AMARILLA. Si tuviera una planta más de habitaciones, ¿qué número nuevo aparecería?",respuesta:6,explica:"Ahora sube hasta +5. Una planta más por arriba sería +6."},
+];
+def("placas","situaciones",()=>{const q={tipo:"num",...pickFijo(PLACAS_Q)};q.visual={tipo:"placas"};q.fijo=true;return q;});
+
+def("lineaClick","recta",()=>{
+  let n=R(-9,9);if(n===0||Math.abs(n)===5)n=R(1,4)*-1-5*(Math.random()<.5?0:1)||-3;
+  return {tipo:"linea",titulo:`Toca en la recta el número ${S(n)}`,visual:{tipo:"rectaClick",min:-10,max:10},respuesta:n,
+    explica:`${S(n)} está ${Math.abs(n)} lugares a la ${n<0?"IZQUIERDA":"DERECHA"} del 0.`,pista:"Busca el 0 y cuenta rayitas. Negativos a la izquierda, positivos a la derecha."};
+});
+def("lineaLeer","recta",()=>{
+  let n=R(-9,9);if(n===0)n=-6;
+  return {tipo:"num",titulo:"¿Qué número marca el punto amarillo?",visual:{tipo:"recta",min:-10,max:10,punto:n,etiquetas:"cero"},respuesta:n,
+    explica:`El punto está ${Math.abs(n)} rayitas a la ${n<0?"izquierda":"derecha"} del 0: es ${S(n)}.`,pista:"Cuenta las rayitas desde el 0."};
+});
+def("anteriorPosterior","recta",()=>{
+  const n=R(-12,12);const ant=Math.random()<.5;
+  return {tipo:"num",titulo:`¿Cuál es el número ${ant?"ANTERIOR":"POSTERIOR"} a ${S(n)}?`,grande:ant?`□ < ${S(n)}`:`${S(n)} < □`,respuesta:ant?n-1:n+1,
+    explica:ant?`El anterior está justo a la izquierda en la recta: ${S(n-1)} < ${S(n)}.`:`El posterior está justo a la derecha en la recta: ${S(n)} < ${S(n+1)}.`,
+    pista:n<0?"Ojo con los negativos: el anterior de −3 es −4 (más a la izquierda).":"Anterior = uno menos; posterior = uno más."};
+});
+def("huecoRecta","recta",()=>{
+  const a=R(-9,2);const pos=R(0,4);const seq=[0,1,2,3,4].map(i=>a+i);
+  return {tipo:"num",titulo:"¿Qué número falta en la recta?",grande:seq.map((v,i)=>i===pos?"□":S(v)).join("  "),respuesta:seq[pos],
+    explica:`Los números van de uno en uno hacia la derecha: ${seq.map(S).join(", ")}.`};
+});
+def("comparar","comparar",()=>{
+  const book=[[-4,4],[-7,-10],[-8,0],[6,-9],[1,11],[0,7],[-4,-2]];
+  let a,b;
+  if(Math.random()<.25)[a,b]=pick(book);
+  else{const modo=R(0,2);if(modo===0){a=-R(1,15);b=-R(1,15);}else if(modo===1){a=R(-15,15);b=R(-15,15);}else{a=-R(1,12);b=R(0,12);if(Math.random()<.5)[a,b]=[b,a];}}
+  if(Math.random()<.06)b=a;
+  const r=a<b?"<":a>b?">":"=";
+  return {tipo:"opciones",estilo:"signo",titulo:"Elige el signo correcto",grande:`${S(a)}  □  ${S(b)}`,opciones:["<","=",">"],respuesta:r,
+    explica:a===b?"Son el mismo número.":`${S(Math.min(a,b))} está más a la izquierda en la recta, así que es el menor: ${S(a)} ${r} ${S(b)}.`,
+    pista:"El que está más a la izquierda en la recta es el menor. Entre negativos, el que tiene la cifra más grande es MENOR (−9 < −2)."};
+});
+const PUEBLOS=[["Peñacerrada",-12],["Úbeda",2],["Baza",-1],["Almuñécar",10],["Cantalojas",-9],["Taüll",-4]];
+def("compararPueblos","comparar",()=>{
+  const visual={tipo:"tabla",cab:PUEBLOS.map(p=>p[0]),fila:PUEBLOS.map(p=>S(p[1])+" °C")};
+  const t=R(0,3);
+  if(t===0){const frio=Math.random()<.5;const r=frio?"Peñacerrada":"Almuñécar";
+    return {tipo:"opciones",titulo:`¿En qué pueblo hizo ${frio?"MÁS FRÍO":"MÁS CALOR"} esa noche?`,visual,opciones:PUEBLOS.map(p=>p[0]),respuesta:r,explica:frio?"−12 °C es la temperatura más baja: es la que está más a la izquierda en la recta.":"+10 °C es la más alta."};}
+  if(t===1){const [p1,p2]=shuffle(PUEBLOS).slice(0,2);const frio=Math.random()<.5;const r=(frio?(p1[1]<p2[1]):(p1[1]>p2[1]))?p1[0]:p2[0];
+    return {tipo:"opciones",titulo:`¿Dónde hizo más ${frio?"frío":"calor"}: en ${p1[0]} o en ${p2[0]}?`,visual,opciones:[p1[0],p2[0]],respuesta:r,explica:`${p1[0]}: ${S(p1[1])} °C; ${p2[0]}: ${S(p2[1])} °C. ${frio?"Más frío = número menor":"Más calor = número mayor"}: ${r}.`};}
+  if(t===2)return {tipo:"regla",titulo:"Valderrobres",texto:"En Valderrobres la temperatura mínima estuvo ENTRE la de Úbeda (+2 °C) y la de Cantalojas (−9 °C). Escribe una temperatura posible.",visual,ge:-8,le:1,ejemplo:-3,explica:"Vale cualquier entero mayor que −9 y menor que +2: −8, −7, …, 0, +1."};
+  return {tipo:"regla",titulo:"Peñacerrada mañana",texto:"Mañana en Peñacerrada (hoy −12 °C) subirá la temperatura mínima, pero seguirá bajo cero. Escribe una temperatura posible.",visual,ge:-11,le:-1,ejemplo:-8,explica:"Tiene que ser mayor que −12 pero menor que 0: de −11 a −1."};
+});
+def("entre","comparar",()=>{
+  const a=R(-12,3);const b=a+R(2,6);
+  return {tipo:"regla",titulo:"Escribe un número entero que cumpla",texto:`Mayor que ${S(a)} y menor que ${S(b)}.`,ge:a+1,le:b-1,ejemplo:a+1,
+    explica:`Valen: ${Array.from({length:b-a-1},(_,i)=>S(a+1+i)).join(", ")}.`,pista:"Dibuja la recta: tiene que estar a la derecha del primero y a la izquierda del segundo."};
+});
+function qOrden(nums,asc,titulo){
+  const ord=nums.slice().sort((x,y)=>asc?x-y:y-x);
+  return {tipo:"orden",titulo:titulo||`Ordena de ${asc?"MENOR a MAYOR":"MAYOR a MENOR"}`,opciones:shuffle(nums.map(S)),respuesta:ord.map(S),
+    explica:`Orden correcto: ${ord.map(S).join(asc?" < ":" > ")}.`,pista:asc?"Empieza por el negativo con la cifra más grande (el que está más a la izquierda).":"Empieza por el positivo más grande."};
+}
+def("ordenar","ordenar",()=>{
+  const set=new Set();const k=R(5,6);while(set.size<k)set.add(R(-15,15));
+  return qOrden([...set],Math.random()<.5);
+});
+def("ordenarLibro","ordenar",()=>{
+  const op=[[[-2,3,-4,0,-1,2],true],[[8,-3,-6,1,5,-10,0,6],false],[[-3,9,-4,7,0,-1],true],[[4,0,-6,-12,9,1],false]];
+  if(Math.random()<.25){const q=qOrden(PUEBLOS.map(p=>p[1]),true,"Ordena las temperaturas de los pueblos de menor a mayor");q.visual={tipo:"tabla",cab:PUEBLOS.map(p=>p[0]),fila:PUEBLOS.map(p=>S(p[1])+" °C")};return q;}
+  const [n,asc]=pick(op);return qOrden(n,asc);
+});
+
+def("operacion","operar",()=>{
+  let a=R(-12,12),b=R(1,12);const suma=Math.random()<.5;
+  const book=[[9,4,1],[-8,3,1],[-4,5,0],[1,6,0],[-9,12,1],[-3,10,0],[12,15,0],[5,3,0],[-7,7,1],[10,14,0]];
+  let s=suma;if(Math.random()<.25){const x=pick(book);a=x[0];b=x[1];s=!!x[2];}
+  const r=s?a+b:a-b;
+  return {tipo:"num",titulo:"Calcula",grande:`${S(a)} ${s?"+":"−"} ${b} = □`,respuesta:r,salto:{a,d:s?b:-b},
+    explica:`Empiezas en ${S(a)} y te mueves ${b} lugares a la ${s?"DERECHA (sumar)":"IZQUIERDA (restar)"}: llegas a ${S(r)}.`,
+    pista:`Sumar → derecha. Restar → izquierda. Empieza en ${S(a)}.`};
+});
+def("operacion3","operar",()=>{
+  const a=R(-10,10),b=R(1,9),c=R(1,9);const s1=Math.random()<.5,s2=Math.random()<.5;
+  const m=s1?a+b:a-b;const r=s2?m+c:m-c;
+  return {tipo:"num",titulo:"Calcula paso a paso",grande:`${S(a)} ${s1?"+":"−"} ${b} ${s2?"+":"−"} ${c} = □`,respuesta:r,
+    explica:`Primero ${S(a)} ${s1?"+":"−"} ${b} = ${S(m)}. Después ${S(m)} ${s2?"+":"−"} ${c} = ${S(r)}.`,pista:"Haz la operación de izquierda a derecha, de dos en dos."};
+});
+def("hueco","operar",()=>{
+  const a=R(-10,10),b=R(1,12);const s=Math.random()<.5;const r=s?a+b:a-b;
+  return {tipo:"num",formato:"plano",titulo:"¿Qué número falta?",grande:`${S(a)} ${s?"+":"−"} □ = ${S(r)}`,respuesta:b,
+    explica:`De ${S(a)} a ${S(r)} hay ${b} lugares hacia la ${s?"derecha":"izquierda"}. Falta el ${b}.`,pista:"Cuenta en la recta cuántos lugares hay de un número a otro."};
+});
+def("mismoResultado","operar",()=>{
+  const obj=R(-8,4);const ops=[];const seen=new Set();
+  while(ops.length<3){const a=R(-10,10);const d=obj-a;if(d===0)continue;const t=`${S(a)} ${d>0?"+":"−"} ${Math.abs(d)}`;if(!seen.has(t)){seen.add(t);ops.push([t,true]);}}
+  while(ops.length<7){const a=R(-10,10),b=R(1,10),s=Math.random()<.5;const r=s?a+b:a-b;if(r===obj)continue;const t=`${S(a)} ${s?"+":"−"} ${b}`;if(!seen.has(t)){seen.add(t);ops.push([t,false]);}}
+  const items=shuffle(ops);
+  return {tipo:"multi",titulo:`El camino del jardín: toca todas las operaciones que dan ${S(obj)}`,opciones:items.map(x=>x[0]),respuesta:items.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),
+    explica:`Dan ${S(obj)}: ${items.filter(x=>x[1]).map(x=>x[0]).join(" · ")}.`,pista:"Calcula cada operación por separado en la recta."};
+});
+def("opuesto","opuestos",()=>{
+  let n=R(1,30)*(Math.random()<.5?-1:1);
+  return {tipo:"num",titulo:`¿Cuál es el OPUESTO de ${S(n)}?`,respuesta:-n,explica:`El opuesto es el mismo número cambiado de signo: el opuesto de ${S(n)} es ${S(-n)}.`};
+});
+def("sumaOpuesto","opuestos",()=>{
+  const n=R(1,25)*(Math.random()<.5?-1:1);
+  if(Math.random()<.5)return {tipo:"num",titulo:"Calcula",grande:`${S(n)} ${n>0?"−":"+"} ${Math.abs(n)} = □`,respuesta:0,explica:"Un número más su opuesto siempre da 0."};
+  return {tipo:"num",titulo:`¿Qué número tienes que sumar a ${S(n)} para obtener 0?`,respuesta:-n,explica:`Su opuesto: ${S(n)} + (${S(-n)}) = 0.`};
+});
+
+/* problemas */
+const NOMBRES=["Lucía","Hugo","Martina","Leo","Sara","Mateo","Valeria","Álex","Noa","Dani","Irene","Pablo"];
+const PROB=[
+  ()=>{const p=R(-4,8),k=R(1,9),sube=Math.random()<.5;const r=sube?p+k:p-k;const ed=pick(["un hotel","un hospital","un rascacielos","un centro comercial","la torre del mago"]);const n=pick(NOMBRES);
+    return {texto:`${n} está en ${planta(p)} de ${ed} y ${sube?"sube":"baja"} ${k} plantas en el ascensor. ¿A qué planta llega? (planta baja = 0, sótanos en negativo)`,a:p,op:sube?"+":"−",b:k,r};},
+  ()=>{const t=R(-8,12),k=R(2,15),sube=Math.random()<.5;const r=sube?t+k:t-k;const l=pick(["En Burgos","En la sierra de Gredos","En Soria","En un pueblo del Pirineo","En el patio del colegio"]);const mom=pick([["a las 7 de la mañana","a mediodía"],["al amanecer","por la tarde"],["a las 8","a las 14"]]);
+    return {texto:`${l}, ${mom[0]}, el termómetro marcaba ${T(t)}${t>0?" sobre cero":""}. ${mom[1][0].toUpperCase()+mom[1].slice(1)}, la temperatura había ${sube?"subido":"bajado"} ${k} grados. ¿Qué temperatura marcaba entonces?`,a:t,op:sube?"+":"−",b:k,r};},
+  ()=>{const x=R(10,50),y=R(3,60);const n=pick(NOMBRES);
+    return {texto:`${n} le debía ${x} € a su hermano y le ha devuelto ${y} €. Escribe con un número entero cómo queda (negativo si todavía debe, positivo si le sobra).`,a:-x,op:"+",b:y,r:-x+y};},
+  ()=>{const d=R(5,40),k=R(2,30),sube=Math.random()<.5;const r=sube?-d+k:-d-k;const q=pick(["Un buzo","Un delfín","Un submarino de juguete","Una ballena","Una foca"]);
+    return {texto:`${q} está a ${d} m de profundidad y ${sube?"asciende":"desciende"} ${k} m. ¿A qué altura está ahora? (nivel del mar = 0)`,a:-d,op:sube?"+":"−",b:k,r};},
+  ()=>{const p=R(3,20),n=R(1,4),dano=pick([3,4,5]);const pj=pick(["El caballero","La maga","El arquero","La exploradora"]);const r=p-dano*n;
+    return {texto:`En un videojuego, cada trampa quita ${dano} puntos de vida. ${pj} tiene ${p} puntos y cae en ${n} ${n===1?"trampa":"trampas"}. ¿Cuántos puntos tiene ahora? (con puntos negativos queda aturdido)`,a:p,op:"−",b:dano*n,r,nota:n>1?`${n} trampas × ${dano} = ${dano*n} puntos menos. `:""};},
+  ()=>{const a=-R(1,9),b=R(1,9);const sube=Math.random()<.5;const [x,y]=sube?[a,b]:[b,a];const r=Math.abs(y-x);const l=pick(["En Teruel","En lo alto del puerto","En el refugio de montaña","En Ávila"]);
+    return {texto:`${l}, a las 9:00 había ${S(x)} °C y a las 15:00 había ${S(y)} °C. ¿Cuántos grados ${sube?"subió":"bajó"} la temperatura?`,dif:true,a:x,b:y,r,formato:"plano"};},
+  ()=>{const a=R(2,15),b=a+R(1,10);const ave=pick(["Una gaviota","Un pelícano","Un martín pescador","Un alcatraz"]);
+    return {texto:`${ave} vuela a ${a} m sobre el mar y se lanza en picado ${b} m para pescar. ¿A qué altura está cuando atrapa el pez? (nivel del mar = 0)`,a,op:"−",b,r:a-b};},
+  ()=>{const c=-R(5,40),k=R(3,25),baja=Math.random()<.6;const r=baja?c-k:c+k;
+    return {texto:`En tu juego de construir con bloques, la superficie es la capa 0. Estás bajo tierra, en la capa ${S(c)}, y ${baja?"excavas":"subes"} ${k} capas ${baja?"más hacia abajo":"hacia la superficie"}. ¿En qué capa estás ahora?`,a:c,op:baja?"−":"+",b:k,r};},
+  ()=>{const d=R(-6,6),k=R(1,5),marca=Math.random()<.5;const r=marca?d+k:d-k;const eq=pick(["Los Dragones","El equipo del cole","Los Tiburones","Las Panteras"]);
+    return {texto:`En la liga se apunta la diferencia de goles (goles a favor menos goles en contra). ${eq} tenían ${S(d)}. En el último partido ${marca?`marcaron ${k} y no recibieron ninguno`:`recibieron ${k} y no marcaron ninguno`}. ¿Cuál es su diferencia de goles ahora?`,a:d,op:marca?"+":"−",b:k,r};},
+  ()=>{const c=-R(5,20),k=R(3,40);
+    return {texto:`En el lanzamiento de un cohete, los segundos antes del despegue se cuentan en negativo (−10 son 10 segundos antes) y el despegue es el 0. El reloj marca ${S(c)} s. ¿Qué marcará ${k} segundos después?`,a:c,op:"+",b:k,r:c+k};},
+  ()=>{const t=-R(12,22),k=R(3,15);
+    return {texto:`El congelador está a ${T(t)}. Se va la luz y su temperatura sube ${k} grados. ¿A qué temperatura está ahora?`,a:t,op:"+",b:k,r:t+k};},
+  ()=>{const t=R(-10,20),k=R(40,90);
+    return {texto:`En Marte, un robot mide ${S(t)} °C por la tarde. Por la noche la temperatura baja ${k} grados. ¿Qué temperatura mide por la noche?`,a:t,op:"−",b:k,r:t-k};},
+  ()=>{const h=R(5,30),c=h+R(5,40);const n=pick(NOMBRES);const cosa=pick(["un juego","unas zapatillas","un balón","un cómic","unos patines"]);
+    return {texto:`${n} tiene ${h} € en la hucha y quiere comprar ${cosa} de ${c} €. Paga con todo lo que tiene y su madre le presta el resto. ¿Cómo queda su dinero, escrito con un número entero?`,a:h,op:"−",b:c,r:h-c};},
+  ()=>{const y=R(100,600),k=R(20,90);const pj=pick(["Un filósofo griego","Una reina egipcia","Un general romano","Una astrónoma"]);
+    return {texto:`${pj} nació en el año ${y} antes de Cristo y vivió ${k} años. ¿En qué año murió? Escríbelo con un número entero.`,a:-y,op:"+",b:k,r:-y+k,nota:"Antes de Cristo → negativo. "};},
+  ()=>{const p=R(-5,3),k=R(1,4),mas=Math.random()<.5;const r=mas?p+k:p-k;const n=pick(NOMBRES);
+    return {texto:`En golf, ir «bajo par» se escribe en negativo y es bueno. ${n} iba en ${S(p)}. En el último hoyo hizo ${k} ${k===1?"golpe":"golpes"} ${mas?"más":"menos"} de lo previsto. ¿Cómo termina?`,a:p,op:mas?"+":"−",b:k,r};},
+];
+def("cadena","problemas",()=>{
+  const ctx=pick([
+    {ini:v=>`${pick(NOMBRES)} empieza en ${planta(v)}.`,mov:d=>d>0?`sube ${d} plantas`:`baja ${-d} plantas`,fin:"¿En qué planta acaba? (sótanos en negativo)",start:R(-3,6)},
+    {ini:v=>`A las 6:00 hay ${S(v)} °C en el refugio.`,mov:d=>d>0?`sube ${d} grados`:`baja ${-d} grados`,fin:"¿Qué temperatura hay al final?",start:R(-6,8)},
+    {ini:v=>`Tu personaje empieza la partida con ${S(v)} puntos.`,mov:d=>d>0?`gana ${d}`:`pierde ${-d}`,fin:"¿Con cuántos puntos termina?",start:R(0,10)},
+    {ini:v=>`Un submarino está a ${-v} m de profundidad.`,mov:d=>d>0?`asciende ${d} m`:`desciende ${-d} m`,fin:"¿A qué altura termina? (nivel del mar = 0)",start:-R(5,20)},
+  ]);
+  const pasos=R(3,4);let v=ctx.start;const movs=[];const passos=[];
+  for(let i=0;i<pasos;i++){const d=R(1,9)*(Math.random()<.55?-1:1);movs.push(d);passos.push(`${S(v)} ${d>0?"+":"−"} ${Math.abs(d)} = ${S(v+d)}`);v+=d;}
+  return {tipo:"num",titulo:"Problema encadenado",texto:`${ctx.ini(ctx.start)} Después ${movs.map(ctx.mov).join(", luego ")}. ${ctx.fin}`,respuesta:v,
+    explica:`Paso a paso: ${passos.join(" → ")}.`,pista:"Ve paso a paso y apunta el resultado de cada movimiento."};
+});
+def("detective","operar",()=>{
+  const a=R(-10,10),b=R(1,10),s=Math.random()<.5;const r=s?a+b:a-b;const n=pick(NOMBRES);
+  const expr=`${S(a)} ${s?"+":"−"} ${b}`;
+  const err=[[s?a-b:a+b,"Se ha movido hacia el lado contrario."],[-r,"Se ha equivocado con el signo del resultado."],[s?Math.abs(a)+b:Math.abs(a)-b,"No se ha fijado en el signo del primer número."]].filter((x,i,arr)=>x[0]!==r&&arr.findIndex(y=>y[0]===x[0])===i);
+  const razon=Math.random()<.3||!err.length;
+  const malo=razon?null:pick(err);const dicho=razon?r:malo[0];
+  const extra=[r+1,r-1,r+2,-a+b,-a-b].filter(x=>x!==r&&x!==dicho);
+  const correcta=razon?"Sí, tiene razón":`No, es ${S(r)}`;
+  const otras=razon?[...new Set([...err.map(e=>e[0]),...extra])].slice(0,2).map(x=>`No, es ${S(x)}`):["Sí, tiene razón",`No, es ${S(pick(extra))}`];
+  return {tipo:"opciones",titulo:"Modo detective: ¿hay un error?",texto:`${n} ha resuelto en la pizarra:`,grande:`${expr} = ${S(dicho)}`,opciones:shuffle([correcta,...otras]),respuesta:correcta,salto:{a,d:s?b:-b},
+    explica:`${expr}: empiezas en ${S(a)} y vas ${b} lugares a la ${s?"derecha":"izquierda"} → ${S(r)}. ${razon?`${n} tenía razón.`:malo[1]}`,pista:"Hazlo tú en la recta y compara con lo que ha escrito."};
+});
+def("distancia","recta",()=>{
+  const a=-R(1,12),b=R(-3,12);const [x,y]=a<b?[a,b]:[b,a];if(x===y)return crear("anteriorPosterior");
+  return {tipo:"num",formato:"plano",titulo:`¿Cuántos lugares hay de ${S(x)} a ${S(y)} en la recta?`,respuesta:y-x,salto:{a:x,d:y-x},
+    explica:x<0&&y>0?`De ${S(x)} al 0 hay ${-x} y del 0 a ${S(y)} hay ${y}: en total ${y-x}.`:`Cuenta los saltos: ${y-x}.`,pista:"Si uno es negativo y otro positivo, cuenta hasta el 0 y luego desde el 0."};
+});
+def("problema","problemas",()=>{
+  const p=pick(PROB)();
+  if(p.dif)return {tipo:"num",formato:"plano",titulo:"Problema",texto:p.texto,respuesta:p.r,salto:{a:p.a,d:p.b-p.a},
+    explica:`De ${S(p.a)} a 0 hay ${Math.abs(p.a)} grados y de 0 a ${S(p.b)} hay ${Math.abs(p.b)}: en total ${p.r} grados. Fíjate en la recta.`,pista:"Cuenta los saltos en la recta, pasando por el 0."};
+  return {tipo:"num",titulo:"Problema",texto:p.texto,respuesta:p.r,salto:Math.abs(p.b)<=20?{a:p.a,d:p.op==="+"?p.b:-p.b}:null,
+    explica:`${p.nota||""}Operación: ${S(p.a)} ${p.op} ${p.b} = ${S(p.r)}.`,pista:"Subir, ganar, ascender, pagar una deuda → sumar. Bajar, perder, descender → restar."};
+});
+def("traducir","problemas",()=>{
+  let p;do{p=pick(PROB)();}while(p.dif);
+  const val=(a,op,b)=>op==="+"?a+b:a-b;
+  const ok=`${S(p.a)} ${p.op} ${p.b}`;const okv=p.r;
+  const cand=[[`${S(-p.a)} ${p.op} ${p.b}`,val(-p.a,p.op,p.b)],[`${S(p.a)} ${p.op==="+"?"−":"+"} ${p.b}`,val(p.a,p.op==="+"?"−":"+",p.b)],[`${S(-p.a)} ${p.op==="+"?"−":"+"} ${p.b}`,val(-p.a,p.op==="+"?"−":"+",p.b)]].filter(c=>c[1]!==okv&&c[0]!==ok);
+  const opciones=shuffle([...new Set([ok,...cand.map(c=>c[0])])]);
+  return {tipo:"opciones",titulo:"¿Qué operación resuelve el problema? (no hace falta calcular)",texto:p.texto,opciones,respuesta:ok,
+    explica:`Primero el dato de partida con su signo (${S(p.a)}) y luego ${p.op==="+"?"sumas":"restas"} lo que cambia. ${ok} = ${S(okv)}.`,pista:"¿El dato de partida es positivo o negativo? ¿Después sube (sumar) o baja (restar)?"};
+});
+const LIBRO=[
+  {k:"marta",texto:"Marta estaba en el segundo sótano de un edificio y subió cuatro plantas. ¿A qué planta llegó?",respuesta:2,explica:"Segundo sótano → −2. Subir → sumar. −2 + 4 = +2: llegó a la segunda planta.",pista:"Segundo sótano = −2. Subir es sumar."},
+  {k:"ricardo",texto:"Ricardo estaba en la sexta planta y bajó 7 plantas. ¿A qué planta llegó? (los sótanos son negativos)",respuesta:-1,explica:"+6 − 7 = −1. Sí, llegó a un sótano: el primero."},
+  {k:"marta2",texto:"Marta está en la segunda planta y quiere bajar a la planta baja. ¿Cuántas plantas tiene que bajar?",respuesta:2,formato:"plano",explica:"De +2 a 0 hay 2 plantas: +2 − 2 = 0."},
+  {k:"ricardo2",texto:"Ricardo está en el primer sótano y quiere subir a la planta baja. ¿Cuántas plantas tiene que subir?",respuesta:1,formato:"plano",explica:"De −1 a 0 hay 1 planta: −1 + 1 = 0."},
+  {k:"fuente",texto:"El agua de una fuente está a 10 °C. Por la noche su temperatura disminuirá 12 grados. ¿A qué temperatura estará?",respuesta:-2,explica:"Disminuir → restar. +10 − 12 = −2 °C."},
+  {k:"ardilla",texto:"Una ardilla está en una rama a 2 m de altura. Sube 4 m hasta la copa y después baja 7 m hasta su madriguera. ¿A qué altura está la madriguera? (el suelo es 0)",respuesta:-1,explica:"+2 + 4 − 7 = −1. La madriguera está 1 m bajo tierra: sí es subterránea. (La resolución del libro, «7 − 6 = 1», estaba mal.)"},
+  {k:"patricia",texto:"Patricia debía 22 € y ha devuelto 14 €. Escribe con un número entero lo que tiene ahora (negativo si aún debe).",respuesta:-8,explica:"Deber 22 € → −22. Devolver 14 € → sumar. −22 + 14 = −8: todavía debe 8 €."},
+  {k:"pan",texto:"Una barra de pan está a 15 °C. La metemos en el congelador y su temperatura desciende 20 grados. ¿A qué temperatura está?",respuesta:-5,explica:"+15 − 20 = −5 °C."},
+  {k:"batiscafo",texto:"Un batiscafo estaba a 250 m bajo el nivel del mar. Primero descendió 50 m y después ascendió 200 m. ¿A qué altura está ahora? (nivel del mar = 0)",respuesta:-100,explica:"−250 − 50 + 200 = −100. Está a 100 m de profundidad."},
+  {k:"bromo1",texto:"El bromo está sólido a −15 °C. Lo calientan 8 grados y empieza a hacerse líquido. ¿A qué temperatura se hace líquido?",respuesta:-7,explica:"Calentar → sumar. −15 + 8 = −7 °C."},
+  {k:"bromo2",texto:"El bromo se hace líquido a −7 °C. Si lo calientan 52 grados más, empieza a hacerse gas. ¿A qué temperatura se hace gas?",respuesta:45,explica:"−7 + 52 = +45 °C."},
+  {k:"fosforo1",texto:"Calentaron el fósforo sólido 47 grados y empezó a hacerse líquido a 44 °C. ¿A qué temperatura estaba al principio?",respuesta:-3,explica:"Vamos hacia atrás: 44 − 47 = −3 °C.",pista:"Si al calentar 47 grados llegó a 44, antes estaba 47 grados más abajo."},
+  {k:"fosforo2",texto:"El fósforo se hace líquido a 44 °C. Si lo calientan 236 grados más, se hace gas. ¿A qué temperatura?",respuesta:280,explica:"44 + 236 = +280 °C."},
+  {k:"taipei1",texto:"El Taipei 101 tiene 101 plantas no subterráneas. Desde la planta más alta (la 101) hay que bajar 106 plantas para llegar al último sótano. ¿Cuántos sótanos tiene?",respuesta:5,formato:"plano",explica:"+101 − 106 = −5. El último sótano es el −5: tiene 5 sótanos."},
+  {k:"taipei2",texto:"En el Taipei 101, si desde el cuarto sótano subes 91 plantas, ¿a qué planta llegas?",respuesta:87,explica:"−4 + 91 = +87. No llegas a la plataforma de observación de la planta 89: te faltan 2."},
+  {k:"taipei3",texto:"En la quinta planta del Taipei 101 hay un centro comercial. Si desde allí bajas 8 plantas, ¿a qué planta llegas?",respuesta:-3,explica:"+5 − 8 = −3: el tercer sótano."},
+  {k:"elfa1",texto:"En un videojuego cada tropiezo quita 5 puntos de vida. La elfa tiene 7 puntos y tropieza una vez. ¿Cuántos puntos le quedan?",respuesta:2,explica:"+7 − 5 = +2. No se queda aturdida: sigue en positivo."},
+  {k:"elfa2",texto:"La elfa tiene 2 puntos de vida y vuelve a tropezar (pierde 5). ¿Cuántos puntos tiene ahora?",respuesta:-3,explica:"+2 − 5 = −3. Ahora sí está aturdida: tiene puntos negativos."},
+  {k:"trol",texto:"El trol estaba aturdido con −2 puntos de vida y recuperó 15 puntos. ¿Cuántos puntos tiene ahora?",respuesta:13,explica:"−2 + 15 = +13."},
+  {k:"gab1",texto:"Gabriela anotó la temperatura de ayer. De las 9:00 a las 15:00, ¿cuántos grados SUBIÓ?",respuesta:7,formato:"plano",gab:true,explica:"De −3 a 0 hay 3 grados y de 0 a +4 hay 4: subió 3 + 4 = 7 grados."},
+  {k:"gab2",texto:"Gabriela anotó la temperatura de ayer. De las 15:00 a las 21:00, ¿cuántos grados BAJÓ?",respuesta:5,formato:"plano",gab:true,explica:"De +4 a 0 hay 4 y de 0 a −1 hay 1: bajó 5 grados."},
+  {k:"gab3",texto:"A las 12:00 había 4 grados menos que a las 15:00. ¿Qué temperatura había a las 12:00?",respuesta:0,gab:true,explica:"+4 − 4 = 0 °C."},
+  {k:"gab4",texto:"A las 18:00 había 2 grados más que a las 21:00. ¿Qué temperatura había a las 18:00?",respuesta:1,gab:true,explica:"−1 + 2 = +1 °C. Y de las 12:00 (0 °C) a las 18:00 (+1 °C) subió 1 grado."},
+  {k:"subio3",texto:"Anoche hubo 2 grados bajo cero y desde entonces la temperatura ha subido 3 grados. ¿Qué temperatura hace ahora?",respuesta:1,explica:"−2 + 3 = +1 °C."},
+  {k:"bajo2",texto:"Hace una hora había 1 grado bajo cero y ahora hace dos grados menos. ¿Qué temperatura hace?",respuesta:-3,explica:"−1 − 2 = −3 °C."},
+];
+const GAB={tipo:"tabla",cab:["9:00","15:00","21:00"],fila:["−3 °C","+4 °C","−1 °C"]};
+def("libro","problemas",()=>{const q={tipo:"num",titulo:"Problema del libro",...pickFijo(LIBRO)};if(q.gab)q.visual=GAB;q.fijo=true;return q;});
+const MAR=[
+  {k:"mar1",texto:"¿Cuántos metros tiene que descender el pájaro para llegar al coco de la palmera?",respuesta:4,formato:"plano",explica:"De +16 a +12: 16 − 12 = 4 m."},
+  {k:"mar2",texto:"¿Cuántos metros tiene que descender el pájaro para atrapar al pez naranja?",respuesta:18,formato:"plano",explica:"De +16 a 0 hay 16 m y de 0 a −2 hay 2 m: 18 m."},
+  {k:"mar3",tipo:"multi",texto:"¿Qué elementos están por DEBAJO del nivel del mar? Tócalos todos.",opciones:["Pájaro","Coco","Pez naranja","Tortuga","Tiburón","Algas"],respuesta:[2,3,4,5],explica:"Bajo el nivel del mar están los que tienen altura negativa: pez (−2), tortuga (−6), tiburón (−14) y algas."},
+  {k:"mar4",texto:"Las algas van desde el fondo (−16 m) hasta −12 m. ¿Cuántos metros miden?",respuesta:4,formato:"plano",explica:"De −16 a −12 hay 4 lugares: miden 4 m."},
+  {k:"mar5",texto:"El tiburón está a −14 m y asciende 10 m. ¿A qué altura queda?",respuesta:-4,explica:"−14 + 10 = −4. No llega hasta el pez naranja, que está a −2."},
+  {k:"mar6",texto:"¿Cuántos metros tiene que ascender la tortuga para llegar a la superficie (0 m)?",respuesta:6,formato:"plano",explica:"De −6 a 0 hay 6 m."},
+  {k:"mar7",texto:"Si la tortuga desciende 6 m, ¿a qué altura estará?",respuesta:-12,explica:"−6 − 6 = −12. ¡Justo alcanza la punta de las algas!"},
+];
+def("escenaMar","problemas",()=>{const q={tipo:"num",titulo:"Observa el dibujo",...pickFijo(MAR)};q.visual={tipo:"mar"};q.fijo=true;return q;});
+
+/* cálculo mental */
+def("sumar1001","mental",()=>{const k=R(1,9);const a=R(1000,9999-k*1000-1);return {tipo:"num",formato:"miles",titulo:"Cálculo mental",grande:`${miles(a)} + ${miles(k*1000+1)}`,respuesta:a+k*1000+1,explica:`Suma ${miles(k*1000)} y luego 1: ${miles(a)} → ${miles(a+k*1000)} → ${miles(a+k*1000+1)}.`,pista:`Primero suma ${k} a los millares; después suma 1.`};});
+def("restar1001","mental",()=>{const k=R(1,8);const a=R(k*1000+1002,9999);return {tipo:"num",formato:"miles",titulo:"Cálculo mental",grande:`${miles(a)} − ${miles(k*1000+1)}`,respuesta:a-k*1000-1,explica:`Resta ${miles(k*1000)} y luego 1: ${miles(a)} → ${miles(a-k*1000)} → ${miles(a-k*1000-1)}.`,pista:`Primero resta ${k} a los millares; después resta 1.`};});
+def("inverso1001","mental",()=>{const k=R(2,3);const suma=Math.random()<.5;
+  if(suma){const t=R(k*1000+1001,9999);return {tipo:"num",formato:"miles",titulo:`Escribe ${miles(t)} como suma de un número más ${miles(k*1000+1)}`,grande:`□ + ${miles(k*1000+1)} = ${miles(t)}`,respuesta:t-k*1000-1,explica:`${miles(t)} − ${miles(k*1000+1)} = ${miles(t-k*1000-1)}.`};}
+  const t=R(1000,9999-k*1000-1);return {tipo:"num",formato:"miles",titulo:`Escribe ${miles(t)} como la resta de un número menos ${miles(k*1000+1)}`,grande:`□ − ${miles(k*1000+1)} = ${miles(t)}`,respuesta:t+k*1000+1,explica:`${miles(t)} + ${miles(k*1000+1)} = ${miles(t+k*1000+1)}.`};});
+def("falta","mental",()=>{const meta=pick([100,100,140,190]);const n=R(11,meta-11);return {tipo:"num",formato:"plano",titulo:`¿Cuánto le falta a ${n} para llegar a ${meta}?`,respuesta:meta-n,explica:`${n} + ${meta-n} = ${meta}.`,pista:"Primero completa la decena siguiente y después cuenta de 10 en 10."};});
+
+/* razonar */
+def("signoResultado","razonar",()=>{
+  const c=pick([["Sumas 4 a un número NEGATIVO","Depende del número","−1 + 4 = +3 (positivo), pero −9 + 4 = −5 (negativo)."],["Sumas 4 a un número POSITIVO","Siempre positivo","Si ya estás a la derecha del 0 y te mueves más a la derecha, sigues en positivo."],["Restas 4 a un número POSITIVO","Depende del número","+9 − 4 = +5, pero +1 − 4 = −3."],["Restas 4 a un número NEGATIVO","Siempre negativo","Si ya estás a la izquierda del 0 y vas más a la izquierda, sigues en negativo."]]);
+  return {tipo:"opciones",titulo:`${c[0]}. ¿Cómo es el resultado?`,opciones:["Siempre positivo","Siempre negativo","Depende del número"],respuesta:c[1],explica:c[2],pista:"Prueba con un ejemplo pequeño y otro grande."};
+});
+def("mayorMenorTermino","razonar",()=>{
+  const s=Math.random()<.5;const neg=Math.random()<.5;
+  return {tipo:"opciones",titulo:`${s?"Sumas":"Restas"} 4 a un número ${neg?"negativo":"positivo"}. ¿El resultado es mayor o menor que el número del que partes?`,opciones:["Mayor","Menor"],respuesta:s?"Mayor":"Menor",
+    explica:s?"Sumar es moverse a la derecha: siempre obtienes un número mayor.":"Restar es moverse a la izquierda: siempre obtienes un número menor."};
+});
+def("frases","razonar",()=>{
+  const f=pick([["Cualquier entero positivo es … que 0.","mayor"],["Cualquier entero negativo es … que 0.","menor"],["Cualquier entero negativo es … que cualquier entero positivo.","menor"],["Cualquier entero positivo es … que cualquier entero negativo.","mayor"]]);
+  return {tipo:"opciones",titulo:"Completa la frase para que sea cierta",texto:f[0],opciones:["mayor","menor"],respuesta:f[1],explica:"Los negativos están a la izquierda del 0 y los positivos a la derecha. Lo de la izquierda siempre es menor."};
+});
+def("siempre","razonar",()=>{
+  const f=pick([["¿Siempre se puede encontrar un número mayor que cualquier entero positivo?","Sí","Siempre puedes sumar 1: los enteros no se acaban por la derecha."],["¿Siempre se puede encontrar un número menor que cualquier entero negativo?","Sí","Siempre puedes restar 1: los enteros no se acaban por la izquierda."],["¿Hay algún número entero entre −3 y −2?","No","−3 y −2 son consecutivos: entre ellos no hay ningún entero."],["¿El 0 es un número positivo?","No","El 0 es entero, pero no es ni positivo ni negativo."],["¿Es −1 el entero negativo más grande?","Sí","−1 es el negativo más cercano al 0, así que es el mayor de los negativos."],["¿Es −100 mayor que −1?","No","−100 está mucho más a la izquierda: −100 < −1."]]);
+  return {tipo:"opciones",titulo:"Piensa y contesta",texto:f[0],opciones:["Sí","No"],respuesta:f[1],explica:f[2]};
+});
+def("reglas","razonar",()=>{
+  const op=[
+    {texto:"Escribe un número entero mayor que −5 que NO sea negativo.",ge:0,ejemplo:0,explica:"Mayor que −5 y no negativo: 0, +1, +2…"},
+    {texto:"Escribe un número entero mayor que −8 y menor que 0.",ge:-7,le:-1,ejemplo:-4,explica:"Valen −7, −6, −5, −4, −3, −2, −1."},
+    {texto:"Escribe un número entero menor que −6 que sea POSITIVO.",imposible:true,explica:"Imposible: todo lo que es menor que −6 es negativo."},
+    {texto:"Escribe un número entero mayor que +4 que sea NEGATIVO.",imposible:true,explica:"Imposible: todo lo que es mayor que +4 es positivo."},
+  ];
+  if(Math.random()<.6)return {tipo:"regla",titulo:"Escribe un número, si se puede",...pick(op)};
+  const a=R(-9,5);const b=a+1;
+  if(Math.random()<.4)return {tipo:"regla",titulo:"Escribe un número, si se puede",texto:`Escribe un número entero mayor que ${S(a)} y menor que ${S(b)}.`,imposible:true,explica:`${S(a)} y ${S(b)} son consecutivos: no hay ningún entero entre ellos.`};
+  const neg=Math.random()<.5;const lim=R(-6,6);
+  return neg?{tipo:"regla",titulo:"Escribe un número, si se puede",texto:`Escribe un número entero menor que ${S(lim)} que sea negativo.`,le:Math.min(lim-1,-1),ejemplo:Math.min(lim-1,-1),explica:`Vale cualquiera menor que ${S(lim)} y menor que 0.`}
+    :{tipo:"regla",titulo:"Escribe un número, si se puede",texto:`Escribe un número entero mayor que ${S(lim)} que sea positivo.`,ge:Math.max(lim+1,1),ejemplo:Math.max(lim+1,1),explica:`Vale cualquiera mayor que ${S(lim)} y mayor que 0.`};
+});
+def("deudas","razonar",()=>{
+  const d=R(10,40);const c=R(5,60);
+  if(Math.random()<.4)return {tipo:"opciones",titulo:"Piensa y contesta",texto:"Debes una cantidad de dinero y te prestan más. ¿Debes más dinero que antes?",opciones:["Sí","No","Depende"],respuesta:"Sí",explica:"Si te prestan, la deuda crece: −10 − 5 = −15."};
+  const r=-d+c;
+  return {tipo:"opciones",titulo:"Piensa y contesta",texto:`Debes ${d} € y cobras ${c} € que usas para pagar la deuda. ¿Sigues debiendo dinero?`,opciones:["Sí","No"],respuesta:r<0?"Sí":"No",
+    explica:`−${d} + ${c} = ${S(r)}. ${r<0?`Todavía debes ${-r} €.`:r===0?"Te quedas en 0: ya no debes nada.":`Te sobran ${r} €.`} Depende de si lo que cobras es más o menos que lo que debes.`};
+});
+
+/* preguntas fijas de "Comprueba tu progreso" (solo jefe final) */
+const PROGRESO=[
+  {k:"cc1",skill:"situaciones",tipo:"num",titulo:"Centro comercial",texto:"El aparcamiento está en el tercer sótano. ¿Qué número entero le asocias?",respuesta:-3,explica:"Tercer sótano → −3."},
+  {k:"cc2",skill:"situaciones",tipo:"num",titulo:"Centro comercial",texto:"Los restaurantes están en la tercera planta. ¿Qué número entero le asocias?",respuesta:3,explica:"Tercera planta → +3."},
+  {k:"cc3",skill:"situaciones",tipo:"num",titulo:"Centro comercial",texto:"Los cajeros están en la planta baja. ¿Qué número entero le asocias?",respuesta:0,explica:"Planta baja → 0."},
+  {k:"rojo",skill:"comparar",tipo:"num",titulo:"Puntos rojos y naranjas",texto:"Rojos: −9, +4, 3, 0. Naranjas: +8, −3, −2, −5. ¿Cuál es el MAYOR número rojo?",respuesta:4,explica:"Entre −9, +4, +3 y 0, el que está más a la derecha es +4."},
+  {k:"naranja",skill:"comparar",tipo:"num",titulo:"Puntos rojos y naranjas",texto:"Rojos: −9, +4, 3, 0. Naranjas: +8, −3, −2, −5. ¿Cuál es el MENOR número naranja?",respuesta:-5,explica:"Entre +8, −3, −2 y −5, el que está más a la izquierda es −5."},
+  {k:"menorTodos",skill:"razonar",tipo:"regla",titulo:"Puntos rojos y naranjas",texto:"Rojos: −9, +4, 3, 0. Naranjas: +8, −3, −2, −5. Escribe un número MENOR que el menor de todos.",le:-10,ejemplo:-10,explica:"El menor de todos es −9: vale −10, −11, −12…"},
+  {k:"mayorTodos",skill:"razonar",tipo:"regla",titulo:"Puntos rojos y naranjas",texto:"Rojos: −9, +4, 3, 0. Naranjas: +8, −3, −2, −5. Escribe un número MAYOR que el mayor de todos.",ge:9,ejemplo:9,explica:"El mayor de todos es +8: vale +9, +10, +11…"},
+];
+def("progreso","situaciones",()=>{const q={...pickFijo(PROGRESO)};q.fijo=true;return q;});
+
+function pickFijo(lista){
+  const pend=lista.filter(x=>!estado.fijosOK[x.k]);
+  const x=pick(pend.length?pend:lista);
+  return JSON.parse(JSON.stringify(x));
+}
+
+/* ============ estado y guardado ============ */
+const LS="enteria-estado-v1";
+const EXAMEN=new Date(2026,10,25);
+function estadoNuevo(){return {heroe:"",xp:0,oro:0,medallas:[],skills:{},repaso:[],errores:[],zonasJugadas:[],fijosOK:{},tienda:{comprados:["base"],equipado:"base"},recordCrono:0,recientes:[],stats:{misiones:0,victorias:0,preguntas:0,aciertos:0,mejorRacha:0,recuperadas:0,minutos:0},creado:Date.now(),actualizado:0};}
+let estado=estadoNuevo();
+try{const raw=localStorage.getItem(LS);if(raw)estado=Object.assign(estadoNuevo(),JSON.parse(raw));}catch(e){}
+let db=null,plan=null,dbListo=false;
+let cadenaEstado=Promise.resolve(),cadenaSesion=Promise.resolve();
+let tEstado=null,tSesion=null;
+function marcaGuardado(txt,clase){const g=document.getElementById("guardado");g.textContent=txt;g.className="guardado "+(clase||"");}
+function guardarEstado(){
+  estado.actualizado=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(estado));}catch(e){}
+  if(!db)return;
+  clearTimeout(tEstado);
+  tEstado=setTimeout(()=>{
+    const copia=JSON.parse(JSON.stringify(estado));
+    cadenaEstado=cadenaEstado.then(()=>db.doc("jugador/estado").set(copia)).then(()=>marcaGuardado("Progreso guardado en el cofre","ok")).catch(e=>marcaGuardado("No se pudo guardar en el cofre ("+(e&&e.code||"error")+"). Se guarda en este navegador.","mal"));
+  },700);
+}
+function guardarSesion(){
+  if(!db||!mision||!mision.sesion)return;
+  clearTimeout(tSesion);
+  tSesion=setTimeout(()=>{
+    const copia=JSON.parse(JSON.stringify(mision.sesion));
+    cadenaSesion=cadenaSesion.then(()=>db.doc("sesiones/"+copia.id).set(copia)).catch(()=>{});
+  },900);
+}
+async function iniciarGuardado(){
+  const aviso=setTimeout(()=>{if(!dbListo)marcaGuardado("El cofre no responde todavía: el progreso se guarda en este navegador.","mal");},10000);
+  try{db=await window.claude?.use?.("db");}catch(e){db=null;}
+  if(!db){clearTimeout(aviso);marcaGuardado("El progreso se guarda en este navegador. Si se borran los datos del navegador, se pierde: copia el informe de vez en cuando.","");return;}
+  try{
+    const snap=await db.doc("jugador/estado").get();
+    dbListo=true;clearTimeout(aviso);
+    if(snap.exists){const d=snap.data();if((d.actualizado||0)>=(estado.actualizado||0)){estado=Object.assign(estadoNuevo(),JSON.parse(JSON.stringify(d)));try{localStorage.setItem(LS,JSON.stringify(estado));}catch(e){}}else guardarEstado();}
+    else if(estado.actualizado)guardarEstado();
+    marcaGuardado("Progreso guardado en el cofre","ok");
+    if(estado.heroe)document.querySelector(".modal")?.remove();else pedirNombre();
+    if(!mision)render();
+  }catch(e){clearTimeout(aviso);marcaGuardado("No se pudo abrir el cofre: el progreso se guarda en este navegador.","mal");}
+  try{db.doc("plan/actual").onSnapshot(s=>{plan=s.exists?sanearPlan(s.data()):null;if(!mision)render();},()=>{});}catch(e){}
+}
+function sanearPlan(d){
+  const p={mensaje:typeof d.mensaje==="string"?d.mensaje.slice(0,600):"",foco:Array.isArray(d.foco)?d.foco.filter(s=>SKILLS[s]):[],extra:[]};
+  if(Array.isArray(d.extra))for(const o of d.extra.slice(0,60)){const q=sanearExtra(o);if(q)p.extra.push(q);}
+  return p;
+}
+function sanearExtra(o){
+  if(!o||typeof o!=="object")return null;
+  const q={tipo:o.tipo,titulo:String(o.titulo||"Pregunta del sabio").slice(0,160),texto:o.texto?String(o.texto).slice(0,600):"",grande:o.grande?String(o.grande).slice(0,40):"",
+    explica:String(o.explica||"").slice(0,600),pista:o.pista?String(o.pista).slice(0,300):"",skill:SKILLS[o.skill]?o.skill:"problemas",gen:"extra",fijo:true,
+    formato:["signo","plano","miles"].includes(o.formato)?o.formato:"signo",k:"x-"+String(o.id||o.titulo||"").slice(0,40)};
+  if(o.tipo==="num"){const r=Number(o.respuesta);if(!Number.isInteger(r))return null;q.respuesta=r;}
+  else if(o.tipo==="opciones"){if(!Array.isArray(o.opciones))return null;q.opciones=o.opciones.slice(0,6).map(x=>String(x).slice(0,60));q.respuesta=String(o.respuesta);if(!q.opciones.includes(q.respuesta))return null;}
+  else return null;
+  if(o.visual&&o.visual.tipo==="termometro"&&Number.isInteger(Number(o.visual.v)))q.visual={tipo:"termometro",v:Math.max(-15,Math.min(15,Number(o.visual.v)))};
+  return q;
+}
+
+/* ============ dominio ============ */
+function dominio(id){const s=estado.skills[id];if(!s||!s.r.length)return null;return s.r.reduce((a,b)=>a+b,0)/s.r.length;}
+const MIN_DATOS=3;
+const pocosDatos=id=>{const s=estado.skills[id];return !s||s.r.length<MIN_DATOS;};
+function estadoSkill(id){const s=estado.skills[id];const m=dominio(id);
+  if(m==null)return {clase:"nuevo",txt:"Sin explorar"};
+  if(s.r.length<MIN_DATOS)return {clase:"nuevo",txt:`Faltan ${MIN_DATOS-s.r.length} para medir`};
+  if(m>=.85)return {clase:"ok",txt:"Dominado"};
+  if(m>=.6)return {clase:"casi",txt:"Casi"};
+  return {clase:"flojo",txt:"Flojo"};}
+function estrellas(skills){const ms=skills.map(dominio);if(ms.every(m=>m==null))return 0;const v=ms.reduce((a,m)=>a+(m||0),0)/ms.length;return v>=.9?3:v>=.7?2:v>=.4?1:0;}
+function masFlojas(n){
+  return Object.keys(SKILLS).map(id=>{const m=dominio(id);let peso=pocosDatos(id)?.9:(1-m);if(plan&&plan.foco.includes(id))peso+=.6;return {id,peso};})
+    .sort((a,b)=>b.peso-a.peso).slice(0,n).map(x=>x.id);
+}
+const nivel=()=>Math.floor(estado.xp/150)+1;
+const TITULOS=["Aprendiz","Escudero","Explorador","Caballero","Guardián de la Recta","Mago de los Enteros","Héroe de Enteria","Leyenda de Enteria"];
+
+const MEDALLAS=[
+  {id:"primera",nombre:"Primera victoria",desc:"Gana tu primera misión",ico:"1"},
+  {id:"racha5",nombre:"Combo x5",desc:"5 aciertos seguidos",ico:"5"},
+  {id:"racha10",nombre:"Imparable",desc:"10 aciertos seguidos",ico:"10"},
+  {id:"intacto",nombre:"Sin un rasguño",desc:"Gana una misión sin perder vidas",ico:"♥"},
+  {id:"explorador",nombre:"Explorador de Enteria",desc:"Juega en las seis zonas",ico:"6"},
+  {id:"cazador",nombre:"Cazamonstruos",desc:"Recupera 10 preguntas falladas",ico:"C"},
+  {id:"cien",nombre:"Cien golpes",desc:"Acierta 100 preguntas",ico:"100"},
+  {id:"jefe",nombre:"Matadragones",desc:"Derrota al Dragón del Examen (desbloquea la Armadura del Dragón)",ico:"D"},
+  {id:"relampago",nombre:"Relámpago",desc:"15 aciertos en una contrarreloj",ico:"R"},
+  {id:"estilo",nombre:"Con estilo",desc:"Compra tu primer equipo en la tienda",ico:"T"},
+  {id:"leyenda",nombre:"Leyenda",desc:"Derrota al dragón con un 90 % de aciertos",ico:"★"},
+];
+function darMedalla(id){if(estado.medallas.includes(id))return false;estado.medallas.push(id);if(mision)mision.nuevas.push(id);return true;}
+
+/* ============ sonido ============ */
+let sonido=false;try{sonido=localStorage.getItem("enteria-sonido")==="1";}catch(e){}
+let actx=null;
+function beep(tipo){if(!sonido)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notas=tipo==="bien"?[660,880]:tipo==="mal"?[220,160]:[523,659,784,1046];notas.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.11;o.start(t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.stop(t+.11);});}catch(e){}}
+function pintarSonido(){document.getElementById("btn-sonido").textContent="Sonido: "+(sonido?"sí":"no");}
+
+/* ============ visuales SVG ============ */
+function svgRecta(o){
+  const {min,max}=o;const W=640,m=26;const alto=o.salto?124:(o.click?78:74);const base=o.salto?88:42;
+  const x=v=>m+(v-min)*(W-2*m)/(max-min);const paso=(W-2*m)/(max-min);
+  const et=o.etiquetas||"todas";
+  const mostrar=v=>et==="todas"?true:et==="cero"?(v===0||v===min||v===max):et==="cinco"?v%5===0:false;
+  let s=`<svg viewBox="0 0 ${W} ${alto}" class="recta" role="img" aria-label="Recta numérica de ${S(min)} a ${S(max)}">`;
+  s+=`<line class="eje" x1="${m-14}" y1="${base}" x2="${W-m+14}" y2="${base}"/>`;
+  s+=`<polygon points="${W-m+20},${base} ${W-m+10},${base-6} ${W-m+10},${base+6}" fill="currentColor" style="fill:var(--ink)"/>`;
+  s+=`<polygon points="${m-20},${base} ${m-10},${base-6} ${m-10},${base+6}" style="fill:var(--ink)"/>`;
+  for(let v=min;v<=max;v++){const lx=x(v);const largo=v%5===0?11:6;
+    s+=`<line class="tick" x1="${lx}" y1="${base-largo}" x2="${lx}" y2="${base+largo}"/>`;
+    if(mostrar(v))s+=`<text x="${lx}" y="${base+30}" class="${v<0?"neg":v>0?"pos":""}">${S(v)}</text>`;}
+  if(o.salto){const {a,d}=o.salto;const sg=Math.sign(d);const n=Math.abs(d);
+    if(n<=14){for(let i=0;i<n;i++){const x1=x(a+i*sg),x2=x(a+(i+1)*sg);s+=`<path class="arco" d="M${x1} ${base-6} Q${(x1+x2)/2} ${base-34} ${x2} ${base-6}"/>`;}}
+    else{const x1=x(a),x2=x(a+d);s+=`<path class="arco" d="M${x1} ${base-6} Q${(x1+x2)/2} ${base-70} ${x2} ${base-6}"/>`;}
+    s+=`<text class="lab" x="${(x(a)+x(a+d))/2}" y="${base-44}">${d>0?"+"+d:"−"+(-d)}</text>`;
+    s+=`<circle class="ini" cx="${x(a)}" cy="${base}" r="7"/><circle class="fin" cx="${x(a+d)}" cy="${base}" r="7"/>`;}
+  if(o.punto!=null)s+=`<circle class="punto" cx="${x(o.punto)}" cy="${base}" r="9"/>`;
+  if(o.sel!=null)s+=`<circle class="selc" cx="${x(o.sel)}" cy="${base}" r="9"/><text x="${x(o.sel)}" y="${base-18}" style="fill:var(--sky)">${S(o.sel)}</text>`;
+  if(o.click)for(let v=min;v<=max;v++)s+=`<rect class="hit" data-v="${v}" x="${x(v)-paso/2}" y="0" width="${paso}" height="${alto}"><title>${S(v)}</title></rect>`;
+  return s+"</svg>";
+}
+function svgSalto(a,d){const lo=Math.min(a,a+d),hi=Math.max(a,a+d);let min=lo-2,max=hi+2;while(max-min<10){min--;max++;}if(min>0)min=-1;if(max<0)max=1;
+  return svgRecta({min,max,salto:{a,d},etiquetas:max-min<=26?"todas":"cinco"});}
+function svgTermo(v){
+  const W=640,H=92;const x=t=>70+(t+15)*(W-110)/30;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="termo" role="img" aria-label="Termómetro de −15 a +15 grados">`;
+  s+=`<rect class="tubo" x="${x(-15)-14}" y="40" width="${x(15)-x(-15)+28}" height="22" rx="11"/>`;
+  s+=`<circle class="tubo" cx="${x(-15)-26}" cy="51" r="22"/><circle class="rojo" cx="${x(-15)-26}" cy="51" r="15"/>`;
+  s+=`<rect class="rojo" x="${x(-15)-28}" y="45" width="${x(v)-x(-15)+28}" height="12" rx="3"/>`;
+  for(let t=-15;t<=15;t++){const l=t%5===0;s+=`<line class="t ${l?"l":""}" x1="${x(t)}" y1="${l?40:44}" x2="${x(t)}" y2="${l?56:50}"/>`;if(l)s+=`<text x="${x(t)}" y="30">${S(t)}</text>`;}
+  return s+"</svg>";
+}
+function svgMar(){
+  const W=380,H=430;const y=v=>24+(18-v)*10.4;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="escena" role="img" aria-label="Dibujo con alturas: pájaro +16, coco +12, pez −2, tortuga −6, tiburón −14, algas de −16 a −12">`;
+  s+=`<rect x="56" y="${y(18)}" width="${W-64}" height="${y(0)-y(18)}" fill="#2b5d8f"/><rect x="56" y="${y(0)}" width="${W-64}" height="${y(-18)-y(0)}" fill="#123c66"/>`;
+  for(let v=-16;v<=16;v+=4){s+=`<line x1="56" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff33" stroke-dasharray="6 6"/><text class="esc" x="50" y="${y(v)+4}">${S(v)} m</text>`;}
+  s+=`<ellipse cx="200" cy="${y(0)}" rx="60" ry="12" fill="#d9b26a"/><line x1="200" y1="${y(0)}" x2="214" y2="${y(12)}" stroke="#7a4b2a" stroke-width="7"/>`;
+  s+=`<path d="M214 ${y(12)} q-40 -6 -58 18 M214 ${y(12)} q40 -6 58 18 M214 ${y(12)} q-10 -28 -40 -30 M214 ${y(12)} q14 -26 44 -26" stroke="#45d19f" stroke-width="6" fill="none"/>`;
+  const item=(v,cx,color,nombre)=>`<circle cx="${cx}" cy="${y(v)}" r="8" fill="${color}" stroke="#17142e" stroke-width="2"/><text x="${cx+14}" y="${y(v)+4}">${nombre} (${S(v)} m)</text>`;
+  s+=item(16,96,"#ef5d75","Pájaro")+item(12,226,"#7a4b2a","Coco")+item(-2,110,"#ff9a3c","Pez naranja")+item(-6,170,"#45d19f","Tortuga")+item(-14,96,"#b9b2dc","Tiburón");
+  s+=`<rect x="280" y="${y(-12)}" width="26" height="${y(-16)-y(-12)}" fill="#e2384f"/><text x="250" y="${y(-12)-6}">Algas rojas</text>`;
+  s+=`<text x="300" y="${y(0)-6}" style="fill:#d9ecff">nivel del mar</text>`;
+  return s+"</svg>";
+}
+function htmlPlacas(){
+  const P=[["Azul","#3f7be0",6,-3],["Verde","#2f9a59",7,-3],["Rosa","#e48b86",6,-4],["Amarilla","#e7c23a",5,-5]];
+  return `<div class="placas">${P.map(p=>`<div class="placa" style="background:${p[1]}"><b style="color:#111">${p[0]}</b>${Array.from({length:p[2]-p[3]+1},(_,i)=>`<span>${S(p[2]-i)}</span>`).join("")}</div>`).join("")}</div>`;
+}
+function nodoVisual(v,q){
+  if(!v)return null;
+  const box=el("div",{class:"visual"});
+  if(v.tipo==="termometro")box.innerHTML=svgTermo(Number(v.v));
+  else if(v.tipo==="recta")box.innerHTML=svgRecta({min:v.min,max:v.max,punto:v.punto,etiquetas:v.etiquetas});
+  else if(v.tipo==="mar")box.innerHTML=svgMar();
+  else if(v.tipo==="placas")box.innerHTML=htmlPlacas();
+  else if(v.tipo==="tabla"){const t=el("table",{class:"datos"});t.append(el("tr",null,v.cab.map(c=>el("th",{text:c}))),el("tr",null,v.fila.map(c=>el("td",{text:c}))));box.append(t);}
+  else if(v.tipo==="rectaClick"){
+    const pintar=()=>{box.innerHTML=svgRecta({min:v.min,max:v.max,click:true,etiquetas:"cero",sel:q._sel});box.querySelectorAll(".hit").forEach(h=>h.addEventListener("click",()=>{q._sel=Number(h.getAttribute("data-v"));pintar();const b=document.getElementById("btn-comprobar");if(b)b.disabled=false;}));};
+    pintar();
+  }
+  return box;
+}
+
+/* ============ formato de respuestas ============ */
+function fmtValor(q,v){
+  if(v==="imposible")return "No es posible";
+  if(q.tipo==="num"||q.tipo==="linea"||q.tipo==="regla")return q.formato==="miles"?miles(v):q.formato==="plano"?String(v):S(v);
+  if(q.tipo==="multi")return v.map(i=>q.opciones[i]).join(", ")||"(nada)";
+  if(q.tipo==="orden")return v.join(", ");
+  return String(v);
+}
+function fmtCorrecta(q){
+  if(q.tipo==="regla")return q.imposible?"No es posible":`por ejemplo ${S(q.ejemplo)}`;
+  return fmtValor(q,q.respuesta);
+}
+function evaluar(q,a){
+  switch(q.tipo){
+    case "num":case "linea":return a===q.respuesta;
+    case "opciones":return a===q.respuesta;
+    case "multi":{const x=a.slice().sort((p,r)=>p-r),y=q.respuesta.slice().sort((p,r)=>p-r);return x.length===y.length&&x.every((v,i)=>v===y[i]);}
+    case "orden":return a.join("|")===q.respuesta.join("|");
+    case "regla":if(a==="imposible")return !!q.imposible;if(q.imposible)return false;return (q.ge==null||a>=q.ge)&&(q.le==null||a<=q.le);
+  }
+  return false;
+}
+
+/* ============ misiones ============ */
+let mision=null;
+function nuevaSesion(modo,zona){return {id:new Date().toISOString().replace(/[:.]/g,"-")+"-"+Math.random().toString(36).slice(2,6),inicio:Date.now(),fin:null,modo,zona,resultado:null,respuestas:[]};}
+function empezar(modo,zonaId){
+  let zona=modo==="zona"?ZONAS.find(z=>z.id===zonaId):null;
+  const cfg={zona:{total:10,hp:7,vidas:3},smart:{total:10,hp:7,vidas:3},jefe:{total:16,hp:12,vidas:4},repaso:{total:0,hp:0,vidas:0},crono:{total:999,hp:0,vidas:0}}[modo];
+  const APODOS=["el Gruñón","Mordisquitos","el Tramposo","el Despistado","Rey de los Negativos","el Gigante","el Saltarín","el Enfadado","el Dormilón","Patas Frías","el Bajocero","el Glotón"];
+  let monstruo=zona?{...zona.monstruo,nombre:zona.monstruo.nombre+" "+pick(APODOS),hue:Math.random()<.7?R(30,330):0}
+    :modo==="jefe"?JEFE.monstruo:modo==="repaso"?{sprite:"fantasma",nombre:"Monstruos escapados"}:modo==="crono"?{sprite:"reloj",nombre:"Reloj de Arena"}
+    :{sprite:pick(["limo","murcielago","esqueleto","fantasma","buho","cofre"]),nombre:"Sombra "+pick(APODOS),hue:R(0,359)};
+  mision={modo,zona,monstruo,total:cfg.total,hpMax:cfg.hp,hp:cfg.hp,vidas:cfg.vidas,vidasMax:cfg.vidas,hechas:0,aciertos:0,combo:0,mejorCombo:0,xpGanada:0,textos:new Set(),fallosSkill:{},nuevas:[],cola:null,q:null,respondida:false,t0:Date.now(),sesion:nuevaSesion(modo,zonaId||null),usadaPista:false};
+  if(modo==="repaso"){
+    const cola=estado.repaso.slice().sort((a,b)=>a.v-b.v).slice(0,8);
+    mision.cola=cola;mision.total=cola.length;mision.hp=mision.hpMax=cola.length;mision.vidas=mision.vidasMax=0;
+  }
+  if(modo==="crono"){
+    const m=mision;m.finT=Date.now()+60000;
+    m.int=setInterval(()=>{if(mision!==m||m.terminada){clearInterval(m.int);return;}
+      const left=Math.max(0,Math.ceil((m.finT-Date.now())/1000));const t=document.getElementById("crono-t");if(t)t.textContent=left;
+      if(left<=0){clearInterval(m.int);terminar();}},200);
+  }
+  if(zona&&!estado.zonasJugadas.includes(zona.id)){estado.zonasJugadas.push(zona.id);if(estado.zonasJugadas.length>=6)darMedalla("explorador");}
+  siguiente();
+}
+function pesoGen(id,fuerte){
+  const sk=G[id].skill;const m=dominio(sk);let w=pocosDatos(sk)?1.2:(1.25-m);if(fuerte)w=w*w*2;if(plan&&plan.foco.includes(sk))w*=2;return Math.max(.08,w);
+}
+function elegirGen(lista,fuerte){
+  const pesos=lista.map(id=>pesoGen(id,fuerte));const tot=pesos.reduce((a,b)=>a+b,0);let r=Math.random()*tot;
+  for(let i=0;i<lista.length;i++){r-=pesos[i];if(r<=0)return lista[i];}return lista[lista.length-1];
+}
+function generar(){
+  const m=mision;
+  if(m.modo==="repaso"){const it=m.cola[m.hechas];let q;
+    if(it.ok>=1&&!it.q.fijo&&G[it.q.gen]){q=crear(it.q.gen);}else q=JSON.parse(JSON.stringify(it.q));
+    q._rep=it.id;return q;}
+  let lista;
+  if(m.modo==="crono")lista=["comparar","comparar","operacion","operacion","opuesto","anteriorPosterior","clasificar","sumaOpuesto"];
+  else if(m.modo==="zona"){
+    /* reparto equilibrado: la habilidad de la zona con menos preguntas en esta misión */
+    const cuenta=sk=>m.sesion.respuestas.filter(r=>r.s===sk).length;
+    const sks=m.zona.skills.slice().sort((a,b)=>cuenta(a)-cuenta(b)||((estado.skills[a]?.r.length||0)-(estado.skills[b]?.r.length||0))||Math.random()-.5);
+    lista=m.zona.gens.filter(g=>G[g].skill===sks[0]);
+  }
+  else{lista=ZONAS.flatMap(z=>z.gens);if(m.modo==="jefe"&&Math.random()<.3)return crear("progreso");}
+  if(m.modo==="crono"){for(let i=0;i<10;i++){const q=crear(pick(lista));const c=(q.titulo||"")+(q.grande||"");if(!m.textos.has(c)){m.textos.add(c);return q;}}return crear(pick(lista));}
+  if(m.modo==="smart"&&plan&&plan.extra.length&&Math.random()<.3){const pend=plan.extra.filter(x=>!estado.fijosOK[x.k]);const q=JSON.parse(JSON.stringify(pick(pend.length?pend:plan.extra)));q.uid=Math.random().toString(36).slice(2,9);return q;}
+  if(m.modo==="smart"){const faltan=Object.keys(SKILLS).filter(pocosDatos);if(faltan.length&&Math.random()<.5){const l2=lista.filter(g=>faltan.includes(G[g].skill));if(l2.length)lista=l2;}}
+  for(let i=0;i<14;i++){const q=crear(elegirGen(lista,m.modo==="smart"));const clave=((q.titulo||"")+(q.texto||"")+(q.grande||"")).slice(0,140);
+    if(!m.textos.has(clave)&&!estado.recientes.includes(clave)){m.textos.add(clave);estado.recientes.push(clave);if(estado.recientes.length>80)estado.recientes.shift();return q;}}
+  return crear(pick(lista));
+}
+function siguiente(){
+  const m=mision;
+  if(m.terminada)return;
+  const acabada=m.modo==="crono"?Date.now()>=m.finT:m.modo==="repaso"?m.hechas>=m.total:(m.hp<=0||m.hechas>=m.total||m.vidas<=0);
+  if(acabada){terminar();return;}
+  m.q=generar();m.respondida=false;m.usadaPista=false;
+  renderBatalla();
+}
+function responder(valor,dadaTxt){
+  const m=mision;const q=m.q;if(m.respondida||m.terminada)return;m.respondida=true;
+  const ok=evaluar(q,valor);
+  m.hechas++;
+  const sk=estado.skills[q.skill]||(estado.skills[q.skill]={i:0,a:0,r:[]});
+  sk.i++;if(ok)sk.a++;sk.r.push(ok?1:0);if(sk.r.length>10)sk.r.shift();
+  estado.stats.preguntas++;
+  let xp=0;
+  if(ok){
+    m.aciertos++;m.combo++;m.mejorCombo=Math.max(m.mejorCombo,m.combo);estado.stats.aciertos++;
+    xp=m.usadaPista?5:10;if(m.combo>=3)xp+=5;estado.oro+=2;m.hp=Math.max(0,m.hp-1);
+    if(q.k)estado.fijosOK[q.k]=true;
+    if(m.combo>estado.stats.mejorRacha)estado.stats.mejorRacha=m.combo;
+    if(m.combo>=5)darMedalla("racha5");if(m.combo>=10)darMedalla("racha10");if(estado.stats.aciertos>=100)darMedalla("cien");
+  }else{
+    m.combo=0;if(m.vidasMax)m.vidas--;
+    m.fallosSkill[q.skill]=(m.fallosSkill[q.skill]||0)+1;
+    if(q.k)delete estado.fijosOK[q.k];
+    estado.errores.unshift({s:q.skill,t:textoPregunta(q).slice(0,220),d:dadaTxt,c:fmtCorrecta(q),f:Date.now()});
+    if(estado.errores.length>60)estado.errores.length=60;
+  }
+  /* cola de repaso */
+  if(q._rep){const it=estado.repaso.find(x=>x.id===q._rep);
+    if(it){if(ok){it.ok++;if(it.ok>=2){estado.repaso=estado.repaso.filter(x=>x!==it);estado.stats.recuperadas++;if(estado.stats.recuperadas>=10)darMedalla("cazador");}}else{it.ok=0;it.v=Date.now();}}
+  }else if(!ok){
+    const limpio=JSON.parse(JSON.stringify(q));delete limpio._sel;
+    estado.repaso.push({id:q.uid||Math.random().toString(36).slice(2,9),q:limpio,ok:0,v:Date.now()});
+    if(estado.repaso.length>80)estado.repaso.shift();
+  }
+  estado.xp+=xp;m.xpGanada+=xp;
+  m.sesion.respuestas.push({s:q.skill,g:q.gen,t:textoPregunta(q).slice(0,220),d:dadaTxt,c:fmtCorrecta(q),ok,p:m.usadaPista||undefined,f:Date.now()});
+  guardarEstado();guardarSesion();
+  beep(ok?"bien":"mal");
+  if(m.modo==="crono"){
+    const zona=document.getElementById("zona-resp");zona._key=null;
+    zona.replaceChildren(el("div",{class:"feedback "+(ok?"bien":"mal"),role:"status"},el("h3",{text:ok?`¡Bien! Llevas ${m.aciertos}`:`Era ${fmtCorrecta(q)}`})));
+    const pts=document.getElementById("crono-p");if(pts)pts.textContent=`Aciertos: ${m.aciertos} · Récord: ${estado.recordCrono}`;
+    setTimeout(()=>{if(mision===m&&!m.terminada)siguiente();},ok?450:1600);
+    return;
+  }
+  mostrarFeedback(ok,q,dadaTxt,xp);
+}
+function textoPregunta(q){return [q.titulo,q.texto,q.grande].filter(Boolean).join(" · ");}
+function terminar(){
+  const m=mision;if(!m||m.terminada)return;m.terminada=true;if(m.int)clearInterval(m.int);
+  const victoria=m.modo==="repaso"||m.modo==="crono"?m.aciertos>0:m.hp<=0;
+  if(m.modo==="crono"){if(m.aciertos>estado.recordCrono){m.nuevoRecord=estado.recordCrono>0||m.aciertos>0;m.recordAnterior=estado.recordCrono;estado.recordCrono=m.aciertos;}if(m.aciertos>=15)darMedalla("relampago");}
+  estado.stats.misiones++;
+  if(victoria){estado.stats.victorias++;if(m.modo!=="repaso"&&m.modo!=="crono"){estado.oro+=20;darMedalla("primera");if(m.vidas===m.vidasMax)darMedalla("intacto");}
+    if(m.modo==="jefe"){darMedalla("jefe");if(m.aciertos/m.hechas>=.9)darMedalla("leyenda");}}
+  estado.stats.minutos+=Math.round((Date.now()-m.t0)/60000);
+  m.sesion.fin=Date.now();m.sesion.resultado={victoria,aciertos:m.aciertos,preguntas:m.hechas,xp:m.xpGanada};
+  guardarEstado();guardarSesion();
+  if(victoria)beep("fanfarria");
+  renderFinal(victoria);
+}
+
+/* ============ vistas ============ */
+let vista="mapa";
+const main=document.getElementById("vista");
+function render(){
+  document.querySelectorAll(".tab[data-vista]").forEach(t=>t.setAttribute("aria-current",t.dataset.vista===vista&&!mision?"page":"false"));
+  main.replaceChildren();
+  if(vista==="mapa")renderMapa();else if(vista==="pergaminos")renderPergaminos();else if(vista==="medallas")renderMedallas();else if(vista==="tienda")renderTienda();else renderInforme();
+}
+function renderTienda(){
+  const t=estado.tienda;
+  main.append(el("h2",{text:"Tienda del herrero"}),el("p",{class:"muted",text:`Tienes ${estado.oro} de oro. Gana más acertando preguntas y derrotando monstruos.`}));
+  main.append(el("section",{class:"tienda"},SKINS.map(s=>{
+    const tiene=t.comprados.includes(s.id)||(s.medalla&&estado.medallas.includes(s.id==="dragon"?"jefe":s.medalla));
+    const puesto=t.equipado===s.id;
+    let accion;
+    if(puesto)accion=el("span",{class:"chip",text:"Equipado"});
+    else if(tiene)accion=el("button",{class:"btn sec",type:"button",onclick:()=>{t.equipado=s.id;guardarEstado();render();},text:"Ponérmelo"});
+    else if(s.medalla)accion=el("span",{class:"muted",text:"Derrota al Dragón del Examen para conseguirla"});
+    else accion=el("button",{class:"btn",type:"button",disabled:estado.oro<s.precio?true:null,onclick:()=>{if(estado.oro<s.precio)return;estado.oro-=s.precio;t.comprados.push(s.id);t.equipado=s.id;darMedalla("estilo");beep("fanfarria");guardarEstado();render();},text:`Comprar (${s.precio} de oro)`});
+    return el("article",{class:"articulo"+(puesto?" puesto":"")},sprite("heroe",7,s.id),el("b",{text:s.nombre}),s.precio&&!tiene?el("span",{class:"precio",text:`${s.precio} de oro`}):null,accion);
+  })));
+}
+function panelHeroe(){
+  const n=nivel();const enNivel=estado.xp%150;
+  const dias=Math.ceil((new Date(EXAMEN.getFullYear(),EXAMEN.getMonth(),EXAMEN.getDate())-new Date(hoy().getFullYear(),hoy().getMonth(),hoy().getDate()))/86400000);
+  const cuenta=dias>0?el("div",{class:"cuenta"},el("b",{class:"num",text:String(dias)}),el("span",{text:dias===1?"día para el examen":"días para el examen"}),el("span",{text:"miércoles 25 de noviembre"})):dias===0?el("div",{class:"cuenta"},el("b",{text:"¡HOY!"}),el("span",{text:"Día del examen. ¡Tú puedes!"})):null;
+  return el("section",{class:"heroe","aria-label":"Tu héroe"},
+    sprite("heroe",7),
+    el("div",{class:"datos"},
+      el("div",{class:"nombre",text:(estado.heroe||"Héroe sin nombre")}),
+      el("div",{class:"muted",text:`Nivel ${n} · ${TITULOS[Math.min(n-1,TITULOS.length-1)]}`}),
+      el("div",{class:"barra",title:`${enNivel} de 150 XP`},el("i",{style:`width:${enNivel/150*100}%`})),
+      el("div",{class:"contadores num"},el("span",{class:"chip",text:`${estado.xp} XP`}),el("span",{class:"chip",text:`${estado.oro} de oro`}),el("span",{class:"chip",text:`${estado.medallas.length} medallas`}),
+        el("button",{class:"chip",type:"button",onclick:pedirNombre,text:"Cambiar nombre"}))),
+    cuenta);
+}
+function renderMapa(){
+  main.append(panelHeroe());
+  if(plan&&plan.mensaje)main.append(el("div",{class:"sabio"},el("b",{text:"Mensaje del sabio: "}),plan.mensaje));
+  const flojas=masFlojas(2);
+  const nRep=estado.repaso.length;
+  main.append(el("section",{class:"acciones","aria-label":"Misiones especiales"},
+    el("button",{class:"accion reco",type:"button",onclick:()=>empezar("smart")},el("strong",{text:"Entrenamiento inteligente"}),el("span",{text:`Misión recomendada. Insiste en lo que más cuesta: ${flojas.map(s=>SKILLS[s].corto).join(" y ")}.`})),
+    el("button",{class:"accion caza",type:"button",disabled:nRep?null:true,onclick:()=>nRep&&empezar("repaso")},el("strong",{text:`Cazar monstruos escapados (${nRep})`}),el("span",{text:nRep?"Las preguntas que fallaste vuelven. Acierta cada una dos veces para atraparla.":"Cuando falles algo, el monstruo escapará y aparecerá aquí."})),
+    el("button",{class:"accion crono",type:"button",onclick:()=>empezar("crono")},el("strong",{text:"Contrarreloj"}),el("span",{text:`60 segundos de preguntas rápidas: comparar, sumar, opuestos… Tu récord: ${estado.recordCrono}.`})),
+    el("button",{class:"accion jefe",type:"button",onclick:()=>empezar("jefe")},el("strong",{text:"Jefe final: simulacro"}),el("span",{text:"16 preguntas de todo el tema, como el «Comprueba tu progreso». 4 vidas."}))
+  ));
+  main.append(el("h2",{text:"Mapa de Enteria"}));
+  main.append(el("section",{class:"mapa"},ZONAS.map(z=>{
+    const st=estrellas(z.skills);
+    return el("article",{class:"zona"},
+      el("header",null,sprite(z.monstruo.sprite,4),el("div",null,el("h3",{text:z.nombre}),el("div",{class:"estrellas","aria-label":`${st} de 3 estrellas`},el("span",{text:"★".repeat(st)}),el("span",{class:"off",text:"★".repeat(3-st)})))),
+      el("p",{class:"lema",text:z.lema}),
+      el("div",{class:"habs"},z.skills.map(s=>{const e=estadoSkill(s);return el("span",{class:"hab "+e.clase,title:e.txt,text:`${SKILLS[s].corto}: ${e.txt}`});})),
+      el("div",null,el("button",{class:"btn",type:"button",onclick:()=>empezar("zona",z.id),text:`Luchar contra ${z.monstruo.nombre}`})));
+  })));
+}
+function renderBatalla(){
+  const m=mision,q=m.q;
+  document.querySelectorAll(".tab[data-vista]").forEach(t=>t.setAttribute("aria-current","false"));
+  main.replaceChildren();
+  const heroeC=sprite("heroe",8);heroeC.id="spr-heroe";
+  const monC=sprite(m.monstruo.sprite,m.monstruo.sprite==="dragon"?9:10);monC.id="spr-mon";
+  if(m.monstruo.hue)monC.style.filter=`hue-rotate(${m.monstruo.hue}deg)`;
+  const crono=m.modo==="crono";
+  const vidas=m.vidasMax?el("div",{class:"vidas","aria-label":`${m.vidas} vidas`},el("span",{text:"♥".repeat(m.vidas)}),el("span",{class:"perdida",text:"♥".repeat(m.vidasMax-m.vidas)})):el("div",{class:"vidas muted",text:crono?"Sin vidas: ¡a toda prisa!":"Caza sin vidas"});
+  main.append(el("section",{class:"arena"},
+    el("div",{class:"luchador"},heroeC,el("div",{class:"nom",text:estado.heroe||"Héroe"}),vidas),
+    crono?el("div",{class:"vs crono",id:"crono-t","aria-live":"off",text:String(Math.max(0,Math.ceil((m.finT-Date.now())/1000)))}):el("div",{class:"vs",text:"VS"}),
+    el("div",{class:"luchador"},monC,el("div",{class:"nom",text:m.monstruo.nombre}),el("div",{class:"hp"},el("div",{class:"barra",title:`Vida del monstruo: ${m.hp}`},el("i",{style:`width:${m.hpMax?m.hp/m.hpMax*100:0}%`}))))
+  ));
+  main.append(el("div",{class:"estado-mision"},crono?el("span",{id:"crono-p",text:`Aciertos: ${m.aciertos} · Récord: ${estado.recordCrono}`}):el("span",{text:`Pregunta ${m.hechas+1}${m.modo==="repaso"?` de ${m.total}`:""} · Aciertos: ${m.aciertos}`}),
+    m.combo>=2?el("span",{class:"combo",text:`Combo x${m.combo}${m.combo>=3?" (+5 XP)":""}`}):el("span"),
+    el("button",{class:"tab",type:"button",onclick:()=>{if(m.hechas>0)terminar();else{mision=null;render();}},text:"Retirarse"})));
+  const t=el("section",{class:"tarjeta",id:"pregunta"});
+  t.append(el("div",{class:"skill",text:SKILLS[q.skill].nombre}));
+  if(q.titulo)t.append(el("div",{class:"titulo",text:q.titulo}));
+  if(q.texto)t.append(el("p",{class:"texto",text:q.texto}));
+  const vis=nodoVisual(q.visual,q);if(vis)t.append(vis);
+  if(q.grande)t.append(el("div",{class:"grande num",text:q.grande}));
+  const zona=el("div",{id:"zona-resp",class:"respuesta-zona"});
+  t.append(zona);
+  main.append(t);
+  pintarRespuesta(zona,q);
+}
+function botonPista(q,zona){
+  if(!q.pista||mision?.modo==="crono")return null;
+  return el("button",{class:"btn sec",type:"button",disabled:estado.oro<5?true:null,title:"Cuesta 5 de oro y el acierto vale la mitad",onclick:(e)=>{if(estado.oro<5)return;estado.oro-=5;mision.usadaPista=true;e.currentTarget.replaceWith(el("p",{class:"sabio",text:"Pista: "+q.pista}));guardarEstado();}},`Pista (5 de oro)`);
+}
+function pintarRespuesta(zona,q){
+  const aviso=el("div",{class:"aviso",role:"status"});
+  if(q.tipo==="num"||q.tipo==="regla"){
+    const inp=el("input",{id:"resp-num",type:"text",inputmode:"text",autocomplete:"off","aria-label":"Tu respuesta",placeholder:q.formato==="miles"?"0.000":"?"});
+    const enviar=()=>{const n=parseNum(inp.value);if(Number.isNaN(n)){inp.classList.add("mal");aviso.textContent=q.formato==="miles"?"Escribe un número, por ejemplo 4.126":"Escribe un número entero, por ejemplo −3 o +5 (el signo menos con la tecla -).";inp.focus();return;}responder(n,fmtValor(q,n));};
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();enviar();}});
+    const fila=el("div",{class:"respuesta"},inp,
+      q.formato==="miles"?null:el("button",{class:"btn sec",type:"button",title:"Cambiar el signo",onclick:()=>{const v=inp.value.trim().replace(/[−–]/g,"-");inp.value=v.startsWith("-")?v.slice(1):"-"+v.replace(/^\+/,"");inp.focus();},text:"±"}),
+      el("button",{class:"btn",type:"button",id:"btn-comprobar",onclick:enviar,text:"¡Atacar!"}),
+      q.tipo==="regla"?el("button",{class:"btn sec",type:"button",onclick:()=>responder("imposible","No es posible"),text:"No es posible"}):null,
+      botonPista(q));
+    zona.append(fila,aviso);setTimeout(()=>inp.focus(),30);
+  }else if(q.tipo==="opciones"){
+    zona.append(el("div",{class:"opciones"},q.opciones.map(o=>el("button",{class:"op"+(q.estilo==="signo"?" signo":""),type:"button",onclick:()=>responder(o,o),text:o}))),el("div",{class:"fila-botones"},botonPista(q)));
+    if(q.estilo==="signo"){zona._key=e=>{if(["<",">","="].includes(e.key)){responder(e.key,e.key);}};}
+  }else if(q.tipo==="multi"){
+    const sel=new Set();
+    const ops=q.opciones.map((o,i)=>el("button",{class:"op",type:"button","aria-pressed":"false",onclick:e=>{if(sel.has(i))sel.delete(i);else sel.add(i);e.currentTarget.classList.toggle("sel");e.currentTarget.setAttribute("aria-pressed",String(sel.has(i)));},text:o}));
+    zona.append(el("div",{class:"opciones"},ops),el("div",{class:"fila-botones"},el("button",{class:"btn",type:"button",id:"btn-comprobar",onclick:()=>{const a=[...sel];responder(a,fmtValor(q,a));},text:"¡Atacar!"}),botonPista(q)));
+  }else if(q.tipo==="orden"){
+    const dest=el("div",{class:"orden-dest","aria-label":"Tu orden"});const usado=[];const orig=el("div",{class:"opciones"});
+    const btnOk=el("button",{class:"btn",type:"button",id:"btn-comprobar",disabled:true,onclick:()=>responder(usado.map(i=>q.opciones[i]),usado.map(i=>q.opciones[i]).join(", ")),text:"¡Atacar!"});
+    const repintar=()=>{orig.replaceChildren(...q.opciones.map((o,i)=>usado.includes(i)?null:el("button",{class:"op",type:"button",onclick:()=>{usado.push(i);repintar();},text:o})).filter(Boolean));
+      dest.replaceChildren(...usado.map((i,p)=>el("button",{class:"op sel",type:"button",title:"Quitar",onclick:()=>{usado.splice(p,1);repintar();},text:q.opciones[i]})));btnOk.disabled=usado.length!==q.opciones.length;};
+    repintar();
+    zona.append(dest,orig,el("div",{class:"fila-botones"},btnOk,el("button",{class:"btn sec",type:"button",onclick:()=>{usado.length=0;repintar();},text:"Empezar de nuevo"}),botonPista(q)));
+  }else if(q.tipo==="linea"){
+    zona.append(el("div",{class:"fila-botones"},el("button",{class:"btn",type:"button",id:"btn-comprobar",disabled:q._sel==null?true:null,onclick:()=>{if(q._sel==null)return;responder(q._sel,S(q._sel));},text:"¡Atacar!"}),botonPista(q)));
+  }
+}
+function mostrarFeedback(ok,q,dada,xp){
+  const m=mision;
+  const mon=document.getElementById("spr-mon"),her=document.getElementById("spr-heroe");
+  if(ok&&mon){mon.classList.remove("golpe");void mon.offsetWidth;mon.classList.add("golpe");}
+  if(!ok&&her){her.classList.remove("herido");void her.offsetWidth;her.classList.add("herido");}
+  /* actualizar barras sin re-render */
+  const hpBar=main.querySelector(".hp .barra>i");if(hpBar)hpBar.style.width=(m.hpMax?m.hp/m.hpMax*100:0)+"%";
+  const vid=main.querySelector(".vidas");if(vid&&m.vidasMax){vid.replaceChildren(el("span",{text:"♥".repeat(Math.max(0,m.vidas))}),el("span",{class:"perdida",text:"♥".repeat(m.vidasMax-Math.max(0,m.vidas))}));}
+  const zona=document.getElementById("zona-resp");zona.replaceChildren();zona._key=null;
+  const frasesBien=["¡Golpe certero!","¡Crítico!","¡Bien visto!","¡Zas! ¡En todo el blanco!","¡Exacto!"];
+  const fb=el("div",{class:"feedback "+(ok?"bien":"mal"),role:"status"});
+  fb.append(el("h3",{text:ok?pick(frasesBien)+` +${xp} XP`:"¡Ay! El monstruo te ha dado"}));
+  if(!ok)fb.append(el("p",null,"Tu respuesta: ",el("b",{text:dada})," · Correcta: ",el("b",{text:fmtCorrecta(q)})));
+  if(q.explica)fb.append(el("p",{text:q.explica}));
+  if(q.salto&&(!ok||q.skill==="operar")){const v=el("div",{class:"visual"});v.innerHTML=svgSalto(q.salto.a,q.salto.d);fb.append(v);}
+  else if(q.tipo==="linea"||q.gen==="lineaLeer"){const v=el("div",{class:"visual"});v.innerHTML=svgRecta({min:-10,max:10,punto:q.respuesta,etiquetas:"todas"});fb.append(v);}
+  if(!ok&&!q._rep)fb.append(el("p",{class:"muted",text:"Este monstruo se ha escapado: volverá en «Cazar monstruos escapados»."}));
+  const fin=m.modo==="repaso"?m.hechas>=m.total:(m.hp<=0||m.hechas>=m.total||m.vidas<=0);
+  const btn=el("button",{class:"btn",type:"button",id:"btn-seguir",onclick:siguiente,text:fin?(m.hp<=0&&m.modo!=="repaso"?"¡Rematar al monstruo!":"Ver resultado"):"Siguiente pregunta"});
+  fb.append(el("div",{class:"fila-botones"},btn,el("span",{class:"muted",text:"(o pulsa Intro)"})));
+  zona.append(fb);setTimeout(()=>btn.focus(),30);
+}
+function renderFinal(victoria){
+  const m=mision;
+  main.replaceChildren();
+  const t=el("section",{class:"tarjeta final"});
+  t.append(sprite(victoria?"heroe":m.monstruo.sprite,9));
+  const titulo=m.modo==="crono"?(m.nuevoRecord?`¡Nuevo récord: ${m.aciertos} aciertos!`:`${m.aciertos} aciertos en 60 segundos`):m.modo==="repaso"?(m.aciertos===m.total?"¡Todos atrapados!":"Caza terminada"):victoria?(m.modo==="jefe"?"¡Has derrotado al Dragón del Examen!":`¡${m.monstruo.nombre} derrotado!`):m.vidas<=0?"Te has quedado aturdido…":"El monstruo ha escapado";
+  t.append(el("h2",{text:titulo}));
+  t.append(el("div",{class:"grande num",text:`${m.aciertos} / ${m.hechas}`}));
+  t.append(el("p",{text:`Has ganado ${m.xpGanada} XP${victoria&&m.modo!=="repaso"&&m.modo!=="crono"?" y 20 de oro de recompensa":""}. Mejor combo: ${m.mejorCombo}.`}));
+  if(m.modo==="crono")t.append(el("p",{class:"muted",text:m.nuevoRecord&&m.recordAnterior?`Tu récord anterior era ${m.recordAnterior}.`:`Tu récord: ${estado.recordCrono}. ¿Lo superas?`}));
+  const fallos=Object.entries(m.fallosSkill).sort((a,b)=>b[1]-a[1]);
+  if(fallos.length)t.append(el("p",{class:"muted",text:"Para repasar: "+fallos.map(([s,n])=>`${SKILLS[s].corto} (${n} ${n===1?"fallo":"fallos"})`).join(", ")+"."}));
+  else t.append(el("p",{class:"muted",text:"Ni un solo fallo. ¡Impresionante!"}));
+  if(m.vidasMax&&m.vidas<=0)t.append(el("p",{text:"Como el trol del libro: con vida negativa toca esperar. Lee el pergamino de esta zona y vuelve a intentarlo."}));
+  if(m.nuevas.length)t.append(el("div",{class:"medallas"},m.nuevas.map(id=>{const md=MEDALLAS.find(x=>x.id===id);return el("div",{class:"medalla si"},el("div",{class:"ico",text:md.ico}),el("div",null,el("b",{text:"¡Nueva medalla! "+md.nombre}),el("small",{text:md.desc})));})));
+  const modo=m.modo,zid=m.zona&&m.zona.id;
+  t.append(el("div",{class:"fila-botones"},el("button",{class:"btn",type:"button",id:"btn-seguir",onclick:()=>{mision=null;vista="mapa";render();},text:"Volver al mapa"}),
+    el("button",{class:"btn sec",type:"button",onclick:()=>{if(modo==="repaso"&&!estado.repaso.length){mision=null;render();return;}empezar(modo,zid);},text:"Otra vez"})));
+  main.append(t);mision.cerrada=true;
+}
+function renderPergaminos(){
+  main.append(el("h2",{text:"Pergaminos de teoría"}),el("p",{class:"muted",text:"Lo que tienes que saber para el examen, en cinco pergaminos."}));
+  const P=el("section",{class:"pergaminos"});
+  const p1=el("article",{class:"pergamino"},el("h3",{text:"1 · ¿Qué son los números enteros?"}),
+    el("p",{text:"…, −3, −2, −1, 0, +1, +2, +3, … son números enteros."}),
+    el("ul",null,el("li",{text:"Positivos: +1, +2, +3… (se pueden escribir sin el +)."}),el("li",{text:"Negativos: −1, −2, −3…"}),el("li",{text:"El 0 es entero, pero NO es ni positivo ni negativo."}),el("li",{text:"1,2 · 0,5 · 1/2 · 5/3 NO son enteros (tienen decimales o son fracciones)."})),
+    el("p",{text:"Ejemplos: segunda planta → +2; planta baja → 0; segundo sótano → −2; debo 300 € → −300; 5 grados bajo cero → −5; 322 a. C. → −322."}));
+  const v1=el("div",{class:"visual"});v1.innerHTML=svgRecta({min:-5,max:5,punto:null,etiquetas:"todas",sel:null});
+  const p2=el("article",{class:"pergamino"},el("h3",{text:"2 · La recta y la comparación"}),v1,
+    el("ul",null,el("li",{text:"Negativos a la IZQUIERDA del 0; positivos a la DERECHA."}),el("li",{text:"El que está más a la izquierda es el MENOR."}),el("li",{text:"−4 < −2 porque −4 está a la izquierda de −2."}),el("li",{text:"Cualquier negativo es menor que 0 y menor que cualquier positivo."}),el("li",{text:"Anterior de −3: −4. Posterior de −3: −2."})));
+  const v2=el("div",{class:"visual"});v2.innerHTML=svgSalto(-3,2);const v3=el("div",{class:"visual"});v3.innerHTML=svgSalto(2,-5);
+  const p3=el("article",{class:"pergamino"},el("h3",{text:"3 · Sumar y restar en la recta"}),
+    el("p",{text:"SUMAR: desde el primer número, muévete a la DERECHA. −3 + 2 = −1"}),v2,
+    el("p",{text:"RESTAR: desde el primer número, muévete a la IZQUIERDA. +2 − 5 = −3"}),v3);
+  const p4=el("article",{class:"pergamino"},el("h3",{text:"4 · Problemas: los dos pasos"}),
+    el("ul",null,el("li",{text:"LEE e identifica los datos: ¿positivo o negativo?"}),el("li",{text:"PIENSA: ¿comparar, sumar o restar?"})),
+    el("div",{class:"clave"},el("div",null,el("b",{text:"Suma: "}),"subir, ascender, añadir, aumentar, calentar, ganar, recuperar, devolver una deuda"),el("div",null,el("b",{text:"Resta: "}),"bajar, descender, quitar, disminuir, enfriar, perder, tropezar")),
+    el("p",{text:"Ejemplo: segundo sótano (−2) y subo 4 plantas (+4) → −2 + 4 = +2. Llego a la segunda planta."}));
+  const p5=el("article",{class:"pergamino"},el("h3",{text:"5 · Opuestos y trucos"}),
+    el("ul",null,el("li",{text:"El opuesto es el mismo número cambiado de signo: opuesto de −7 → +7."}),el("li",{text:"Un número + su opuesto = 0."}),el("li",{text:"Sumar siempre da un resultado MAYOR; restar, MENOR."}),el("li",{text:"Sumar 4 a un negativo: depende (−1 + 4 = +3; −9 + 4 = −5)."}),el("li",{text:"Para contar grados de −3 a +4: 3 hasta el 0 y 4 más → 7."}),el("li",{text:"Cálculo mental: 3.125 + 1.001 → +1.000 = 4.125 → +1 = 4.126."})));
+  P.append(p1,p2,p3,p4,p5);main.append(P);
+}
+function renderMedallas(){
+  main.append(el("h2",{text:"Medallas"}),el("p",{class:"muted",text:`Tienes ${estado.medallas.length} de ${MEDALLAS.length}.`}));
+  main.append(el("section",{class:"medallas"},MEDALLAS.map(md=>{const si=estado.medallas.includes(md.id);return el("div",{class:"medalla "+(si?"si":"no")},el("div",{class:"ico",text:md.ico}),el("div",null,el("b",{text:md.nombre}),el("small",{text:md.desc})));})));
+}
+function textoInforme(){
+  const L=[];const st=estado.stats;
+  L.push(`Informe Reino de Enteria (tema 3, números enteros) · ${new Date().toLocaleString("es-ES")}`);
+  L.push(`Héroe: ${estado.heroe||"—"} · Nivel ${nivel()} · ${estado.xp} XP · Misiones: ${st.misiones} (${st.victorias} ganadas) · Preguntas: ${st.preguntas}, aciertos ${st.aciertos} (${st.preguntas?Math.round(st.aciertos/st.preguntas*100):0} %) · Minutos jugados: ${st.minutos}`);
+  L.push("");L.push("Habilidades (últimas 10 respuestas):");
+  Object.keys(SKILLS).forEach(id=>{const s=estado.skills[id];const m=dominio(id);L.push(`- ${SKILLS[id].nombre}: ${s?`${Math.round(m*100)} % recientes · ${s.a}/${s.i} total`:"sin practicar"} · ${estadoSkill(id).txt}`);});
+  L.push("");L.push(`Pendientes de repaso: ${estado.repaso.length}`);
+  L.push("Últimos errores:");
+  estado.errores.slice(0,15).forEach(e=>L.push(`- [${SKILLS[e.s]?.corto||e.s}] ${e.t} → respondió ${e.d}; correcto ${e.c}`));
+  return L.join("\n");
+}
+function renderInforme(){
+  const st=estado.stats;
+  main.append(el("h2",{text:"Informe para la familia"}),
+    el("p",{class:"muted",text:"Qué domina y qué cuesta, según las últimas 10 respuestas de cada habilidad. Claude también puede leer este progreso para preparar la siguiente ronda de repaso."}));
+  main.append(el("div",{class:"contadores num"},el("span",{class:"chip",text:`${st.preguntas} preguntas`}),el("span",{class:"chip",text:`${st.preguntas?Math.round(st.aciertos/st.preguntas*100):0} % de aciertos`}),el("span",{class:"chip",text:`${st.misiones} misiones`}),el("span",{class:"chip",text:`${st.minutos} min`}),el("span",{class:"chip",text:`${estado.repaso.length} pendientes de repaso`})));
+  const orden=Object.keys(SKILLS).sort((a,b)=>{const ma=dominio(a),mb=dominio(b);return (ma==null?-1:ma)-(mb==null?-1:mb);});
+  const tabla=el("table",{class:"informe"},el("tr",null,el("th",{text:"Habilidad"}),el("th",{text:"Estado"}),el("th",{text:"Últimas 10"}),el("th",{text:"Recientes"}),el("th",{text:"Total"})),
+    orden.map(id=>{const s=estado.skills[id];const e=estadoSkill(id);const m=dominio(id);
+      return el("tr",null,el("td",{text:SKILLS[id].nombre}),el("td",null,el("span",{class:"hab "+e.clase,text:e.txt})),
+        el("td",null,el("span",{class:"mini","aria-hidden":"true"},Array.from({length:10},(_,i)=>{const v=s&&s.r[i];return el("i",{class:v===1?"a":v===0?"f":""});}))),
+        el("td",{class:"n",text:m==null?"—":Math.round(m*100)+" %"}),el("td",{class:"n",text:s?`${s.a}/${s.i}`:"—"}));}));
+  main.append(el("div",{class:"tabla-wrap"},tabla));
+  main.append(el("h3",{text:"Últimos errores"}));
+  if(!estado.errores.length)main.append(el("p",{class:"muted",text:"Todavía no hay errores registrados."}));
+  else main.append(el("div",{class:"errores"},estado.errores.slice(0,15).map(e=>el("div",{class:"error"},el("small",{text:`${SKILLS[e.s]?.corto||e.s} · ${new Date(e.f).toLocaleString("es-ES",{weekday:"short",hour:"2-digit",minute:"2-digit"})}`}),el("span",{text:e.t}),el("span",null,"Respondió ",el("b",{text:e.d}),"; lo correcto era ",el("b",{text:e.c}))))));
+  const area=el("textarea",{id:"txt-informe",readonly:true,rows:"8",style:"width:100%;font:inherit;font-size:.85rem;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px"});area.value=textoInforme();
+  const msg=el("span",{class:"muted",role:"status"});
+  main.append(el("h3",{text:"Copiar el informe"}),area,el("div",{class:"fila-botones"},
+    el("button",{class:"btn",type:"button",onclick:()=>{navigator.clipboard?.writeText(area.value).then(()=>msg.textContent="Informe copiado.",()=>{area.select();msg.textContent="Selecciona el texto y cópialo con Ctrl+C.";})??(area.select(),msg.textContent="Selecciona el texto y cópialo con Ctrl+C.");},text:"Copiar informe"}),msg));
+  const zonaBorrar=el("div",{class:"fila-botones"});
+  const pedir=()=>{zonaBorrar.replaceChildren(el("span",{text:"¿Seguro? Se borra todo el progreso, también del cofre."}),el("button",{class:"btn peligro",type:"button",onclick:()=>{const n=estado.heroe;estado=estadoNuevo();estado.heroe=n;guardarEstado();render();},text:"Sí, borrar todo"}),el("button",{class:"btn sec",type:"button",onclick:()=>zonaBorrar.replaceChildren(btnB),text:"Cancelar"}));};
+  const btnB=el("button",{class:"btn sec",type:"button",onclick:pedir,text:"Reiniciar progreso"});zonaBorrar.append(btnB);
+  main.append(el("h3",{text:"Empezar de cero"}),zonaBorrar);
+}
+function pedirNombre(){
+  if(document.querySelector(".modal"))return;
+  const inp=el("input",{id:"nombre-heroe",type:"text",maxlength:"24",autocomplete:"off",value:estado.heroe||"",style:"font:inherit;font-size:1.2rem;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%"});
+  const cerrar=()=>{estado.heroe=inp.value.trim().slice(0,24)||"Héroe";guardarEstado();modal.remove();if(!mision)render();};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.stopPropagation();cerrar();}});
+  const modal=el("div",{class:"modal",role:"dialog","aria-modal":"true","aria-label":"Nombre del héroe"},
+    el("div",{class:"tarjeta"},sprite("heroe",7),el("h2",{text:"¿Cómo se llama tu héroe?"}),el("p",{class:"muted",text:"El Reino de Enteria está lleno de monstruos que solo se vencen con números enteros. El miércoles despierta el Dragón del Examen."}),inp,
+      el("div",{class:"fila-botones"},el("button",{class:"btn",type:"button",onclick:cerrar,text:"¡A la aventura!"}))));
+  document.body.append(modal);setTimeout(()=>inp.focus(),30);
+}
+
+/* ============ eventos globales ============ */
+document.querySelectorAll(".tab[data-vista]").forEach(t=>t.addEventListener("click",()=>{if(mision&&!mision.cerrada&&mision.hechas>0){terminar();}mision=null;vista=t.dataset.vista;render();}));
+document.getElementById("btn-sonido").addEventListener("click",()=>{sonido=!sonido;try{localStorage.setItem("enteria-sonido",sonido?"1":"0");}catch(e){}pintarSonido();beep("bien");});
+document.addEventListener("keydown",e=>{
+  if(document.querySelector(".modal"))return;
+  if(e.key==="Enter"){const b=document.getElementById("btn-seguir");if(b&&document.activeElement?.tagName!=="BUTTON"){e.preventDefault();b.click();}}
+  const z=document.getElementById("zona-resp");if(z&&z._key&&mision&&!mision.respondida)z._key(e);
+});
+(function(){const c=document.getElementById("logo");const s=sprite("dragon",3);c.width=s.width;c.height=s.height;c.getContext("2d").drawImage(s,0,0);})();
+pintarSonido();
+render();
+if(!estado.heroe)pedirNombre();
+iniciarGuardado();
+</script>
+
+</body>
+</html>
