@@ -1,0 +1,32 @@
+# Repositorio PÚBLICO: solo se publican los HTML de los cuadernos.
+# Lista blanca: todo lo demás (fuentes, fotos, capturas, apuntes, OCR, informes) se ignora.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/catalogo.json
+!/index.html
+!/cuadernos/
+!/herramientas/
+
+/cuadernos/**
+!/cuadernos/*/
+!/cuadernos/*/*.html
+
+/herramientas/**
+!/herramientas/*.py
+
+# Por si acaso, aunque la lista blanca ya los excluye
+sources/
+source/
+capturas*/
+ocr-*/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.gif
+*.pdf
+*.md
+!/README.md

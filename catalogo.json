@@ -3,12 +3,12 @@
   "cuadernos": [
     {
       "asignatura": "Ciencias",
-      "tema": "Unit 3 · Life Begins",
+      "tema": "Tema 3 · Life Begins",
       "titulo": "Life Begins!",
       "curso": "6.º Primaria",
       "emoji": "🧬",
       "descripcion": "Reproducción humana: aparato reproductor, células sexuales y fecundación (en inglés).",
-      "archivo": "cuadernos/ciencias/unit-3-life-begins.html",
+      "archivo": "cuadernos/ciencias/tema-3.html",
       "fecha": "2026-12-08"
     },
     {
@@ -23,12 +23,12 @@
     },
     {
       "asignatura": "Inglés",
-      "tema": "Unit 2 · Let's be green",
+      "tema": "Tema 2 · Let's be green",
       "titulo": "Poké English",
       "curso": "6.º Primaria",
       "emoji": "⚡",
       "descripcion": "Comparativos, superlativos, too y enough con Pokémon.",
-      "archivo": "cuadernos/ingles/unit-2-let-s-be-green.html",
+      "archivo": "cuadernos/ingles/tema-2.html",
       "fecha": "2026-12-08"
     },
     {
@@ -48,7 +48,7 @@
       "curso": "6.º Primaria",
       "emoji": "🧭",
       "descripcion": "Medida y tipos de ángulos, grados-minutos-segundos, traslaciones y simetrías.",
-      "archivo": "cuadernos/matematicas/tema-4-angulos.html",
+      "archivo": "cuadernos/matematicas/tema-4.html",
       "fecha": "2026-12-08"
     },
     {
@@ -58,7 +58,7 @@
       "curso": "6.º Primaria",
       "emoji": "🐉",
       "descripcion": "Enteros, recta numérica, sumas y restas y problemas.",
-      "archivo": "cuadernos/matematicas/tema-3-numeros-enteros.html",
+      "archivo": "cuadernos/matematicas/tema-3.html",
       "fecha": "2026-12-08",
       "permitido": [
         "claude"

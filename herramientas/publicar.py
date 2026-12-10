@@ -16,6 +16,11 @@ PRIVACIDAD
   Al publicar, ese bloque se sustituye por valores vacíos (examen:null, nombre:""). El juego debe funcionar así.
 - Si se detecta algo sensible fuera de ese bloque, NO se publica. --permitir REGLA solo para falsos positivos comprobados.
 - Los commits de este repositorio usan siempre la dirección anónima de GitHub, nunca el email personal.
+- .gitignore funciona como lista blanca: solo se suben los HTML de cuadernos/, la portada y estas herramientas.
+  Las fuentes (fotos, capturas, apuntes, OCR, informes) nunca entran en el repositorio.
+
+NOMBRES
+- El archivo es siempre cuadernos/<asignatura>/tema-<N>.html, sacado de --tema «Tema N · Título».
 """
 import argparse, datetime, html, json, os, re, subprocess, sys, time, unicodedata
 
@@ -52,6 +57,17 @@ def slug(t):
     t = unicodedata.normalize("NFD", t.lower())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def ruta_cuaderno(asignatura, tema):
+    """Nombre homogéneo: cuadernos/<asignatura>/tema-<N>.html. El título del tema solo va en el catálogo.
+
+    Siempre «Tema N», también en las asignaturas en inglés (nada de «Unit»). Coincide con el nombre
+    del workspace de Orca (tema-N) y la asignatura con el proyecto (sexto-primaria-<asignatura>)."""
+    m = re.match(r"\s*tema\s+(\d+)\b", tema, re.I)
+    if not m:
+        sys.exit(f"El tema debe empezar por «Tema N» (p. ej. «Tema 2 · Let's be green»), no «{tema}».")
+    return f"cuadernos/{slug(asignatura)}/tema-{int(m.group(1))}.html"
 
 
 def cargar():
@@ -241,7 +257,7 @@ def main():
             sys.exit("Faltan datos: RUTA.html --asignatura --tema --titulo")
         texto = con_noindex(envolver(limpiar_privado(open(a.html, encoding="utf-8").read())))
         problemas = revisar(texto, nombres, permitir)
-        rel = f"cuadernos/{slug(a.asignatura)}/{slug(a.tema)}.html"
+        rel = ruta_cuaderno(a.asignatura, a.tema)
         k = clave_guardado(texto)
         for c in cat["cuadernos"]:
             if c["archivo"] != rel and k and k == clave_guardado(open(os.path.join(RAIZ, c["archivo"]), encoding="utf-8").read()):
