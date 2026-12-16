@@ -191,7 +191,7 @@ body.es .tr::after{content:" (" attr(data-es) ")";font-weight:600;color:var(--gr
 <body>
 <header class="top"><div class="in">
   <div class="logo">⚡ Frikis contra el Apagón</div>
-  <span class="chip" id="hJug">—</span>
+  <button class="chip" id="hJug" data-go="inicio" title="Cambiar de jugador o cerrar sesión" style="min-height:44px">—</button>
   <span class="chip" id="hOro">🔋 0</span>
   <span class="chip" id="hRango">Novato <span class="xpbar"><i id="hXp" style="width:0"></i></span></span>
   <button class="chip" id="bES" title="Mostrar siempre la traducción al español" style="min-height:44px">🇪🇸 ES</button>
@@ -202,7 +202,7 @@ body.es .tr::after{content:" (" attr(data-es) ")";font-weight:600;color:var(--gr
     <button data-go="cofre">🃏 Cromos</button>
     <button data-go="tienda">🛒 Tienda</button>
     <button data-go="bitacora">📒 Familia</button>
-    <button data-go="inicio">👥 Jugadores</button>
+    <button data-go="inicio">👥 Jugadores / Salir</button>
   </nav>
 </div></header>
 
@@ -1007,6 +1007,7 @@ function cabecera(){
   $("#bSonido").textContent=PREFS.sonido?"🔊":"🔇";
   $("#bES").style.background=PREFS.es?"#7ddc1f":"";$("#bES").style.color=PREFS.es?"#173100":"";
   document.body.classList.toggle("es",!!PREFS.es);
+  $("#tabs").classList.toggle("hidden",!j);
   if(!j){$("#hJug").textContent="Sin jugador";$("#hOro").textContent="🔋 0";return}
   const mas=emMascota(j);
   $("#hJug").textContent=`${j.avatar}${mas} ${j.nombre}`;$("#hOro").textContent="🔋 "+j.oro;
@@ -1024,7 +1025,8 @@ function ganar(oro,xp){
 let avatarSel=AVATARES[0];
 function pintaInicio(){
   const js=Object.values(DB.jugadores);
-  $("#listaPerfiles").innerHTML=js.length?`<h3 style="margin:10px 0 6px">Elige tu friki</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"";
+  const yo=P();
+  $("#listaPerfiles").innerHTML=(yo?`<div class="card" style="background:#fff3cf;margin:10px 0;padding:12px"><div>Estás jugando como <b>${yo.avatar} ${esc(yo.nombre)}</b>.</div><div class="acciones" style="margin-top:8px"><button class="btn" data-go="mapa">▶ Seguir jugando</button><button class="btn2" id="bLogout">🚪 Cerrar sesión</button></div></div>`:"")+(js.length?`<h3 style="margin:10px 0 6px">Elige tu friki</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"");
   $("#avatares").innerHTML=AVATARES.map(a=>`<button class="${a===avatarSel?"on":""}" data-av="${a}">${a}</button>`).join("");
   if(!js.length&&PRIVADO.nombre&&!$("#inNombre").value)$("#inNombre").value=PRIVADO.nombre;
   $("#avisoLS").classList.toggle("hidden",LS_OK);
@@ -1460,6 +1462,7 @@ document.addEventListener("click",e=>{
     case "labCerrar":cerrarLab();break;
     case "bCopiar":copiarInforme();break;
     case "bAbrirTodo":if(confirm("¿Abrir todas las zonas, la Guarida del Devorador y la zona experto para este jugador?")){P().desbloqueoTotal=true;guardar();toast("🔓 Todo abierto");}break;
+    case "bLogout":{const n=P()&&P().nombre;DB.actual=null;guardar();irA("inicio");toast(`🚪 Sesión de ${esc(n||"")} cerrada. Elige otro friki o crea uno nuevo.`)}break;
     case "bBorrar":if(confirm(`¿Borrar a ${P().nombre} y todo su progreso? No se puede deshacer.`)){delete DB.jugadores[DB.actual];DB.actual=null;guardar();irA("inicio")}break;
   }
 });
