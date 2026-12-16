@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Misión Disneyland Paris</title>
@@ -194,8 +195,9 @@
     <span class="pill" id="hudLevel" title="Nivel">Nv 1</span>
     <span class="pill" title="Monedas">🪙 <span id="hudCoins">0</span></span>
     <span class="pill" title="Estrellas">⭐ <span id="hudStars">0</span></span>
+    <a class="biblio" href="https://macarvajal.github.io/cuadernos-de-repaso/" title="Volver a la biblioteca de cuadernos" style="display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(127,127,127,.35);color:inherit;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap">📚 Biblioteca</a>
     <button class="iconbtn" id="soundBtn" title="Sonido">🔊</button>
-    <button class="iconbtn" id="switchBtn" title="Cambiar de jugador">👥</button>
+    <button class="iconbtn" id="switchBtn" title="Cambiar de jugador o cerrar sesión">👥</button>
     <div class="xpbar" title="Experiencia"><div id="xpFill"></div></div>
   </div>
   <div id="storageWarn" class="warn hidden">⚠️ El progreso no se guardará en este navegador (modo privado o almacenamiento bloqueado).</div>
@@ -212,6 +214,7 @@
     <h1>Bienvenue à Disneyland Paris !</h1>
     <p>Recorre las <b>8 zonas</b> del parque, vence al <b>Gran Desfile</b> (examen final) y abre la <b>Zona Experto</b>. Cada zona empieza fácil y acaba con respuestas <b>escritas</b>.</p>
     <p>Fíjate en las <b>tildes</b> (é è ê ç ë…), los <b>apóstrofes</b> (j'ai, m'appelle) y los <b>guiones</b> (dix-sept). Si fallas solo en eso, verás un <b>🟡 ¡Casi!</b></p>
+    <p style="margin:8px 0"><a href="https://macarvajal.github.io/cuadernos-de-repaso/" style="color:inherit;font-weight:700">📚 Volver a la biblioteca de cuadernos</a></p>
     <div id="profileList"></div>
     <div class="card" style="box-shadow:none;border:2px dashed #ddd3f3">
       <b>Nuevo jugador</b>
@@ -881,6 +884,11 @@ function renderInicio() {
   const js = Object.values(DB.jugadores);
   $('profileList').innerHTML = js.length ? `<p><b>¿Quién juega?</b></p><div class="profiles">${js.map(j => `<button class="profile" data-n="${esc(j.nombre)}">${j.comp} ${esc(j.nombre)}<small>Nv ${levelOf(j.xp)} · ⭐ ${ALL_MISSIONS.reduce((s, m) => s + ((j.misiones[m.id] || {}).stars || 0), 0)}</small></button>`).join('')}</div>` : '';
   $('profileList').querySelectorAll('.profile').forEach(b => b.onclick = () => elegirJugador(b.dataset.n));
+  if (P()) {
+    $('profileList').insertAdjacentHTML('afterbegin', `<div class="sesion" style="background:#fff3cf;border-radius:14px;padding:12px;margin:10px 0">Estás jugando como <b>${P().comp} ${esc(P().nombre)}</b>.<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="btn" id="bSeguir">▶ Seguir jugando</button><button class="btn ghost" id="bLogout">🚪 Cerrar sesión</button></div></div>`);
+    $('bSeguir').onclick = () => irA('mapa');
+    $('bLogout').onclick = () => { const n = P().nombre; DB.actual = null; guardar(); irA('inicio'); toast(`🚪 Sesión de ${esc(n)} cerrada.`); };
+  }
   $('compPick').innerHTML = COMPANIONS.filter(c => c[2] === 0).map(c => `<button class="comp ${c[0] === compSel ? 'on' : ''}" data-c="${c[0]}" title="${c[1]}">${c[0]}</button>`).join('');
   $('compPick').querySelectorAll('.comp').forEach(b => b.onclick = () => { compSel = b.dataset.c; renderInicio(); });
 }

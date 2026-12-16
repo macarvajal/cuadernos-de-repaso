@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Brújula del Capitán · Repaso Tema 4 (Ángulos)</title>
@@ -141,7 +142,8 @@ input.nombre{font-size:20px;padding:10px;border-radius:10px;border:3px solid #d6
 <body>
 <header class="top"><div class="in">
   <div class="logo">🧭 La Brújula del Capitán</div>
-  <span class="chip" id="hJug">—</span>
+  <a class="biblio" href="https://macarvajal.github.io/cuadernos-de-repaso/" title="Volver a la biblioteca de cuadernos" style="display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(127,127,127,.35);color:inherit;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap">📚 Biblioteca</a>
+  <button class="chip" id="hJug" data-go="inicio" title="Cambiar de jugador o cerrar sesión" style="min-height:40px;color:inherit">—</button>
   <span class="chip" id="hOro">🪙 0</span>
   <span class="chip" id="hRango">Grumete <span class="xpbar"><i id="hXp" style="width:0"></i></span></span>
   <button class="chip" id="bSonido" title="Sonido" style="min-height:34px">🔊</button>
@@ -150,7 +152,7 @@ input.nombre{font-size:20px;padding:10px;border-radius:10px;border:3px solid #d6
     <button data-go="cofre">💰 Cofre</button>
     <button data-go="tienda">⚓ Tienda</button>
     <button data-go="bitacora">📒 Bitácora (familia)</button>
-    <button data-go="inicio">👥 Jugadores</button>
+    <button data-go="inicio">👥 Jugadores / Salir</button>
   </nav>
 </div></header>
 
@@ -160,6 +162,7 @@ input.nombre{font-size:20px;padding:10px;border-radius:10px;border:3px solid #d6
     <div class="card">
       <h1 style="margin:0 0 6px">¡Al abordaje, grumete!</h1>
       <p>Repaso del <b>Tema 4: Ángulos</b> · Medida, tipos, grados-minutos-segundos, sumas y restas, traslaciones y simetrías.</p>
+      <p style="margin:8px 0"><a href="https://macarvajal.github.io/cuadernos-de-repaso/" style="color:inherit;font-weight:700">📚 Volver a la biblioteca de cuadernos</a></p>
       <div id="listaPerfiles"></div>
       <h3 style="margin:16px 0 4px">Nuevo pirata</h3>
       <input class="nombre" id="inNombre" maxlength="18" placeholder="Tu nombre de pirata" autocomplete="off" spellcheck="false">
@@ -912,6 +915,7 @@ function rango(xp){let r=RANGOS[0],sig=null;for(let i=0;i<RANGOS.length;i++){if(
 function cabecera(){
   const j=P();document.documentElement.style.setProperty("--bandera",j&&j.bandera?(TIENDA.find(t=>t.id===j.bandera)||{}).c||"#1d1d1d":"#1d1d1d");
   $("#bSonido").textContent=PREFS.sonido?"🔊":"🔇";
+  $("#tabs").classList.toggle("hidden",!j);
   if(!j){$("#hJug").textContent="Sin jugador";$("#hOro").textContent="🪙 0";return}
   const mas=emMascota(j);
   $("#hJug").textContent=`${j.avatar}${mas} ${j.nombre}`;$("#hOro").textContent="🪙 "+j.oro;
@@ -928,7 +932,7 @@ function ganar(oro,xp){
 let avatarSel=AVATARES[0];
 function pintaInicio(){
   const js=Object.values(DB.jugadores);
-  $("#listaPerfiles").innerHTML=js.length?`<h3 style="margin:10px 0 6px">Elige tu pirata</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"";
+  $("#listaPerfiles").innerHTML=(P()?`<div class="card" style="background:#fff3cf;color:#2a2238;margin:10px 0;padding:12px"><div>Estás jugando como <b>${P().avatar} ${esc(P().nombre)}</b>.</div><div class="acciones" style="margin-top:8px"><button class="btn" data-go="mapa">▶ Seguir jugando</button><button class="btn2" id="bLogout">🚪 Cerrar sesión</button></div></div>`:"")+(js.length?`<h3 style="margin:10px 0 6px">Elige tu pirata</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"");
   $("#avatares").innerHTML=AVATARES.map(a=>`<button class="${a===avatarSel?"on":""}" data-av="${a}">${a}</button>`).join("");
   $("#avisoLS").classList.toggle("hidden",LS_OK);
 }
@@ -1310,6 +1314,7 @@ document.addEventListener("click",e=>{
     case "modOk":sigModal();break;
     case "bCopiar":copiarInforme();break;
     case "bAbrirTodo":if(confirm("¿Abrir todas las islas, el Barco Fantasma y la zona experto para este jugador?")){P().desbloqueoTotal=true;guardar();toast("🔓 Todo abierto");}break;
+    case "bLogout":{const n=P()&&P().nombre;DB.actual=null;guardar();irA("inicio");toast(`🚪 Sesión de ${esc(n||"")} cerrada.`)}break;
     case "bBorrar":if(confirm(`¿Borrar a ${P().nombre} y todo su progreso? No se puede deshacer.`)){delete DB.jugadores[DB.actual];DB.actual=null;guardar();irA("inicio")}break;
   }
 });

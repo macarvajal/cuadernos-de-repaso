@@ -3,13 +3,13 @@
   "cuadernos": [
     {
       "asignatura": "Ciencias",
-      "tema": "Tema 3 · Life Begins",
-      "titulo": "Life Begins!",
+      "tema": "Tema 4 · We use energy wisely",
+      "titulo": "Frikis contra el Apagón",
       "curso": "6.º Primaria",
-      "emoji": "🧬",
-      "descripcion": "Reproducción humana: aparato reproductor, células sexuales y fecundación (en inglés).",
-      "archivo": "cuadernos/ciencias/tema-3.html",
-      "fecha": "2026-12-08"
+      "emoji": "⚡",
+      "descripcion": "Energía: formas y propiedades, fuentes, centrales (turbina y generador), circuitos y uso sostenible (en inglés), con animaciones y retos.",
+      "archivo": "cuadernos/ciencias/tema-4.html",
+      "fecha": "2026-12-16"
     },
     {
       "asignatura": "Francés",
@@ -19,7 +19,7 @@
       "emoji": "🏰",
       "descripcion": "Être y avoir, números del 1 al 40, colores, saludos y vocabulario.",
       "archivo": "cuadernos/frances/tema-1.html",
-      "fecha": "2026-12-08"
+      "fecha": "2026-12-16"
     },
     {
       "asignatura": "Inglés",
@@ -29,7 +29,7 @@
       "emoji": "⚡",
       "descripcion": "Comparativos, superlativos, too y enough con Pokémon.",
       "archivo": "cuadernos/ingles/tema-2.html",
-      "fecha": "2026-12-08"
+      "fecha": "2026-12-16"
     },
     {
       "asignatura": "Lengua",
@@ -39,7 +39,7 @@
       "emoji": "✏️",
       "descripcion": "Relatos, numerales e indefinidos, monosílabos y sufijos.",
       "archivo": "cuadernos/lengua/tema-3.html",
-      "fecha": "2026-12-08"
+      "fecha": "2026-12-16"
     },
     {
       "asignatura": "Matemáticas",
@@ -49,7 +49,7 @@
       "emoji": "🧭",
       "descripcion": "Medida y tipos de ángulos, grados-minutos-segundos, traslaciones y simetrías.",
       "archivo": "cuadernos/matematicas/tema-4.html",
-      "fecha": "2026-12-08"
+      "fecha": "2026-12-16"
     },
     {
       "asignatura": "Matemáticas",
@@ -59,7 +59,7 @@
       "emoji": "🐉",
       "descripcion": "Enteros, recta numérica, sumas y restas y problemas.",
       "archivo": "cuadernos/matematicas/tema-3.html",
-      "fecha": "2026-12-08",
+      "fecha": "2026-12-16",
       "permitido": [
         "claude"
       ]
@@ -72,16 +72,16 @@
       "emoji": "🕵️",
       "descripcion": "Pronombres personales, tildes en preguntas y exclamaciones, tú/tu y reglas de acentuación.",
       "archivo": "cuadernos/lengua/tema-4.html",
-      "fecha": "2026-12-08"
+      "fecha": "2026-12-16"
     },
     {
       "asignatura": "Ciencias",
-      "tema": "Tema 4 · We use energy wisely",
-      "titulo": "Frikis contra el Apagón",
+      "tema": "Tema 3 · Life Begins",
+      "titulo": "Life Begins!",
       "curso": "6.º Primaria",
-      "emoji": "⚡",
-      "descripcion": "Energía: formas y propiedades, fuentes, centrales (turbina y generador), circuitos y uso sostenible (en inglés), con animaciones y retos.",
-      "archivo": "cuadernos/ciencias/tema-4.html",
+      "emoji": "🧬",
+      "descripcion": "Reproducción humana: aparato reproductor, células sexuales y fecundación (en inglés).",
+      "archivo": "cuadernos/ciencias/tema-3.html",
       "fecha": "2026-12-16"
     }
   ]
