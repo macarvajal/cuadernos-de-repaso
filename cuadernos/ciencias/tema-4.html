@@ -148,6 +148,16 @@ body.es .tr::after{content:" (" attr(data-es) ")";font-weight:600;color:var(--gr
 .control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;font-weight:800}
 .control input[type=range]{width:200px;accent-color:var(--naranja)}
 .etq{cursor:pointer}
+.reto{background:linear-gradient(135deg,#fff3cf,#ffe2a8);border:3px solid var(--naranja);border-radius:14px;padding:10px 14px;margin:6px 0 12px;color:var(--tinta)}
+.retoTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.retoTop .pts{display:flex;gap:5px;flex:1 1 250px;flex-wrap:wrap}
+.reto .pt{min-width:44px;min-height:44px;padding:0;border-radius:50%;background:#fff;color:var(--tinta);font-size:15px;box-shadow:0 2px 0 #c9b98f}
+.reto .pt.hecho{background:var(--baba);box-shadow:0 2px 0 var(--baba2)}
+.reto .pt.act{outline:3px solid var(--tinta);outline-offset:1px}
+.retoTxt{font-size:17px;font-weight:700;margin:8px 0}
+.retoAviso{min-height:24px;font-weight:700;color:#7a3d00;margin:4px 0}
+.reto .acciones{margin-top:6px}
+.caja-piezas{background:#fff;border:2px dashed var(--naranja);border-radius:12px;padding:6px 10px;margin:6px 0}
 .etq.brilla{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 3px #ff8a1f)}
 .maq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center;margin:14px 0}
 .maq .caja{background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px 6px;font-weight:800;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
@@ -884,6 +894,7 @@ const CROMOS=[
  ["torres","Rayo embotellado","⚡"],["lab","Bombilla de inventor","💡"],["centro","Carrito tuneado","🛒"],["smog","Máscara antigás","😷"],
  ["jefe","Corona del Devorador","👑"],["experto","Escama del Rey Monstruo","🐉"],["detective","Lupa friki","🔍"],["entreno","Guantes de entrenamiento","🥊"],["repaso","Tiritas de colores","🩹"],
  ["reloj10","Cronómetro (10 en la huida)","⏱️"],["reloj18","Cronómetro de oro (18 en la huida)","🏆"],
+ ["retos_central","Casco de ingeniero (retos de la central)","👷"],["retos_red","Torre en miniatura (retos del viaje)","🗼"],["retos_circuito","Diploma de inventor (retos del circuito)","📜"],["retos_maquina","Engranaje dorado (retos de la máquina)","⚙️"],
 ];
 const TIENDA=[
  {id:"m_perro",tipo:"mascota",em:"🐶",n:"Perro-monstruo",p:60,fases:["🐶","🐕","🐺"]},{id:"m_bicho",tipo:"mascota",em:"🐛",n:"Bicho brillante",p:90,fases:["🥚","🐛","🦋"]},
@@ -917,7 +928,7 @@ function cargar(){
 }
 function nuevoJugador(nombre,avatar){
   return {nombre,avatar,creado:Date.now(),xp:0,oro:0,racha:0,mejorRacha:0,estrellas:{},ultima:{},stats:{},repaso:[],cromos:{},compras:{},mascota:"",bandera:"",
-    reloj:0,recientes:{},tiempo:{seg:0,sesiones:0,ultima:0},desbloqueoTotal:false,victorias:{},mascotas:{},raros:{},diario:{ultimo:"",racha:0},labs:{}};
+    reloj:0,recientes:{},tiempo:{seg:0,sesiones:0,ultima:0},desbloqueoTotal:false,victorias:{},mascotas:{},raros:{},diario:{ultimo:"",racha:0},labs:{},novedades:0};
 }
 function migrar(db){
   const js=Object.create(null);
@@ -1021,7 +1032,7 @@ function pintaInicio(){
 function crearJugador(nombre,avatar){
   nombre=(nombre||"").trim().slice(0,18);if(!nombre){toast("Escribe tu nombre de friki");return false}
   if(Object.hasOwn(DB.jugadores,nombre)){toast("Ese friki ya existe: elígelo en la lista de arriba");return false}
-  DB.jugadores[nombre]=nuevoJugador(nombre,avatar||avatarSel);
+  DB.jugadores[nombre]=nuevoJugador(nombre,avatar||avatarSel);DB.jugadores[nombre].novedades=2;
   elegirJugador(nombre);return true;
 }
 function elegirJugador(n){
@@ -1051,10 +1062,11 @@ function textoExamen(){
   if(dias<0)return "";if(dias===0)return "📅 ¡El examen es <b>hoy</b>! Repasa el Botiquín y ¡a por todas!";
   return `📅 Faltan <b>${dias}</b> día${dias>1?"s":""} para el examen (${EXAMEN.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}).`;
 }
-function tarjetaLab(id){const L=LABS[id];const j=P();const visto=j&&j.labs[id];return `<button class="isla lab" data-anim="${id}"><span class="em">${L.em}</span><b>${L.tit}</b><small>${L.sub}</small><span class="st" style="font-size:14px;letter-spacing:0">${visto?"✅ Visto · +🔋 cobrado":"🎬 Nuevo: +10 🔋 al verlo"}</span></button>`}
+function tarjetaLab(id){const L=LABS[id];const j=P();const visto=j&&j.labs[id];const nr=NRETOS[id]||0,hr=retosHechos(j,id).length;return `<button class="isla lab" data-anim="${id}"><span class="em">${L.em}</span><b>${L.tit}</b><small>${L.sub}</small><span class="st" style="font-size:14px;letter-spacing:0">${visto?(hr>=nr?`🏆 ¡${nr} de ${nr} retos superados!`:`🏆 Retos: ${hr} de ${nr} (+10 🔋 cada uno)`):"🎬 Nuevo: +10 🔋 al verlo"}</span></button>`}
 function pintaLabMenu(){$("#labs2").innerHTML=Object.keys(LABS).map(tarjetaLab).join("")}
 function pintaMapa(){
-  const j=P();const sig=siguienteReto(j);
+  const j=P();
+  if(j.novedades<2){j.novedades=2;guardar();modal("🏆","¡Novedad: retos en el laboratorio!","Cada animación del Laboratorio de inventos tiene ahora <b>retos</b>: arregla circuitos, provoca apagones, descubre objetos misteriosos… Cada reto da +10 🔋 y, si los superas todos, ganas un cromo brillante.")}const sig=siguienteReto(j);
   const rd=retoDelDia();const hecho=j.diario.ultimo===hoy();
   $("#mAv").textContent=j.avatar+emMascota(j);
   $("#mHola").textContent=`¡Hola, ${j.nombre}!`;
@@ -1371,7 +1383,7 @@ function pintaBitacora(){
   const tag=e=>`<span class="tag ${e.t}">${e.p!==null?e.p+"% · ":""}${e.txt}</span>`;
   $("#bitacora").innerHTML=`<h2 style="margin:0">📒 Informe para la familia · ${esc(j.nombre)}</h2>
   <p class="mini">Se mide solo el <b>primer intento</b> de cada pregunta nueva (sin contar lo que corrigió después ni las preguntas con pista). Así se ve qué está firme y qué conviene repasar.</p>
-  <p>⏱ Tiempo jugado: <b>${Math.round(j.tiempo.seg/60)} min</b> · Sesiones: <b>${j.tiempo.sesiones}</b> · Última: <b>${fecha(j.tiempo.ultima)}</b> · Mejor racha: <b>${j.mejorRacha}</b> · Huida: <b>${j.reloj}</b> · Animaciones vistas: <b>${Object.keys(j.labs).length} de ${Object.keys(LABS).length}</b></p>
+  <p>⏱ Tiempo jugado: <b>${Math.round(j.tiempo.seg/60)} min</b> · Sesiones: <b>${j.tiempo.sesiones}</b> · Última: <b>${fecha(j.tiempo.ultima)}</b> · Mejor racha: <b>${j.mejorRacha}</b> · Huida: <b>${j.reloj}</b> · Animaciones vistas: <b>${Object.keys(LABS).filter(k=>j.labs[k]).length} de ${Object.keys(LABS).length}</b> · Retos de laboratorio: <b>${Object.keys(LABS).map(k=>retosHechos(j,k).length).reduce((a,b)=>a+b,0)} de ${Object.values(NRETOS).reduce((a,b)=>a+b,0)}</b></p>
   <h3>Por contenidos</h3>
   <div class="tablawrap"><table class="t"><tr><th>Habilidad</th><th>Primer intento</th><th>Estado</th></tr>
   ${grupos.map(g=>`<tr><th colspan="3">${g}</th></tr>`+r.skills.filter(s=>s.contenido===g).map(s=>`<tr><td>${s.nombre}</td><td>${s.aciertosPrimero} de ${s.primeros}</td><td>${tag(s.estado)}</td></tr>`).join("")).join("")}
@@ -1393,7 +1405,7 @@ function pintaBitacora(){
 function textoInforme(j=P()){
   const r=resumenInforme(j);const L=[];
   L.push(`CUADERNO ${APP} v${VERSION} · ${j.nombre} · ${new Date().toLocaleString("es-ES")}`);
-  L.push(`Tiempo: ${Math.round(j.tiempo.seg/60)} min · Sesiones: ${j.tiempo.sesiones} · Rango: ${rango(j.xp).n} · Huida: ${j.reloj} · Animaciones vistas: ${Object.keys(j.labs).join(", ")||"ninguna"}`);
+  L.push(`Tiempo: ${Math.round(j.tiempo.seg/60)} min · Sesiones: ${j.tiempo.sesiones} · Rango: ${rango(j.xp).n} · Huida: ${j.reloj} · Animaciones vistas: ${Object.keys(LABS).filter(k=>j.labs[k]).join(", ")||"ninguna"} · Retos de laboratorio: ${Object.keys(LABS).map(k=>`${k} ${retosHechos(j,k).length}/${NRETOS[k]}`).join(", ")}`);
   L.push("","POR HABILIDAD (primer intento):");
   r.skills.forEach(s=>L.push(`- ${s.nombre} [${s.contenido}]: ${s.aciertosPrimero}/${s.primeros} · ${s.estado.txt}`));
   L.push("","ZONAS:");r.misiones.forEach(m=>L.push(`- ${m.nombre}: ${m.est}★${m.ultima?` · última ${m.ultima.ok}/${m.ultima.prim}`:""}`));
@@ -1487,6 +1499,58 @@ function cerrarLab(silencio){
 }
 const selec=(nombre,ops,act)=>`<div class="selec" data-grupo="${nombre}">${ops.map(([v,t])=>`<button data-lab="${v}" class="${v===act?"on":""}">${t}</button>`).join("")}</div>`;
 function marcaSelec(cont,grupo,v){cont.querySelectorAll(`[data-grupo="${grupo}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.lab===v))}
+/* ---------- RETOS DE LABORATORIO (común a todas las animaciones) ---------- */
+const NRETOS={central:7,red:5,circuito:7,maquina:3};
+const retosHechos=(j,id)=>j&&Array.isArray(j.labs["r_"+id])?j.labs["r_"+id]:[];
+function crearRetos(cont,id,lista){
+  const n=lista.length;if(NRETOS[id]!==n)console.warn("NRETOS desajustado",id,n);
+  const hechos=()=>{const j=P();if(!j)return SIN_JUG;if(!Array.isArray(j.labs["r_"+id]))j.labs["r_"+id]=[];return j.labs["r_"+id]};
+  const SIN_JUG=[];
+  const panel=document.createElement("div");panel.className="reto";cont.prepend(panel);
+  let act=true,i=0,ok=false,aviso="",premio="",msgOk="";
+  const pendiente=desde=>{const h=hechos();for(let d=0;d<n;d++){const k=(desde+d)%n;if(!h.includes(k))return k}return -1};
+  function salir(){const r=lista[i];if(r&&r.fin)try{r.fin()}catch(e){}}
+  function ir(k){salir();i=((k%n)+n)%n;ok=false;aviso="";premio="";msgOk="";if(lista[i].ini)lista[i].ini();pinta()}
+  function pintaAviso(){const d=panel.querySelector(".retoAviso");if(d)d.innerHTML=ok?`✅ <b>¡Reto conseguido!</b>${premio} ${trad(msgOk)}`:trad(aviso)}
+  function pinta(){
+    const h=hechos();
+    if(!act){panel.innerHTML=`<div class="retoTop"><button class="btnA" data-r="act">🏆 Volver a los retos (${h.length}/${n})</button><span class="mini">Modo libre: experimenta como quieras.</span></div>`;return}
+    const r=lista[i];
+    panel.innerHTML=`<div class="retoTop"><b>🏆 Reto ${i+1} de ${n}</b><span class="pts">${lista.map((_,k)=>`<button data-r="ir:${k}" class="pt ${h.includes(k)?"hecho":""} ${k===i?"act":""}" aria-label="Reto ${k+1}">${h.includes(k)?"✓":k+1}</button>`).join("")}</span><button class="btn2" data-r="libre">🧪 Modo libre</button></div>
+    <div class="retoTxt">${trad(typeof r.t==="function"?r.t():r.t)}</div>
+    ${!ok&&r.ops?`<div class="selec">${r.ops().map(([v,t])=>`<button data-r="op:${v}">${t}</button>`).join("")}</div>`:""}
+    <div class="retoAviso"></div>
+    <div class="acciones">${ok?`<button class="btn" data-r="sig">➡️ Siguiente reto</button>`:`<button class="btn2" data-r="sig">⏭ Saltar este reto</button>`}</div>`;
+    pintaAviso();
+  }
+  function exito(msg){
+    if(ok)return;ok=true;sOk();tono(660,.1,"square",.12,.05);tono(990,.18,"square",.24,.05);
+    const h=hechos();premio="";const bi=lista[i].bien;msgOk=msg||(typeof bi==="function"?bi():bi)||"";
+    const j=P();
+    if(j&&!h.includes(i)){h.push(i);premio=" +10 🔋";ganar(10,10);
+      if(h.length===n){const c=CROMOS.find(c=>c[0]==="retos_"+id);if(c&&!Object.hasOwn(j.cromos,c[0])){j.cromos[c[0]]={shiny:true};modal(c[2],`¡Nuevo cromo: ${c[1]}!`,"✨ Has superado todos los retos de este invento.")}}
+      guardar()}
+    pinta();
+    const b=panel.querySelector('[data-r="sig"]');if(b)b.focus({preventScroll:true});
+  }
+  panel.addEventListener("click",e=>{
+    const b=e.target.closest("[data-r]");if(!b)return;const v=b.dataset.r;
+    if(v==="libre"){salir();act=false;pinta();return}
+    if(v==="act"){act=true;const p=pendiente(i);ir(p<0?i:p);return}
+    if(v==="sig"){const p=pendiente(i+1);ir(p<0?i+1:p);return}
+    if(v.startsWith("ir:")){ir(+v.slice(3));return}
+    if(v.startsWith("op:")&&act&&!ok){const r=lista[i];const res=r.resp?r.resp(v.slice(3)):undefined;
+      if(res===true)exito();else if(res===false){sMal();b.disabled=true;b.classList.add("golpe")}else if(res===null)pinta()}
+  });
+  const tick=()=>{if(!act||ok)return;const r=lista[i];
+    if(r.hecho&&r.hecho()){exito();return}
+    if(r.aviso){const a=r.aviso()||"";if(a!==aviso){aviso=a;pintaAviso()}}};
+  cont.addEventListener("click",()=>setTimeout(tick,30));cont.addEventListener("input",()=>setTimeout(tick,30));
+  const iv=setInterval(()=>{if(!panel.isConnected){clearInterval(iv);return}tick()},250);
+  const R={es:k=>act&&!ok&&lista[i].k===k,activo:()=>act&&!ok,pinta,exito,avisa(t){aviso=t;pintaAviso()},ir,i:()=>i,ok:()=>ok,tick};
+  {const p=pendiente(0);i=p<0?Math.floor(Math.random()*n):p;if(lista[i].ini)lista[i].ini();pinta()}
+  return R;
+}
 const lerp=(a,b,t)=>a+(b-a)*t;
 function mezclaColor(c1,c2,t){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=h(c1),b=h(c2);return "#"+a.map((x,i)=>Math.round(lerp(x,b[i],t)).toString(16).padStart(2,"0")).join("")}
 
@@ -1511,7 +1575,7 @@ const FUENTES_LAB={
 const INFO_CENTRAL={shaft:"<b>Shaft</b> (eje): une la turbina con el generador. <i>The turbine is <b>attached</b> to a generator</i>: si la turbina gira, el generador gira con ella.",turbine:"<b>Turbine</b> (turbina): una rueda con palas. La hace girar la mechanical energy del agua, del viento o del vapor.",generator:"<b>Generator</b> (generador): está unido a la turbina. Cuando gira, produce <b>electricity</b>.",
   electricity:"<b>Electricity</b>: sale del generador por los cables hacia las <b>power lines</b>.",fuente:"Es la <b>energy source</b> que da la energía para mover la turbina.",panel:"<b>Solar panel</b>: transforma la light energy del Sol en electricity, sin turbina."};
 LABS_DEF("central","⚙️","¿Cómo funciona una central?","Turbine → generator → electricity (agua, viento, vapor o Sol)",cont=>{
-  let src="water",on=true,pot=60,vel=0,ang=0,ang2=0,modoPaso=-1,dash=0,examen=false;
+  let src="water",on=true,pot=60,vel=0,ang=0,ang2=0,modoPaso=-1,dash=0,examen=false,adivinaSrc=false,ordenar=null,examenOk=false,vioApagon=false,R=null;
   cont.innerHTML=`${selec("src",Object.entries(FUENTES_LAB).map(([k,v])=>[k,v.t]),src)}
   <div class="escena"><svg id="cSvg" viewBox="0 0 760 330" font-family="Nunito,sans-serif"></svg></div>
   <div class="control"><button class="btn" data-lab="on" id="cOn">⏸ Parar</button>
@@ -1565,14 +1629,25 @@ LABS_DEF("central","⚙️","¿Cómo funciona una central?","Turbine → generat
     else s+=et(360,120,"solar panel","panel","#5b2a86");
     s+=et(690,110,"electricity","electricity","#4f9a0c");
     s+=`<g id="ojos" opacity="0"><text x="660" y="262" font-size="20">👀</text><text x="712" y="262" font-size="18">👀</text><text x="600" y="250" font-size="22">🧟</text></g>`;
-    s+=`<text x="380" y="318" text-anchor="middle" font-size="17" font-weight="900" fill="#173100">${F.central}</text>`;
+    s+=`<text x="380" y="318" text-anchor="middle" font-size="17" font-weight="900" fill="#173100">${adivinaSrc?"❓ ??? power station":F.central}</text>`;
     svg.innerHTML=s;
-    cont.querySelector("#cCad").innerHTML=F.cad.map((t,i)=>`${i?'<span class="f">→</span>':""}<span class="p" data-i="${i}">${t}</span>`).join("");
+    pintaCadena();
     if(examen)pintaExamen();
-    modoPaso=-1;explica(`<b>${F.central}</b>: ${solar?"las placas transforman la luz del Sol en electricidad, sin turbina.":"la energía mecánica hace girar la turbina, la turbina mueve el generador y el generador produce electricidad."} Pulsa <b>👣 Paso a paso</b> para verlo despacio.`);
+    modoPaso=-1;if(adivinaSrc){explica("🕵️ El nombre de esta central está tapado. Fíjate en el dibujo: ¿qué la mueve? ¿tiene turbina?");return}explica(`<b>${F.central}</b>: ${solar?"las placas transforman la luz del Sol en electricidad, sin turbina.":"la energía mecánica hace girar la turbina, la turbina mueve el generador y el generador produce electricidad."} Pulsa <b>👣 Paso a paso</b> para verlo despacio.`);
   }
   const explica=h=>{cont.querySelector("#cExp").innerHTML=trad(h)};
+  function pintaCadena(){const F=FUENTES_LAB[src];const c=cont.querySelector("#cCad");
+    if(adivinaSrc){c.innerHTML='<span class="p">❓ ??? → ??? → electricity</span>';return}
+    if(ordenar){c.innerHTML=`${F.cad.slice(0,ordenar.pos).map((t,i)=>`${i?'<span class="f">→</span>':""}<span class="p luz">${t}</span>`).join("")}${ordenar.pos?'<span class="f">→</span>':""}<span class="p" style="border-style:dashed">?</span>
+      <div style="flex-basis:100%"></div>${ordenar.piezas.filter(k=>!ordenar.usados.has(k)).map(k=>`<button class="btn2" data-lab="o:${k}">${F.cad[k]}</button>`).join("")}`;return}
+    c.innerHTML=F.cad.map((t,i)=>`${i?'<span class="f">→</span>':""}<span class="p" data-i="${i}">${t}</span>`).join("")}
+  function tocaOrden(k){const F=FUENTES_LAB[src];if(!ordenar)return;
+    if(F.cad[k]===F.cad[ordenar.pos]){ordenar.usados.add(k);ordenar.pos++;tono(500+ordenar.pos*80,.08,"triangle");pintaCadena();
+      if(ordenar.pos===F.cad.length){const p=F.cad.length;R.exito(`¡Cadena reparada! ${F.cad.join(" → ")}.`);ordenar=null;pintaCadena()}
+      else R.avisa(`✅ Bien. ¿Qué viene después de «${F.cad[ordenar.pos-1]}»?`)}
+    else{sMal();R.avisa(ordenar.pos?`❌ «${F.cad[k]}» no va ahí. ¿Qué viene después de «${F.cad[ordenar.pos-1]}»?`:`❌ «${F.cad[k]}» no va primero. ¿Qué es lo que da la energía al principio?`)}}
   function paso(){
+    if(R&&(R.es("orden")||R.es("quees"))){R.avisa("Sin trampas 😉: el paso a paso te daría la respuesta.");return}
     const F=FUENTES_LAB[src];modoPaso=(modoPaso+1)%F.cad.length;
     cont.querySelectorAll("#cCad .p").forEach(p=>p.classList.toggle("luz",+p.dataset.i===modoPaso));
     svg.querySelectorAll(".etq").forEach(g=>g.classList.toggle("brilla",g.dataset.info===(F.partes||[])[modoPaso]));
@@ -1588,14 +1663,15 @@ LABS_DEF("central","⚙️","¿Cómo funciona una central?","Turbine → generat
   function corrigeExamen(){const sol=respuestasExamen();let ok=0;
     cont.querySelectorAll("[data-ex]").forEach(inp=>{const i=+inp.dataset.ex;const bien=sol[i].some(a=>canon(a)===canon(inp.value));inp.classList.toggle("ok",bien);inp.classList.toggle("mal",!bien);if(bien)ok++});
     const res=cont.querySelector("#cExRes");
-    if(ok===sol.length){sOk();res.innerHTML="✅ <b>¡Perfecto!</b> Prueba con otra fuente de energía.";const j=P();const k="examen_"+src;if(j&&!j.labs[k]){j.labs[k]=Date.now();ganar(15,15);toast("📝 ¡Esquema rotulado! +15 🔋");guardar()}}
+    if(ok===sol.length){sOk();examenOk=true;res.innerHTML="✅ <b>¡Perfecto!</b> Prueba con otra fuente de energía.";const j=P();const k="examen_"+src;if(j&&!j.labs[k]){j.labs[k]=Date.now();ganar(15,15);toast("📝 ¡Esquema rotulado! +15 🔋");guardar()}}
     else{sMal();res.innerHTML=`Llevas <b>${ok} de ${sol.length}</b>. Toca los números del dibujo si necesitas ayuda… ¡o quita el modo examen para ver los nombres!`}}
   cont.addEventListener("click",e=>{
     const b=e.target.closest("[data-lab]");const et=e.target.closest(".etq");
     if(et&&examen&&!b){explica("En modo examen no se dicen los nombres 😉. ¡Escríbelos abajo!");return}
     if(et){explica(et.dataset.info==="fuente"?`<b>${FUENTES_LAB[src].cad[0]}</b>: ${INFO_CENTRAL.fuente}`:INFO_CENTRAL[et.dataset.info]);return}
     if(!b)return;const v=b.dataset.lab;
-    if(FUENTES_LAB[v]){src=v;marcaSelec(cont,"src",v);dibuja();return}
+    if(FUENTES_LAB[v]){if(adivinaSrc){R.avisa("🕵️ En este reto no puedes cambiar de central: ¡adivina cuál es!");return}if(ordenar){R.avisa("Termina de ordenar la cadena antes de cambiar de central.");return}src=v;marcaSelec(cont,"src",v);dibuja();return}
+    if(v.startsWith("o:")){tocaOrden(+v.slice(2));return}
     if(v==="on"){on=!on;b.textContent=on?"⏸ Parar":"▶ Encender";explica(on?"¡En marcha!":"Central parada: la turbina se frena, el generador deja de producir y <b>las casas se apagan</b>. ¡La electricidad no se puede almacenar en la central!");return}
     if(v==="paso"){paso();return}
     if(v==="examen"){examen=!examen;b.textContent=examen?"🏷️ Ver los nombres":"📝 Como en el examen";cont.querySelector("#cExam").classList.toggle("hidden",!examen);dibuja();return}
@@ -1603,6 +1679,41 @@ LABS_DEF("central","⚙️","¿Cómo funciona una central?","Turbine → generat
   });
   cont.querySelector("#cPot").addEventListener("input",e=>{pot=+e.target.value});
   dibuja();
+  const ponSrc=v=>{src=v;marcaSelec(cont,"src",v);dibuja()};
+  const ponPot=v=>{pot=v;cont.querySelector("#cPot").value=v};
+  const ponOn=v=>{on=v;cont.querySelector("#cOn").textContent=on?"⏸ Parar":"▶ Encender"};
+  const ponExamen=v=>{examen=v;cont.querySelector("#cEx").textContent=examen?"🏷️ Ver los nombres":"📝 Como en el examen";cont.querySelector("#cExam").classList.toggle("hidden",!examen);dibuja()};
+  const CON_TURB=["water","wind","coal","nuclear"];
+  R=crearRetos(cont,"central",[
+   {k:"viento",t:"🧟 ¡Llega la noche y vienen los zombis! Pon la central de <b>wind</b> y sube la <b>Fuerza</b> casi al máximo para que se iluminen <b>todas</b> las ventanas.",
+    ini(){ponSrc("water");ponPot(25);ponOn(true)},hecho:()=>src==="wind"&&on&&pot>=85&&vel>.82,
+    aviso:()=>src!=="wind"?"":!on?"La central está parada.":pot<85?"Más fuerza… ¡aún quedan ventanas oscuras!":"",
+    bien:"Más viento → la turbine gira más rápido → el generator produce más electricity."},
+   {k:"limpia",t:"😷 La central de <b>coal</b> suelta <b>carbon dioxide</b>. Cámbiala por una central <b>renewable</b> que también tenga <b>turbine</b>.",
+    ini(){ponSrc("coal");ponOn(true);ponPot(60)},hecho:()=>(src==="water"||src==="wind")&&on&&vel>.2,
+    aviso:()=>src==="sun"?"El Sol es renewable… pero ¿ves alguna turbine? 🤔":src==="nuclear"?"El uranium no es renewable: algún día se acaba.":(src!=="coal"&&!on)?"Ahora enciéndela.":"",
+    bien:"Water y wind son renewable y mueven una turbine, igual que el steam de la central de coal."},
+   {k:"apagon",t:"🔦 Simulacro de los frikis: provoca un <b>apagón</b> en la ciudad sin tocar las casas… y luego devuélveles la luz.",
+    ini(){ponSrc(pick(CON_TURB));ponOn(true);ponPot(60);vioApagon=false},
+    hecho:()=>{if(vel<.03)vioApagon=true;return vioApagon&&vel>.5},
+    aviso:()=>vioApagon?"¡Todo a oscuras! 🧟 Ahora devuelve la luz.":"",
+    bien:"Si la central para, la ciudad se apaga al momento: la central no puede almacenar electricity."},
+   {k:"orden",t:()=>`🧩 Un zombi ha desordenado la cadena de la <b>${FUENTES_LAB[src].central}</b>. Toca las piezas <b>en orden</b>, desde la fuente de energía hasta la electricity.`,
+    ini(){ponSrc(pick(CON_TURB));ponExamen(false);ordenar={pos:0,usados:new Set(),piezas:shuffle(FUENTES_LAB[src].cad.map((_,k)=>k))};pintaCadena()},
+    fin(){ordenar=null;pintaCadena()}},
+   {k:"quees",t:"🕵️ ¿Qué central es? El nombre está tapado: mira el dibujo y elige.",
+    ini(){adivinaSrc=true;const viejo=src;ponExamen(false);ponSrc(pick(Object.keys(FUENTES_LAB).filter(k=>k!==viejo)));ponOn(true);ponPot(60)},
+    fin(){if(adivinaSrc){adivinaSrc=false;dibuja()}},
+    ops:()=>Object.entries(FUENTES_LAB).map(([k,v])=>[k,v.central.replace(" (wind farm)","")]),
+    resp:v=>{if(v!==src)return false;adivinaSrc=false;dibuja();return true},
+    bien:()=>`Era la <b>${FUENTES_LAB[src].central}</b>.`},
+   {k:"examen",t:"📝 Rotula el esquema <b>sin ver los nombres</b>, como en el examen: escribe en inglés lo que va en cada número y pulsa <b>✔ Comprobar</b>.",
+    ini(){examenOk=false;ponSrc(pick(Object.keys(FUENTES_LAB)));ponExamen(true)},hecho:()=>examenOk,
+    aviso:()=>!examen?"Activa «📝 Como en el examen».":"",bien:"¡Así lo rotularás en el examen!"},
+   {k:"solar",t:"🔎 Hay una central que <b>no tiene turbine ni generator</b>. Encuéntrala y haz que produzca electricity.",
+    ini(){ponExamen(false);ponSrc("coal");ponOn(false)},hecho:()=>src==="sun"&&on&&vel>.3,aviso:()=>src==="sun"&&!on?"¡Esa es! Ahora enciéndela.":"",
+    bien:"Las solar panels transforman la light energy directamente en electricity."},
+  ]);
   bucle((dt,t)=>{
     const obj=on?pot/100:0;vel+=(obj-vel)*Math.min(1,dt*1.6);
     ang=(ang+vel*420*dt)%360;ang2=(ang2+vel*420*dt)%360;dash-=vel*160*dt;
@@ -1624,7 +1735,7 @@ LABS_DEF("central","⚙️","¿Cómo funciona una central?","Turbine → generat
 const INFO_RED={station:"<b>Power station</b>: aquí se produce la electricidad (<b>production</b>). ¡No puede almacenarla!",pylon:"<b>Pylon</b> (torre eléctrica): sujeta los cables en alto.",
   lines:"<b>Power lines</b>: cables largos por los que viaja la electricidad (<b>distribution</b>).",homes:"<b>Homes</b>: aquí usamos la electricidad (<b>consumption</b>).",industry:"<b>Industries</b>: fábricas que también consumen electricidad (<b>consumption</b>)."};
 LABS_DEF("red","🗼","El viaje de la electricidad","Power station → pylons → power lines → homes",cont=>{
-  let on=true,etapas=false,bateria=false,flujo=0,fase=0;
+  let on=true,etapas=false,bateria=false,flujo=0,fase=0,luz=1,vioApagon=false,viaje=0,busca=null,quiz=null,R=null;
   cont.innerHTML=`<div class="escena"><svg id="rSvg" viewBox="0 0 760 300" font-family="Nunito,sans-serif"></svg></div>
   <div class="control"><button class="btn" data-lab="on" id="rOn">⏸ Apagar la central</button><button class="btnA" data-lab="etapas" id="rEt">🏷️ Ver las 3 etapas</button><button class="btn2" data-lab="bat" id="rBat">🔋 Batería del futuro</button></div>
   <div class="explica" id="rExp"></div><p class="mini">Toca la central, una torre, los cables, las casas o la fábrica para saber cómo se llaman en inglés.</p>`;
@@ -1646,15 +1757,37 @@ LABS_DEF("red","🗼","El viaje de la electricidad","Power station → pylons �
   const path=svg.querySelector("#rLinea");const len=path.getTotalLength();
   function pintaZonas(){svg.querySelector("#zonas").innerHTML=etapas?`<rect x="5" y="20" width="170" height="225" fill="#ff8a1f" opacity=".18"/><rect x="180" y="20" width="410" height="225" fill="#2a7bc0" opacity=".14"/><rect x="595" y="20" width="160" height="225" fill="#7ddc1f" opacity=".2"/>
     <text x="90" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#c25f00">1. production</text><text x="385" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#1a5486">2. distribution</text><text x="675" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#2d6b00">3. consumption</text>`:""}
+  const NOM_RED={station:"power station",pylon:"pylon",lines:"power lines",homes:"homes",industry:"industries"};
+  const ETAPA={station:"production",pylon:"distribution",lines:"distribution",homes:"consumption",industry:"consumption"};
+  function setOn(v){on=v;cont.querySelector("#rOn").textContent=on?"⏸ Apagar la central":"▶ Encender la central";
+    explica(on?"La central vuelve a producir: la electricidad viaja <b>al instante</b> por las power lines.":bateria?"La central se ha parado… ¡pero la <b>batería</b> guardó electricidad y la casa sigue con luz un rato! Por eso las empresas investigan baterías.":"¡Apagón! La central <b>cannot store</b> electricity: si deja de producir, las casas y la fábrica se apagan <b>en ese mismo momento</b>.")}
+  function setEtapas(v){etapas=v;pintaZonas();explica(etapas?"<b>production</b> (la central) → <b>distribution</b> (pylons y power lines) → <b>consumption</b> (homes and industries).":"Toca las partes del dibujo.")}
+  function setBat(v){bateria=v;const b=cont.querySelector("#rBat");b.classList.toggle("btn",bateria);b.classList.toggle("btn2",!bateria);
+    svg.querySelector("#gBat").innerHTML=bateria?`<g><rect x="590" y="250" width="44" height="22" rx="4" fill="#7ddc1f" stroke="#2a2238" stroke-width="2"/><rect x="634" y="256" width="5" height="10" fill="#2a2238"/><text x="612" y="266" text-anchor="middle" font-size="12" font-weight="900">🔋</text></g>`:"";
+    explica(bateria?"<b>Companies are now working on developing batteries</b> para almacenar electricidad. Prueba ahora a apagar la central.":"Sin batería: si la central se para, todo se apaga.")}
+  const brilla=info=>svg.querySelectorAll(".etq").forEach(g=>g.classList.toggle("brilla",!!info&&g.dataset.info===info));
+  function tocaViaje(info){
+    const ok=[["station"],["pylon","lines"],["homes","industry"]][viaje].includes(info);
+    if(!ok){sMal();R.avisa(["❌ Empieza por el principio: ¿dónde se <b>produce</b> la electricidad?","❌ Ya está producida. ¿Por dónde <b>viaja</b> hasta las casas?","❌ ¿Dónde se <b>usa</b> (consume) la electricidad?"][viaje]);return}
+    viaje++;brilla(info);hablar(NOM_RED[info]);tono(500+viaje*120,.1,"triangle");
+    if(viaje===3){R.exito("production (power station) → distribution (pylons y power lines) → consumption (homes and industries).");return}
+    R.avisa(["","✅ 1. <b>production</b>: power station. ¿Y ahora por dónde viaja?","✅ 2. <b>distribution</b>: pylons y power lines. ¿Dónde se usa?"][viaje])}
+  function tocaBusca(info){const obj=busca.obj[busca.pos];
+    if(info!==obj){sMal();R.avisa(`❌ Eso es <b>${NOM_RED[info]}</b>. Busca <b>${NOM_RED[obj]}</b>.`);return}
+    busca.pos++;brilla(info);tono(700,.08,"triangle");
+    if(busca.pos===busca.obj.length){R.exito("¡Te sabes las partes en inglés!");return}
+    R.avisa("✅ ¡Bien!");R.pinta();hablar("Find the "+NOM_RED[busca.obj[busca.pos]])}
+  function nuevaParte(){const ant=quiz.parte;quiz.parte=pick(Object.keys(ETAPA).filter(k=>k!==ant));brilla(quiz.parte)}
   cont.addEventListener("click",e=>{
-    const et=e.target.closest(".etq");if(et){explica(INFO_RED[et.dataset.info]);hablar({station:"power station",pylon:"pylon",lines:"power lines",homes:"homes",industry:"industries"}[et.dataset.info]);return}
+    const et=e.target.closest(".etq");
+    if(et&&R&&R.es("viaje")){tocaViaje(et.dataset.info);return}
+    if(et&&R&&R.es("busca")){tocaBusca(et.dataset.info);return}
+    if(et&&R&&R.es("etapa")){R.avisa("Responde con los botones de arriba 😉");return}
+    if(et){explica(INFO_RED[et.dataset.info]);hablar(NOM_RED[et.dataset.info]);return}
     const b=e.target.closest("[data-lab]");if(!b)return;
-    if(b.dataset.lab==="on"){on=!on;b.textContent=on?"⏸ Apagar la central":"▶ Encender la central";
-      explica(on?"La central vuelve a producir: la electricidad viaja <b>al instante</b> por las power lines.":bateria?"La central se ha parado… ¡pero la <b>batería</b> guardó electricidad y la casa sigue con luz un rato! Por eso las empresas investigan baterías.":"¡Apagón! La central <b>cannot store</b> electricity: si deja de producir, las casas y la fábrica se apagan <b>en ese mismo momento</b>.")}
-    if(b.dataset.lab==="etapas"){etapas=!etapas;pintaZonas();explica(etapas?"<b>production</b> (la central) → <b>distribution</b> (pylons y power lines) → <b>consumption</b> (homes and industries).":"Toca las partes del dibujo.")}
-    if(b.dataset.lab==="bat"){bateria=!bateria;b.classList.toggle("btn",bateria);b.classList.toggle("btn2",!bateria);
-      svg.querySelector("#gBat").innerHTML=bateria?`<g><rect x="590" y="250" width="44" height="22" rx="4" fill="#7ddc1f" stroke="#2a2238" stroke-width="2"/><rect x="634" y="256" width="5" height="10" fill="#2a2238"/><text x="612" y="266" text-anchor="middle" font-size="12" font-weight="900">🔋</text></g>`:"";
-      explica(bateria?"<b>Companies are now working on developing batteries</b> para almacenar electricidad. Prueba ahora a apagar la central.":"Sin batería: si la central se para, todo se apaga.")}
+    if(b.dataset.lab==="on")setOn(!on);
+    if(b.dataset.lab==="etapas"){if(R&&R.es("etapa")){R.avisa("Sin chuletas 😉: piensa tú en qué etapa está.");return}setEtapas(!etapas)}
+    if(b.dataset.lab==="bat")setBat(!bateria);
   });
   pintaZonas();explica("La electricidad sale de la <b>power station</b>, viaja por las <b>power lines</b> sujetas por <b>pylons</b> y llega a las <b>homes</b> e <b>industries</b>.");
   let reserva=1;
@@ -1663,64 +1796,146 @@ LABS_DEF("red","🗼","El viaje de la electricidad","Power station → pylons �
     if(!on&&bateria)reserva=Math.max(0,reserva-dt*.12);else if(on)reserva=Math.min(1,reserva+dt*.5);
     let h="";if(flujo>.05)for(let k=0;k<10;k++){const p=path.getPointAtLength(((fase+k/10)%1)*len);h+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#ffe14d" stroke="#ff8a1f" stroke-width="2"/>`}
     svg.querySelector("#chispas").innerHTML=h;
-    const luz=Math.max(flujo,bateria&&!on?reserva:0);
+    luz=Math.max(flujo,bateria&&!on?reserva:0);
     svg.querySelectorAll(".rv").forEach(w=>w.setAttribute("fill",mezclaColor("#444444","#ffe14d",luz)));svg.querySelector("#rOjos").setAttribute("opacity",Math.max(0,1-luz*5));
     let hu="";if(on)for(let k=0;k<4;k++){const u=(t*.25+k/4)%1;hu+=`<circle cx="${65+10*Math.sin(u*6)}" cy="${150-80*u}" r="${8+12*u}" fill="#eee" opacity="${.8*(1-u)}"/>`}
     svg.querySelector("#humo").innerHTML=hu;
   });
+  R=crearRetos(cont,"red",[
+   {k:"viaje",t:"🗺️ Sigue el viaje de la electricidad: toca, <b>en orden</b>, dónde se <b>produce</b>, por dónde <b>viaja</b> y dónde se <b>usa</b>.",
+    ini(){viaje=0;brilla(null);setEtapas(false);if(!on)setOn(true);explica("Toca las partes del dibujo en orden.")},fin(){brilla(null)}},
+   {k:"busca",t:()=>{const k=Math.min(busca.pos,busca.obj.length-1);return `🔍 <b>Find the ${NOM_RED[busca.obj[k]]}</b>! Tócalo en el dibujo. (${k+1} de ${busca.obj.length})`},
+    ini(){busca={obj:shuffle(Object.keys(NOM_RED)).slice(0,3),pos:0};brilla(null);setEtapas(false);hablar("Find the "+NOM_RED[busca.obj[0]])},fin(){brilla(null)}},
+   {k:"apagon",t:"🧟 Los zombis odian la luz. Provoca un <b>apagón</b> para ver qué pasa… y después echa a los zombis devolviendo la luz.",
+    ini(){setBat(false);setOn(true);vioApagon=false;explica("Toca los botones de abajo.")},
+    hecho:()=>{if(luz<.03)vioApagon=true;return vioApagon&&luz>.95},aviso:()=>vioApagon?"¡Zombis a la vista! 👀 Devuelve la luz.":"",
+    bien:"La electricidad viaja al instante: cuando la central produce, las casas tienen luz; cuando para, se apagan."},
+   {k:"bateria",t:"🔋 El zombi jefe ha parado la central. Consigue que las casas tengan luz <b>con la central apagada</b>.",
+    ini(){setBat(false);setOn(true);explica("Toca los botones de abajo.")},hecho:()=>!on&&bateria&&flujo<.05&&luz>.3,
+    aviso:()=>!on&&!bateria&&luz<.1?"Todo a oscuras: la central no puede almacenar electricity. ¿Qué están inventando las empresas para guardarla?":"",
+    bien:"Las baterías guardan electricidad… pero solo un rato: ¡mira cómo se va apagando!"},
+   {k:"etapa",t:"🏷️ ¿En qué etapa está la parte que <b>brilla</b>? Acierta <b>3 seguidas</b>.",
+    ini(){setEtapas(false);quiz={cnt:0,parte:null};nuevaParte()},fin(){brilla(null)},
+    ops:()=>[["production","1. production"],["distribution","2. distribution"],["consumption","3. consumption"]],
+    resp:v=>{const bien=ETAPA[quiz.parte];
+      if(v!==bien){quiz.cnt=0;R.avisa(`❌ <b>${NOM_RED[quiz.parte]}</b> no es ${v}. Vuelves a 0 de 3.`);return false}
+      quiz.cnt++;if(quiz.cnt>=3){brilla(null);return true}
+      R.avisa(`✅ <b>${NOM_RED[quiz.parte]}</b> → ${bien}. Llevas ${quiz.cnt} de 3.`);nuevaParte();return null},
+    bien:"production → distribution → consumption."},
+  ]);
 });
 
 /* ---------- 3. CIRCUITO ELÉCTRICO: generator, switch, output device, wire ---------- */
 const INFO_CIR={generator:"<b>Generator</b>: provides the electrical energy. It can be a <b>cell</b> or a <b>battery</b>.",switch:"<b>Switch</b>: turns a circuit on or off. Tócalo para abrirlo o cerrarlo.",
   output:"<b>Output device</b>: transforms electrical energy into light, sound, movement… (a light bulb, a buzzer, a motor).",wire:"<b>Wire</b>: conducts the current. It is usually made of <b>copper</b>.",
-  gap:"Aquí puedes poner distintos materiales. Si es un <b>conductor</b> (metal) la corriente pasa; si es un <b>insulator</b>, no."};
+  gap:"Aquí puedes poner distintos materiales. Si es un <b>conductor</b> (metal) la corriente pasa; si es un <b>insulator</b>, no.",
+  falta:"Aquí falta una pieza. Búscala en la <b>🧰 caja de piezas</b> (o elige el output device)."};
+const NOM_PIEZA={generator:"generator (battery)",switch:"switch",output:"output device"};
 LABS_DEF("circuito","💡","Construye un circuito","Switch, conductors and insulators, output devices",cont=>{
-  let cerrado=true,mat=MATERIALES[0],disp="bulb",fase=0,ang=0,beepT=0;
-  cont.innerHTML=`<div class="mini" style="font-weight:800">Output device:</div>${selec("disp",[["bulb","💡 light bulb"],["motor","⚙️ motor"],["buzzer","🔔 buzzer"]],disp)}
-  <div class="mini" style="font-weight:800">Material en el hueco:</div>${selec("mat",MATERIALES.map(m=>["m:"+m.n,m.n]),"m:"+mat.n)}
+  let cerrado=true,mat=MATERIALES[0],disp="bulb",fase=0,ang=0,beepT=0,faltan=new Set(),misterio=null,probado=false,probados=new Set(),R=null;
+  const CONDUCTORES=MATERIALES.filter(m=>m.cond),AISLANTES=MATERIALES.filter(m=>!m.cond);
+  const matN=n=>MATERIALES.find(m=>m.n===n);
+  cont.innerHTML=`<div id="kCtl"></div>
   <div class="escena" style="background:#fffdf5"><svg id="kSvg" viewBox="0 0 560 290" font-family="Nunito,sans-serif"></svg></div>
   <div class="explica" id="kExp"></div>
   <p class="mini">Toca el <b>switch</b> (interruptor) para abrirlo o cerrarlo. Toca cada pieza para ver su nombre y su función.</p>`;
   const svg=cont.querySelector("#kSvg");const explica=h=>{cont.querySelector("#kExp").innerHTML=trad(h)};
   const LAZO="M150,90 L150,40 L470,40 L470,240 L150,240 L150,170";
+  const funciona=()=>cerrado&&mat.cond&&faltan.size===0;
+  function pintaControles(){
+    const mats=MATERIALES.map(m=>["m:"+m.n,m.n]);if(misterio)mats.push(["m:?","❓ mystery object"]);
+    cont.querySelector("#kCtl").innerHTML=`<div class="mini" style="font-weight:800">Output device:</div>${selec("disp",[["bulb","💡 light bulb"],["motor","⚙️ motor"],["buzzer","🔔 buzzer"]],faltan.has("output")?"":disp)}
+    <div class="mini" style="font-weight:800">Material en el hueco:</div>${selec("mat",mats,mat.mis?"m:?":"m:"+mat.n)}
+    ${faltan.size?`<div class="caja-piezas"><b>🧰 Caja de piezas:</b> ${selec("pz",[["p:generator","🔋 battery"],["p:switch","🔘 switch"],["p:turbine","🌀 turbine"],["p:pylon","🗼 pylon"]],"")}</div>`:""}`;
+  }
+  const hueco=(x,y,w,h,t)=>`<g class="etq" data-info="falta"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff3cf" stroke="#e0473c" stroke-width="3" stroke-dasharray="8 6"/><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#e0473c">${t}</text></g>`;
   function dibuja(){
-    const funciona=cerrado&&mat.cond;
+    const ok=funciona();
     let s=`<path d="M150,90 L150,40 L250,40 M330,40 L470,40 L470,140 M470,200 L470,240 L330,240 M230,240 L150,240 L150,170" stroke="#2a7bc0" stroke-width="7" fill="none" stroke-linecap="round" class="etq" data-info="wire"/>
-    <path id="kLazo" d="${LAZO}" fill="none" stroke="none"/>
-    <g class="etq" data-info="generator"><rect x="110" y="90" width="80" height="80" rx="8" fill="#2a4fa0" stroke="#2a2238" stroke-width="3"/><rect x="170" y="90" width="20" height="80" fill="#f2b632" stroke="#2a2238" stroke-width="3"/><text x="140" y="140" text-anchor="middle" font-size="30">⚡</text><text x="180" y="108" font-size="14" font-weight="900" text-anchor="middle">+</text><text x="180" y="166" font-size="16" font-weight="900" text-anchor="middle">−</text></g>
-    <g class="etq" data-info="switch" id="kSw" style="cursor:pointer"><rect x="236" y="10" width="110" height="50" fill="transparent"/><rect x="240" y="44" width="100" height="10" rx="3" fill="#3a3348"/><circle cx="252" cy="40" r="8" fill="#c0392b"/><circle cx="330" cy="40" r="8" fill="#c0392b"/>
-      ${cerrado?'<path d="M252,34 L332,34" stroke="#e0473c" stroke-width="8" stroke-linecap="round"/>':'<path d="M252,34 L316,2" stroke="#e0473c" stroke-width="8" stroke-linecap="round"/>'}</g>
-    <g class="etq" data-info="gap"><rect x="228" y="222" width="104" height="36" rx="6" fill="${mat.c}" stroke="#2a2238" stroke-width="2"/><text x="280" y="246" text-anchor="middle" font-size="14" font-weight="900" fill="#2a2238">${esc(mat.n)}</text></g>
-    <g class="etq" data-info="output" id="kDisp"></g><g id="kDots"></g>
-    <text x="40" y="282" font-size="14" font-weight="900" fill="${funciona?"#2f9e5b":"#e0473c"}">${funciona?"✅ Closed circuit: the electric current flows":"❌ The current does not flow"}</text>`;
+    <path id="kLazo" d="${LAZO}" fill="none" stroke="none"/>`;
+    s+=faltan.has("generator")?hueco(110,90,80,80,"? battery"):`<g class="etq" data-info="generator"><rect x="110" y="90" width="80" height="80" rx="8" fill="#2a4fa0" stroke="#2a2238" stroke-width="3"/><rect x="170" y="90" width="20" height="80" fill="#f2b632" stroke="#2a2238" stroke-width="3"/><text x="140" y="140" text-anchor="middle" font-size="30">⚡</text><text x="180" y="108" font-size="14" font-weight="900" text-anchor="middle">+</text><text x="180" y="166" font-size="16" font-weight="900" text-anchor="middle">−</text></g>`;
+    s+=faltan.has("switch")?hueco(240,16,100,44,"? switch"):`<g class="etq" data-info="switch" id="kSw" style="cursor:pointer"><rect x="236" y="0" width="110" height="60" fill="transparent"/><rect x="240" y="44" width="100" height="10" rx="3" fill="#3a3348"/><circle cx="252" cy="40" r="8" fill="#c0392b"/><circle cx="330" cy="40" r="8" fill="#c0392b"/>
+      ${cerrado?'<path d="M252,34 L332,34" stroke="#e0473c" stroke-width="8" stroke-linecap="round"/>':'<path d="M252,34 L316,2" stroke="#e0473c" stroke-width="8" stroke-linecap="round"/>'}</g>`;
+    s+=`<g class="etq" data-info="gap"><rect x="228" y="222" width="104" height="36" rx="6" fill="${mat.c}" stroke="#2a2238" stroke-width="2"/><text x="280" y="246" text-anchor="middle" font-size="14" font-weight="900" fill="#2a2238">${mat.mis?"❓ ???":esc(mat.n)}</text></g>`;
+    s+=faltan.has("output")?hueco(430,140,80,62,"? output"):`<g class="etq" data-info="output" id="kDisp"></g>`;
+    s+=`<g id="kDots"></g><text x="40" y="282" font-size="14" font-weight="900" fill="${ok?"#2f9e5b":"#e0473c"}">${ok?"✅ Closed circuit: the electric current flows":"❌ The current does not flow"}</text>`;
     svg.innerHTML=s;
+    if(cerrado&&faltan.size===0){if(mat.mis)probado=true;else if(!mat.cond&&!probados.has(mat.n)){probados.add(mat.n);if(R&&R.es("aislantes"))R.pinta()}}
     let msg;
-    if(!cerrado)msg="El <b>switch</b> está <b>abierto</b> (off): el camino no está cerrado y la corriente <b>no pasa</b>.";
+    if(faltan.size)msg=`Falta${faltan.size>1?"n piezas":" una pieza"}: ${[...faltan].map(f=>`<b>${NOM_PIEZA[f]}</b>`).join(", ")}. ${faltan.has("generator")?"Sin <b>generator</b> no hay energía que mueva la corriente. ":""}${faltan.has("output")?"Sin <b>output device</b> nada transforma la electricidad. ":""}${faltan.has("switch")?"Sin <b>switch</b> el camino está cortado. ":""}`;
+    else if(!cerrado)msg="El <b>switch</b> está <b>abierto</b> (off): el camino no está cerrado y la corriente <b>no pasa</b>.";
+    else if(mat.mis)msg=mat.cond?"Observa: ¿pasa la corriente a través del objeto misterioso? 🤔":"Observa: ¿pasa la corriente a través del objeto misterioso? 🤔";
     else if(!mat.cond)msg=`<b>${mat.n}</b> es un <b>insulator</b>: no deja pasar la electricidad. El circuito está cortado.`;
     else msg=`Circuito cerrado y <b>${mat.n}</b> es un <b>conductor</b> (metal): la <b>electric current</b> pasa. ${{bulb:"La bombilla da luz: <b>light effect</b>.",motor:"El motor gira: <b>mechanical effect</b>.",buzzer:"El timbre suena: transforma la electricidad en <b>sound</b>."}[disp]}`;
     explica(msg);
   }
+  function ponPieza(p){
+    if(p==="turbine"){sMal();explica("🌀 La <b>turbine</b> está en las <b>power stations</b>, unida al generator. ¡No forma parte de un circuito de pilas!");return}
+    if(p==="pylon"){sMal();explica("🗼 Los <b>pylons</b> sujetan las <b>power lines</b> por el campo. ¡No cabe en tu circuito!");return}
+    if(!faltan.has(p)){explica(`Ya hay un <b>${NOM_PIEZA[p]}</b> en el circuito.`);return}
+    faltan.delete(p);if(p==="switch")cerrado=false;tono(520,.07,"triangle");pintaControles();dibuja();
+    if(p==="switch")explica("Has puesto el <b>switch</b>… está abierto (off). ¿Qué tienes que hacer?");
+  }
   cont.addEventListener("click",e=>{
     const sw=e.target.closest("#kSw");if(sw){cerrado=!cerrado;tono(cerrado?700:300,.06,"square",0,.05);dibuja();return}
-    const et=e.target.closest(".etq");if(et){explica(INFO_CIR[et.dataset.info]);hablar({generator:"generator",switch:"switch",output:"output device",wire:"wire",gap:mat.n}[et.dataset.info]);return}
+    const et=e.target.closest(".etq");if(et){explica(INFO_CIR[et.dataset.info]);const nm={generator:"generator",switch:"switch",output:"output device",wire:"wire",gap:mat.mis?"":mat.n}[et.dataset.info];if(nm)hablar(nm);return}
     const b=e.target.closest("[data-lab]");if(!b)return;const v=b.dataset.lab;
+    if(v==="m:?"){mat=misterio;marcaSelec(cont,"mat",v);dibuja();return}
     if(v.startsWith("m:")){mat=MATERIALES.find(m=>"m:"+m.n===v);marcaSelec(cont,"mat",v);dibuja();return}
-    if(["bulb","motor","buzzer"].includes(v)){disp=v;marcaSelec(cont,"disp",v);dibuja();return}
+    if(v.startsWith("p:")){ponPieza(v.slice(2));return}
+    if(["bulb","motor","buzzer"].includes(v)){disp=v;const nuevo=faltan.delete("output");marcaSelec(cont,"disp",v);if(nuevo){tono(520,.07,"triangle");pintaControles()}dibuja();return}
   });
-  dibuja();
+  pintaControles();dibuja();
   bucle((dt,t)=>{
-    const funciona=cerrado&&mat.cond;const lazo=svg.querySelector("#kLazo");if(!lazo)return;const len=lazo.getTotalLength();
+    const ok=funciona();const lazo=svg.querySelector("#kLazo");if(!lazo)return;const len=lazo.getTotalLength();
     fase=(fase+dt*.18)%1;let h="";
-    if(funciona)for(let k=0;k<14;k++){const p=lazo.getPointAtLength(((fase+k/14)%1)*len);h+=`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffe14d" stroke="#ff8a1f" stroke-width="1.5"/>`}
+    if(ok)for(let k=0;k<14;k++){const p=lazo.getPointAtLength(((fase+k/14)%1)*len);h+=`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffe14d" stroke="#ff8a1f" stroke-width="1.5"/>`}
     svg.querySelector("#kDots").innerHTML=h;
-    ang=(ang+(funciona?540:0)*dt)%360;
+    ang=(ang+(ok?540:0)*dt)%360;
+    const D=svg.querySelector("#kDisp");if(!D)return;
     let d="";
-    if(disp==="bulb")d=`${funciona?`<circle cx="470" cy="168" r="${46+3*Math.sin(t*6)}" fill="#fff6a8" opacity=".85"/>`:""}<circle cx="470" cy="158" r="24" fill="${funciona?"#ffe14d":"#f4f4f4"}" stroke="#2a2238" stroke-width="3"/><rect x="459" y="180" width="22" height="22" fill="#9aa3b5" stroke="#2a2238" stroke-width="2"/><path d="M462,164 Q470,146 478,164" stroke="#7a6a50" stroke-width="2" fill="none"/>`;
+    if(disp==="bulb")d=`${ok?`<circle cx="470" cy="168" r="${46+3*Math.sin(t*6)}" fill="#fff6a8" opacity=".85"/>`:""}<circle cx="470" cy="158" r="24" fill="${ok?"#ffe14d":"#f4f4f4"}" stroke="#2a2238" stroke-width="3"/><rect x="459" y="180" width="22" height="22" fill="#9aa3b5" stroke="#2a2238" stroke-width="2"/><path d="M462,164 Q470,146 478,164" stroke="#7a6a50" stroke-width="2" fill="none"/>`;
     else if(disp==="motor")d=`<rect x="440" y="150" width="60" height="50" rx="10" fill="#9aa3b5" stroke="#2a2238" stroke-width="3"/><text x="470" y="183" text-anchor="middle" font-size="22" font-weight="900">M</text><g transform="rotate(${ang} 470 128)"><path d="M470,128 L470,96 Q482,104 470,128 M470,128 L500,140 Q490,150 470,128 M470,128 L440,140 Q446,128 470,128" fill="#ff8a1f" stroke="#2a2238" stroke-width="2"/></g><rect x="467" y="128" width="6" height="22" fill="#5b6478"/>`;
-    else d=`<g class="${funciona?"vibra":""}"><rect x="440" y="140" width="60" height="60" rx="30" fill="#3a3348" stroke="#2a2238" stroke-width="3"/><circle cx="470" cy="170" r="10" fill="#9aa3b5"/></g>${funciona?`<path d="M510,150 Q522,170 510,190 M522,142 Q540,170 522,198" stroke="#ff8a1f" stroke-width="3" fill="none" opacity="${.5+.5*Math.sin(t*12)}"/>`:""}`;
-    svg.querySelector("#kDisp").innerHTML=d;
-    if(disp==="buzzer"&&funciona){beepT-=dt;if(beepT<=0){beepT=.6;tono(880,.08,"square",0,.03)}}
+    else d=`<g class="${ok?"vibra":""}"><rect x="440" y="140" width="60" height="60" rx="30" fill="#3a3348" stroke="#2a2238" stroke-width="3"/><circle cx="470" cy="170" r="10" fill="#9aa3b5"/></g>${ok?`<path d="M510,150 Q522,170 510,190 M522,142 Q540,170 522,198" stroke="#ff8a1f" stroke-width="3" fill="none" opacity="${.5+.5*Math.sin(t*12)}"/>`:""}`;
+    D.innerHTML=d;
+    if(disp==="buzzer"&&ok){beepT-=dt;if(beepT<=0){beepT=.6;tono(880,.08,"square",0,.03)}}
   });
+  const monta=(o)=>{faltan=new Set(o.faltan||[]);disp=o.disp;mat=o.mat;cerrado=o.cerrado;pintaControles();dibuja()};
+  R=crearRetos(cont,"circuito",[
+   {k:"enciende",t:"💡 Los frikis necesitan luz en la casa del árbol. Haz que la <b>light bulb</b> se encienda.",
+    ini(){monta({disp:"bulb",mat:matN("plastic ruler"),cerrado:false})},hecho:()=>funciona()&&disp==="bulb",
+    aviso:()=>cerrado&&!mat.cond?"El switch ya está cerrado… pero algo sigue cortando el camino. 🤔":!cerrado&&mat.cond?"El material del hueco ya conduce. ¿Y el switch?":"",
+    bien:"Switch cerrado + conductor en el hueco = closed circuit."},
+   {k:"timbre",t:"🔔 Monta una alarma anti-zombis: haz que suene el <b>buzzer</b>… ¡pero se ha acabado el <b>copper</b>! Usa otro material.",
+    ini(){monta({disp:"bulb",mat:matN("copper"),cerrado:true})},hecho:()=>funciona()&&disp==="buzzer"&&mat.n!=="copper",
+    aviso:()=>disp==="buzzer"&&mat.n==="copper"?"¡Suena! Pero has usado copper. Prueba con otro material.":disp==="buzzer"&&!mat.cond?`${mat.n} es un insulator: así no suena.`:"",
+    bien:"Los metales son conductors: copper, iron, aluminium, steel, silver…"},
+   {k:"piezas",t:"🧩 ¡Un zombi ha robado piezas del circuito! Recoloca lo que falta para que el <b>motor</b> gire.",
+    ini(){monta({faltan:["generator","switch","output"],disp:"bulb",mat:pick(CONDUCTORES),cerrado:true})},hecho:()=>funciona()&&disp==="motor",
+    aviso:()=>faltan.has("generator")||faltan.has("switch")?"Busca en la 🧰 caja de piezas… ¡cuidado, hay piezas que no son de un circuito!":faltan.has("output")||disp!=="motor"?"Falta el output device: elige el motor.":!cerrado?"Ya están todas las piezas. ¿Está cerrado el switch?":"",
+    bien:"Un circuito necesita generator, wires, switch y output device."},
+   {k:"aislantes",t:()=>`🧪 Investiga: prueba materiales en el hueco y encuentra <b>3 insulators</b>. Llevas <b>${Math.min(3,probados.size)}</b> de 3.`,
+    ini(){probados=new Set();monta({disp:"bulb",mat:matN("copper"),cerrado:true})},hecho:()=>probados.size>=3,
+    aviso:()=>!cerrado?"Con el switch abierto la prueba no vale: ¡con nada pasaría la corriente!":"",
+    bien:()=>`Has encontrado: ${[...probados].join(", ")}. Plastic, wood, glass, rubber, paper… son insulators.`},
+   {k:"misterio",t:"❓ Los frikis han encontrado un <b>objeto misterioso</b> y ya está en el hueco. Pruébalo y responde: ¿es conductor o insulator?",
+    ini(){misterio={n:"mystery object",cond:Math.random()<.5,c:"#c9a3f0",mis:true};probado=false;monta({disp:"bulb",mat:misterio,cerrado:false})},
+    fin(){misterio=null;if(mat.mis)mat=MATERIALES[0];pintaControles();dibuja()},
+    ops:()=>[["cond","⚡ Es un conductor"],["ais","🚫 Es un insulator"]],
+    resp:v=>{if(!probado){R.avisa("Primero haz la prueba: cierra el <b>switch</b> y mira la bombilla.");return undefined}return v===(misterio.cond?"cond":"ais")},
+    bien:()=>misterio.cond?"¡Era un trozo de metal! La corriente pasaba: es un <b>conductor</b>.":"¡Era de plástico! La corriente no pasaba: es un <b>insulator</b>."},
+   {k:"apagado",t:"🌙 Para la noche, deja preparado el circuito del <b>motor</b> con un conductor en el hueco… pero <b>apagado</b>, ¡que hace ruido!",
+    ini(){monta({disp:"bulb",mat:matN("rubber"),cerrado:true})},hecho:()=>faltan.size===0&&disp==="motor"&&mat.cond&&!cerrado,
+    aviso:()=>disp==="motor"&&mat.cond&&cerrado?"¡Brrrr! El motor gira y hace ruido. Los frikis quieren dormir.":"",
+    bien:"Con el switch abierto (off) la corriente no pasa, aunque todo lo demás esté bien."},
+   {k:"averia",t:"🛠️ ¡Avería! El circuito de la casa del árbol no funciona. Averigua qué falla y arréglalo.",
+    ini(){const o={faltan:[],disp:pick(["bulb","motor","buzzer"]),mat:pick(CONDUCTORES),cerrado:true};
+      const fallos=shuffle(["abierto","aislante","generator","output","switch"]).slice(0,Math.random()<.5?1:2);
+      if(fallos.includes("abierto")&&fallos.includes("switch"))fallos.splice(fallos.indexOf("abierto"),1);
+      for(const f of fallos){if(f==="abierto")o.cerrado=false;else if(f==="aislante")o.mat=pick(AISLANTES);else o.faltan.push(f)}
+      monta(o)},
+    hecho:()=>funciona(),bien:"¡Arreglado! Recuerda: circuito cerrado, todo conductor y todas las piezas."},
+  ]);
 });
 
 /* ---------- 4. LA MÁQUINA DE TRANSFORMAR: energy transformations and effects ---------- */
@@ -1742,7 +1957,7 @@ const APARATOS=[
  {em:"🚗",n:"petrol car",de:"chemical",a:"mechanical",ef:"",x:"La gasolina guarda energía química; el coche se mueve."},
 ];
 LABS_DEF("maquina","🔁","La máquina de transformar","Energy transformations and effects of electric current",cont=>{
-  let i=0,adivina=false,resuelto=false;
+  let i=0,adivina=false,resuelto=false,R=null,obj=null,racha=0;
   cont.innerHTML=`<div class="mini" style="font-weight:800">Elige un aparato o algo que use energía:</div>${selec("ap",APARATOS.map((a,k)=>["a"+k,a.em+" "+a.n]),"a0")}
   <div class="control"><button class="btnA" data-lab="adivina" id="mAd">🎲 Modo adivina</button><span class="mini" id="mAdTxt">Activa el modo adivina: tú dices qué energía sale.</span></div>
   <div class="maq" id="mMaq"></div><div id="mOps"></div><div class="explica" id="mExp"></div>`;
@@ -1758,11 +1973,34 @@ LABS_DEF("maquina","🔁","La máquina de transformar","Energy transformations a
   }
   cont.addEventListener("click",e=>{
     const b=e.target.closest("[data-lab]");if(!b)return;const v=b.dataset.lab;
-    if(v[0]==="a"&&v!=="adivina"){i=+v.slice(1);resuelto=false;marcaSelec(cont,"ap",v);pinta();hablar(APARATOS[i].n);return}
-    if(v==="adivina"){adivina=!adivina;resuelto=false;b.textContent=adivina?"🔍 Ver la respuesta siempre":"🎲 Modo adivina";cont.querySelector("#mAdTxt").textContent=adivina?"Elige la energía que sale. Luego cambia de aparato.":"Activa el modo adivina: tú dices qué energía sale.";pinta();return}
-    if(v.startsWith("r:")){const ok=v.slice(2)===APARATOS[i].a;if(ok){resuelto=true;sOk();pinta();toast("✅ ¡Bien! Elige otro aparato.")}else{sMal();b.disabled=true;toast("❌ Prueba otra vez")}}
+    if(v[0]==="a"&&v!=="adivina"){elige(+v.slice(1));return}
+    if(v==="adivina"){if(R&&R.es("racha")){R.avisa("En este reto el modo adivina tiene que estar activado 😉");return}setAdivina(!adivina);return}
+    if(v.startsWith("r:")){const ok=v.slice(2)===APARATOS[i].a;
+      if(ok){resuelto=true;sOk();pinta();
+        if(R&&R.es("racha")){racha++;if(racha>=5){R.exito("¡5 seguidas! Eres un experto en transformaciones.")}else{R.avisa(`✅ ¡Bien! Llevas <b>${racha}</b> seguidas.`);setTimeout(()=>{if(R.es("racha"))aleatorio()},900)}}
+        else toast("✅ ¡Bien! Elige otro aparato.")}
+      else{sMal();b.disabled=true;if(R&&R.es("racha")){if(racha)R.avisa(`❌ ¡Uy! La racha vuelve a 0. Prueba otra vez.`);racha=0}else toast("❌ Prueba otra vez")}}
   });
+  function setAdivina(v){adivina=v;resuelto=false;cont.querySelector("#mAd").textContent=adivina?"🔍 Ver la respuesta siempre":"🎲 Modo adivina";cont.querySelector("#mAdTxt").textContent=adivina?"Elige la energía que sale. Luego cambia de aparato.":"Activa el modo adivina: tú dices qué energía sale.";pinta()}
+  function aleatorio(){let k;do{k=Math.floor(Math.random()*APARATOS.length)}while(k===i);i=k;resuelto=false;marcaSelec(cont,"ap","a"+k);pinta();hablar(APARATOS[k].n)}
+  const EFECTOS=["light effect","heat effect","mechanical effect","chemical effect"];
+  const PARES=[...new Set(APARATOS.map(a=>a.de+">"+a.a))];
+  function elige(k){i=k;resuelto=false;marcaSelec(cont,"ap","a"+k);pinta();hablar(APARATOS[i].n);const A=APARATOS[i];
+    if(R&&R.es("efecto")){
+      if(A.ef===obj.lista[obj.pos]){obj.pos++;tono(700,.08,"triangle");if(obj.pos===obj.lista.length){R.exito("Recuerda: light, heat, mechanical y chemical effect son los efectos de la corriente eléctrica.");return}R.avisa(`✅ <b>${A.n}</b> → ${A.ef}.`);R.pinta();return}
+      sMal();R.avisa(A.ef?`❌ <b>${A.n}</b> produce el <b>${A.ef}</b>.`:`❌ <b>${A.n}</b> no es un aparato eléctrico.`);return}
+    if(R&&R.es("transf")){const [de,a]=obj.lista[obj.pos].split(">");
+      if(A.de===de&&A.a===a){obj.pos++;tono(700,.08,"triangle");if(obj.pos===obj.lista.length){R.exito("Energy can be transformed from one type of energy to another.");return}R.avisa(`✅ <b>${A.n}</b>: ${EN[de][1]} → ${EN[a][1]}.`);R.pinta();return}
+      sMal();R.avisa(`❌ <b>${A.n}</b> transforma ${EN[A.de][1]} en ${EN[A.a][1]}.`)}}
   pinta();
+  R=crearRetos(cont,"maquina",[
+   {k:"efecto",t:()=>{const k=Math.min(obj.pos,obj.lista.length-1);return `⚡ Busca un aparato que produzca el <b>${obj.lista[k]}</b>. (${k+1} de ${obj.lista.length})`},
+    ini(){obj={lista:shuffle(EFECTOS),pos:0};setAdivina(false)}},
+   {k:"transf",t:()=>{const k=Math.min(obj.pos,obj.lista.length-1);const [de,a]=obj.lista[k].split(">");return `🔁 Busca algo que transforme <b>${EN[de][0]} ${EN[de][1]}</b> en <b>${EN[a][0]} ${EN[a][1]}</b>. (${k+1} de ${obj.lista.length})`},
+    ini(){const elec=shuffle(PARES.filter(p=>p.startsWith("electrical"))).slice(0,1),otros=shuffle(PARES.filter(p=>!p.startsWith("electrical"))).slice(0,3);obj={lista:shuffle(elec.concat(otros)),pos:0};setAdivina(false)}},
+   {k:"racha",t:"🎲 Modo adivina: acierta <b>5 seguidas</b> qué energía sale. ¡Si fallas, la racha vuelve a 0!",
+    ini(){racha=0;setAdivina(true);aleatorio()},fin(){setAdivina(false)}},
+  ]);
 });
 
 /* ================= ARRANQUE ================= */
