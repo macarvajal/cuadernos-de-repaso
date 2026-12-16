@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frikis contra el Apagón · Repaso Science Unit 4 (Energy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#1b1230; --noche2:#2c1d4d; --papel:#fdf7e8; --papel2:#f1e6c8; --tinta:#2a2238;
+  --baba:#7ddc1f; --baba2:#4f9a0c; --naranja:#ff8a1f; --naranja2:#c25f00; --rojo:#e0473c; --verde:#2f9e5b; --azul:#2a7bc0; --gris:#6d6280;
+  --casi:#e0a416; --sombra:0 6px 18px rgba(0,0,0,.3); --r:16px; --bandera:#120c22;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,"Segoe UI",Tahoma,sans-serif;color:var(--tinta);min-height:100vh;
+  background:radial-gradient(900px 500px at 85% -10%,#4a2a7a 0%,transparent 60%),radial-gradient(700px 400px at 0% 110%,#1f4d1a 0%,transparent 60%),linear-gradient(180deg,var(--noche2),var(--noche));background-attachment:fixed}
+h1,h2,h3,.comic{font-family:Bangers,Impact,"Arial Black",sans-serif;font-weight:400;letter-spacing:1px}
+button{font-family:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-size:16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--baba);color:#173100;box-shadow:0 4px 0 var(--baba2)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--baba2)}
+.btn2{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.btnA{background:var(--naranja);color:#2b1300;box-shadow:0 4px 0 var(--naranja2)}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 60px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bandera);color:#fff;box-shadow:var(--sombra);border-bottom:4px solid var(--baba)}
+header.top .in{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-family:Bangers,Impact,sans-serif;font-size:26px;margin-right:auto;white-space:nowrap;color:var(--baba);letter-spacing:1px}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;white-space:nowrap;color:#fff}
+.xpbar{width:90px;height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
+.xpbar i{display:block;height:100%;background:var(--baba)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+nav.tabs button{background:rgba(255,255,255,.12);color:#fff;min-height:44px;padding:6px 12px;font-size:14px}
+nav.tabs button.on{background:var(--baba);color:#173100}
+.card{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra);padding:18px;margin:14px 0;position:relative}
+.hidden{display:none!important}
+.grid{display:grid;gap:12px}
+.islas{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.isla{background:var(--papel);border-radius:var(--r);padding:14px;text-align:left;box-shadow:var(--sombra);min-height:130px;display:flex;flex-direction:column;gap:4px;color:var(--tinta);font-weight:600;border:3px solid transparent}
+.isla .em{font-size:34px;line-height:1}
+.isla b{font-family:Bangers,Impact,sans-serif;font-size:22px;font-weight:400;letter-spacing:.5px}
+.isla small{color:var(--gris);font-size:13px}
+.isla .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+.isla.sig{border-color:var(--baba);animation:latido 1.6s infinite}
+.isla.boss{background:linear-gradient(135deg,#3b1450,#6b1f5c);color:#fff}.isla.boss small{color:#f3d9ff}
+.isla.exp{background:linear-gradient(135deg,#5c1d10,#a8461c);color:#fff}.isla.exp small{color:#ffe3c9}
+.isla.extra{background:var(--papel2)}
+.isla.lab{background:linear-gradient(135deg,#e9ffd2,#c9f59a)}
+.golpe{animation:golpe .45s}
+@keyframes golpe{20%{transform:translateX(-8px) rotate(-8deg)}40%{transform:translateX(8px) rotate(8deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(125,220,31,.5)}}
+.saludo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.saludo .av{font-size:52px}
+.saludo p{margin:4px 0}
+.bateria{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:800}
+.bateria .cuerpo{position:relative;width:160px;height:26px;border:3px solid var(--tinta);border-radius:6px;background:#fff;overflow:hidden}
+.bateria .cuerpo::after{content:"";position:absolute;right:-9px;top:6px;width:6px;height:10px;background:var(--tinta);border-radius:2px}
+.bateria .cuerpo i{display:block;height:100%;background:linear-gradient(90deg,#f7d02c,var(--baba));transition:width .6s}
+/* juego */
+.batalla{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;flex-wrap:wrap}
+.lado{display:flex;align-items:center;gap:8px}
+.lado .em{font-size:40px}
+.hp{width:140px;height:12px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.hp i{display:block;height:100%;background:var(--rojo);transition:width .4s}
+.vidas{font-size:20px;letter-spacing:2px}
+.prog{color:#e4d8ff;font-size:14px;font-weight:700}
+.pregunta{font-size:19px;line-height:1.45}
+.pregunta .enun{font-weight:800;margin-bottom:10px}
+.visual{margin:10px 0;text-align:center;overflow-x:auto}
+.visual svg{max-width:100%;height:auto}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.ops button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f;font-size:17px;text-align:center}
+.ops button.ok{background:#c9f0d6;box-shadow:0 3px 0 var(--verde)}
+.ops button.mal{background:#f7cdc9;box-shadow:0 3px 0 var(--rojo)}
+.campos{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:800;color:var(--gris);width:100%}
+.campo .fila{display:flex;align-items:center;gap:4px}
+.campo input{width:min(360px,100%);font-size:22px;font-weight:800;padding:8px 10px;border-radius:10px;border:3px solid #d6c49a;background:#fff;color:var(--azul);font-family:inherit}
+.campo input:focus{outline:none;border-color:var(--azul)}
+.campo input.ok{border-color:var(--verde);background:#e9f9ef}
+.campo input.mal{border-color:var(--rojo);background:#fdeceb}
+.orden .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:50px;align-items:center}
+.orden .hueco{background:#fff;border:3px dashed #d6c49a;border-radius:12px;padding:8px 12px;min-height:44px;min-width:60px;font-weight:800}
+.orden .pieza{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.orden .puesta{background:#e3f0fb;color:var(--tinta);box-shadow:0 3px 0 var(--azul)}
+.orden .flecha{font-weight:900;color:var(--gris)}
+.orden .puesta.ok{background:#c9f0d6;box-shadow:0 3px 0 var(--verde)}.orden .puesta.mal{background:#f7cdc9;box-shadow:0 3px 0 var(--rojo)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+.fb.ok{background:#dff5e7;border-left:6px solid var(--verde)}
+.fb.mal{background:#fbe2df;border-left:6px solid var(--rojo)}
+.fb.casi{background:#fff3cf;border-left:6px solid var(--casi)}
+.fb.pista{background:#e3f0fb;border-left:6px solid var(--azul)}
+.fb button{min-height:44px;padding:6px 12px;font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid #e2d3aa;text-align:left;vertical-align:top}
+table.t th{background:var(--papel2)}
+.tablawrap{overflow-x:auto}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+.tag.dom{background:#c9f0d6;color:#14582f}.tag.casi{background:#ffe9a8;color:#6b4c00}.tag.rep{background:#f7cdc9;color:#7a1d15}.tag.falta{background:#e5e5e5;color:#555}
+.album{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cromo{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:var(--sombra);min-height:150px}
+.cromo .em{font-size:46px}
+.cromo.no{filter:grayscale(1);opacity:.45}
+.cromo.shiny{background:linear-gradient(135deg,#f3ffe0,#c9f59a,#f3ffe0);box-shadow:0 0 0 3px var(--baba),var(--sombra)}
+.tienda{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:#fff;border-radius:14px;padding:14px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:6px}
+.item .em{font-size:36px}
+.recordar{background:#fff;border-radius:12px;padding:12px 16px;border-left:6px solid var(--baba)}
+.estrellas{font-size:40px;letter-spacing:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:440px;width:100%;text-align:center}
+.modal .big{font-size:72px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;z-index:80;font-weight:800;box-shadow:var(--sombra);max-width:90vw;text-align:center}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.perfiles{display:flex;flex-wrap:wrap;gap:10px}
+.perfiles button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f}
+.avatares{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.avatares button{font-size:30px;background:#fff;padding:6px 10px;border:3px solid transparent}
+.avatares button.on{border-color:var(--baba)}
+input.nombre{font-size:20px;padding:10px;border-radius:10px;border:3px solid #d6c49a;width:min(320px,100%);font-family:inherit}
+.aviso{background:#fff3cf;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.reloj{font-size:30px;font-weight:900;color:#fff}
+.mini{font-size:13px;color:var(--gris)}
+h2.blanco{color:#fff;margin:22px 0 6px}
+/* traducciones */
+.tr{border-bottom:2px dotted var(--azul);cursor:help;padding:6px 0}
+body.es .tr::after{content:" (" attr(data-es) ")";font-weight:600;color:var(--gris);font-size:.85em}
+#tip{position:fixed;z-index:90;background:var(--tinta);color:#fff;padding:6px 10px;border-radius:8px;font-size:15px;font-weight:800;pointer-events:none;max-width:260px;box-shadow:var(--sombra)}
+.altavoz{min-height:44px;min-width:44px;padding:4px 10px;font-size:15px;background:#fff;box-shadow:0 2px 0 #c9b98f;margin-left:6px;vertical-align:middle}
+/* LABORATORIO (animaciones) */
+#lab{position:fixed;inset:0;background:rgba(15,8,30,.88);z-index:45;overflow-y:auto;padding:12px}
+#lab .card{max-width:900px;margin:10px auto}
+.labtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.labtop h2{margin:0;flex:1}
+.selec{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.selec button{background:#fff;color:var(--tinta);box-shadow:0 3px 0 #c9b98f;font-size:15px;min-height:44px;padding:6px 12px}
+.selec button.on{background:var(--baba);box-shadow:0 3px 0 var(--baba2)}
+.escena{background:linear-gradient(180deg,#bfe6ff,#e9f7ff 70%);border-radius:14px;border:3px solid var(--tinta);overflow:hidden}
+.escena svg{display:block;width:100%;height:auto}
+.cadena{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-weight:800;font-size:15px}
+.cadena span.p{background:#fff;border:2px solid #d6c49a;border-radius:10px;padding:5px 10px;transition:all .3s}
+.cadena span.p.luz{background:#fff6a8;border-color:var(--naranja);transform:scale(1.08);box-shadow:0 0 0 3px rgba(255,138,31,.35)}
+.cadena span.f{color:var(--gris)}
+.explica{background:#fff;border-radius:12px;padding:10px 14px;border-left:6px solid var(--naranja);min-height:54px;font-size:16px}
+.control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;font-weight:800}
+.control input[type=range]{width:200px;accent-color:var(--naranja)}
+.etq{cursor:pointer}
+.etq.brilla{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 3px #ff8a1f)}
+.maq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center;margin:14px 0}
+.maq .caja{background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px 6px;font-weight:800;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.maq .caja .em{font-size:44px;line-height:1}
+.maq .fl{font-size:28px;color:var(--naranja);font-weight:900}
+.maq .fl.mueve{animation:empuja .8s infinite}
+@keyframes empuja{50%{transform:translateX(6px)}}
+.vibra{animation:vibra .15s infinite}
+@keyframes vibra{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+@media (max-width:520px){
+  #mCasa svg{width:160px;height:auto}
+  .pregunta{font-size:17px}
+  .logo{font-size:21px}
+  .hp{width:90px}
+  header.top{position:static}
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  nav.tabs button{flex:0 0 auto}
+  .maq{grid-template-columns:1fr;}
+  .maq .fl{transform:rotate(90deg)}
+  .maq .fl.mueve{animation:none}
+  .control input[type=range]{width:100%}
+  .escena{overflow-x:auto;overflow-y:hidden}
+  .escena svg{min-width:640px}
+  .visual svg{min-width:440px}
+  #lab{padding:4px}
+  #lab .card{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">⚡ Frikis contra el Apagón</div>
+  <span class="chip" id="hJug">—</span>
+  <span class="chip" id="hOro">🔋 0</span>
+  <span class="chip" id="hRango">Novato <span class="xpbar"><i id="hXp" style="width:0"></i></span></span>
+  <button class="chip" id="bES" title="Mostrar siempre la traducción al español" style="min-height:44px">🇪🇸 ES</button>
+  <button class="chip" id="bSonido" title="Sonido" style="min-height:44px;min-width:44px">🔊</button>
+  <nav class="tabs" id="tabs">
+    <button data-go="mapa">🗺️ Mapa</button>
+    <button data-go="labmenu">🔬 Laboratorio</button>
+    <button data-go="cofre">🃏 Cromos</button>
+    <button data-go="tienda">🛒 Tienda</button>
+    <button data-go="bitacora">📒 Familia</button>
+    <button data-go="inicio">👥 Jugadores</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- INICIO / PERFILES -->
+  <section id="scrInicio" class="hidden">
+    <div class="card">
+      <h1 style="margin:0 0 6px">¡Frikis contra el Apagón!</h1>
+      <p>El mundo se ha llenado de <b>zombis y monstruos</b>. Tu pandilla de frikis resiste en la <b>Casa del Árbol</b>… pero ¡se ha quedado <b>sin energía</b>! 🧟⚡</p>
+      <p>Supera las zonas, recupera la energía de la casa y vence al <b>Devorador de Energía</b>. Repaso de <b>Science · Unit 4: <i>We use energy wisely</i></b>.</p>
+      <div id="listaPerfiles"></div>
+      <h3 style="margin:16px 0 4px">Nuevo friki</h3>
+      <input class="nombre" id="inNombre" maxlength="18" placeholder="Tu nombre de friki" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div class="avatares" id="avatares"></div>
+      <button class="btn" id="bCrear">🌳 ¡A la Casa del Árbol!</button>
+      <div class="aviso hidden" id="avisoLS">⚠️ El progreso no se guardará en este navegador (¿ventana privada?).</div>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section id="scrMapa" class="hidden">
+    <div class="card saludo">
+      <div id="mCasa" style="flex:0 0 auto"></div>
+      <div class="av" id="mAv">🧒</div>
+      <div style="flex:1;min-width:220px">
+        <h2 style="margin:0" id="mHola">¡Hola!</h2>
+        <p id="mPend"></p>
+        <div class="bateria">🌳 Energía de la Casa del Árbol <span class="cuerpo"><i id="mBat" style="width:0"></i></span> <span id="mBatTxt">0%</span></div>
+      </div>
+      <button class="btn" id="bSiguiente">▶ Siguiente reto</button>
+    </div>
+    <h2 class="blanco">Las zonas del apocalipsis</h2>
+    <div class="grid islas" id="islas"></div>
+    <h2 class="blanco">🔬 Laboratorio de inventos <small style="font-family:Nunito,sans-serif;font-size:14px;letter-spacing:0">(animaciones para entender los esquemas)</small></h2>
+    <div class="grid islas" id="labs"></div>
+    <h2 class="blanco">Más allá de la valla</h2>
+    <div class="grid islas" id="extras"></div>
+  </section>
+
+  <!-- MENÚ LAB -->
+  <section id="scrLabmenu" class="hidden">
+    <div class="card"><h2 style="margin:0">🔬 Laboratorio de inventos</h2><p class="mini">Toca un invento para ver la animación. Puedes cambiar las piezas, encender y apagar, y tocar las etiquetas para ver qué es cada cosa. Las palabras subrayadas te dan la traducción.</p></div>
+    <div class="grid islas" id="labs2"></div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="scrJuego" class="hidden">
+    <div class="batalla">
+      <div class="lado"><span class="em" id="jYo">🧒</span><div><div class="vidas" id="jVidas"></div><div class="prog" id="jProg"></div></div></div>
+      <div class="reloj hidden" id="jReloj">60</div>
+      <div class="lado"><div style="text-align:right"><b id="jEnemigo" style="color:#fff"></b><div class="hp"><i id="jHp" style="width:100%"></i></div></div><span class="em" id="jEnemEm">🧟</span></div>
+    </div>
+    <div class="card pregunta" id="jCard">
+      <div class="enun" id="qEnun"></div>
+      <div class="visual" id="qVisual"></div>
+      <div id="qResp"></div>
+      <div class="acciones">
+        <button class="btn" id="bComprobar" disabled>✔ Comprobar</button>
+        <button class="btn2" id="bPista">💡 Pista (<span id="precioPista">10</span> 🔋)</button>
+        <button class="btnA hidden" id="bContinuar">Continuar ➜</button>
+        <button class="btn2" id="bSalir" style="margin-left:auto">🏃 Salir</button>
+      </div>
+      <div id="qFb"></div>
+    </div>
+  </section>
+
+  <!-- FIN DE MISIÓN -->
+  <section id="scrFin" class="hidden">
+    <div class="card" style="text-align:center">
+      <h1 id="fTit" style="margin:0"></h1>
+      <div class="estrellas" id="fEst"></div>
+      <p id="fRes"></p>
+      <div id="fPremios"></div>
+      <div class="recordar" id="fRecordar" style="text-align:left;margin-top:12px"></div>
+      <div class="acciones" style="justify-content:center">
+        <button class="btn" id="fOtra">🔁 Otra vez</button>
+        <button class="btn2 hidden" id="fAnim">🎬 Ver la animación</button>
+        <button class="btnA" id="fMapa">🗺️ Volver al mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROMOS -->
+  <section id="scrCofre" class="hidden">
+    <div class="card"><h2 style="margin:0">🃏 Álbum de cromos</h2><p class="mini">Cada zona superada te da un cromo. Con 3 estrellas ⭐⭐⭐ (todo a la primera y sin pistas) se vuelve brillante ✨. En la Tienda puedes abrir sobres misteriosos con monstruos raros.</p></div>
+    <div class="grid album" id="album"></div>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="scrTienda" class="hidden">
+    <div class="card"><h2 style="margin:0">🛒 Tienda de la Casa del Árbol</h2><p class="mini">Gasta tus pilas 🔋 en compañeros monstruo, pintura para la casa y mejoras.</p></div>
+    <div class="grid tienda" id="tiendaItems"></div>
+  </section>
+
+  <!-- FAMILIA -->
+  <section id="scrBitacora" class="hidden">
+    <div class="card" id="bitacora"></div>
+  </section>
+</main>
+
+<!-- LABORATORIO: capa por encima de todo (no interrumpe la partida) -->
+<div id="lab" class="hidden"><div class="card">
+  <div class="labtop"><h2 id="labTit"></h2><button class="btnA" id="labCerrar">✖ Cerrar</button></div>
+  <div id="labCuerpo"></div>
+</div></div>
+
+<div id="modal" class="modal hidden"><div class="card"><div class="big" id="modEm"></div><h2 id="modTit"></h2><p id="modTxt"></p><button class="btn" id="modOk">¡Genial!</button></div></div>
+<div id="tip" class="hidden"></div>
+<canvas id="confeti"></canvas>
+<script>
+"use strict";
+/*PRIVADO*/const PRIVADO={examen:null,nombre:""};/*FIN-PRIVADO*/
+const EXAMEN=PRIVADO.examen?new Date(PRIVADO.examen+"T00:00:00"):null;
+/* ================= UTILIDADES ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function norm(s,{tildes=false}={}){
+  s=(s||"").toLowerCase().replace(/₂/g,"2").trim().replace(/[’`´]/g,"'").replace(/[‐‑–—-]/g," ").replace(/[.,;:!?¡¿"()]/g,"").replace(/\s+/g," ");
+  if(!tildes) s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  return s.trim();
+}
+/* Forma canónica de una respuesta escrita en inglés: sin artículo inicial y sin la palabra que ya da el enunciado */
+function canon(s){
+  let t=norm(s).replace(/^(the|a|an|la|el|las|los|una|un) /,"");
+  const r=t.replace(/ (energy|effect|power stations?|stations?|source|sources)$/,"");if(r!=="energy")t=r;
+  return t
+.replace(/^(energia|efecto|central) /,"").replace(/ (electrica|electrico)$/,"").trim();
+}
+function mc(correcta,distractores,n=4){
+  const set=[String(correcta)];
+  for(const d of shuffle(distractores)){const t=String(d);if(!set.some(x=>canon(x)===canon(t))&&set.length<n)set.push(t);}
+  return {options:shuffle(set),answer:String(correcta)};
+}
+const AMIGOS=["Alex","Lola","Mateo","Nora","Hugo","Vera","Leo","Carla","Dani","Irene","Bruno","Sara"];
+
+/* ================= GLOSARIO (inglés → español) ================= */
+const GLOS={
+ "energy":"energía","changes":"cambios","capacity":"capacidad","light":"luz","chemical":"química","mechanical":"mecánica","thermal":"térmica","electrical":"eléctrica",
+ "electricity":"electricidad","source":"fuente","sources":"fuentes","renewable":"renovable","non-renewable":"no renovable","fossil fuels":"combustibles fósiles",
+ "fuel":"combustible","fuels":"combustibles","coal":"carbón","natural gas":"gas natural","petroleum":"petróleo","uranium":"uranio","plutonium":"plutonio",
+ "power station":"central eléctrica","power stations":"centrales eléctricas","turbine":"turbina","turbines":"turbinas","generator":"generador","steam":"vapor de agua",
+ "flowing water":"agua en movimiento","wind":"viento","reservoirs":"embalses","solar panels":"placas solares","solar collectors":"colectores solares (calientan agua)",
+ "biomass":"biomasa","remains":"restos","living things":"seres vivos","geothermal":"geotérmica","power lines":"tendido eléctrico (cables largos)","pylon":"torre eléctrica",
+ "pylons":"torres eléctricas","store":"almacenar","stored":"almacenada","transferred":"transferida (de un objeto a otro)","transported":"transportada (de un lugar a otro)",
+ "transformed":"transformada (de un tipo a otro)","conductor":"conductor","conductors":"conductores","insulator":"aislante","insulators":"aislantes","copper":"cobre",
+ "wood":"madera","glass":"vidrio","plastic":"plástico","circuit":"circuito","switch":"interruptor","wire":"cable","wires":"cables","cell":"pila","battery":"batería",
+ "batteries":"baterías","bulb":"bombilla","light bulb":"bombilla","buzzer":"timbre (zumbador)","output device":"receptor (aparato de salida)","electric current":"corriente eléctrica",
+ "toaster":"tostadora","blender":"batidora","torch":"linterna","fan":"ventilador","effect":"efecto","heat":"calor","depletion":"agotamiento","pollution":"contaminación",
+ "carbon dioxide":"dióxido de carbono","global warming":"calentamiento global","greenhouse gases":"gases de efecto invernadero","sustainable":"sostenible",
+ "efficiently":"de forma eficiente","run out":"agotarse","replenish":"reponerse","spinning top":"peonza","rechargeable":"recargable","heating":"calefacción",
+ "devices":"aparatos","toxic":"tóxicas","smog":"nube de contaminación","temperature":"temperatura","photosynthesis":"fotosíntesis","pipes":"tuberías",
+ "rotates":"hace girar","attached":"unida","closed path":"camino cerrado","respiratory":"respiratorio","circulatory":"circulatorio","consumption":"consumo",
+ "production":"producción","distribution":"distribución","wind farm":"parque eólico","high-security facilities":"instalaciones de alta seguridad","absorb":"absorben",
+ "reservoir":"embalse","harm":"dañan","release":"liberan","releases":"libera","impacts":"impactos","efficient":"eficiente","standby":"en espera (lucecita encendida)",
+ "tides":"mareas","waves":"olas","sunlight":"luz del sol","demand":"demanda","rise":"subir","resources":"recursos","materials":"materiales","metals":"metales",
+};
+const GLOS_RE=new RegExp("\\b("+Object.keys(GLOS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-]/g,"\\-")).join("|")+")\\b","gi");
+/* Envuelve las palabras del glosario en <span class="tr"> (solo en el texto, nunca dentro de etiquetas) */
+function trad(html){
+  return String(html).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(GLOS_RE,m=>{const es=GLOS[m.toLowerCase()];return es?`<span class="tr" data-es="${esc(es)}">${m}</span>`:m})).join("");
+}
+
+/* Pone una palabra en el hueco: sin «light energy energy» y con a/an correcto */
+function sinEnergy(e,w){return /___ energy/.test(e)?String(w).replace(/ energy$/,""):w}
+function rellena(e,w){w=sinEnergy(e,w);let s=e.replace("___",w);return s.replace(/\ba (<u>)?([aeiou])/gi,(m,u,v)=>"an "+(u||"")+v)}
+const ELEC=["electricity","electrical","electric","electric energy","electrical energy","electric current"];
+/* ================= DIBUJOS SVG (para las preguntas) ================= */
+const NUM=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="14" fill="#ff8a1f" stroke="#2a2238" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">${n}</text></g>`;
+function svgTurbina(cx,cy,r,ang=0){
+  let s=`<g transform="rotate(${ang} ${cx} ${cy})">`;
+  for(let i=0;i<12;i++){const a=i*30;s+=`<path d="M${cx},${cy} L${cx+r*.95},${cy-7} Q${cx+r+4},${cy} ${cx+r*.95},${cy+9} Z" fill="#cfd6e3" stroke="#5b6478" stroke-width="1.5" transform="rotate(${a} ${cx} ${cy})"/>`}
+  return s+`<circle cx="${cx}" cy="${cy}" r="${r*.22}" fill="#8a93a8" stroke="#2a2238" stroke-width="2"/></g>`;
+}
+/* Esquema del libro «How a power station works». nums: muestra números en lugar de nombres */
+function svgCentral(nums){
+  const lab=(x,y,t,n)=>nums?NUM(x,y,n):`<g><rect x="${x-52}" y="${y-15}" width="104" height="28" rx="6" fill="#e0473c"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${t}</text></g>`;
+  return `<svg viewBox="0 0 620 230" width="620" height="230" role="img" aria-label="power station diagram" font-family="Nunito,sans-serif">
+  <rect x="6" y="70" width="132" height="110" rx="8" fill="#ddd3f0"/><text x="16" y="96" font-size="15" font-weight="800" fill="#4b2a7a">Mechanical</text><text x="16" y="114" font-size="15" font-weight="800" fill="#4b2a7a">energy from:</text>
+  <text x="20" y="136" font-size="14" fill="#2a2238">• wind</text><text x="20" y="154" font-size="14" fill="#2a2238">• flowing water</text><text x="20" y="172" font-size="14" fill="#2a2238">• steam</text>
+  <path d="M146,128 L180,128" stroke="#8b3a8b" stroke-width="4" marker-end="url(#fl1)"/>
+  <defs><marker id="fl1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8b3a8b"/></marker><marker id="fl2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7ddc1f"/></marker></defs>
+  ${svgTurbina(235,128,52,8)}
+  <rect x="235" y="122" width="105" height="12" fill="#9aa3b5"/>
+  <rect x="320" y="92" width="110" height="72" rx="10" fill="#3a3348" stroke="#c0392b" stroke-width="5"/><rect x="335" y="100" width="80" height="56" rx="6" fill="#4d4560"/>
+  <path d="M332,104 L418,104 M332,128 L418,128 M332,152 L418,152" stroke="#e0473c" stroke-width="3"/>
+  <path d="M430,120 C455,120 455,104 490,104 L520,104" stroke="#2a7bc0" stroke-width="4" fill="none"/><path d="M430,138 C455,138 455,154 490,154 L520,154" stroke="#e0473c" stroke-width="4" fill="none"/>
+  <path d="M470,129 L520,129" stroke="#7ddc1f" stroke-width="4" marker-end="url(#fl2)"/>
+  <rect x="528" y="110" width="86" height="38" rx="6" fill="#7ddc1f"/><text x="571" y="135" text-anchor="middle" font-size="${nums?22:15}" font-weight="900" fill="#173100">${nums?"3":"electricity"}</text>
+  ${lab(235,36,"turbine",1)}<path d="M235,${nums?52:52} L235,70" stroke="#2a2238" stroke-width="2"/>
+  ${lab(375,36,"generator",2)}<path d="M375,52 L375,88" stroke="#2a2238" stroke-width="2"/>
+  </svg>`;
+}
+/* Diagrama del ejercicio 5 (flowing water → … → electricity). hueco: índice que se tapa con «?» */
+const CADENA=["flowing water","mechanical energy","turbine","mechanical energy","generator","electricity"];
+function svgCadena(hueco,primera="flowing water"){
+  const c=CADENA.slice();c[0]=primera;
+  const col=["#2a7bc0","#5b2a86","#e0473c","#5b2a86","#e0473c","#4f9a0c"];
+  const pos=[[20,14],[150,74],[330,74],[330,154],[150,154],[150,224]];
+  let s=`<svg viewBox="0 0 500 270" width="500" height="270" role="img" aria-label="diagram" font-family="Nunito,sans-serif"><defs><marker id="fl3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c0392b"/></marker></defs>`;
+  const flechas=["M80,48 L80,92 L146,92","M302,92 L326,92","M400,108 L400,150","M326,172 L302,172","M210,190 L210,220"];
+  flechas.forEach(d=>s+=`<path d="${d}" stroke="#c0392b" stroke-width="3" fill="none" marker-end="url(#fl3)"/>`);
+  c.forEach((t,i)=>{const [x,y]=pos[i];const w=i===0?150:150;const q=i===hueco;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="34" rx="4" fill="${q?"#fff":col[i]}" stroke="${q?"#ff8a1f":"none"}" stroke-width="4" stroke-dasharray="${q?"7 4":""}"/><text x="${x+w/2}" y="${y+23}" text-anchor="middle" font-size="${q?24:16}" font-weight="900" fill="${q?"#ff8a1f":"#fff"}">${q?"?":t}</text>`});
+  return s+"</svg>";
+}
+/* Distribución: production → distribution → consumption */
+function svgDistrib(nums){
+  const lab=(x,y,t,n)=>nums?NUM(x,y,n):`<g><rect x="${x-50}" y="${y-15}" width="100" height="28" rx="5" fill="#3d6fb6"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${t}</text></g>`;
+  const torre=(x)=>`<g stroke="#5b6478" stroke-width="3" fill="none"><path d="M${x-16},190 L${x},92 L${x+16},190 M${x-10},150 L${x+10},150 M${x-22},112 L${x+22},112 M${x-14},130 L${x+14},130"/></g>`;
+  return `<svg viewBox="0 0 620 250" width="620" height="250" role="img" aria-label="electricity distribution" font-family="Nunito,sans-serif">
+  <rect x="0" y="190" width="620" height="60" fill="#8fd16a"/>
+  <path d="M40,190 C50,140 40,130 55,110 L85,110 C100,130 90,140 100,190 Z" fill="#c9b6a8" stroke="#6d5a50" stroke-width="2"/>
+  <rect x="100" y="150" width="60" height="40" fill="#b9b2c4" stroke="#5b6478" stroke-width="2"/><rect x="120" y="100" width="8" height="50" fill="#e0473c"/>
+  <circle cx="70" cy="95" r="12" fill="#eee"/><circle cx="80" cy="80" r="15" fill="#f4f4f4"/>
+  ${torre(230)}${torre(360)}${torre(480)}
+  <path d="M160,140 Q195,135 208,112 M252,112 Q300,130 338,112 M382,112 Q430,130 458,112 M502,112 Q530,125 548,150" stroke="#2a2238" stroke-width="2" fill="none"/>
+  <rect x="540" y="150" width="60" height="40" fill="#fff" stroke="#2a2238" stroke-width="2"/><path d="M534,150 L570,124 L606,150 Z" fill="#e0473c"/><rect x="552" y="160" width="14" height="14" fill="#fff6a8" stroke="#2a2238"/><rect x="576" y="160" width="14" height="14" fill="#fff6a8" stroke="#2a2238"/>
+  ${lab(85,40,"power station",1)}<path d="M85,56 L85,74" stroke="#2a2238" stroke-width="2"/>
+  ${lab(230,40,"pylon",2)}<path d="M230,56 L230,88" stroke="#2a2238" stroke-width="2"/>
+  ${lab(400,40,"power lines",3)}<path d="M400,56 L405,118" stroke="#2a2238" stroke-width="2"/>
+  <text x="100" y="230" text-anchor="middle" font-size="15" font-weight="900" fill="#173100">production</text><text x="360" y="230" text-anchor="middle" font-size="15" font-weight="900" fill="#173100">distribution</text><text x="570" y="230" text-anchor="middle" font-size="15" font-weight="900" fill="#173100">consumption</text>
+  </svg>`;
+}
+/* Circuito: generator (pila), switch, output device, wire. o: {sw:"on"|"off", mat:null|{n,cond}, disp:"bulb"|"motor"|"buzzer", nums, luz} */
+function svgCircuito(o={}){
+  const on=o.sw!=="off";const luz=!!o.luz;const disp=o.disp||"bulb";
+  const cable="#2a7bc0";
+  let s=`<svg viewBox="0 0 560 270" width="560" height="270" role="img" aria-label="electric circuit" font-family="Nunito,sans-serif">`;
+  // cables
+  s+=`<path d="M150,90 L150,40 L250,40 M330,40 L470,40 L470,140 M470,200 L470,240 L${o.mat?330:150},240 ${o.mat?"M230,240 L150,240":""} L150,170" stroke="${cable}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  // pila
+  s+=`<rect x="110" y="90" width="80" height="80" rx="8" fill="#2a4fa0" stroke="#2a2238" stroke-width="3"/><rect x="170" y="90" width="20" height="80" fill="#f2b632" stroke="#2a2238" stroke-width="3"/><text x="140" y="140" text-anchor="middle" font-size="30">⚡</text><text x="180" y="108" font-size="14" font-weight="900" text-anchor="middle">+</text><text x="180" y="166" font-size="16" font-weight="900" text-anchor="middle">−</text>`;
+  // interruptor
+  s+=`<rect x="240" y="44" width="100" height="10" rx="3" fill="#3a3348"/><circle cx="252" cy="40" r="8" fill="#c0392b"/><circle cx="330" cy="40" r="8" fill="#c0392b"/>`;
+  s+=on?`<path d="M252,34 L332,34" stroke="#e0473c" stroke-width="7" stroke-linecap="round"/>`:`<path d="M252,34 L318,0" stroke="#e0473c" stroke-width="7" stroke-linecap="round"/>`;
+  // receptor
+  if(disp==="bulb"){s+=`${luz?'<circle cx="470" cy="170" r="44" fill="#fff6a8" opacity=".85"/>':""}<circle cx="470" cy="158" r="22" fill="${luz?"#ffe14d":"#f4f4f4"}" stroke="#2a2238" stroke-width="3"/><rect x="460" y="178" width="20" height="22" fill="#9aa3b5" stroke="#2a2238" stroke-width="2"/><path d="M462,162 Q470,148 478,162" stroke="#7a6a50" stroke-width="2" fill="none"/>`}
+  else if(disp==="motor"){s+=`<rect x="440" y="140" width="60" height="60" rx="10" fill="#9aa3b5" stroke="#2a2238" stroke-width="3"/><text x="470" y="180" text-anchor="middle" font-size="24" font-weight="900">M</text>`}
+  else {s+=`<rect x="440" y="140" width="60" height="60" rx="30" fill="#3a3348" stroke="#2a2238" stroke-width="3"/><circle cx="470" cy="170" r="10" fill="#9aa3b5"/>${luz?'<path d="M510,150 Q522,170 510,190 M520,142 Q538,170 520,198" stroke="#ff8a1f" stroke-width="3" fill="none"/>':""}`}
+  // material en el hueco
+  if(o.mat){s+=`<rect x="228" y="222" width="104" height="36" rx="6" fill="${o.mat.c||"#ccc"}" stroke="#2a2238" stroke-width="2"/><text x="280" y="246" text-anchor="middle" font-size="14" font-weight="900" fill="#2a2238">${esc(o.mat.n)}</text>`}
+  if(o.nums){s+=NUM(80,130,1)+NUM(290,84,2)+NUM(530,140,3)+NUM(o.mat?400:300,240,4)}
+  return s+"</svg>";
+}
+
+/* ================= BANCOS DE PREGUNTAS =================
+   e: enunciado (___ = hueco) · a: respuesta · ok: otras respuestas válidas al escribir · d: distractores
+   w: por qué (en español) · solo:"mc"|"txt" · tf: verdadero/falso · orden: secuencia para ordenar · v: dibujo */
+const FORMAS=["light energy","chemical energy","mechanical energy","thermal energy","nuclear energy","electrical energy"];
+const otras=(a,lista)=>lista.filter(x=>canon(x)!==canon(a));
+const FO=(e,a,w,extra={})=>({e,a,d:otras(a,FORMAS),w,...extra});
+const PROP=["transferred","stored","transported","transformed"];
+const PR=(e,a,w)=>({e,a,d:otras(a,PROP),w});
+const EFE=["light effect","mechanical effect","heat effect","chemical effect"];
+const EF=(e,a,w,ok=[])=>({e,a,d:otras(a,EFE),w,ok});
+const CI=["generator","switch","output device","wire"];
+const RN=(n,ren,w)=>({e:`Is <b>${n}</b> a renewable or a non-renewable energy source?`,a:ren?"renewable":"non-renewable",d:[ren?"non-renewable":"renewable"],ok:ren?[]:["nonrenewable","not renewable"],w,solo:"mc2"});
+const MAT=(n,cond,w)=>({e:`Is <b>${n}</b> an electrical conductor or an insulator?`,a:cond?"conductor":"insulator",d:[cond?"insulator":"conductor"],ok:cond?["a conductor","conductors","electrical conductor"]:["an insulator","insulators","electrical insulator"],w,solo:"mc2"});
+const HAB=(t,bien,w)=>({e:`Does this <b>save</b> or <b>waste</b> energy?<br>«${t}»`,a:bien?"It saves energy ✅":"It wastes energy ❌",d:[bien?"It wastes energy ❌":"It saves energy ✅"],w,solo:"mc"});
+
+const BANCO={
+formas:[
+ {e:"Energy is the capacity to produce ___.",a:"changes",ok:["change"],d:["light","electricity","heat"],w:"La energía es la <b>capacidad de producir cambios</b>: gracias a ella los seres vivos crecen, las nubes se mueven…"},
+ {e:"Energy allows ___ in matter to take place: living things grow, clouds move, etc.",a:"changes",ok:["change"],d:["cables","sources","pipes"],w:"La energía permite que haya <b>cambios</b> (<i>changes</i>) en la materia."},
+ FO("Which form of energy is found in a light source, like the Sun?","light energy","La <b>light energy</b> (energía luminosa) es la que hay en una fuente de luz, como el Sol."),
+ FO("Plants use ___ energy to carry out photosynthesis.","light energy","Las plantas usan la <b>light energy</b> (luz) para hacer la fotosíntesis."),
+ FO("Food, fuels, cells and batteries store ___ energy.","chemical energy","Los alimentos, los combustibles, las pilas y las baterías guardan <b>chemical energy</b> (energía química)."),
+ FO("Moving objects, such as a car or a spinning top, contain ___ energy.","mechanical energy","Los objetos que se mueven (un coche, una peonza) tienen <b>mechanical energy</b> (energía mecánica)."),
+ FO("Some substances, such as uranium and plutonium, contain ___ energy.","nuclear energy","El uranio y el plutonio tienen <b>nuclear energy</b>."),
+ FO("___ energy is inside all bodies. Temperature measures it.","thermal energy","La <b>thermal energy</b> (energía térmica) está en todos los cuerpos y la mide la temperatura.",{ok:["heat","heat energy"]}),
+ FO("___ energy, or electricity, flows through cables. It makes electrical devices work.","electrical energy","La <b>electrical energy</b> (electricidad) va por los cables y hace funcionar los aparatos.",{ok:ELEC}),
+ {e:"What measures thermal energy?",a:"temperature",ok:["the temperature","a thermometer","thermometer"],d:["speed","light","electricity"],w:"La <b>temperature</b> mide la energía térmica de un cuerpo."},
+ {e:"Which substances contain nuclear energy?",a:"uranium and plutonium",d:["coal and petroleum","food and fuels","copper and glass"],w:"El <b>uranium</b> y el <b>plutonium</b> contienen energía nuclear.",solo:"mc"},
+ FO("What form of energy is stored in a bowl of salad?","chemical energy","La comida guarda <b>chemical energy</b>."),
+ FO("What form of energy does a bicycle rolling down a hill have?","mechanical energy","Todo lo que se mueve tiene <b>mechanical energy</b>."),
+ FO("What form of energy comes out of a torch that is on?","light energy","La linterna da luz: <b>light energy</b>."),
+ FO("What form of energy makes a cup of hot chocolate hot?","thermal energy","Lo caliente tiene mucha <b>thermal energy</b>; la mide la temperatura.",{ok:["heat","heat energy"],d:["light energy","nuclear energy","electrical energy"]}),
+ FO("What form of energy is stored in the batteries of a TV remote control?","chemical energy","Las pilas y baterías guardan <b>chemical energy</b>."),
+ FO("What form of energy flows through the cable of a phone charger?","electrical energy","Por los cables va la <b>electrical energy</b>.",{ok:ELEC}),
+ FO("What form of energy does a football flying through the air have?","mechanical energy","Un objeto en movimiento tiene <b>mechanical energy</b>."),
+ FO("What form of energy is stored in the petrol of a car?","chemical energy","Los combustibles (<i>fuels</i>) como la gasolina guardan <b>chemical energy</b>."),
+ FO("What form of energy is contained in the uranium of a nuclear power station?","nuclear energy","El uranio contiene <b>nuclear energy</b>."),
+ FO("What form of energy does a spinning top have?","mechanical energy","La peonza gira: se mueve, así que tiene <b>mechanical energy</b>."),
+ FO("What form of energy does a sandwich contain?","chemical energy","La comida guarda <b>chemical energy</b>."),
+ FO("What form of energy makes a TV work when you plug it in?","electrical energy","Los aparatos funcionan con <b>electrical energy</b>.",{ok:ELEC}),
+ FO("What form of energy do plants take from the Sun's rays to carry out photosynthesis?","light energy","La luz del Sol es <b>light energy</b>; la planta la usa para la fotosíntesis.",{d:["chemical energy","nuclear energy","electrical energy"]}),
+ {tf:1,e:"Thermal energy is only inside hot bodies.",a:"False",w:"Falso: la <b>thermal energy</b> está dentro de <b>todos</b> los cuerpos (all bodies), fríos o calientes."},
+ {tf:1,e:"Energy is the capacity to produce changes.",a:"True",w:"Verdadero: es la definición del libro."},
+ {tf:1,e:"Plutonium contains chemical energy.",a:"False",w:"Falso: el plutonio contiene <b>nuclear energy</b>."},
+ {tf:1,e:"Cells and batteries store chemical energy.",a:"True",w:"Verdadero: food, fuels, cells and batteries store <b>chemical energy</b>."},
+],
+propiedades:[
+ PR("A girl kicks a ball. The energy goes from her leg to the ball. Energy is…","transferred","Pasa de un <b>objeto</b> (la pierna) a otro (el balón): se <b>transfiere</b>."),
+ PR("The batteries in a TV remote control keep energy that we use later. Energy is…","stored","Se guarda para usarla después: se <b>almacena</b> (stored)."),
+ PR("Pipes carry gas from one place to another. Energy is…","transported","Va de un <b>lugar</b> a otro: se <b>transporta</b> (transported)."),
+ PR("In a fan, electrical energy changes into mechanical energy. Energy is…","transformed","Cambia de un <b>tipo</b> de energía a otro: se <b>transforma</b> (transformed)."),
+ PR("Rechargeable cells are charged at night and used the next day. Energy is…","stored","La clave es que se guarda para usarla más tarde: <b>stored</b> (como las pilas del mando en el libro)."),
+ PR("Power lines carry electricity from the power station to a city far away. Energy is…","transported","Viaja de un lugar a otro: <b>transported</b>."),
+ PR("A boy pushes a swing and it starts moving. Energy is…","transferred","Pasa del niño (un objeto) al columpio (otro objeto): <b>transferred</b>."),
+ PR("A light bulb changes electrical energy into light energy. Energy is…","transformed","Cambia de tipo (eléctrica → luminosa): <b>transformed</b>."),
+ PR("A lorry takes petrol to a petrol station in another town. Energy is…","transported","Se lleva de un lugar a otro: <b>transported</b>."),
+ PR("A cue hits a snooker ball and the ball moves. Energy is…","transferred","Pasa del taco a la bola: <b>transferred</b>."),
+ PR("The food you eat at breakfast gives you energy later in the morning. Energy is…","stored","La comida la guarda hasta que la usas: <b>stored</b>."),
+ PR("A solar panel changes light energy into electricity. Energy is…","transformed","Cambia de tipo (luminosa → eléctrica): <b>transformed</b>."),
+ PR("A blender changes electrical energy into mechanical energy. Energy is…","transformed","Cambia de tipo (eléctrica → mecánica): <b>transformed</b>."),
+ PR("Your warm hands heat a cold metal spoon. Energy is…","transferred","Pasa de tus manos (un objeto) a la cuchara (otro objeto): <b>transferred</b>."),
+ {e:"Energy can be ___ from one object to another.",a:"transferred",d:otras("transferred",PROP),w:"<b>Transferred</b>: de un objeto a otro (de la pierna al balón)."},
+ {e:"Energy can be ___ and used later.",a:"stored",d:otras("stored",PROP),w:"<b>Stored</b>: se guarda y se usa después (las pilas del mando)."},
+ {e:"Energy can be ___ from one place to another.",a:"transported",d:otras("transported",PROP),w:"<b>Transported</b>: de un lugar a otro (el gas por tuberías)."},
+ {e:"Energy can be ___ from one type of energy to another.",a:"transformed",d:otras("transformed",PROP),w:"<b>Transformed</b>: de un tipo a otro (el ventilador: eléctrica → mecánica)."},
+ {tf:1,e:"Pipes can transport the energy in gas.",a:"True",w:"Verdadero: es el ejemplo del libro de <b>transported</b>."},
+ {tf:1,e:"Energy cannot be stored.",a:"False",w:"Falso: las pilas y baterías <b>almacenan</b> energía (energy can be stored)."},
+],
+renov_tipo:[
+ RN("the Sun",true,"El Sol se renueva enseguida y no contamina: <b>renewable</b>."),
+ RN("the wind",true,"El viento es <b>renewable</b>."),
+ RN("flowing water",true,"El agua en movimiento es <b>renewable</b> (hidroeléctrica)."),
+ RN("the internal heat of the Earth",true,"El calor interno de la Tierra (geotérmica) es <b>renewable</b>."),
+ RN("biomass",true,"La biomasa (restos de seres vivos) es <b>renewable</b>."),
+ RN("sea waves",true,"Las olas son <b>renewable</b>."),
+ RN("the tides",true,"Las mareas son <b>renewable</b>."),
+ RN("coal",false,"El carbón es un combustible fósil: <b>non-renewable</b>."),
+ RN("natural gas",false,"El gas natural es un combustible fósil: <b>non-renewable</b>."),
+ RN("petroleum",false,"El petróleo es un combustible fósil: <b>non-renewable</b>."),
+ RN("uranium",false,"El uranio es un combustible nuclear: <b>non-renewable</b>."),
+ RN("plutonium",false,"El plutonio es un combustible nuclear: <b>non-renewable</b>."),
+ {e:"___ sources quickly replenish themselves and do not pollute.",a:"renewable",d:["non-renewable","fossil","nuclear"],w:"Las fuentes <b>renewable</b> se reponen rápido y no contaminan."},
+ {e:"___ sources are used faster than they replenish themselves. They will eventually run out.",a:"non-renewable",ok:["nonrenewable","non renewable","not renewable"],d:["renewable","solar","wind"],w:"Las <b>non-renewable</b> se gastan más rápido de lo que se reponen: se acabarán."},
+ {e:"Which energy sources still make up most of the energy that we use?",a:"non-renewable",ok:["nonrenewable","non renewable","fossil fuels","non-renewable sources"],d:["renewable"],w:"Por desgracia, las <b>non-renewable</b> siguen siendo la mayor parte de la energía que usamos.",solo:"mc2"},
+ {e:"Which energy sources alone cannot meet the growing energy demand?",a:"renewable",d:["non-renewable"],w:"Las <b>renewable</b>, solas, aún no bastan para toda la energía que necesitamos.",solo:"mc2"},
+ {e:"Energy ___ are the resources that we use to produce electricity.",a:"sources",ok:["source","energy sources"],d:["cables","circuits","effects"],w:"Las <b>energy sources</b> son los recursos que usamos para producir electricidad."},
+ {e:"There are two types of energy sources: renewable and ___.",a:"non-renewable",ok:["nonrenewable","non renewable","not renewable"],d:["electrical","sustainable","mechanical"],w:"Hay dos tipos: <b>renewable</b> y <b>non-renewable</b>."},
+ {tf:1,e:"Renewable energy sources pollute the environment.",a:"False",w:"Falso: las renovables <b>do not pollute</b>."},
+ {tf:1,e:"Non-renewable sources will eventually run out.",a:"True",w:"Verdadero: se usan más rápido de lo que se reponen."},
+ {tf:1,e:"Coal is a renewable energy source.",a:"False",w:"Falso: el carbón es un combustible fósil, <b>non-renewable</b>."},
+],
+fuentes:[
+ {e:"Solar panels use ___ energy from the Sun to produce electricity.",a:"light energy",d:["thermal energy","chemical energy","nuclear energy"],w:"Las <b>solar panels</b> (photovoltaic panels) usan la <b>light energy</b> del Sol."},
+ {e:"Solar collectors use ___ energy from the Sun to heat water and for heating.",a:"thermal energy",d:["light energy","chemical energy","nuclear energy"],w:"Los <b>solar collectors</b> usan la <b>thermal energy</b> (calor) del Sol para calentar agua."},
+ {e:"Flowing water has mechanical energy, called ___ energy.",a:"hydroelectric",ok:["hydroelectric energy","hydro electric"],d:["geothermal","wind","nuclear"],w:"La energía del agua en movimiento se llama <b>hydroelectric energy</b>."},
+ {e:"Hydroelectric power stations produce electricity from water that falls from ___.",a:"reservoirs",ok:["reservoir","a reservoir"],d:["clouds","pipes","pylons"],w:"El agua cae de los <b>reservoirs</b> (embalses)."},
+ {e:"Wind contains mechanical energy. This is called ___ energy.",a:"wind",ok:["wind energy"],d:["solar","hydroelectric","geothermal"],w:"La energía del viento es <b>wind energy</b>."},
+ {e:"Wind ___ use the wind to produce electricity in wind power stations.",a:"turbines",ok:["turbine"],d:["panels","pylons","reservoirs"],w:"Los molinos son <b>wind turbines</b>."},
+ {e:"A place with lots of wind turbines is called a wind ___.",a:"farm",ok:["farms","wind farm"],d:["garden","factory","reservoir"],w:"Es un <b>wind farm</b> (parque eólico)."},
+ {e:"The interior of the Earth has a lot of thermal energy. This is called ___ energy.",a:"geothermal",ok:["geothermal energy","geo thermal"],d:["hydroelectric","nuclear","chemical"],w:"El calor del interior de la Tierra es <b>geothermal energy</b>."},
+ {e:"Geothermal energy is used to produce electricity or to heat ___.",a:"water",d:["coal","uranium","the wind"],w:"La geotérmica sirve para producir electricidad o calentar <b>water</b>."},
+ {e:"Biomass is the remains of ___.",a:"living things",ok:["living beings","living organisms","plants and animals","animals and plants"],d:["rocks","metals","plastic"],w:"La <b>biomass</b> son los restos de <b>living things</b> (seres vivos)."},
+ {e:"Biomass contains ___ energy.",a:"chemical energy",d:["nuclear energy","light energy","electrical energy"],w:"La biomasa guarda <b>chemical energy</b>."},
+ {e:"We use biomass to produce electricity. We can also use it as fuel for ___.",a:"cars",ok:["car","vehicles"],d:["phones","pylons","solar panels"],w:"La biomasa también es combustible para <b>cars</b>."},
+ {e:"Fossil fuels are coal, natural gas and ___.",a:"petroleum",ok:["oil"],d:["uranium","wood","biomass"],w:"Los <b>fossil fuels</b> son coal, natural gas y <b>petroleum</b>."},
+ {e:"Thermal power stations use the ___ energy of fossil fuels to produce electricity.",a:"chemical energy",d:["nuclear energy","light energy","mechanical energy"],w:"Las centrales térmicas usan la <b>chemical energy</b> de los combustibles fósiles."},
+ {e:"Fossil fuels produce large amounts of ___ that pollute the atmosphere.",a:"carbon dioxide",ok:["co2","co 2"],d:["oxygen","water","nitrogen"],w:"Producen mucho <b>carbon dioxide</b> (CO₂)."},
+ {e:"Nuclear fuels are uranium and ___.",a:"plutonium",d:["coal","copper","petroleum"],w:"Los <b>nuclear fuels</b> son uranium y <b>plutonium</b>."},
+ {e:"The waste from nuclear power stations has to be stored in ___ facilities.",a:"high-security",ok:["high security"],d:["low-security","open-air","normal"],w:"Los residuos nucleares se guardan en instalaciones de <b>high-security</b>."},
+ {e:"We also use fossil fuels for transport and for ___.",a:"heating",ok:["heat"],d:["photosynthesis","cooling the Earth","making wind"],w:"Usamos los combustibles fósiles para el transporte y la <b>heating</b> (calefacción)."},
+ {e:"Which energy source produces waste that must be stored in high-security facilities?",a:"nuclear fuels",ok:["nuclear fuel","uranium","nuclear"],d:["fossil fuels","biomass","the wind"],w:"Los <b>nuclear fuels</b>: sus residuos son peligrosos.",solo:"mc"},
+ {e:"The movement of sea waves and the rise and fall of the ___ are also sources of energy.",a:"tides",ok:["tide"],d:["clouds","rocks","pylons"],w:"Las olas y las <b>tides</b> (mareas) también son fuentes de energía (renovables)."},
+ {e:"Which renewable source is the remains of living things?",a:"biomass",d:["the Sun","geothermal energy","the wind"],w:"Es la <b>biomass</b> (restos de seres vivos, con chemical energy)."},
+ {e:"Nuclear fuels have a ___ amount of energy.",a:"large",ok:["big","huge","great"],d:["small","tiny","zero"],w:"Los combustibles nucleares tienen <b>a large amount of energy</b>."},
+ {e:"Which fossil fuel is a black rock that we dig out of mines?",a:"coal",d:["natural gas","uranium","biomass"],w:"Es el <b>coal</b> (carbón)."},
+],
+central:[
+ {e:"Which power stations use water to produce electricity?",a:"hydroelectric power stations",ok:["hydroelectric","hydroelectric power station"],d:["wind power stations","thermal power stations","nuclear power stations"],w:"Las <b>hydroelectric power stations</b> usan el agua."},
+ {e:"Which power stations use the wind to produce electricity?",a:"wind power stations",ok:["wind","wind power station","wind farm","wind farms"],d:["hydroelectric power stations","thermal power stations","solar power stations"],w:"Las <b>wind power stations</b> (wind farms) usan el viento."},
+ {e:"Which power stations burn coal, natural gas or petroleum?",a:"thermal power stations",ok:["thermal","thermal power station"],d:["nuclear power stations","geothermal power stations","wind power stations"],w:"Las <b>thermal power stations</b> usan combustibles fósiles."},
+ {e:"Which power stations use uranium or plutonium?",a:"nuclear power stations",ok:["nuclear","nuclear power station"],d:["thermal power stations","biomass power stations","hydroelectric power stations"],w:"Las <b>nuclear power stations</b> usan combustibles nucleares."},
+ {e:"Which power stations use the internal heat of the Earth?",a:"geothermal power stations",ok:["geothermal","geothermal power station"],d:["thermal power stations","nuclear power stations","solar power stations"],w:"Las <b>geothermal power stations</b> usan el calor del interior de la Tierra."},
+ {e:"Which power stations use the remains of living things?",a:"biomass power stations",ok:["biomass","biomass power station"],d:["solar power stations","geothermal power stations","wind power stations"],w:"Las <b>biomass power stations</b>."},
+ {e:"In which power stations do panels produce electricity when sunlight shines on them?",a:"solar power stations",ok:["solar","solar power station","photovoltaic"],d:["wind power stations","geothermal power stations","thermal power stations"],w:"En las <b>solar power stations</b>, las placas producen electricidad con la luz del Sol."},
+ {e:"Thermal and nuclear power stations use fuels to heat water and produce ___.",a:"steam",ok:["water vapour","vapour","water vapor","vapor"],d:["smoke","ice","wind"],w:"Calientan agua para producir <b>steam</b> (vapor)."},
+ {e:"___ use energy sources to produce electricity.",a:"power stations",ok:["power station"],d:["pylons","power lines","switches"],w:"Las <b>power stations</b> (centrales eléctricas) producen la electricidad."},
+ {e:"What is the function of steam in a thermal power station?",a:"Its mechanical energy rotates the turbine",d:["It cools down the generator","It carries electricity to our homes","It stores the electricity"],w:"El vapor sale con fuerza: su <b>mechanical energy</b> hace girar la <b>turbine</b>.",solo:"mc"},
+ {e:"Which power station does NOT need a turbine?",a:"a solar power station",ok:["solar","solar power station"],d:["a hydroelectric power station","a wind power station","a thermal power station"],w:"En la <b>solar</b> no hay turbina: las placas producen electricidad directamente con la luz."},
+ {e:"Which fuel can a nuclear power station use?",a:"uranium",ok:["plutonium","uranium and plutonium"],d:["coal","natural gas","biomass"],w:"Las nucleares usan <b>uranium</b> o plutonium."},
+ {e:"What does a thermal power station burn to heat the water?",a:"fossil fuels",ok:["coal","natural gas","petroleum","fossil fuel","oil","fuel","fuels"],d:["uranium","the wind","sunlight"],w:"Quema <b>fossil fuels</b> (coal, natural gas, petroleum)."},
+ {tf:1,e:"Nuclear power stations burn coal.",a:"False",w:"Falso: las nucleares usan <b>uranium</b> o <b>plutonium</b>; el carbón lo usan las térmicas."},
+ {tf:1,e:"Hydroelectric power stations use water that falls from reservoirs.",a:"True",w:"Verdadero."},
+ {tf:1,e:"Thermal and nuclear power stations both produce steam.",a:"True",w:"Verdadero: calientan agua y producen vapor que mueve la turbina."},
+],
+generador:[
+ {e:"In a power station, mechanical energy from water, wind or steam rotates the ___.",a:"turbine",ok:["turbines"],d:["generator","pylon","switch"],w:"La energía mecánica hace girar la <b>turbine</b>."},
+ {e:"The turbine is attached to a ___, which produces electricity.",a:"generator",d:["reservoir","pylon","switch"],w:"La turbina está unida al <b>generator</b>, que produce la electricidad."},
+ {e:"What does the generator of a power station produce?",a:"electricity",ok:ELEC,d:["steam","wind","coal"],w:"El <b>generator</b> produce <b>electricity</b>."},
+ {e:"What type of energy rotates the turbine?",a:"mechanical energy",d:otras("mechanical energy",FORMAS),w:"La <b>mechanical energy</b> del agua, del viento o del vapor."},
+ {e:"Which of these can NOT rotate the turbine of a power station?",a:"sunlight",d:["wind","flowing water","steam"],w:"Las turbinas las mueven el <b>wind</b>, el <b>flowing water</b> o el <b>steam</b>. La luz del sol se usa en las placas solares, sin turbina.",solo:"mc"},
+ {orden:["flowing water","mechanical energy","turbine","mechanical energy","generator","electricity"],e:"Put the diagram in order (hydroelectric power station).",w:"flowing water → mechanical energy → turbine → mechanical energy → generator → electricity."},
+ {orden:["wind","mechanical energy","turbine","mechanical energy","generator","electricity"],e:"Put the diagram in order (wind power station).",w:"wind → mechanical energy → turbine → mechanical energy → generator → electricity."},
+ {orden:["burning coal","the water is heated","steam","turbine","generator","electricity"],e:"Put the steps in order (thermal power station).",w:"Se quema carbón → se calienta el agua → vapor → turbina → generador → electricidad."},
+ {orden:["turbine","generator","electricity"],e:"Put in order: what happens inside a power station?",w:"La <b>turbine</b> gira, mueve el <b>generator</b> y este produce <b>electricity</b>."},
+ {e:"Look at the diagram. What is number <b>1</b>?",a:"turbine",d:["generator","electricity","pylon"],v:()=>svgCentral(true),w:"El 1 es la <b>turbine</b>: la mueve la energía mecánica."},
+ {e:"Look at the diagram. What is number <b>2</b>?",a:"generator",d:["turbine","electricity","switch"],v:()=>svgCentral(true),w:"El 2 es el <b>generator</b>, unido a la turbina."},
+ {e:"Look at the diagram. What comes out at number <b>3</b>?",a:"electricity",ok:ELEC,d:["steam","water","wind"],v:()=>svgCentral(true),w:"Sale <b>electricity</b>."},
+ {e:"Which word goes in the box with the <b>?</b>",a:"turbine",d:["generator","electricity","steam"],v:()=>svgCadena(2),w:"Después de la energía mecánica va la <b>turbine</b>.",solo:"txt"},
+ {e:"Which word goes in the box with the <b>?</b>",a:"generator",d:["turbine","electricity","steam"],v:()=>svgCadena(4),w:"La turbina mueve el <b>generator</b>.",solo:"txt"},
+ {e:"Which word goes in the box with the <b>?</b>",a:"electricity",ok:ELEC,d:["turbine","generator","steam"],v:()=>svgCadena(5),w:"El generador produce <b>electricity</b>.",solo:"txt"},
+ {e:"Which words go in the box with the <b>?</b>",a:"mechanical energy",d:["light energy","electricity","steam"],v:()=>svgCadena(1),w:"El agua en movimiento tiene <b>mechanical energy</b>.",solo:"txt"},
+ {e:"In solar power stations, solar panels produce electricity when ___ shines on them.",a:"sunlight",ok:["the sun","sun","light","the sunlight"],d:["steam","the wind","the moon"],w:"Las placas producen electricidad cuando les da la <b>sunlight</b> (light energy)."},
+ {tf:1,e:"The turbine produces the electricity.",a:"False",w:"Falso: la turbina gira; quien produce la electricidad es el <b>generator</b>."},
+ {tf:1,e:"Mechanical energy from water, wind or steam rotates the turbine.",a:"True",w:"Verdadero: es lo que dice el esquema del libro."},
+],
+distribucion:[
+ {e:"Power stations cannot ___ the electricity that they produce.",a:"store",d:["send","produce","sell"],w:"Las centrales <b>no pueden almacenar</b> (cannot store) la electricidad: se envía en el momento."},
+ {e:"Which stage comes between production and consumption?",a:"distribution",d:["depletion","generation","pollution"],w:"production → <b>distribution</b> → consumption."},
+ {e:"Electricity travels through long wires called ___.",a:"power lines",ok:["power line","powerlines"],d:["pipes","pylons","turbines"],w:"Los cables largos son las <b>power lines</b>."},
+ {e:"The tall metal towers that hold the power lines are called ___.",a:"pylons",ok:["pylon"],d:["turbines","generators","reservoirs"],w:"Son los <b>pylons</b> (torres eléctricas)."},
+ {orden:["production","distribution","consumption"],e:"Put the stages of electricity's journey in order.",w:"<b>production</b> (central) → <b>distribution</b> (power lines) → <b>consumption</b> (casas e industrias)."},
+ {orden:["power station","pylons and power lines","homes and industries"],e:"Put in order: how does electricity reach our homes?",w:"De la <b>power station</b>, por las <b>power lines</b> (sujetas por <b>pylons</b>), a las <b>homes and industries</b>."},
+ {e:"Which stage happens in our homes and industries, where we use the electricity?",a:"consumption",d:["production","distribution","generation"],w:"Usar la electricidad es la <b>consumption</b> (consumo)."},
+ {e:"Which stage happens in the power station?",a:"production",d:["consumption","distribution","depletion"],w:"En la central se produce: <b>production</b>."},
+ {e:"Electricity is travelling through the power lines. Which stage is this?",a:"distribution",d:["production","consumption","depletion"],w:"Llevarla por los cables es la <b>distribution</b>."},
+ {e:"Companies are now working on developing ___ and other systems for storing electrical energy.",a:"batteries",ok:["battery"],d:["pylons","turbines","reservoirs"],w:"Se están desarrollando <b>batteries</b> para guardar la electricidad."},
+ {e:"Power lines carry electricity from the power station to the ___ or industries that use it.",a:"homes",ok:["home","houses","house"],d:["reservoirs","mines","turbines"],w:"A las <b>homes</b> (casas) o industrias."},
+ {e:"Look at the drawing. What is number <b>1</b>?",a:"power station",ok:["a power station","power stations"],d:["pylon","power lines","house"],v:()=>svgDistrib(true),w:"El 1 es la <b>power station</b> (production)."},
+ {e:"Look at the drawing. What is number <b>2</b>?",a:"pylon",ok:["pylons","a pylon"],d:["power station","power lines","turbine"],v:()=>svgDistrib(true),w:"El 2 es un <b>pylon</b> (torre eléctrica)."},
+ {e:"Look at the drawing. What is number <b>3</b>?",a:"power lines",ok:["power line"],d:["pylon","pipes","generator"],v:()=>svgDistrib(true),w:"El 3 son las <b>power lines</b>."},
+ {tf:1,e:"Power stations keep electricity in big tanks until we need it.",a:"False",w:"Falso: las centrales <b>cannot store</b> la electricidad."},
+ {e:"How does electricity reach our homes?",a:"Through power lines held by pylons",d:["Through gas pipes","In lorries full of batteries","Through the air from the Sun"],w:"Viaja por las <b>power lines</b>, sujetas por <b>pylons</b>.",solo:"mc"},
+],
+conductores:[
+ MAT("copper",true,"El cobre es un metal: <b>conductor</b>. Los cables se hacen de cobre."),
+ MAT("iron",true,"El hierro es un metal: <b>conductor</b>."),
+ MAT("aluminium",true,"El aluminio es un metal: <b>conductor</b>."),
+ MAT("steel",true,"El acero es un metal: <b>conductor</b>."),
+ MAT("silver",true,"La plata es un metal: <b>conductor</b>."),
+ MAT("gold",true,"El oro es un metal: <b>conductor</b>."),
+ MAT("wood",false,"La madera es <b>insulator</b>."),
+ MAT("plastic",false,"El plástico es <b>insulator</b>."),
+ MAT("glass",false,"El vidrio es <b>insulator</b>."),
+ MAT("rubber",false,"La goma es <b>insulator</b>."),
+ MAT("paper",false,"El papel es <b>insulator</b>."),
+ {e:"Conductors are materials that let electricity ___ through them easily.",a:"pass",ok:["flow","go"],d:["stop","burn","stay"],w:"Los <b>conductors</b> dejan <b>pasar</b> la electricidad con facilidad."},
+ {e:"Most ___, such as copper, are good electrical conductors.",a:"metals",ok:["metal"],d:["plastics","rocks","liquids"],w:"La mayoría de los <b>metals</b> son buenos conductores."},
+ {e:"Wood, plastic and glass are electrical ___.",a:"insulators",ok:["insulator"],d:["conductors","generators","switches"],w:"Son <b>insulators</b>: no dejan pasar la electricidad."},
+ {e:"Materials that do not allow electricity to pass through them are called ___.",a:"insulators",ok:["insulator"],d:["conductors","circuits","generators"],w:"Son los <b>insulators</b> (aislantes)."},
+ {e:"Materials that let electricity pass through them easily are called ___.",a:"conductors",ok:["conductor"],d:["insulators","switches","sources"],w:"Son los <b>conductors</b>."},
+ {e:"Why are electric cables covered with plastic?",a:"Because plastic is an insulator and protects us",d:["Because plastic is a good conductor","Because plastic makes electricity faster","Because plastic stores electricity"],w:"El plástico es <b>insulator</b>: no deja pasar la corriente y así no nos da calambre.",solo:"mc"},
+ {e:"The metal inside electric wires is usually ___.",a:"copper",d:["wood","glass","plastic"],w:"Los cables suelen ser de <b>copper</b> (cobre), un buen conductor."},
+ {tf:1,e:"Glass is a good electrical conductor.",a:"False",w:"Falso: el vidrio es <b>insulator</b>."},
+ {tf:1,e:"Copper is a good electrical conductor.",a:"True",w:"Verdadero: como casi todos los metales."},
+],
+circuito:[
+ {e:"An electric circuit is a ___ path around which electricity can flow.",a:"closed",d:["open","broken","straight"],w:"Un circuito es un <b>closed path</b> (camino cerrado): si se abre, la corriente no pasa."},
+ {e:"The electricity that flows through wires and electrical devices is called electric ___.",a:"current",d:["light","circuit","source"],w:"Es la <b>electric current</b> (corriente eléctrica)."},
+ {e:"Which component provides the electrical energy in a circuit?",a:"generator",ok:["the generator","a cell","cell","battery","a battery","cells"],d:otras("generator",CI),w:"El <b>generator</b> (una pila o una batería) da la energía."},
+ {e:"Which component turns a circuit on or off?",a:"switch",ok:["a switch","the switch"],d:otras("switch",CI),w:"El <b>switch</b> (interruptor) enciende y apaga."},
+ {e:"Which component conducts the current and is usually made of copper?",a:"wire",ok:["wires","cable","cables"],d:otras("wire",CI),w:"El <b>wire</b> (cable) conduce la corriente."},
+ {e:"Which component transforms electrical energy into light, sound, movement, etc.?",a:"output device",ok:["output devices"],d:otras("output device",CI),w:"El <b>output device</b> (bombilla, timbre, motor…)."},
+ {e:"A light bulb, a buzzer and a motor are examples of ___.",a:"output devices",ok:["output device"],d:["generators","switches","wires"],w:"Son <b>output devices</b>."},
+ {e:"A cell or a battery is an example of a ___.",a:"generator",d:["switch","output device","wire"],w:"Las pilas y baterías son <b>generators</b>."},
+ {e:"In a solar street light, which part is the generator?",a:"the solar panel",ok:["solar panel","solar panels","panel","the panel"],d:["the lamp","the pole","the switch"],w:"En la farola solar, el <b>generator</b> es la <b>solar panel</b>: produce la electricidad (ejercicio 7 del libro)."},
+ {e:"In a solar street light, which part is the output device?",a:"the lamp",ok:["lamp","light bulb","bulb","the light bulb","the bulb","light"],d:["the solar panel","the pole","the Sun"],w:"El <b>output device</b> es la <b>lamp</b> (bombilla): transforma la electricidad en luz."},
+ {e:"Electrical devices have electric ___ inside them.",a:"circuits",ok:["circuit"],d:["reservoirs","turbines","pylons"],w:"Dentro de los aparatos hay <b>electric circuits</b>."},
+ {e:"Look at the circuit. What is number <b>1</b>?",a:"generator",ok:["cell","a cell","battery","a battery"],d:otras("generator",CI),v:()=>svgCircuito({nums:true,luz:true}),w:"El 1 es el <b>generator</b> (una pila)."},
+ {e:"Look at the circuit. What is number <b>2</b>?",a:"switch",d:otras("switch",CI),v:()=>svgCircuito({nums:true,luz:true}),w:"El 2 es el <b>switch</b>."},
+ {e:"Look at the circuit. What is number <b>3</b>?",a:"output device",ok:["bulb","light bulb","a light bulb","a bulb"],d:otras("output device",CI),v:()=>svgCircuito({nums:true,luz:true}),w:"El 3 es el <b>output device</b> (una bombilla)."},
+ {e:"Look at the circuit. What is number <b>4</b>?",a:"wire",ok:["wires","cable"],d:otras("wire",CI),v:()=>svgCircuito({nums:true,luz:true}),w:"El 4 es el <b>wire</b>."},
+ {tf:1,e:"If the switch is open, the electric current flows.",a:"False",w:"Falso: con el interruptor abierto el circuito no está cerrado y la corriente <b>no pasa</b>."},
+ {tf:1,e:"An electric circuit is made up of several components connected together by wires.",a:"True",w:"Verdadero."},
+],
+efectos:[
+ EF("Electric current makes a bulb shine. Which effect is this?","light effect","Produce luz: <b>light effect</b>."),
+ EF("Electric current makes a torch shine. Which effect is this?","light effect","Produce luz: <b>light effect</b>."),
+ EF("Electric current passes through the screen of a tablet. Which effect does it cause?","light effect","La pantalla da luz: <b>light effect</b>."),
+ EF("Electric current makes the blades of a blender rotate. Which effect is this?","mechanical effect","Hace girar un motor: <b>mechanical effect</b>."),
+ EF("Electric current passes through a fan. Which effect does it cause?","mechanical effect","El ventilador gira: <b>mechanical effect</b>."),
+ EF("Electric current makes an electric drill turn. Which effect is this?","mechanical effect","Gira un motor: <b>mechanical effect</b>."),
+ EF("Electric current heats the bread in a toaster. Which effect is this?","heat effect","Calienta: <b>heat effect</b>.",["thermal","thermal effect","heating"]),
+ EF("Electric current passes through an iron. Which effect does it cause?","heat effect","La plancha se calienta: <b>heat effect</b>.",["thermal","thermal effect","heating"]),
+ EF("Electric current makes an electric heater warm. Which effect is this?","heat effect","Calienta: <b>heat effect</b>.",["thermal","thermal effect","heating"]),
+ EF("Electric current makes an electric kettle boil the water. Which effect is this?","heat effect","Calienta el agua: <b>heat effect</b>.",["thermal","thermal effect","heating"]),
+ EF("Electric current charges rechargeable cells and batteries. Which effect is this?","chemical effect","Provoca cambios químicos: <b>chemical effect</b>."),
+ EF("You plug in your phone to charge its battery. Which effect does the current cause in the battery?","chemical effect","Cargar una batería es un <b>chemical effect</b>."),
+ {e:"Electrical devices transform electricity into other forms of ___.",a:"energy",d:["matter","current","sources"],w:"Los aparatos transforman la electricidad en otras formas de <b>energy</b>: son los <b>effects</b>."},
+ {e:"Electric current can rotate a ___, like in a blender.",a:"motor",ok:["motors","an engine","engine"],d:["bulb","cell","switch"],w:"Hace girar un <b>motor</b>: mechanical effect."},
+ {e:"When an electric current passes through an iron, it causes a ___ effect.",a:"heat",ok:["heat effect","thermal","heating"],d:["light","mechanical","chemical"],w:"La plancha calienta: <b>heat effect</b>."},
+ {e:"When an electric current passes through a fan, it causes a ___ effect.",a:"mechanical",ok:["mechanical effect"],d:["heat","light","chemical"],w:"El ventilador se mueve: <b>mechanical effect</b>."},
+ {e:"When an electric current passes through the screen of a tablet, it causes a ___ effect.",a:"light",ok:["light effect"],d:["heat","mechanical","chemical"],w:"La pantalla brilla: <b>light effect</b>."},
+ {e:"Electric current can cause chemical changes, like in ___ cells and batteries.",a:"rechargeable",d:["solar","dead","plastic"],w:"En las pilas y baterías <b>rechargeable</b>: chemical effect."},
+],
+problemas:[
+ {e:"Coal, petroleum and natural gas have taken millions of ___ to form.",a:"years",ok:["year"],d:["days","hours","weeks"],w:"Han tardado <b>millions of years</b> en formarse: por eso se agotan."},
+ {e:"If we keep using non-renewable resources at the current rate, they will eventually ___.",a:"run out",ok:["finish","be used up","run out of"],d:["replenish","grow","get cleaner"],w:"Se acabarán: <b>run out</b>. Es el <b>depletion of resources</b>."},
+ {e:"When we use up natural resources, it is called the ___ of resources.",a:"depletion",d:["pollution","distribution","production"],w:"Es el <b>depletion</b> (agotamiento) de los recursos."},
+ {e:"Burning fossil fuels releases ___ into the atmosphere. These cause pollution.",a:"gases",ok:["gas","gasses"],d:["water","light","oxygen"],w:"Quemar combustibles fósiles libera <b>gases</b> que contaminan."},
+ {e:"Which gas is the main cause of global warming?",a:"carbon dioxide",ok:["co2","co 2"],d:["oxygen","nitrogen","water vapour"],w:"El <b>carbon dioxide</b> (CO₂) es la causa principal del calentamiento global."},
+ {e:"Carbon dioxide is the main cause of global ___.",a:"warming",d:["cooling","pollution","demand"],w:"<b>Global warming</b>: el calentamiento global."},
+ {e:"Breathing polluted air is bad for our respiratory and ___ systems.",a:"circulatory",d:["digestive","reproductive","skeletal"],w:"Daña los aparatos <b>respiratory</b> y <b>circulatory</b>."},
+ {e:"Polluted rainwater contains ___ substances that harm living things.",a:"toxic",d:["healthy","sweet","renewable"],w:"La lluvia contaminada lleva sustancias <b>toxic</b> (tóxicas)."},
+ {e:"Greenhouse gases absorb ___. This causes the Earth's temperature to rise.",a:"heat",ok:["the heat"],d:["light","water","electricity"],w:"Los gases de efecto invernadero absorben <b>heat</b> y la temperatura sube."},
+ {e:"What happens when greenhouse gases absorb heat?",a:"The Earth's temperature rises",d:["The Earth's temperature falls","Fossil fuels replenish themselves","Power stations store electricity"],w:"La temperatura de la Tierra <b>sube</b> (rises): global warming.",solo:"mc"},
+ {e:"The dirty, polluted air we sometimes see over big cities is called ___.",a:"smog",d:["steam","clouds","biomass"],w:"Es el <b>smog</b>: niebla de contaminación."},
+ {e:"Why does burning fossil fuels contribute to global warming?",a:"It releases carbon dioxide, a greenhouse gas that absorbs heat",d:["It produces oxygen that cools the Earth","It uses up all the wind","It makes the power lines hotter"],w:"Al quemarlos se libera <b>carbon dioxide</b>, un gas de efecto invernadero que absorbe calor → la Tierra se calienta.",solo:"mc"},
+ {e:"The production, distribution and consumption of energy cause serious ___.",a:"problems",ok:["problem"],d:["benefits","colours","songs"],w:"Causan <b>serious problems</b>: agotamiento y contaminación."},
+ {e:"Burning fossil fuels releases gases that pollute the ___.",a:"atmosphere",ok:["air","the air"],d:["reservoirs","circuits","biomass"],w:"<b>Pollution of the atmosphere</b>."},
+ {e:"Gases from cars and power stations make the air dirty. This is called air ___.",a:"pollution",d:["depletion","distribution","consumption"],w:"Es la <b>pollution</b> (contaminación)."},
+ {e:"Greenhouse gases absorb heat and the Earth gets warmer. This is called the ___ effect.",a:"greenhouse",d:["light","heat","chemical"],w:"Es el <b>greenhouse effect</b> (efecto invernadero)."},
+ {tf:1,e:"Coal and petroleum form again in a few years.",a:"False",w:"Falso: tardan <b>millones de años</b> en formarse."},
+ {tf:1,e:"Polluted rainwater harms living things.",a:"True",w:"Verdadero: lleva sustancias tóxicas."},
+],
+sostenible:[
+ {e:"Energy is ___ when it is produced and used in a way that causes the minimum negative impacts.",a:"sustainable",d:["fossil","nuclear","toxic"],w:"Es <b>sustainable</b> (sostenible): el mínimo daño posible."},
+ {e:"Governments can promote the use of ___ energy sources for electricity, transport, etc.",a:"renewable",d:["non-renewable","fossil","nuclear"],w:"Los gobiernos deben promover las fuentes <b>renewable</b>."},
+ {e:"People should use energy ___ in their daily activities.",a:"efficiently",ok:["efficient","wisely"],d:["quickly","more","badly"],w:"Usar la energía <b>efficiently</b> (de forma eficiente)."},
+ {e:"Turn off ___ when not in use.",a:"devices",ok:["device","the devices","appliances","lights","the lights"],d:["windows","pylons","reservoirs"],w:"<b>Turn off devices when not in use.</b>"},
+ {e:"Cycle, use public ___ or walk.",a:"transport",d:["heating","pylons","batteries"],w:"<b>Cycle, use public transport or walk.</b>"},
+ {e:"Choose energy-___ products at home.",a:"efficient",d:["expensive","heavy","fossil"],w:"<b>Choose energy-efficient products at home</b> (como las bombillas LED)."},
+ {e:"Use heating and air ___ systems correctly.",a:"conditioning",d:["pollution","current","pressure"],w:"<b>Use heating and air conditioning systems correctly.</b>"},
+ {e:"Use energy from ___ sources, for example solar panels on the roof.",a:"renewable",d:["non-renewable","fossil","toxic"],w:"<b>Use energy from renewable sources.</b>"},
+ HAB("Turning off the TV when nobody is watching it",true,"Apagar lo que no se usa ahorra energía."),
+ HAB("Walking or cycling to school",true,"Ir andando o en bici no gasta combustible."),
+ HAB("Taking the bus instead of going by car",true,"El transporte público ahorra energía."),
+ HAB("Replacing old light bulbs with energy-efficient ones",true,"Los productos eficientes gastan menos."),
+ HAB("Turning off the computer when you finish using it",true,"Apagar lo que no se usa ahorra energía."),
+ HAB("Turning off the lights when you leave a room",true,"Apagar lo que no se usa ahorra energía."),
+ HAB("Leaving the lights on in empty rooms",false,"Desperdicia energía: hay que apagar lo que no se usa."),
+ HAB("Going by car to a shop two streets away",false,"Mejor ir andando o en bici."),
+ HAB("Opening the windows with the air conditioning on",false,"Hay que usar el aire acondicionado correctamente."),
+ HAB("Leaving the TV and the games console on standby all night",false,"En <i>standby</i> siguen gastando: hay que apagarlos."),
+ HAB("Turning the heating very high and wearing a T-shirt in winter",false,"Hay que usar la calefacción correctamente."),
+ HAB("Leaving the fridge door open while you decide what to eat",false,"Se escapa el frío y el frigorífico gasta más."),
+],
+};
+/* Transformaciones de energía (caso, de, a, por qué). Al escribir se pregunta solo un lado. */
+const TRANS=[
+ ["a runner (who has eaten breakfast)","chemical","mechanical","La comida da <b>chemical</b> y al correr se mueve: <b>mechanical</b>."],
+ ["wood burning in a fireplace","chemical","thermal","La madera guarda <b>chemical</b>; al arder da calor (<b>thermal</b>) y también luz.",["chemical → light"]],
+ ["a light bulb that is on","electrical","light","La bombilla transforma <b>electrical</b> en <b>light</b>.",["electrical → thermal"]],
+ ["a fan","electrical","mechanical","El ventilador transforma <b>electrical</b> en <b>mechanical</b>."],
+ ["a toaster","electrical","thermal","La tostadora transforma <b>electrical</b> en <b>thermal</b> (calor)."],
+ ["an iron","electrical","thermal","La plancha transforma <b>electrical</b> en <b>thermal</b>."],
+ ["a blender","electrical","mechanical","La batidora transforma <b>electrical</b> en <b>mechanical</b>."],
+ ["a solar panel","light","electrical","La placa solar transforma <b>light</b> en <b>electrical</b>."],
+ ["a wind turbine","mechanical","electrical","El viento (<b>mechanical</b>, wind energy) se transforma en <b>electrical</b>.",[],["wind","wind energy"]],
+ ["a car engine that uses petrol","chemical","mechanical","La gasolina guarda <b>chemical</b>; el coche se mueve: <b>mechanical</b>.",["chemical → thermal"]],
+ ["a plant doing photosynthesis","light","chemical","La planta usa <b>light</b> y la guarda como <b>chemical</b> (su alimento)."],
+ ["charging a rechargeable battery","electrical","chemical","Al cargarla, <b>electrical</b> se guarda como <b>chemical</b>."],
+ ["a hydroelectric power station","mechanical","electrical","El agua en movimiento (<b>mechanical</b>, hydroelectric energy) se transforma en <b>electrical</b>.",[],["hydroelectric","hydroelectric energy"]],
+ ["a nuclear power station","nuclear","electrical","El uranio (<b>nuclear</b>) se transforma, pasando por el calor y el vapor, en <b>electrical</b>.",["nuclear → thermal","thermal → electrical","nuclear → mechanical"]],
+ ["a tablet screen","electrical","light","La pantalla transforma <b>electrical</b> en <b>light</b>.",["electrical → thermal"]],
+ ["a geothermal power station","thermal","electrical","El calor de la Tierra (<b>thermal</b>, geothermal energy) se transforma en <b>electrical</b>.",["thermal → mechanical","mechanical → electrical"],["geothermal","geothermal energy"]],
+ ["an electric heater","electrical","thermal","El radiador transforma <b>electrical</b> en <b>thermal</b>."],
+ ["a cyclist pedalling a bike","chemical","mechanical","La comida (<b>chemical</b>) se transforma en movimiento (<b>mechanical</b>)."],
+ ["a gas cooker","chemical","thermal","El gas guarda <b>chemical</b>; al arder da <b>thermal</b> (y un poco de luz).",["chemical → light"]],
+];
+const FCORTA=["light","chemical","mechanical","thermal","nuclear","electrical"];
+const ACEPTA_FORMA={electrical:["electrical","electric","electricity","electrical energy","electric energy"],thermal:["thermal","heat","thermal energy"]};
+
+/* ================= GENERADORES ================= */
+function deBanco(sk,nv,escrito,rapido){
+  const lista=BANCO[sk];const i=Math.floor(Math.random()*lista.length);const it=lista[i];
+  const vis=it.v?it.v():"";
+  const base={skill:sk,why:it.w,visual:vis,pista:pistaDe(sk,null)};
+  if(it.tf) return {...base,key:sk+i+"tf",kind:"mc",enun:"True or false? «"+it.e+"»",options:["True","False"],answer:it.a};
+  if(it.orden) return {...base,key:sk+i+"or",kind:"orden",enun:it.e,orden:it.orden.slice(),piezas:mezclaDistinta(it.orden)};
+  const puedeTxt=it.solo!=="mc"&&it.solo!=="mc2";
+  const puedeMc=it.solo!=="txt"&&it.d&&it.d.length>=1;
+  const pTxt=rapido?0:escrito?1:nv===1?.5:nv===2?.55:.7;
+  const hueco=it.e.includes("___");
+  const enunMc=it.e.replace("___","<span class='hueco'>______</span>");
+  if(puedeTxt&&(!puedeMc||Math.random()<pTxt)&&!(rapido&&it.d&&it.d.length)){
+    return {...base,pista:pistaDe(sk,it),key:sk+i+"tx",kind:"texto",enun:(hueco?"✍️ Write the missing word(s): ":"✍️ ")+enunMc,acepta:[it.a,...(it.ok||[])],ans:it.a};
+  }
+  if(it.solo==="txt"){ // solo escrito pero piden opciones (rapido): se da con opciones igualmente
+    return {...base,key:sk+i+"mc",kind:"mc",enun:enunMc,...mc(sinEnergy(it.e,it.a),it.d.map(x=>sinEnergy(it.e,x)))};
+  }
+  return {...base,key:sk+i+"mc",kind:"mc",enun:enunMc,...mc(sinEnergy(it.e,it.a),it.d.map(x=>sinEnergy(it.e,x)),it.solo==="mc2"?2:4)};
+}
+function mezclaDistinta(a){let m;for(let k=0;k<10;k++){m=shuffle(a);if(m.join("|")!==a.join("|"))break}return m}
+function pistaDe(sk,it){
+  const P={formas:"Piensa: ¿se mueve? ¿da luz? ¿está caliente? ¿es comida o combustible? ¿va por un cable?",propiedades:"Transferred: objeto → objeto · Transported: lugar → lugar · Stored: se guarda · Transformed: cambia de tipo.",
+   transformacion:"¿Qué energía entra (comida, combustible, enchufe, luz…)? ¿Y qué sale (movimiento, calor, luz…)?",renov_tipo:"Renovable = se repone rápido (Sol, viento, agua, calor de la Tierra, biomasa). Fósiles y nucleares se acaban.",
+   fuentes:"Repasa las tarjetas de las fuentes: Sun, Water, Wind, Internal heat of the Earth, Biomass, Fossil fuels, Nuclear fuels.",central:"Cada central usa una fuente: hydroelectric → water, wind → wind, thermal → fossil fuels, nuclear → uranium.",
+   generador:"La energía mecánica mueve la turbina; la turbina mueve el generador; el generador produce electricidad. ¡Mira la animación del laboratorio!",distribucion:"La central no puede guardar la electricidad: la manda por power lines sujetas por pylons.",
+   conductores:"Los metales son conductores. Madera, plástico y vidrio son aislantes.",circuito:"Generator = pila · Switch = interruptor · Output device = bombilla, timbre, motor · Wire = cable.",
+   efectos:"Luz → light · Movimiento (motor) → mechanical · Calor → heat · Cargar pilas → chemical.",problemas:"Agotamiento (depletion) y contaminación (pollution): el CO₂ calienta la Tierra.",sostenible:"Sostenible = el mínimo daño. Ahorra: apaga, usa renovables, muévete andando, en bici o en transporte público."};
+  let p=P[sk]||"Piensa en lo que dice el libro.";
+  if(it&&it.a&&!it.tf&&!it.orden&&it.a.length>3) p+=` <br>Empieza por «<b>${esc(it.a.slice(0,2))}…</b>».`;
+  return p;
+}
+const GEN={};
+for(const sk of Object.keys(BANCO)) GEN[sk]=(nv,escrito,rapido)=>deBanco(sk,nv,escrito,rapido);
+GEN.transformacion=(nv,escrito,rapido)=>{
+  const i=Math.floor(Math.random()*TRANS.length);const [caso,de,a,w,excl=[],extraDe=[]]=TRANS[i];
+  const pTxt=rapido?0:escrito?1:nv===1?.35:nv===2?.5:.7;
+  const pista="¿Qué energía entra (comida, combustible, enchufe, luz…)? ¿Y qué sale (movimiento, calor, luz…)?";
+  if(Math.random()<pTxt){
+    const preguntaDe=Math.random()<.5;const sol=preguntaDe?de:a;
+    const acepta=ACEPTA_FORMA[sol]?ACEPTA_FORMA[sol].slice():[sol,sol+" energy"];if(preguntaDe)acepta.push(...extraDe);
+    if(caso.includes("fireplace")&&!preguntaDe)acepta.push("light","light energy");
+    return {skill:"transformacion",key:"tr"+i+(preguntaDe?"d":"a"),kind:"texto",why:w,pista,ans:sol+" energy",acepta,
+      enun:preguntaDe?`✍️ <b>${caso[0].toUpperCase()+caso.slice(1)}</b> transforms <span class='hueco'>______</span> energy into ${a} energy.`:`✍️ <b>${caso[0].toUpperCase()+caso.slice(1)}</b> transforms ${de} energy into <span class='hueco'>______</span> energy.`};
+  }
+  const ok=`${de} → ${a}`;
+  const ds=[`${a} → ${de}`];for(const x of shuffle(FCORTA)){if(x!==de&&x!==a)ds.push(`${x} → ${a}`);if(x!==a&&x!==de)ds.push(`${de} → ${x}`)}
+  return {skill:"transformacion",key:"tr"+i+"mc",kind:"mc",why:w,pista,enun:`What is the energy transformation in <b>${caso}</b>?`,...mc(ok,ds.filter(x=>x!==ok&&!excl.includes(x)))};
+};
+/* ¿Se enciende? (circuitos con interruptor y materiales) */
+const MATERIALES=[{n:"copper",f:"a piece of copper wire",cond:true,c:"#e2a06a"},{n:"iron nail",f:"an iron nail",cond:true,c:"#b8bcc6"},{n:"aluminium",f:"a piece of aluminium foil",cond:true,c:"#dfe3ea"},{n:"steel key",f:"a steel key",cond:true,c:"#c9ced8"},{n:"silver ring",f:"a silver ring",cond:true,c:"#eef0f4"},
+  {n:"plastic ruler",f:"a plastic ruler",cond:false,c:"#8fd0ff"},{n:"wooden stick",f:"a wooden stick",cond:false,c:"#c99a5b"},{n:"glass",f:"a piece of glass",cond:false,c:"#d9f2f7"},{n:"rubber",f:"a rubber",cond:false,c:"#f39ab0"},{n:"paper",f:"a piece of paper",cond:false,c:"#ffffff"}];
+const genCircuitoBase=GEN.circuito;
+GEN.circuito=(nv,escrito,rapido)=>{
+  if(escrito||Math.random()<.6) return genCircuitoBase(nv,escrito,rapido);
+  const sw=Math.random()<.35?"off":"on";const m=Math.random()<.25?null:pick(MATERIALES);const disp=pick(["bulb","bulb","motor","buzzer"]);
+  const funciona=sw==="on"&&(!m||m.cond);
+  const nombre={bulb:"the bulb light up",motor:"the motor turn",buzzer:"the buzzer make a sound"}[disp];
+  const why=sw==="off"?"<b>No</b>: el <b>switch</b> está abierto, así que el circuito no es un camino cerrado y la corriente no pasa.":
+    m&&!m.cond?`<b>No</b>: <b>${m.n}</b> es un <b>insulator</b>; no deja pasar la corriente.`:
+    `<b>Sí</b>: el circuito está cerrado${m?` y <b>${m.n}</b> es un <b>conductor</b> (metal)`:""}, así que la corriente pasa.`;
+  return {skill:"circuito",key:"ci"+sw+(m?m.n:"")+disp,kind:"mc",enun:`Will ${nombre}?`,visual:svgCircuito({sw,mat:m,disp,luz:false}),options:["Yes","No"],answer:funciona?"Yes":"No",why,
+    pista:"Para que funcione, el circuito tiene que estar cerrado (switch on) y todo tiene que ser conductor."};
+};
+const genConductoresBase=GEN.conductores;
+GEN.conductores=(nv,escrito,rapido)=>{
+  if(escrito||Math.random()<.7) return genConductoresBase(nv,escrito,rapido);
+  const m=pick(MATERIALES);
+  return {skill:"conductores",key:"co"+m.n,kind:"mc",enun:`We put <b>${m.f}</b> in the gap of the circuit. Does the bulb light up?`,visual:svgCircuito({sw:"on",mat:m,disp:"bulb",luz:false}),
+    options:["Yes, it is a conductor","No, it is an insulator"],answer:m.cond?"Yes, it is a conductor":"No, it is an insulator",
+    why:m.cond?`<b>${m.n}</b> es de metal: <b>conductor</b>. La bombilla se enciende.`:`<b>${m.n}</b> es <b>insulator</b>: la corriente no pasa.`,pista:"Los metales son conductores."};
+};
+
+/* ---------- Detective: «un amigo dice…» ---------- */
+function genDetective(){
+  const cands=[];
+  for(const [sk,l] of Object.entries(BANCO))l.forEach((it,i)=>{if(it.e.includes("___")&&it.d&&it.d.length&&!it.tf&&!it.orden&&it.solo!=="mc"&&!it.v)cands.push([sk,i,it])});
+  const [sk,i,it]=pick(cands);
+  const bien=Math.random()<.3;const malo=pick(it.d);
+  const frase=rellena(it.e,`<u>${esc(sinEnergy(it.e,bien?it.a:malo))}</u>`);
+  const n=pick(AMIGOS);
+  const q={skill:sk,key:"D"+sk+i+(bien?"b":"m"),kind:"mc",enun:`🕵️ Your friend <b>${n}</b> says: «${frase}» Is it right?`,options:["It's right ✅","It's wrong ❌"],answer:bien?"It's right ✅":"It's wrong ❌",
+    why:(bien?"<b>¡Está bien!</b> ":`<b>Está mal:</b> no es «${esc(sinEnergy(it.e,malo))}», es «<b>${esc(sinEnergy(it.e,it.a))}</b>». `)+it.w,pista:pistaDe(sk,null)};
+  if(!bien) q.seguir={skill:sk,key:q.key+"+",kind:"texto",enun:"Now write the correct word(s): "+it.e.replace("___","<span class='hueco'>______</span>"),acepta:[it.a,...(it.ok||[])],ans:it.a,why:it.w,pista:pistaDe(sk,it)};
+  return q;
+}
+const SKILLS={
+  formas:"Energy and forms of energy",propiedades:"Properties of energy",transformacion:"Energy transformations",
+  renov_tipo:"Renewable / non-renewable",fuentes:"Energy sources (details)",
+  central:"Power stations and their sources",generador:"How a power station works (turbine → generator)",distribucion:"Electricity distribution",
+  conductores:"Conductors and insulators",circuito:"Electric circuits and components",efectos:"Effects of electric current",
+  problemas:"Energy problems (depletion, pollution)",sostenible:"Sustainable energy",
+};
+const CONTENIDO={formas:"Energy and its properties",propiedades:"Energy and its properties",transformacion:"Energy and its properties",
+  renov_tipo:"Sources of energy",fuentes:"Sources of energy",central:"Electricity generation",generador:"Electricity generation",distribucion:"Electricity generation",
+  conductores:"Electric current",circuito:"Electric current",efectos:"Electric current",problemas:"Sustainable energy",sostenible:"Sustainable energy"};
+/* animación del laboratorio relacionada con cada habilidad */
+const ANIM_DE={generador:"central",central:"central",fuentes:"central",distribucion:"red",circuito:"circuito",conductores:"circuito",efectos:"maquina",transformacion:"maquina",propiedades:"maquina"};
+</script>
+<script>
+"use strict";
+/* ================= MISIONES ================= */
+const TODAS=Object.keys(SKILLS);
+const MISIONES=[
+ {id:"casa",nombre:"La Casa del Árbol",em:"🌳",enemigo:"Zombi Sin Pilas",vs:"al Zombi Sin Pilas",enemEm:"🧟",skills:["formas"],nv:1,N:10,vidas:5,
+  sub:"What is energy? · Forms of energy",recordar:"<b>Energy is the capacity to produce changes.</b><br>Light (el Sol) · Chemical (food, fuels, cells, batteries) · Mechanical (lo que se mueve) · Thermal (en todos los cuerpos; la mide la temperatura) · Nuclear (uranium, plutonium) · Electrical (por los cables)."},
+ {id:"taller",nombre:"El Taller de Inventos",em:"🔧",enemigo:"Babosa Chupaenergía",vs:"a la Babosa Chupaenergía",enemEm:"🐌",skills:["propiedades","transformacion"],nv:1,N:10,vidas:5,anim:"maquina",
+  sub:"Properties of energy · Transformations",recordar:"Energy can be <b>transferred</b> (objeto → objeto), <b>stored</b> (se guarda), <b>transported</b> (lugar → lugar) and <b>transformed</b> (cambia de tipo: fan = electrical → mechanical)."},
+ {id:"bosque",nombre:"El Bosque Salvaje",em:"🌲",enemigo:"Gusano Gigante",vs:"al Gusano Gigante",enemEm:"🐛",skills:["renov_tipo","fuentes","fuentes"],nv:1,N:12,vidas:5,anim:"central",
+  sub:"Renewable and non-renewable sources",recordar:"<b>Renewable</b> (se reponen y no contaminan): Sun, water, wind, internal heat of the Earth (geothermal), biomass.<br><b>Non-renewable</b> (se acaban y contaminan): fossil fuels (coal, natural gas, petroleum) y nuclear fuels (uranium, plutonium)."},
+ {id:"central",nombre:"La Central Abandonada",em:"🏭",enemigo:"Monstruo de la Turbina",vs:"al Monstruo de la Turbina",enemEm:"👾",skills:["central","generador","generador"],nv:1,N:12,vidas:5,anim:"central",
+  sub:"How is electricity generated?",recordar:"Mechanical energy from <b>water, wind or steam</b> rotates the <b>turbine</b>. The turbine is attached to a <b>generator</b>, which produces <b>electricity</b>.<br>Thermal and nuclear power stations heat water to produce <b>steam</b>. Solar: no turbine."},
+ {id:"torres",nombre:"Las Torres de Alta Tensión",em:"🗼",enemigo:"Cuervo Mutante",vs:"al Cuervo Mutante",enemEm:"🦅",skills:["distribucion","distribucion","generador"],nv:1,N:10,vidas:5,anim:"red",
+  sub:"Electricity distribution",recordar:"Power stations <b>cannot store</b> electricity. It travels through <b>power lines</b> (held by <b>pylons</b>) to homes and industries.<br><b>production → distribution → consumption</b>."},
+ {id:"lab",nombre:"El Laboratorio Secreto",em:"🧪",enemigo:"Robot Zombi",vs:"al Robot Zombi",enemEm:"🤖",skills:["conductores","circuito","circuito"],nv:1,N:12,vidas:5,anim:"circuito",
+  sub:"Conductors, insulators and circuits",recordar:"<b>Conductors</b>: metals (copper). <b>Insulators</b>: wood, plastic, glass.<br>Circuit = <b>closed path</b>: generator (cell/battery) · switch (on/off) · output device (bulb, buzzer, motor) · wire (copper)."},
+ {id:"centro",nombre:"El Centro Comercial Zombi",em:"🏬",enemigo:"Zombi Electrodoméstico",vs:"al Zombi Electrodoméstico",enemEm:"🧟‍♂️",skills:["efectos","efectos","transformacion"],nv:1,N:10,vidas:5,anim:"maquina",
+  sub:"Effects of electric current",recordar:"<b>Light effect</b> (bulb, torch, screen) · <b>Mechanical effect</b> (motor: blender, fan) · <b>Heat effect</b> (toaster, iron) · <b>Chemical effect</b> (rechargeable cells and batteries)."},
+ {id:"smog",nombre:"La Ciudad del Smog",em:"🌫️",enemigo:"Nube de Smog",vs:"a la Nube de Smog",enemEm:"☁️",skills:["problemas","sostenible","sostenible"],nv:1,N:12,vidas:5,
+  sub:"Using energy responsibly",recordar:"Problems: <b>depletion of resources</b> (tardan millions of years en formarse) y <b>pollution</b> (carbon dioxide → global warming).<br><b>Sustainable</b> energy: minimum negative impacts. Turn off devices, use renewables, cycle, walk or use public transport."},
+];
+const ESPECIALES={
+ jefe:{id:"jefe",nombre:"La Guarida del Devorador",em:"👹",enemigo:"Devorador de Energía",vs:"al Devorador de Energía",enemEm:"👹",skills:TODAS.concat(["generador","transformacion","circuito"]),nv:2,N:16,vidas:3,boss:true,
+  sub:"Jefe final: simulacro de examen",recordar:"¡Has repasado todo el tema! Antes del examen, cura en el 🩹 Botiquín lo que hayas fallado."},
+ experto:{id:"experto",nombre:"La Torre del Rey Monstruo",em:"🔥",enemigo:"Rey Monstruo",vs:"al Rey Monstruo",enemEm:"🐲",skills:TODAS.concat(["generador","fuentes","circuito"]),nv:3,N:14,vidas:3,escrito:true,
+  sub:"Zona experto: todo escrito",recordar:"En el examen no hay opciones: escribe las palabras del libro en inglés y bien escritas (turbine, generator, insulator, carbon dioxide…)."},
+ detective:{id:"detective",nombre:"¿Quién tiene razón?",em:"🕵️",enemigo:"Zombi Despistado",vs:"al Zombi Despistado",enemEm:"🙃",tipo:"detective",N:10,vidas:4,
+  sub:"Detective: ¿está bien lo que dice tu amigo?",recordar:"Fíjate en las palabras que se confunden: transferred/transported, conductor/insulator, turbine/generator, renewable/non-renewable."},
+ reloj:{id:"reloj",nombre:"Huida de la Horda",em:"⏳",enemigo:"La Horda Zombi",vs:"a La Horda Zombi",enemEm:"🧟",tipo:"reloj",skills:TODAS,nv:1,
+  sub:"60 segundos de preguntas rápidas",recordar:"¡Cuantas más aciertes en 60 segundos, mejor! Intenta batir tu récord."},
+ entreno:{id:"entreno",nombre:"Entrenamiento Friki",em:"🎯",enemigo:"Muñeco de Entrenamiento",vs:"al Muñeco de Entrenamiento",enemEm:"🥊",tipo:"entreno",N:10,vidas:5,
+  sub:"Entrena lo que más te cuesta",recordar:"El juego elige las preguntas de lo que aún no dominas. ¡Repite hasta que todo esté en verde en la pestaña Familia!"},
+ repaso:{id:"repaso",nombre:"Botiquín de la Casa del Árbol",em:"🩹",enemigo:"Heridas de batalla",vs:"a las Heridas de batalla",enemEm:"🤕",tipo:"repaso",
+  sub:"Cura las preguntas que fallaste",recordar:"Cada pregunta que aciertas aquí cura una herida."},
+};
+const MIS=id=>MISIONES.find(m=>m.id===id)||ESPECIALES[id];
+const RANGOS=[[0,"Novato"],[100,"Explorador"],[250,"Cazazombis"],[450,"Inventor"],[700,"Guardián del Árbol"],[1000,"Héroe del Apocalipsis"],[1400,"Maestro de la Energía"],[2000,"Leyenda Friki"]];
+const CROMOS=[
+ ["casa","Llave de la Casa del Árbol","🗝️"],["taller","Caja de herramientas","🧰"],["bosque","Hoja brillante","🍃"],["central","Turbina casera","🌀"],
+ ["torres","Rayo embotellado","⚡"],["lab","Bombilla de inventor","💡"],["centro","Carrito tuneado","🛒"],["smog","Máscara antigás","😷"],
+ ["jefe","Corona del Devorador","👑"],["experto","Escama del Rey Monstruo","🐉"],["detective","Lupa friki","🔍"],["entreno","Guantes de entrenamiento","🥊"],["repaso","Tiritas de colores","🩹"],
+ ["reloj10","Cronómetro (10 en la huida)","⏱️"],["reloj18","Cronómetro de oro (18 en la huida)","🏆"],
+];
+const TIENDA=[
+ {id:"m_perro",tipo:"mascota",em:"🐶",n:"Perro-monstruo",p:60,fases:["🐶","🐕","🐺"]},{id:"m_bicho",tipo:"mascota",em:"🐛",n:"Bicho brillante",p:90,fases:["🥚","🐛","🦋"]},
+ {id:"m_pulpo",tipo:"mascota",em:"🐙",n:"Monstruo tentáculos",p:120,fases:["🫧","🦑","🐙"]},{id:"m_dino",tipo:"mascota",em:"🦖",n:"Mini-monstruo",p:150,fases:["🥚","🦎","🦖"]},
+ {id:"m_robot",tipo:"mascota",em:"🤖",n:"Robot de chatarra",p:220,fases:["🔩","⚙️","🤖"]},{id:"m_dragon",tipo:"mascota",em:"🐲",n:"Bestia de fuego",p:400,fases:["🔥","🐉","🐲"]},
+ {id:"sobre",tipo:"sobre",em:"🎁",n:"Sobre misterioso: un monstruo raro al azar",p:40},
+ {id:"b_roja",tipo:"bandera",em:"🟥",n:"Pintura roja para la casa",p:50,c:"#5c1410"},{id:"b_azul",tipo:"bandera",em:"🟦",n:"Pintura azul noche",p:80,c:"#0e2d5b"},
+ {id:"b_verde",tipo:"bandera",em:"🟩",n:"Pintura verde baba",p:100,c:"#1f4d0a"},{id:"b_morada",tipo:"bandera",em:"🟪",n:"Pintura morada",p:150,c:"#4b2266"},
+ {id:"b_oro",tipo:"bandera",em:"🟨",n:"Pintura dorada",p:300,c:"#6b4c00"},
+ {id:"catalejo",tipo:"mejora",em:"🔦",n:"Linterna mágica: las pistas cuestan 5 🔋",p:200},
+ {id:"ancla",tipo:"mejora",em:"🛡️",n:"Escudo de la casa: +1 vida en cada zona",p:300},
+];
+const FASES_MASCOTA=[0,25,60];
+const CROMOS_RAROS=[["r1","Zombi enchufado","🧟‍♀️","Se alimenta de electrical energy… ¡desenchúfalo!"],["r2","Monstruo del smog","👾","Nace del carbon dioxide de los fossil fuels."],["r3","Ojo de la turbina","👁️","Vigila que la turbine siga girando."],
+ ["r4","Calabaza de biomasa","🎃","Los restos de seres vivos son biomass: chemical energy."],["r5","Seta radiactiva","🍄","Tiene nuclear energy, como el uranium."],["r6","Cerebro eléctrico","🧠","Tus neuronas también usan electricidad."],
+ ["r7","Murciélago de alta tensión","🦇","Duerme colgado de las power lines."],["r8","Caracol de lava","🐌","Lleva geothermal energy en su concha."],["r9","Araña de cobre","🕷️","Teje telarañas de copper: ¡conducen!"],["r10","Fantasma del apagón","👻","Aparece cuando la power station se para."]];
+function faseMascota(j,id){const n=(j.mascotas||{})[id]||0;let f=0;FASES_MASCOTA.forEach((u,i)=>{if(n>=u)f=i});return f}
+function emMascota(j){const t=TIENDA.find(x=>x.id===j.mascota);return t?t.fases[faseMascota(j,t.id)]:""}
+const AVATARES=["🧒","👧","🧑‍🔧","🧑‍🚀","🦸","🥷","🤓","🐶"];
+
+/* ================= GUARDADO ================= */
+const APP="cuaderno-ciencias-tema4-frikis-energia";
+const VERSION=1;
+let LS_OK=true;
+function cargar(){
+  let db=null,txt=null;
+  try{txt=localStorage.getItem(APP);localStorage.setItem(APP+"-test","1");localStorage.removeItem(APP+"-test")}catch(e){LS_OK=false}
+  if(txt){try{db=JSON.parse(txt)}catch(e){try{localStorage.setItem(APP+"-roto",txt)}catch(e2){}db=null}}
+  if(!db||typeof db!=="object"||Array.isArray(db))db={v:VERSION,actual:null,jugadores:{}};
+  return migrar(db);
+}
+function nuevoJugador(nombre,avatar){
+  return {nombre,avatar,creado:Date.now(),xp:0,oro:0,racha:0,mejorRacha:0,estrellas:{},ultima:{},stats:{},repaso:[],cromos:{},compras:{},mascota:"",bandera:"",
+    reloj:0,recientes:{},tiempo:{seg:0,sesiones:0,ultima:0},desbloqueoTotal:false,victorias:{},mascotas:{},raros:{},diario:{ultimo:"",racha:0},labs:{}};
+}
+function migrar(db){
+  const js=Object.create(null);
+  for(const [n,j] of Object.entries(db.jugadores&&typeof db.jugadores==="object"?db.jugadores:{})){
+    if(!j||typeof j!=="object")continue;
+    const base=nuevoJugador(n,j.avatar||AVATARES[0]);
+    for(const k of Object.keys(base)) if(typeof base[k]==="number"&&typeof j[k]==="string"&&j[k].trim()!==""&&!isNaN(+j[k]))j[k]=+j[k];
+    for(const k of Object.keys(base)) if(j[k]===undefined||j[k]===null||typeof j[k]!==typeof base[k]||Array.isArray(j[k])!==Array.isArray(base[k])) j[k]=base[k];
+    j.nombre=n;
+    for(const k of ["seg","sesiones","ultima"]) if(typeof j.tiempo[k]!=="number")j.tiempo[k]=0;
+    for(const [sk,s] of Object.entries(j.stats)){if(!s||typeof s!=="object"){delete j.stats[sk];continue}
+      for(const k of ["vistas","primeros","aciertosPrimero"]) if(typeof s[k]!=="number")s[k]=0;if(!Array.isArray(s.fallos))s.fallos=[]}
+    j.repaso=j.repaso.filter(x=>x&&typeof x==="object"&&x.key&&x.kind);
+    js[n]=j;
+  }
+  db.jugadores=js;if(db.actual&&!Object.hasOwn(js,db.actual))db.actual=null;
+  db.v=VERSION;return db;
+}
+let DB=cargar();
+let AVISO_GUARDADO=false;
+function guardar(){try{localStorage.setItem(APP,JSON.stringify(DB))}catch(e){LS_OK=false;if(!AVISO_GUARDADO){AVISO_GUARDADO=true;toast("⚠️ El progreso no se guardará en este navegador.")}}}
+let PREFS={sonido:true,es:false};
+try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem(APP+"-prefs"))||{})}catch(e){}
+function guardarPrefs(){try{localStorage.setItem(APP+"-prefs",JSON.stringify(PREFS))}catch(e){}}
+const P=()=>DB.actual&&Object.hasOwn(DB.jugadores,DB.actual)?DB.jugadores[DB.actual]:null;
+
+/* ================= SONIDO, VOZ Y EFECTOS ================= */
+let AC=null;
+function tono(f,d=.12,tipo="sine",cuando=0,vol=.15){
+  if(!PREFS.sonido) return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain();o.type=tipo;o.frequency.value=f;g.gain.value=vol;
+    o.connect(g);g.connect(AC.destination);const t=AC.currentTime+cuando;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02);}catch(e){}
+}
+const sOk=()=>{tono(660,.1,"triangle");tono(990,.15,"triangle",.09)};
+const sMal=()=>{tono(220,.25,"sawtooth",0,.08)};
+const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tono(f,.18,"triangle",i*.12))};
+function hablar(txt){
+  try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>/^en(-|_)GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+    speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+function confeti(){
+  const cv=document.getElementById("confeti");if(!cv.getContext||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const ps=Array.from({length:120},()=>({x:Math.random()*cv.width,y:-20-Math.random()*200,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,c:pick(["#7ddc1f","#ff8a1f","#e0473c","#2a7bc0","#fff","#b06cff"]),r:4+Math.random()*5}));
+  let n=0;(function paso(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r)});
+    if(++n<110)requestAnimationFrame(paso);else cx.clearRect(0,0,cv.width,cv.height)})();
+}
+let toastT=null;
+function toast(t){let d=document.querySelector(".toast");if(!d){d=document.createElement("div");d.className="toast";document.body.appendChild(d)}
+  d.innerHTML=t;d.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>d.classList.add("hidden"),2600)}
+const COLA_MODAL=[];
+function modal(em,tit,txt){COLA_MODAL.push([em,tit,txt]);if(document.getElementById("modal").classList.contains("hidden"))sigModal()}
+function sigModal(){const m=COLA_MODAL.shift();const d=document.getElementById("modal");if(!m){d.classList.add("hidden");return}
+  $("#modEm").textContent=m[0];$("#modTit").innerHTML=m[1];$("#modTxt").innerHTML=m[2];d.classList.remove("hidden");$("#modOk").focus()}
+
+/* ================= NAVEGACIÓN ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let PANTALLA="inicio",TOKEN=0;
+function irA(p){
+  if(p!=="juego"&&run&&run.timer){clearInterval(run.timer)}
+  if(p!=="juego"&&p!=="fin"&&run&&!run.terminado&&P()){const j=P();j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));j.tiempo.ultima=Date.now();delete j._subida;delete j._evo;run.terminado=true;guardar()}
+  if(p!=="juego"&&p!=="fin") run=null;
+  if(!P()&&p!=="inicio") p="inicio";
+  PANTALLA=p;TOKEN++;
+  const mapa={inicio:"scrInicio",mapa:"scrMapa",labmenu:"scrLabmenu",juego:"scrJuego",fin:"scrFin",cofre:"scrCofre",tienda:"scrTienda",bitacora:"scrBitacora"};
+  Object.values(mapa).forEach(id=>$("#"+id).classList.add("hidden"));$("#"+mapa[p]).classList.remove("hidden");
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  ({inicio:pintaInicio,mapa:pintaMapa,labmenu:pintaLabMenu,cofre:pintaCofre,tienda:pintaTienda,bitacora:pintaBitacora}[p]||(()=>{}))();
+  cabecera();window.scrollTo(0,0);
+}
+function rango(xp){let r=RANGOS[0],sig=null;for(let i=0;i<RANGOS.length;i++){if(xp>=RANGOS[i][0]){r=RANGOS[i];sig=RANGOS[i+1]||null}}return {n:r[1],base:r[0],sig}}
+function cabecera(){
+  const j=P();document.documentElement.style.setProperty("--bandera",j&&j.bandera?(TIENDA.find(t=>t.id===j.bandera)||{}).c||"#120c22":"#120c22");
+  $("#bSonido").textContent=PREFS.sonido?"🔊":"🔇";
+  $("#bES").style.background=PREFS.es?"#7ddc1f":"";$("#bES").style.color=PREFS.es?"#173100":"";
+  document.body.classList.toggle("es",!!PREFS.es);
+  if(!j){$("#hJug").textContent="Sin jugador";$("#hOro").textContent="🔋 0";return}
+  const mas=emMascota(j);
+  $("#hJug").textContent=`${j.avatar}${mas} ${j.nombre}`;$("#hOro").textContent="🔋 "+j.oro;
+  const r=rango(j.xp);$("#hRango").firstChild.textContent=r.n+" ";
+  $("#hXp").style.width=r.sig?Math.round(100*(j.xp-r.base)/(r.sig[0]-r.base))+"%":"100%";
+}
+function ganar(oro,xp){
+  const j=P();const antes=rango(j.xp).n;j.oro+=oro;j.xp+=xp;const despues=rango(j.xp).n;
+  if(antes!==despues){toast(`⬆️ ¡Has subido de rango: <b>${despues}</b>!`);tono(880,.3,"square",0,.06);
+    if(PANTALLA==="juego"&&run&&!run.terminado)j._subida=despues;else modal("🎖️",`¡Ahora eres <b>${despues}</b>!`,"Sigue acertando para subir de rango.")}
+  cabecera();
+}
+
+/* ================= INICIO / PERFILES ================= */
+let avatarSel=AVATARES[0];
+function pintaInicio(){
+  const js=Object.values(DB.jugadores);
+  $("#listaPerfiles").innerHTML=js.length?`<h3 style="margin:10px 0 6px">Elige tu friki</h3><div class="perfiles">${js.map(j=>`<button data-jug="${esc(j.nombre)}">${j.avatar} ${esc(j.nombre)} · ${rango(j.xp).n}</button>`).join("")}</div>`:"";
+  $("#avatares").innerHTML=AVATARES.map(a=>`<button class="${a===avatarSel?"on":""}" data-av="${a}">${a}</button>`).join("");
+  if(!js.length&&PRIVADO.nombre&&!$("#inNombre").value)$("#inNombre").value=PRIVADO.nombre;
+  $("#avisoLS").classList.toggle("hidden",LS_OK);
+}
+function crearJugador(nombre,avatar){
+  nombre=(nombre||"").trim().slice(0,18);if(!nombre){toast("Escribe tu nombre de friki");return false}
+  if(Object.hasOwn(DB.jugadores,nombre)){toast("Ese friki ya existe: elígelo en la lista de arriba");return false}
+  DB.jugadores[nombre]=nuevoJugador(nombre,avatar||avatarSel);
+  elegirJugador(nombre);return true;
+}
+function elegirJugador(n){
+  if(!Object.hasOwn(DB.jugadores,n))return;
+  DB.actual=n;const j=P();const ahora=Date.now();
+  if(ahora-(j.tiempo.ultima||0)>30*60*1000) j.tiempo.sesiones++;
+  j.tiempo.ultima=ahora;guardar();irA("mapa");
+}
+
+/* ================= MAPA ================= */
+const estrellasTxt=n=>"⭐".repeat(n||0)+"☆".repeat(3-(n||0));
+function islasHechas(j){return MISIONES.filter(m=>(j.estrellas[m.id]||0)>0).length}
+const bossAbierto=j=>j.desbloqueoTotal||islasHechas(j)===MISIONES.length;
+const expertoAbierto=j=>j.desbloqueoTotal||(j.estrellas.jefe||0)>0;
+function siguienteReto(j){
+  const m=MISIONES.find(m=>!(j.estrellas[m.id]>0));if(m)return m.id;
+  if(!(j.estrellas.jefe>0))return "jefe";
+  if(j.repaso.length>=3)return "repaso";
+  if(!(j.estrellas.experto>0))return "experto";
+  if(!(j.estrellas.detective>0))return "detective";
+  return j.repaso.length?"repaso":"entreno";
+}
+const hoy=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function retoDelDia(){const d=new Date();const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return MISIONES[(n*3+1)%MISIONES.length]}
+function textoExamen(){
+  if(!EXAMEN)return "";const dias=Math.ceil((EXAMEN-new Date(hoy()+"T00:00:00"))/864e5);
+  if(dias<0)return "";if(dias===0)return "📅 ¡El examen es <b>hoy</b>! Repasa el Botiquín y ¡a por todas!";
+  return `📅 Faltan <b>${dias}</b> día${dias>1?"s":""} para el examen (${EXAMEN.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}).`;
+}
+function tarjetaLab(id){const L=LABS[id];const j=P();const visto=j&&j.labs[id];return `<button class="isla lab" data-anim="${id}"><span class="em">${L.em}</span><b>${L.tit}</b><small>${L.sub}</small><span class="st" style="font-size:14px;letter-spacing:0">${visto?"✅ Visto · +🔋 cobrado":"🎬 Nuevo: +10 🔋 al verlo"}</span></button>`}
+function pintaLabMenu(){$("#labs2").innerHTML=Object.keys(LABS).map(tarjetaLab).join("")}
+function pintaMapa(){
+  const j=P();const sig=siguienteReto(j);
+  const rd=retoDelDia();const hecho=j.diario.ultimo===hoy();
+  $("#mAv").textContent=j.avatar+emMascota(j);
+  $("#mHola").textContent=`¡Hola, ${j.nombre}!`;
+  const hechas=islasHechas(j);const faltan=MISIONES.length-hechas;
+  const estT=MISIONES.reduce((s,m)=>s+(j.estrellas[m.id]||0),0)+(j.estrellas.jefe||0);
+  const pct=Math.round(100*estT/((MISIONES.length+1)*3));
+  $("#mCasa").innerHTML=casaArbol(j);
+  $("#mBat").style.width=pct+"%";$("#mBatTxt").textContent=pct+"%";
+  $("#mPend").innerHTML=[`Rango: <b>${rango(j.xp).n}</b> · 🔋 ${j.oro} pilas.`,textoExamen(),
+    faltan?`Te quedan <b>${faltan}</b> zona${faltan>1?"s":""} para llegar a la guarida del <b>Devorador de Energía</b>.`:(j.estrellas.jefe?"¡Has vencido al Devorador! La <b>zona experto</b> te espera.":"¡Todas las zonas superadas! El <b>Devorador de Energía</b> te espera."),
+    `🌅 <b>Reto del día:</b> ${rd.em} ${rd.nombre} → ${hecho?"✅ ¡hecho hoy!":"botín doble"} · Días seguidos: <b>${j.diario.racha||0}</b> 🔥`,
+    j.repaso.length?`🩹 Tienes <b>${j.repaso.length}</b> pregunta${j.repaso.length>1?"s":""} para curar en el Botiquín.`:""].filter(Boolean).join("<br>");
+  $("#bSiguiente").textContent="▶ Siguiente reto: "+MIS(sig).nombre;$("#bSiguiente").dataset.mis=sig;
+  $("#islas").innerHTML=MISIONES.map(m=>`<button class="isla ${m.id===sig?"sig":""}" data-mis="${m.id}"><span class="em">${m.em}</span><b>${m.nombre}</b><small>${m.sub}</small><span class="st">${estrellasTxt(j.estrellas[m.id])}</span></button>`).join("");
+  $("#labs").innerHTML=Object.keys(LABS).map(tarjetaLab).join("");
+  const E=ESPECIALES;const ab=bossAbierto(j),ex=expertoAbierto(j);
+  const card=(m,cls,abierta,extra)=>`<button class="isla ${cls} ${m.id===sig?"sig":""}" data-mis="${m.id}" ${abierta?"":"disabled"}><span class="em">${abierta?m.em:"🔒"}</span><b>${m.nombre}</b><small>${abierta?m.sub:extra}</small><span class="st">${m.tipo==="reloj"?"Récord: "+j.reloj:m.tipo==="repaso"?"Por curar: "+j.repaso.length:m.tipo==="entreno"?"":estrellasTxt(j.estrellas[m.id])}</span></button>`;
+  $("#extras").innerHTML=[card(E.jefe,"boss",ab,`Supera las 8 zonas (${hechas}/8)`),card(E.experto,"exp",ex,"Vence al Devorador de Energía"),card(E.detective,"exp",ex,"Vence al Devorador de Energía"),
+    card(E.repaso,"extra",true),card(E.entreno,"extra",true),card(E.reloj,"extra",true)].join("");
+}
+
+/* Casa del árbol: un invento por zona; se enciende al superarla y brilla con 3 estrellas */
+function casaArbol(j){
+  const inv=[["casa","💡"],["taller","🔧"],["bosque","🌱"],["central","🌀"],["torres","⚡"],["lab","🔌"],["centro","📺"],["smog","♻️"]];
+  const pos=[[62,58],[98,58],[134,58],[170,58],[62,96],[98,96],[134,96],[170,96]];
+  const todo=j.estrellas.jefe>0;
+  let s=`<svg viewBox="0 0 230 200" width="230" height="200" role="img" aria-label="Casa del árbol"><rect x="100" y="120" width="30" height="80" fill="#7a4a24"/><path d="M60,200 Q115,150 170,200" fill="#5a8f2a"/>
+   <circle cx="40" cy="40" r="30" fill="#3f7a1f"/><circle cx="195" cy="45" r="28" fill="#3f7a1f"/>
+   <path d="M30,36 L115,4 L200,36 Z" fill="${todo?"#ff8a1f":"#8b4a2b"}" stroke="#2a2238" stroke-width="3"/>
+   <rect x="38" y="36" width="154" height="84" fill="${todo?"#fff3b0":"#a8743f"}" stroke="#2a2238" stroke-width="3"/>`;
+  inv.forEach(([id,em],k)=>{const e=j.estrellas[id]||0;const [x,y]=pos[k];
+    s+=`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="4" fill="${e?(e===3?"#ffe14d":"#fff6a8"):"#3a3348"}" stroke="${e===3?"#ff8a1f":"#2a2238"}" stroke-width="${e===3?3:2}"/>${e?`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="16">${em}</text>`:""}`});
+  if(!islasHechas(j))s+=`<text x="115" y="84" text-anchor="middle" font-size="22">👀</text>`;
+  return s+`</svg>`;
+}
+/* ================= ESTADÍSTICAS ================= */
+function st(j,sk){return Object.hasOwn(j.stats,sk)?j.stats[sk]:(j.stats[sk]={vistas:0,primeros:0,aciertosPrimero:0,fallos:[]})}
+function estadoSkill(s){
+  if(!s||s.primeros<3) return {t:"falta",txt:`Faltan ${3-(s?s.primeros:0)} para medir`,p:null};
+  const p=Math.round(100*s.aciertosPrimero/s.primeros);
+  return p>=80?{t:"dom",txt:"Lo domina",p}:p>=60?{t:"casi",txt:"Casi",p}:{t:"rep",txt:"Repasar",p};
+}
+const quitaTags=h=>String(h||"").replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+function resumenQ(q){let t=quitaTags(q.enun);if(q.visual)t+=" [dibujo]";return t.slice(0,170)}
+function correctaTxt(q){
+  if(q.kind==="mc")return q.answer;if(q.kind==="texto")return q.ans;
+  if(q.kind==="orden")return q.orden.join(" → ");
+  return "";
+}
+
+/* ================= PARTIDA ================= */
+let run=null;
+function empezar(id){
+  const m=MIS(id);const j=P();if(!m||!j)return;
+  if(m.boss&&!bossAbierto(j))return;
+  if((id==="experto"||id==="detective")&&!expertoAbierto(j))return;
+  if(m.tipo==="repaso"&&!j.repaso.length){toast("🎉 ¡No hay heridas que curar! Estás en plena forma.");return}
+  const extra=j.compras.ancla?1:0;
+  run={m,id,hechas:0,N:m.N||10,hp:m.N||10,hpMax:m.N||10,vidas:(m.vidas||5)+extra,vidasMax:(m.vidas||5)+extra,pend:[],cnt:{},prim:0,primOk:0,aciertos:0,desde:0,t0:Date.now(),q:null,bloq:false,cola:[],pistas:0};
+  if(m.tipo==="repaso"){run.cola=j.repaso.map(x=>Object.assign({},x));run.hp=run.hpMax=run.cola.length;run.vidas=run.vidasMax=99;}
+  if(m.tipo==="reloj"){run.fin=Date.now()+60000;run.hp=run.hpMax=1;run.vidas=run.vidasMax=99;}
+  irA("juego");
+  $("#jEnemigo").textContent=m.enemigo;$("#jEnemEm").textContent=m.enemEm;
+  $("#jYo").textContent=j.avatar+emMascota(j);
+  $("#jReloj").classList.toggle("hidden",m.tipo!=="reloj");
+  if(m.tipo==="reloj"){const tk=TOKEN;$("#jReloj").textContent="⏱ 60";run.timer=setInterval(()=>{if(tk!==TOKEN||!run){return}
+    const s=Math.max(0,Math.ceil((run.fin-Date.now())/1000));$("#jReloj").textContent="⏱ "+s;if(s<=0){clearInterval(run.timer);terminar(true)}},250)}
+  siguiente();
+}
+function nivelActual(){
+  const m=run.m;if(m.tipo==="reloj")return 1;
+  if(m.id==="jefe")return run.hechas<run.N/2?2:3;
+  return Math.min(3,(m.nv||1)+(run.hechas>=Math.ceil(run.N*0.3)?1:0));
+}
+function elegirSkill(){
+  const m=run.m;const j=P();
+  if(m.tipo==="entreno"){
+    const pr=TODAS.map(sk=>{const e=estadoSkill(j.stats[sk]);const v=e.p===null?-1:e.p;return [sk,v+(run.cnt[sk]||0)*25+Math.random()*8]}).sort((a,b)=>a[1]-b[1]);
+    return pr[0][0];
+  }
+  const lista=m.skills;
+  const cuenta=sk=>(run.cnt[sk]||0)/lista.filter(x=>x===sk).length;
+  const min=Math.min(...lista.map(cuenta));
+  const cands=[...new Set(lista.filter(sk=>cuenta(sk)===min))];
+  cands.sort((a,b)=>{const pa=estadoSkill(j.stats[a]).p??-1,pb=estadoSkill(j.stats[b]).p??-1;return pa-pb});
+  return Math.random()<.7?cands[0]:pick(cands);
+}
+function generar(sk,nv,escrito,rapido){
+  const j=P();const rec=Object.hasOwn(j.recientes,sk)?j.recientes[sk]:(j.recientes[sk]=[]);let q=null;
+  for(let i=0;i<30;i++){q=GEN[sk](nv,escrito,rapido);if(escrito&&q.kind==="mc"&&i<25)continue;if(rapido&&q.kind==="orden"&&i<25)continue;if(!rec.includes(q.key))break}
+  rec.push(q.key);if(rec.length>25)rec.shift();
+  return q;
+}
+function siguiente(){
+  if(!run||run.terminado)return;
+  const m=run.m;
+  if(m.tipo!=="reloj"&&run.hp<=0&&!(run.cola.length&&m.tipo!=="repaso"))return terminar(true);
+  if(run.vidas<=0)return terminar(false);
+  let q;
+  if(run.cola.length&&m.tipo!=="repaso"){q=run.cola.shift()}
+  else if(m.tipo==="repaso"){q=run.cola.shift();q._rep=true;q._deRepaso=true}
+  else if(run.pend.length&&(run.hechas>=run.N||run.desde>=2)){q=run.pend.shift();q._rep=true;run.desde=0}
+  else{
+    if(m.tipo==="detective"){q=genDetective()}
+    else{const sk=elegirSkill();q=generar(sk,nivelActual(),!!m.escrito,m.tipo==="reloj")}
+    run.hechas++;run.desde++;run.cnt[q.skill]=(run.cnt[q.skill]||0)+1;
+  }
+  if(q.kind==="orden"&&!q.piezas)q.piezas=mezclaDistinta(q.orden);
+  q._intentos=0;q._pista=false;q._casiUsado=false;q._contada=false;q._puestas=[];
+  run.q=q;run.bloq=false;$("#jEnemigo").textContent=m.enemigo;
+  st(P(),q.skill).vistas++;guardar();
+  pintaPregunta();
+}
+function pintaBarras(){
+  const m=run.m;
+  $("#jVidas").textContent=m.tipo==="reloj"||m.tipo==="repaso"?"":"❤️".repeat(Math.max(0,run.vidas))+"🖤".repeat(Math.max(0,run.vidasMax-run.vidas));
+  $("#jHp").style.width=m.tipo==="reloj"?"100%":Math.max(0,100*run.hp/run.hpMax)+"%";
+  $("#jProg").textContent=m.tipo==="reloj"?`Aciertos: ${run.aciertos}`:m.tipo==="repaso"?`Quedan ${run.hp} por curar`:`${m.nombre} · racha ${P().racha}🔥`;
+}
+const ATTRS='autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+function pintaPregunta(){
+  const q=run.q;pintaBarras();
+  $("#qEnun").innerHTML=(q._rep&&!q._deRepaso?"🔁 <i>Vuelve una que fallaste:</i> ":"")+trad(q.enun)+` <button class="altavoz" id="bVoz" title="Escuchar en inglés">🔊</button>`;
+  $("#qVisual").innerHTML=q.visual||"";
+  $("#qFb").innerHTML="";$("#bContinuar").classList.add("hidden");
+  const bC=$("#bComprobar"),bP=$("#bPista");bC.classList.remove("hidden");bP.classList.remove("hidden");bP.disabled=false;
+  $("#precioPista").textContent=precioPista();
+  const r=$("#qResp");
+  if(q.kind==="mc"){
+    r.innerHTML=`<div class="ops">${q.options.map(o=>`<button data-op="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    bC.classList.add("hidden");
+  }else if(q.kind==="texto"){
+    r.innerHTML=`<div class="campos"><label class="campo">Your answer (in English)<span class="fila"><input data-i="0" ${ATTRS}></span></label></div>`;
+  }else if(q.kind==="orden"){
+    pintaOrden();
+  }
+  actualizaComprobar();
+  const primero=r.querySelector("input");if(primero)setTimeout(()=>{if(run&&run.q===q)primero.focus()},30);
+}
+function pintaOrden(){
+  const q=run.q;const usados=q._puestas;
+  const libres=q.piezas.map((t,i)=>({t,i})).filter(x=>!usados.includes(x.i));
+  $("#qResp").innerHTML=`<div class="orden"><div class="mini">Toca las piezas en orden. Toca una pieza colocada para quitarla.</div>
+    <div class="fila" id="oPuestas">${usados.length?usados.map((i,k)=>`${k?'<span class="flecha">→</span>':""}<button class="puesta" data-quita="${k}">${esc(q.piezas[i])}</button>`).join(""):'<span class="hueco">1.º …</span>'}</div>
+    <div class="fila">${libres.map(x=>`<button class="pieza" data-pieza="${x.i}">${esc(x.t)}</button>`).join("")}</div></div>`;
+  actualizaComprobar();
+}
+function valores(){return $$("#qResp input").map(i=>i.value)}
+function actualizaComprobar(){
+  const q=run&&run.q;if(!q)return;const b=$("#bComprobar");
+  if(run.bloq){b.disabled=true;return}
+  if(q.kind==="texto")b.disabled=valores()[0].trim()==="";
+  else if(q.kind==="orden")b.disabled=q._puestas.length!==q.piezas.length;
+}
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function espanol(q){const out=[];for(const a of q.acepta){const k=norm(a);const c=canon(a);for(const x of [k,c,k.replace(/ energy$/,"")]){if(GLOS[x])out.push(GLOS[x])}}return out}
+/* Todas las respuestas del tema: si el niño escribe otra de ellas, es un error de concepto, no de ortografía */
+const TODAS_RESP=new Set([...Object.values(BANCO).flatMap(l=>l.flatMap(it=>[it.a,...(it.ok||[])].filter(Boolean))),...FORMAS,...PROP,...EFE,...FCORTA,"renewable","non-renewable","conductor","insulator"].map(x=>canon(x)));
+function evaluar(q,resp){
+  if(q.kind==="mc")return {r:resp===q.answer?"ok":"mal",txt:resp};
+  if(q.kind==="orden"){const sec=resp.map(i=>q.piezas[i]);return {r:sec.join("|")===q.orden.join("|")?"ok":"mal",txt:sec.join(" → ")}}
+  const c=canon(resp);
+  if(!c)return {r:"mal",txt:resp};
+  if(q.acepta.some(a=>canon(a)===c))return {r:"ok",txt:resp};
+  // frase completa que termina en la respuesta («it is copper»), salvo con «not»
+  if(!/(^| )(not|no|non|isn't|doesn't|or|and)( |$)/.test(c)&&!/^non /.test(c)&&q.acepta.some(a=>{const x=canon(a);return x.length>2&&(c.endsWith(" "+x)||c.startsWith(x+" "))&&c.split(" ").length<=x.split(" ").length+3}))return {r:"ok",txt:resp};
+  const es=espanol(q).map(x=>canon(x));
+  if(es.some(x=>x===c))return {r:"casi",txt:resp,msg:"¡Eso es en <b>español</b>! Escríbelo en <b>inglés</b>, como en el libro."};
+  if(TODAS_RESP.has(c))return {r:"mal",txt:resp};
+  if(c.length>3&&q.acepta.some(a=>lev(canon(a),c)<=(canon(a).length>7?2:1)))return {r:"casi",txt:resp,msg:"¡Casi! Revisa cómo se <b>escribe</b> en inglés."};
+  return {r:"mal",txt:resp};
+}
+function comprobar(resp){
+  const q=run&&run.q;if(!q||run.bloq||run.terminado||PANTALLA!=="juego")return;
+  if(resp===undefined){
+    if(q.kind==="texto")resp=valores()[0];
+    if(q.kind==="orden")resp=q._puestas.slice();
+  }
+  const ev=evaluar(q,resp);const j=P();const s=st(j,q.skill);
+  if(!q._contada&&!q._rep){q._contada=true;s.primeros++;run.prim++;
+    if(ev.r==="ok"&&!q._pista){s.aciertosPrimero++;run.primOk++}
+    if(ev.r!=="ok"){s.fallos.push({q:resumenQ(q),resp:ev.txt,correcta:correctaTxt(q),fecha:Date.now()});if(s.fallos.length>30)s.fallos.shift()}}
+  if(ev.r==="casi"&&!q._casiUsado){q._casiUsado=true;
+    $("#qFb").innerHTML=`<div class="fb casi">🟡 ${ev.msg}</div>`;tono(440,.12,"triangle");guardar();
+    const inp=$("#qResp input");if(inp){inp.focus();inp.select()}return}
+  run.bloq=true;actualizaComprobar();$("#bPista").disabled=true;
+  marcar(q,ev.r==="ok",resp);
+  if(ev.r==="ok"){
+    j.racha++;j.mejorRacha=Math.max(j.mejorRacha,j.racha);run.aciertos++;
+    let oro=q._pista?2:5;if(j.racha>=3)oro+=3;
+    const doble=j.racha>=5&&run.m.tipo!=="repaso"&&run.m.tipo!=="reloj"&&run.hp>1&&Math.random()<.35;run.hp-=doble?2:1;
+    ganar(oro,10);sOk();golpe(doble);
+    if(j.mascota){const f0=faseMascota(j,j.mascota);j.mascotas[j.mascota]=(j.mascotas[j.mascota]||0)+1;const f1=faseMascota(j,j.mascota);
+      if(f1>f0){const t=TIENDA.find(x=>x.id===j.mascota);j._evo=`${t.fases[f0]} → ${t.fases[f1]}`;toast(`✨ ¡Tu compañero está evolucionando! ${j._evo}`)}}
+    quitarRepaso(q.key);
+    if(q.seguir){run.cola.unshift(Object.assign({},q.seguir));if(run.m.tipo==="repaso"){run.hp++;run.hpMax++}}
+    const extra=j.racha>=3?` · racha ${j.racha}🔥 (+3 🔋)`:"";
+    let nota="";if(q.kind==="texto"&&norm(resp)!==norm(q.ans)&&!q.acepta.some(a=>norm(a)===norm(resp)))nota=`<br><span class="mini">En el libro: <b>${esc(q.ans)}</b></span>`;
+    $("#qFb").innerHTML=`<div class="fb ok">✅ <b>¡Correcto!</b> +${oro} 🔋${extra}${nota}</div>`;
+  }else{
+    j.racha=0;let escudo="";
+    if(run.m.tipo!=="repaso"&&run.m.tipo!=="reloj"){
+      if(j.mascota&&faseMascota(j,j.mascota)===2&&!run.escudo){run.escudo=true;escudo=`<br>🛡️ ¡Tu compañero ${emMascota(j)} te protege: esta vez no pierdes vida!`}else run.vidas--}
+    sMal();burla();
+    if(!q._deRepaso){if(run.m.tipo!=="reloj"&&run.m.tipo!=="repaso")run.pend.push(q);if(run.m.tipo!=="reloj")anadirRepaso(q)}
+    else run.cola.push(q);
+    const an=ANIM_DE[q.skill];
+    $("#qFb").innerHTML=`<div class="fb mal">❌ <b>No es correcto.</b> La respuesta es: <b>${esc(correctaTxt(q))}</b>.${escudo}<br>${q.why}${an&&run.m.tipo!=="reloj"?`<br><button class="btn2" data-anim="${an}">🎬 Verlo en el laboratorio</button>`:""}</div>`;
+  }
+  pintaBarras();guardar();
+  if(run.m.tipo==="reloj"&&ev.r==="ok"){const tk=TOKEN;setTimeout(()=>{if(tk===TOKEN&&run&&run.q===q&&!run.terminado)siguiente()},450);return}
+  $("#bContinuar").classList.remove("hidden");$("#bContinuar").focus();
+}
+const BURLAS=["¡Más energía para mí! ⚡","¡Ja! ¡Esa no era!","¡Me encanta el apagón!","¡Ñam, ñam, pilas gratis!","¡Repasa el libro, friki!"];
+function golpe(doble){const e=$("#jEnemEm");e.classList.remove("golpe");void e.offsetWidth;e.classList.add("golpe");if(doble)toast("💥 ¡ZAS! Golpe doble por la racha")}
+function burla(){if(!run||run.m.tipo==="reloj"||run.m.tipo==="repaso")return;const e=$("#jEnemigo");e.dataset.n=e.textContent;e.innerHTML=`${esc(run.m.enemigo)}<br><small style="color:#ffd23f">«${pick(BURLAS)}»</small>`}
+function marcar(q,ok,resp){
+  if(q.kind==="mc")$$("#qResp .ops button").forEach(b=>{b.disabled=true;if(b.dataset.op===q.answer)b.classList.add("ok");else if(b.dataset.op===resp)b.classList.add("mal")});
+  if(q.kind==="texto")$$("#qResp input").forEach(inp=>{inp.disabled=true;inp.classList.add(ok?"ok":"mal")});
+  if(q.kind==="orden"){$$("#qResp .puesta").forEach((b,k)=>{b.disabled=true;b.classList.add(q.piezas[q._puestas[k]]===q.orden[k]?"ok":"mal")});$$("#qResp .pieza").forEach(b=>b.disabled=true)}
+}
+function anadirRepaso(q){const j=P();if(j.repaso.some(x=>x.key===q.key))return;
+  const c=JSON.parse(JSON.stringify(q,(k,v)=>k.startsWith("_")?undefined:v));j.repaso.push(c);if(j.repaso.length>30)j.repaso.shift()}
+function quitarRepaso(key){const j=P();const i=j.repaso.findIndex(x=>x.key===key);if(i>=0)j.repaso.splice(i,1)}
+function continuar(){if(!run||!run.bloq||run.terminado||PANTALLA!=="juego")return;$("#bContinuar").classList.add("hidden");siguiente()}
+function precioPista(){return P()&&P().compras.catalejo?5:10}
+function pista(){
+  const q=run&&run.q;const j=P();if(!q||run.bloq||q._pista||run.terminado)return;
+  const p=precioPista();if(j.oro<p){toast(`Necesitas ${p} 🔋 para una pista. ¡Gana pilas acertando!`);return}
+  j.oro-=p;q._pista=true;run.pistas=(run.pistas||0)+1;cabecera();guardar();$("#bPista").disabled=true;
+  const an=ANIM_DE[q.skill];
+  $("#qFb").innerHTML=`<div class="fb pista">💡 ${q.pista}${an&&run.m.tipo!=="reloj"?` <button class="btn2" data-anim="${an}">🎬 Ver animación</button>`:""}</div>`;
+}
+function terminar(victoria){
+  if(!run||run.terminado)return;run.terminado=true;if(run.timer)clearInterval(run.timer);
+  const j=P();const m=run.m;
+  j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));j.tiempo.ultima=Date.now();
+  const ratio=run.prim?run.primOk/run.prim:1;
+  let est=0,premios=[];
+  if(m.tipo==="reloj"){
+    victoria=true;const n=run.aciertos;if(n>j.reloj){j.reloj=n;premios.push(`🏆 ¡Nuevo récord: <b>${n}</b>!`)}
+    if(n>=10)premios.push(darCromo("reloj10",false));if(n>=18)premios.push(darCromo("reloj18",false));
+    ganar(n*2,n*3);
+  }else if(victoria){
+    est=m.tipo==="repaso"?3:(ratio===1&&!run.pistas)?3:ratio>=.75?2:1;
+    const previa=j.estrellas[m.id]||0;j.estrellas[m.id]=Math.max(previa,est);
+    j.ultima[m.id]={prim:run.prim,ok:run.primOk,est,fecha:Date.now()};
+    const oro=15*est;ganar(oro,30);premios.push(`🔋 +${oro} pilas de botín`);
+    if(retoDelDia().id===m.id&&j.diario.ultimo!==hoy()){const ayer=hoy(new Date(Date.now()-864e5));
+      j.diario.racha=j.diario.ultimo===ayer?(j.diario.racha||0)+1:1;j.diario.ultimo=hoy();ganar(oro,20);
+      premios.push(`🌅 ¡Reto del día cumplido! Botín doble (+${oro} 🔋) · ${j.diario.racha} día${j.diario.racha>1?"s":""} seguido${j.diario.racha>1?"s":""} 🔥`)}
+    if(m.id!=="repaso"||!j.repaso.length) premios.push(darCromo(m.id,est===3));
+    if(m.id==="jefe"&&!previa)premios.push("🔓 ¡Se abre la <b>zona experto</b>: la Torre del Rey Monstruo y ¿Quién tiene razón?!");
+    if(MISIONES.some(x=>x.id===m.id)&&!previa&&islasHechas(j)===MISIONES.length)premios.push("👹 ¡Has superado las 8 zonas! Se abre <b>la Guarida del Devorador</b>.");
+  }else{
+    j.ultima[m.id]={prim:run.prim,ok:run.primOk,est:0,fecha:Date.now()};
+  }
+  premios=premios.filter(Boolean);guardar();
+  PANTALLA="fin";TOKEN++;
+  $$("main>section").forEach(s=>s.classList.add("hidden"));$("#scrFin").classList.remove("hidden");window.scrollTo(0,0);
+  $("#fTit").textContent=m.tipo==="reloj"?`⏳ ¡Tiempo! ${run.aciertos} aciertos`:victoria?(m.tipo==="repaso"?"🩹 ¡Todo curado!":`🏆 ¡Has vencido ${m.vs}!`):"🧟 ¡Te han atrapado!";
+  $("#fEst").textContent=m.tipo==="reloj"||!victoria?"":estrellasTxt(est);
+  $("#fRes").innerHTML=m.tipo==="reloj"?`Tu récord: <b>${j.reloj}</b>.`:victoria?(run.prim?`Acertaste <b>${run.primOk} de ${run.prim}</b> a la primera${run.pistas?` (usaste ${run.pistas} pista${run.pistas>1?"s":""})`:""}.`:"¡Todo curado!"):"Te has quedado sin vidas. No pasa nada: las preguntas que fallaste te esperan en el 🩹 Botiquín. ¡Inténtalo otra vez!";
+  $("#fPremios").innerHTML=premios.map(p=>`<div>${p}</div>`).join("");
+  $("#fRecordar").innerHTML=`<b>📌 Para recordar</b><br>${trad(m.recordar)}`;
+  $("#fOtra").dataset.mis=m.id;
+  const an=m.anim;$("#fAnim").classList.toggle("hidden",!an);if(an)$("#fAnim").dataset.anim=an;
+  if(victoria){sWin();confeti()}
+  if(j._evo){modal("✨",`¡Tu compañero ha evolucionado!`,`${j._evo}<br>Sigue acertando con él para que llegue a su forma final.`);delete j._evo}
+  if(j._subida){modal("🎖️",`¡Ahora eres <b>${j._subida}</b>!`,"Sigue acertando para subir de rango.");delete j._subida;guardar()}
+  cabecera();
+}
+function darCromo(id,shiny){
+  const j=P();const c=CROMOS.find(x=>x[0]===id);if(!c)return "";
+  const tenia=j.cromos[id];
+  if(!tenia){j.cromos[id]={shiny};modal(c[2],`¡Nuevo cromo: ${c[1]}!`,shiny?"✨ ¡Y es BRILLANTE por sacar 3 estrellas!":"Consigue 3 estrellas para que brille ✨.");return `🃏 Nuevo cromo: <b>${c[1]}</b> ${c[2]}${shiny?" ✨":""}`}
+  if(shiny&&!tenia.shiny){tenia.shiny=true;modal(c[2],`¡${c[1]} ahora brilla!`,"✨ ¡3 estrellas!");return `✨ Tu <b>${c[1]}</b> ahora brilla`}
+  return "";
+}
+
+/* ================= CROMOS Y TIENDA ================= */
+function pintaCofre(){
+  const j=P();
+  $("#album").innerHTML=CROMOS.concat(CROMOS_RAROS).map(([id,n,em,dato])=>{const c=Object.hasOwn(j.cromos,id)?j.cromos[id]:(Object.hasOwn(j.raros,id)?{shiny:true}:null);return `<div class="cromo ${c?(c.shiny?"shiny":""):"no"}"><div class="em">${c?em:"❔"}</div><b>${c?n:"???"}</b><div class="mini">${c?(dato?trad(dato):(c.shiny?"✨ Brillante":"Normal")):"Por descubrir"}</div></div>`}).join("");
+}
+function pintaTienda(){
+  const j=P();
+  $("#tiendaItems").innerHTML=TIENDA.map(t=>{const tiene=!!j.compras[t.id];const equip=j.mascota===t.id||j.bandera===t.id;
+    if(t.tipo==="sobre")return `<div class="item"><div class="em">${t.em}</div><b>${t.n}</b><span class="mini">Tienes ${Object.keys(j.raros).length} de ${CROMOS_RAROS.length} monstruos raros. Si sale uno repetido, te devuelve 15 🔋.</span><button class="btn" data-compra="${t.id}" ${j.oro<t.p?"disabled":""}>Abrir · ${t.p} 🔋</button></div>`;
+    const btn=tiene?(t.tipo==="mejora"?`<button class="btn2" disabled>✔ Comprado</button>`:`<button class="${equip?"btn2":"btnA"}" data-equip="${t.id}">${equip?"Quitar":"Usar"}</button>`)
+      :`<button class="btn" data-compra="${t.id}" ${j.oro<t.p?"disabled":""}>Comprar · ${t.p} 🔋</button>`;
+    return `<div class="item"><div class="em">${t.tipo==="mascota"&&tiene?t.fases[faseMascota(j,t.id)]:t.em}</div><b>${t.n}</b><span class="mini">${t.tipo==="mascota"?(tiene?`Aciertos con él: ${j.mascotas[t.id]||0}. Evoluciona a los ${FASES_MASCOTA[1]} y a los ${FASES_MASCOTA[2]} (${t.fases.join(" → ")})`:`Te acompaña y evoluciona: ${t.fases.join(" → ")}`):t.tipo==="bandera"?"Cambia el color de la barra de arriba":"Mejora permanente"}</span>${btn}</div>`}).join("");
+}
+function comprar(id){const j=P();const t=TIENDA.find(x=>x.id===id);if(!t||j.oro<t.p)return;
+  if(t.tipo==="sobre"){j.oro-=t.p;const c=pick(CROMOS_RAROS);
+    if(j.raros[c[0]]){j.oro+=15;toast(`${c[2]} ${c[1]}: ¡repetido! Te devuelven 15 🔋`)}else{j.raros[c[0]]=true;sWin();modal(c[2],`¡Monstruo raro: ${c[1]}!`,`${trad(c[3])}<br>Ya tienes ${Object.keys(j.raros).length} de ${CROMOS_RAROS.length}.`)}
+    guardar();pintaTienda();cabecera();return}
+  if(j.compras[id])return;
+  j.oro-=t.p;j.compras[id]=true;if(t.tipo==="mascota")j.mascota=id;if(t.tipo==="bandera")j.bandera=id;guardar();sWin();toast(`¡Has comprado: ${t.n}!`);pintaTienda();cabecera()}
+function equipar(id){const j=P();const t=TIENDA.find(x=>x.id===id);if(!t||!j.compras[id])return;
+  if(t.tipo==="mascota")j.mascota=j.mascota===id?"":id;if(t.tipo==="bandera")j.bandera=j.bandera===id?"":id;guardar();pintaTienda();cabecera()}
+
+/* ================= FAMILIA (INFORME) ================= */
+function resumenInforme(j=P()){
+  const skills=TODAS.map(sk=>{const s=Object.hasOwn(j.stats,sk)?j.stats[sk]:{vistas:0,primeros:0,aciertosPrimero:0,fallos:[]};return {sk,nombre:SKILLS[sk],contenido:CONTENIDO[sk],...s,estado:estadoSkill(s)}});
+  const fallos=skills.flatMap(s=>s.fallos.map(f=>({...f,sk:s.sk}))).sort((a,b)=>b.fecha-a.fecha);
+  return {skills,fallos,misiones:[...MISIONES,ESPECIALES.jefe,ESPECIALES.experto,ESPECIALES.detective].map(m=>({id:m.id,nombre:m.nombre,est:j.estrellas[m.id]||0,ultima:j.ultima[m.id]||null}))};
+}
+const fecha=t=>t?new Date(t).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+function pintaBitacora(){
+  const j=P();const r=resumenInforme(j);
+  const grupos=[...new Set(TODAS.map(s=>CONTENIDO[s]))];
+  const tag=e=>`<span class="tag ${e.t}">${e.p!==null?e.p+"% · ":""}${e.txt}</span>`;
+  $("#bitacora").innerHTML=`<h2 style="margin:0">📒 Informe para la familia · ${esc(j.nombre)}</h2>
+  <p class="mini">Se mide solo el <b>primer intento</b> de cada pregunta nueva (sin contar lo que corrigió después ni las preguntas con pista). Así se ve qué está firme y qué conviene repasar.</p>
+  <p>⏱ Tiempo jugado: <b>${Math.round(j.tiempo.seg/60)} min</b> · Sesiones: <b>${j.tiempo.sesiones}</b> · Última: <b>${fecha(j.tiempo.ultima)}</b> · Mejor racha: <b>${j.mejorRacha}</b> · Huida: <b>${j.reloj}</b> · Animaciones vistas: <b>${Object.keys(j.labs).length} de ${Object.keys(LABS).length}</b></p>
+  <h3>Por contenidos</h3>
+  <div class="tablawrap"><table class="t"><tr><th>Habilidad</th><th>Primer intento</th><th>Estado</th></tr>
+  ${grupos.map(g=>`<tr><th colspan="3">${g}</th></tr>`+r.skills.filter(s=>s.contenido===g).map(s=>`<tr><td>${s.nombre}</td><td>${s.aciertosPrimero} de ${s.primeros}</td><td>${tag(s.estado)}</td></tr>`).join("")).join("")}
+  </table></div>
+  <h3>Por zonas</h3>
+  <div class="tablawrap"><table class="t"><tr><th>Zona</th><th>Estrellas</th><th>Última partida (a la primera)</th></tr>
+  ${r.misiones.map(m=>`<tr><td>${m.nombre}</td><td>${estrellasTxt(m.est)}</td><td>${m.ultima?`${m.ultima.ok} de ${m.ultima.prim}${m.ultima.est?"":" (perdió)"} · ${fecha(m.ultima.fecha)}`:"—"}</td></tr>`).join("")}
+  </table></div>
+  <h3>Qué falló al primer intento (últimos 20)</h3>
+  ${r.fallos.length?`<div class="tablawrap"><table class="t"><tr><th>Pregunta</th><th>Respondió</th><th>Correcto</th></tr>${r.fallos.slice(0,20).map(f=>`<tr><td>${esc(f.q)}</td><td>${esc(f.resp)}</td><td><b>${esc(f.correcta)}</b></td></tr>`).join("")}</table></div>`:"<p>¡Aún no hay fallos!</p>"}
+  <div class="acciones">
+    <button class="btn" id="bCopiar">📋 Copiar informe</button>
+    <button class="btn2" id="bAbrirTodo">🔓 Abrir todas las zonas</button>
+    <button class="btn2" id="bBorrar">🗑️ Borrar este jugador</button>
+  </div>
+  <textarea id="taInforme" class="hidden" style="width:100%;height:200px;margin-top:10px" readonly></textarea>
+  <p class="mini">Pega el informe a Claude para preparar un refuerzo con lo que más le cuesta.</p>`;
+}
+function textoInforme(j=P()){
+  const r=resumenInforme(j);const L=[];
+  L.push(`CUADERNO ${APP} v${VERSION} · ${j.nombre} · ${new Date().toLocaleString("es-ES")}`);
+  L.push(`Tiempo: ${Math.round(j.tiempo.seg/60)} min · Sesiones: ${j.tiempo.sesiones} · Rango: ${rango(j.xp).n} · Huida: ${j.reloj} · Animaciones vistas: ${Object.keys(j.labs).join(", ")||"ninguna"}`);
+  L.push("","POR HABILIDAD (primer intento):");
+  r.skills.forEach(s=>L.push(`- ${s.nombre} [${s.contenido}]: ${s.aciertosPrimero}/${s.primeros} · ${s.estado.txt}`));
+  L.push("","ZONAS:");r.misiones.forEach(m=>L.push(`- ${m.nombre}: ${m.est}★${m.ultima?` · última ${m.ultima.ok}/${m.ultima.prim}`:""}`));
+  L.push("","FALLOS AL PRIMER INTENTO (recientes):");r.fallos.slice(0,25).forEach(f=>L.push(`- [${f.sk}] ${f.q} → respondió: ${f.resp} · correcto: ${f.correcta}`));
+  const datos={stats:Object.fromEntries(r.skills.map(s=>[s.sk,[s.vistas,s.primeros,s.aciertosPrimero]])),estrellas:j.estrellas,xp:j.xp,oro:j.oro,reloj:j.reloj,repaso:j.repaso.length};
+  L.push("","DATOS: "+JSON.stringify(datos));
+  return L.join("\n");
+}
+function copiarInforme(){
+  const t=textoInforme();const ta=$("#taInforme");
+  const manual=()=>{ta.value=t;ta.classList.remove("hidden");ta.focus();ta.select();toast("Selecciona el texto y cópialo (Ctrl+C)")};
+  try{navigator.clipboard.writeText(t).then(()=>toast("📋 ¡Informe copiado! Pégalo a Claude."),manual)}catch(e){manual()}
+}
+
+/* ================= TRADUCCIONES (tocar o pasar el ratón) ================= */
+let tipFijo=null;
+function muestraTip(el){const t=$("#tip");t.textContent="🇪🇸 "+el.dataset.es;t.classList.remove("hidden");const r=el.getBoundingClientRect();
+  const x=Math.min(innerWidth-t.offsetWidth-8,Math.max(8,r.left));t.style.left=x+"px";t.style.top=(r.top>50?r.top-t.offsetHeight-6:r.bottom+6)+"px"}
+function ocultaTip(){$("#tip").classList.add("hidden");tipFijo=null}
+document.addEventListener("mouseover",e=>{const el=e.target.closest&&e.target.closest(".tr");if(el)muestraTip(el)});
+document.addEventListener("mouseout",e=>{const el=e.target.closest&&e.target.closest(".tr");if(el&&tipFijo!==el)ocultaTip()});
+addEventListener("scroll",()=>{if(!$("#tip").classList.contains("hidden"))ocultaTip()},{passive:true});
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click",e=>{
+  const tr=e.target.closest(".tr");
+  if(tr){if(tipFijo===tr){ocultaTip()}else{tipFijo=tr;muestraTip(tr)}return}
+  if(tipFijo)ocultaTip();
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.go){irA(b.dataset.go);return}
+  if(b.dataset.anim){abrirLab(b.dataset.anim);return}
+  if(b.dataset.jug){elegirJugador(b.dataset.jug);return}
+  if(b.dataset.av){avatarSel=b.dataset.av;pintaInicio();return}
+  if(b.dataset.mis&&!b.disabled){empezar(b.dataset.mis);return}
+  if(b.dataset.op!==undefined&&run&&!run.bloq){comprobar(b.dataset.op);return}
+  if(b.dataset.pieza!==undefined&&run&&run.q&&!run.bloq){run.q._puestas.push(+b.dataset.pieza);tono(520,.05,"triangle");pintaOrden();return}
+  if(b.dataset.quita!==undefined&&run&&run.q&&!run.bloq){run.q._puestas.splice(+b.dataset.quita,1);pintaOrden();return}
+  if(b.dataset.compra){comprar(b.dataset.compra);return}
+  if(b.dataset.equip){equipar(b.dataset.equip);return}
+  if(b.dataset.lab!==undefined){return}  // botones internos del laboratorio
+  switch(b.id){
+    case "bCrear":crearJugador($("#inNombre").value,avatarSel);break;
+    case "bComprobar":if(!b.disabled)comprobar();break;
+    case "bContinuar":continuar();break;
+    case "bPista":pista();break;
+    case "bVoz":if(run&&run.q)hablar(quitaTags(run.q.enun).replace(/^✍️/,"").replace(/_{3,}/g,"blank").replace(/[🕵️✅❌]/g,""));break;
+    case "bSalir":if(run){if(run.timer)clearInterval(run.timer);const j=P();if(j&&!run.terminado){j.tiempo.seg+=Math.min(1800,Math.round((Date.now()-run.t0)/1000));delete j._subida;delete j._evo;guardar()}}irA("mapa");break;
+    case "fMapa":irA("mapa");break;
+    case "bSonido":PREFS.sonido=!PREFS.sonido;guardarPrefs();cabecera();break;
+    case "bES":PREFS.es=!PREFS.es;guardarPrefs();cabecera();toast(PREFS.es?"🇪🇸 Traducción siempre visible":"🇬🇧 Traducción al tocar la palabra subrayada");break;
+    case "modOk":sigModal();break;
+    case "labCerrar":cerrarLab();break;
+    case "bCopiar":copiarInforme();break;
+    case "bAbrirTodo":if(confirm("¿Abrir todas las zonas, la Guarida del Devorador y la zona experto para este jugador?")){P().desbloqueoTotal=true;guardar();toast("🔓 Todo abierto");}break;
+    case "bBorrar":if(confirm(`¿Borrar a ${P().nombre} y todo su progreso? No se puede deshacer.`)){delete DB.jugadores[DB.actual];DB.actual=null;guardar();irA("inicio")}break;
+  }
+});
+document.addEventListener("input",e=>{if(e.target.closest("#qResp"))actualizaComprobar()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("#lab").classList.contains("hidden")){cerrarLab();return}
+  if(!$("#lab").classList.contains("hidden")&&!(e.target.closest&&e.target.closest("#lab"))&&(e.key==="Enter"||e.key===" ")){e.preventDefault();return}
+  if(e.key!=="Enter")return;
+  if(e.target.id==="inNombre"){crearJugador(e.target.value,avatarSel);return}
+  if(!run||PANTALLA!=="juego"||!$("#lab").classList.contains("hidden"))return;
+  if(e.target.closest&&e.target.closest("#qResp")&&e.target.tagName==="INPUT"){
+    e.preventDefault();if(run.bloq)return;
+    if(!$("#bComprobar").disabled)comprobar();
+    return;
+  }
+});
+</script>
+<script>
+"use strict";
+/* ================= LABORATORIO DE INVENTOS (animaciones interactivas) ================= */
+const LABS={};
+function LABS_DEF(id,em,tit,sub,pinta){LABS[id]={em,tit,sub,pinta}}
+let LAB_RAF=0,LAB_ACTUAL=null,LAB_LIMPIA=null;
+const SVGNS="http://www.w3.org/2000/svg";
+function bucle(fn){let t0=performance.now();const paso=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;fn(dt,t/1000);LAB_RAF=requestAnimationFrame(paso)};LAB_RAF=requestAnimationFrame(paso)}
+function abrirLab(id){
+  const L=LABS[id];if(!L)return;cerrarLab(true);
+  LAB_ACTUAL=id;$("#labTit").innerHTML=`${L.em} ${L.tit}`;$("#lab").classList.remove("hidden");setTimeout(()=>{if(LAB_ACTUAL===id)$("#labCerrar").focus()},20);
+  const cuerpo=document.createElement("div");$("#labCuerpo").replaceChildren(cuerpo);LAB_LIMPIA=L.pinta(cuerpo)||null;
+  const j=P();if(j&&!j.labs[id]){j.labs[id]=Date.now();ganar(10,10);toast("🎬 ¡Invento nuevo descubierto! +10 🔋");guardar();if(PANTALLA==="mapa")pintaMapa();if(PANTALLA==="labmenu")pintaLabMenu()}
+}
+function cerrarLab(silencio){
+  cancelAnimationFrame(LAB_RAF);LAB_RAF=0;if(LAB_LIMPIA){try{LAB_LIMPIA()}catch(e){}}LAB_LIMPIA=null;
+  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  $("#lab").classList.add("hidden");$("#labCuerpo").innerHTML="";LAB_ACTUAL=null;
+  if(!silencio&&run&&run.q&&PANTALLA==="juego"){const inp=$("#qResp input");if(inp&&!inp.disabled)inp.focus()}
+}
+const selec=(nombre,ops,act)=>`<div class="selec" data-grupo="${nombre}">${ops.map(([v,t])=>`<button data-lab="${v}" class="${v===act?"on":""}">${t}</button>`).join("")}</div>`;
+function marcaSelec(cont,grupo,v){cont.querySelectorAll(`[data-grupo="${grupo}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.lab===v))}
+const lerp=(a,b,t)=>a+(b-a)*t;
+function mezclaColor(c1,c2,t){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=h(c1),b=h(c2);return "#"+a.map((x,i)=>Math.round(lerp(x,b[i],t)).toString(16).padStart(2,"0")).join("")}
+
+/* ---------- 1. CENTRAL ELÉCTRICA: turbine → generator → electricity ---------- */
+const FUENTES_LAB={
+ water:{t:"💧 Flowing water",central:"Hydroelectric power station",cad:["flowing water","mechanical energy","turbine","mechanical energy","generator","electricity"],
+   partes:["fuente","fuente","turbine","turbine","generator","electricity"],
+   pasos:["El agua cae del <b>reservoir</b> (embalse) y baja con fuerza: es <b>flowing water</b>.","El agua en movimiento tiene <b>mechanical energy</b> (hydroelectric energy).","Esa energía empuja las palas y hace girar la <b>turbine</b>.","La turbina gira: ahora la <b>mechanical energy</b> está en su eje.","El eje está unido al <b>generator</b>, que gira con él…","…y el generador produce <b>electricity</b>, que sale por los cables. ⚡"]},
+ wind:{t:"💨 Wind",central:"Wind power station (wind farm)",cad:["wind","mechanical energy","turbine","mechanical energy","generator","electricity"],
+   partes:["fuente","fuente","turbine","turbine","generator","electricity"],
+   pasos:["Sopla el <b>wind</b> (viento).","El viento tiene <b>mechanical energy</b> (wind energy).","El viento empuja las palas de la <b>turbine</b> y la hace girar.","La turbina gira: <b>mechanical energy</b>.","La turbina está unida al <b>generator</b>…","…que produce <b>electricity</b>. ⚡"]},
+ coal:{t:"🔥 Coal (thermal)",central:"Thermal power station",cad:["coal: chemical energy","burns: thermal energy","water → steam","mechanical energy","turbine","generator","electricity"],
+   partes:["fuente","fuente","fuente","fuente","turbine","generator","electricity"],
+   pasos:["El <b>coal</b> (carbón, un fossil fuel) guarda <b>chemical energy</b>.","Se quema y da calor: <b>thermal energy</b>. ¡Y suelta carbon dioxide que contamina!","El calor hierve el agua y produce <b>steam</b> (vapor).","El vapor sale con fuerza: tiene <b>mechanical energy</b>.","El vapor hace girar la <b>turbine</b>.","La turbina mueve el <b>generator</b>…","…que produce <b>electricity</b>. ⚡"]},
+ nuclear:{t:"☢️ Uranium (nuclear)",central:"Nuclear power station",cad:["uranium: nuclear energy","heat: thermal energy","water → steam","mechanical energy","turbine","generator","electricity"],
+   partes:["fuente","fuente","fuente","fuente","turbine","generator","electricity"],
+   pasos:["El <b>uranium</b> (nuclear fuel) tiene mucha <b>nuclear energy</b>.","En el reactor produce muchísimo calor: <b>thermal energy</b>. Sus residuos se guardan en <b>high-security facilities</b>.","El calor convierte el agua en <b>steam</b>.","El vapor tiene <b>mechanical energy</b>.","El vapor hace girar la <b>turbine</b>.","La turbina mueve el <b>generator</b>…","…que produce <b>electricity</b>. ⚡"]},
+ sun:{t:"☀️ Sun (solar)",central:"Solar power station",cad:["sunlight: light energy","solar panel","electricity"],
+   partes:["fuente","panel","electricity"],
+   pasos:["El Sol envía <b>light energy</b> (sunlight).","La luz llega a las <b>solar panels</b> (photovoltaic panels). ¡Aquí no hay turbina ni generador!","Las placas producen <b>electricity</b> directamente. ⚡"]},
+};
+const INFO_CENTRAL={shaft:"<b>Shaft</b> (eje): une la turbina con el generador. <i>The turbine is <b>attached</b> to a generator</i>: si la turbina gira, el generador gira con ella.",turbine:"<b>Turbine</b> (turbina): una rueda con palas. La hace girar la mechanical energy del agua, del viento o del vapor.",generator:"<b>Generator</b> (generador): está unido a la turbina. Cuando gira, produce <b>electricity</b>.",
+  electricity:"<b>Electricity</b>: sale del generador por los cables hacia las <b>power lines</b>.",fuente:"Es la <b>energy source</b> que da la energía para mover la turbina.",panel:"<b>Solar panel</b>: transforma la light energy del Sol en electricity, sin turbina."};
+LABS_DEF("central","⚙️","¿Cómo funciona una central?","Turbine → generator → electricity (agua, viento, vapor o Sol)",cont=>{
+  let src="water",on=true,pot=60,vel=0,ang=0,ang2=0,modoPaso=-1,dash=0,examen=false;
+  cont.innerHTML=`${selec("src",Object.entries(FUENTES_LAB).map(([k,v])=>[k,v.t]),src)}
+  <div class="escena"><svg id="cSvg" viewBox="0 0 760 330" font-family="Nunito,sans-serif"></svg></div>
+  <div class="control"><button class="btn" data-lab="on" id="cOn">⏸ Parar</button>
+   <label>Fuerza <input type="range" min="0" max="100" value="${pot}" id="cPot"></label>
+   <button class="btnA" data-lab="paso" id="cPaso">👣 Paso a paso</button><button class="btn2" data-lab="examen" id="cEx">📝 Como en el examen</button></div>
+  <div id="cExam" class="hidden"></div>
+  <div class="cadena" id="cCad"></div>
+  <div class="explica" id="cExp"></div>
+  <p class="mini">Toca las etiquetas del dibujo para saber qué es cada parte. Mueve «Fuerza» para que gire más rápido y veas cómo brillan más las casas.</p>`;
+  const svg=cont.querySelector("#cSvg");
+  function dibuja(){
+    const F=FUENTES_LAB[src];const solar=src==="sun";
+    let s=`<defs><marker id="lfl" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ff8a1f"/></marker></defs>
+    <rect x="0" y="270" width="760" height="60" fill="#8fd16a"/>`;
+    if(src==="water")s+=`<rect x="10" y="70" width="140" height="120" fill="#3d8fd6"/><path d="M10,70 Q80,60 150,70" stroke="#2a6fb0" stroke-width="3" fill="none"/><rect x="150" y="50" width="26" height="220" fill="#9aa3b5" stroke="#5b6478" stroke-width="2"/>
+      <path d="M163,175 L268,240" stroke="#5b6478" stroke-width="22" stroke-linecap="round"/><path d="M163,175 L268,240" stroke="#7fc0ff" stroke-width="14" stroke-linecap="round"/><g id="gGotas"></g>
+      <text x="80" y="130" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">reservoir</text>`;
+    if(src==="wind")s+=`<path d="M20,90 q20,-20 40,0 q20,-25 45,0 q15,10 -5,15 h-75 q-20,-5 -5,-15" fill="#fff"/><g id="gViento"></g>`;
+    if(src==="coal"||src==="nuclear"){
+      s+=src==="coal"?`<rect x="20" y="200" width="120" height="70" fill="#3a3348"/><g id="gFuego"></g><text x="40" y="262" font-size="18">⚫⚫⚫</text>`
+        :`<path d="M18,270 L18,200 Q80,140 142,200 L142,270 Z" fill="#dfe3ea" stroke="#5b6478" stroke-width="3"/><circle id="gNuc" cx="80" cy="225" r="22" fill="#ffe14d" opacity=".6"/><text x="80" y="234" text-anchor="middle" font-size="26">☢️</text>`;
+      s+=`<rect x="30" y="120" width="100" height="70" rx="12" fill="#b9c3d6" stroke="#5b6478" stroke-width="3"/><rect x="36" y="150" width="88" height="34" rx="8" fill="#7fc0ff"/><text x="80" y="140" text-anchor="middle" font-size="13" font-weight="900" fill="#2a2238">water</text>
+      <path d="M130,140 L270,210" stroke="#5b6478" stroke-width="16" stroke-linecap="round"/><path d="M130,140 L270,210" stroke="#eef3fb" stroke-width="9" stroke-linecap="round"/><g id="gVapor"></g>`;
+    }
+    if(solar){
+      s+=`<g id="gSol"><circle cx="90" cy="80" r="36" fill="#ffd23f" stroke="#ff8a1f" stroke-width="4"/></g><g id="gRayos"></g>
+      <g class="etq" data-info="panel"><path d="M250,250 L300,150 L470,150 L420,250 Z" fill="#1d3f7a" stroke="#2a2238" stroke-width="3"/>
+      <path d="M267,215 L437,215 M283,182 L453,182 M307,150 L257,250 M350,150 L300,250 M393,150 L343,250 M436,150 L386,250" stroke="#7fa6e8" stroke-width="2"/><rect x="345" y="250" width="10" height="20" fill="#5b6478"/></g>
+      <path d="M455,200 L600,200 L600,215 L630,215" stroke="#e0473c" stroke-width="5" fill="none"/><path d="M455,208 L592,208 L592,232 L630,232" stroke="#2a7bc0" stroke-width="5" fill="none"/>
+      <path id="pElec" d="M470,204 L600,204 L600,222 L635,222" stroke="#ffe14d" stroke-width="5" fill="none" stroke-dasharray="10 16"/>`;
+    }else{
+      s+=`<g class="etq" data-info="turbine" id="gTurb"></g>
+      <rect x="320" y="200" width="110" height="12" fill="#8a93a8" stroke="#2a2238" stroke-width="1.5"/>
+      <g class="etq" data-info="generator"><rect x="410" y="160" width="120" height="92" rx="12" fill="#3a3348" stroke="#c0392b" stroke-width="5"/>
+      <g id="gRotor"></g><text x="470" y="272" text-anchor="middle" font-size="12" font-weight="800" fill="#2a2238"></text></g>
+      <path d="M530,190 C560,190 570,178 600,178 L640,178" stroke="#2a7bc0" stroke-width="5" fill="none"/><path d="M530,224 C560,224 570,236 600,236 L640,236" stroke="#e0473c" stroke-width="5" fill="none"/>
+      <path id="pElec" d="M530,206 C560,206 570,206 600,206 L640,206" stroke="#ffe14d" stroke-width="6" fill="none" stroke-dasharray="10 16"/>`;
+    }
+    // ciudad
+    s+=`<g><rect x="640" y="170" width="54" height="100" fill="#fff" stroke="#2a2238" stroke-width="2"/><path d="M634,170 L667,140 L700,170 Z" fill="#e0473c" stroke="#2a2238" stroke-width="2"/>
+      <rect x="700" y="130" width="52" height="140" fill="#dcd3ef" stroke="#2a2238" stroke-width="2"/>
+      ${[[650,185],[674,185],[650,220],[674,220],[708,145],[730,145],[708,180],[730,180],[708,215],[730,215]].map(([x,y])=>`<rect class="ven" x="${x}" y="${y}" width="14" height="16" fill="#444" stroke="#2a2238"/>`).join("")}</g>`;
+    // etiquetas
+    let nEx=0;
+    const et=(x,y,t,info,col="#e0473c")=>examen?`<g class="etq" data-info="${info}">${NUM(x,y,++nEx)}</g>`:`<g class="etq" data-info="${info}"><rect x="${x-58}" y="${y-16}" width="116" height="28" rx="7" fill="${col}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${t}</text></g>`;
+    const nomF={water:"flowing water",wind:"wind",coal:"steam",nuclear:"steam",sun:"sunlight"}[src];
+    s+=et(src==="wind"?120:src==="sun"?170:src==="water"?220:200,src==="water"?285:src==="sun"?30:src==="wind"?250:110,nomF,"fuente","#2a7bc0");
+    if(!solar){s+=et(330,30,"turbine","turbine");s+=et(470,30,"generator","generator");s+=`<path d="M330,46 L330,130" stroke="#2a2238" stroke-width="2"/><path d="M470,46 L470,156" stroke="#2a2238" stroke-width="2"/>`;
+      if(!examen)s+=`<g class="etq" data-info="shaft"><rect x="352" y="186" width="58" height="16" rx="4" fill="#fff" stroke="#2a2238"/><text x="381" y="198" text-anchor="middle" font-size="11" font-weight="900" fill="#2a2238">attached</text></g>
+      <text x="330" y="292" text-anchor="middle" font-size="12" font-weight="900" fill="#173100">mechanical → rotation</text><text x="470" y="292" text-anchor="middle" font-size="12" font-weight="900" fill="#173100">mechanical → electrical</text>`}
+    else s+=et(360,120,"solar panel","panel","#5b2a86");
+    s+=et(690,110,"electricity","electricity","#4f9a0c");
+    s+=`<g id="ojos" opacity="0"><text x="660" y="262" font-size="20">👀</text><text x="712" y="262" font-size="18">👀</text><text x="600" y="250" font-size="22">🧟</text></g>`;
+    s+=`<text x="380" y="318" text-anchor="middle" font-size="17" font-weight="900" fill="#173100">${F.central}</text>`;
+    svg.innerHTML=s;
+    cont.querySelector("#cCad").innerHTML=F.cad.map((t,i)=>`${i?'<span class="f">→</span>':""}<span class="p" data-i="${i}">${t}</span>`).join("");
+    if(examen)pintaExamen();
+    modoPaso=-1;explica(`<b>${F.central}</b>: ${solar?"las placas transforman la luz del Sol en electricidad, sin turbina.":"la energía mecánica hace girar la turbina, la turbina mueve el generador y el generador produce electricidad."} Pulsa <b>👣 Paso a paso</b> para verlo despacio.`);
+  }
+  const explica=h=>{cont.querySelector("#cExp").innerHTML=trad(h)};
+  function paso(){
+    const F=FUENTES_LAB[src];modoPaso=(modoPaso+1)%F.cad.length;
+    cont.querySelectorAll("#cCad .p").forEach(p=>p.classList.toggle("luz",+p.dataset.i===modoPaso));
+    svg.querySelectorAll(".etq").forEach(g=>g.classList.toggle("brilla",g.dataset.info===(F.partes||[])[modoPaso]));
+    explica(`<b>Paso ${modoPaso+1} de ${F.cad.length}:</b> ${F.pasos[modoPaso]||""}`);
+    if(!on){on=true;cont.querySelector("#cOn").textContent="⏸ Parar"}
+    hablar(F.cad[modoPaso].replace("→","to").replace(":",","));
+  }
+  function respuestasExamen(){const fu={water:["flowing water","water"],wind:["wind"],coal:["steam","water vapour"],nuclear:["steam","water vapour"],sun:["sunlight","light","sun","the sun","light energy"]}[src];
+    return src==="sun"?[fu,["solar panel","solar panels","panel"],ELEC]:[fu,["turbine"],["generator"],ELEC]}
+  function pintaExamen(){const n=respuestasExamen().length;
+    cont.querySelector("#cExam").innerHTML=`<div class="card" style="margin:8px 0;padding:12px"><b>📝 Escribe en inglés el nombre de cada número:</b><div class="campos">${Array.from({length:n},(_,i)=>`<label class="campo" style="width:auto">${i+1}<span class="fila"><input data-ex="${i}" ${ATTRS} style="width:170px"></span></label>`).join("")}</div>
+      <div class="acciones"><button class="btn" data-lab="corrige">✔ Comprobar</button><span id="cExRes"></span></div></div>`}
+  function corrigeExamen(){const sol=respuestasExamen();let ok=0;
+    cont.querySelectorAll("[data-ex]").forEach(inp=>{const i=+inp.dataset.ex;const bien=sol[i].some(a=>canon(a)===canon(inp.value));inp.classList.toggle("ok",bien);inp.classList.toggle("mal",!bien);if(bien)ok++});
+    const res=cont.querySelector("#cExRes");
+    if(ok===sol.length){sOk();res.innerHTML="✅ <b>¡Perfecto!</b> Prueba con otra fuente de energía.";const j=P();const k="examen_"+src;if(j&&!j.labs[k]){j.labs[k]=Date.now();ganar(15,15);toast("📝 ¡Esquema rotulado! +15 🔋");guardar()}}
+    else{sMal();res.innerHTML=`Llevas <b>${ok} de ${sol.length}</b>. Toca los números del dibujo si necesitas ayuda… ¡o quita el modo examen para ver los nombres!`}}
+  cont.addEventListener("click",e=>{
+    const b=e.target.closest("[data-lab]");const et=e.target.closest(".etq");
+    if(et&&examen&&!b){explica("En modo examen no se dicen los nombres 😉. ¡Escríbelos abajo!");return}
+    if(et){explica(et.dataset.info==="fuente"?`<b>${FUENTES_LAB[src].cad[0]}</b>: ${INFO_CENTRAL.fuente}`:INFO_CENTRAL[et.dataset.info]);return}
+    if(!b)return;const v=b.dataset.lab;
+    if(FUENTES_LAB[v]){src=v;marcaSelec(cont,"src",v);dibuja();return}
+    if(v==="on"){on=!on;b.textContent=on?"⏸ Parar":"▶ Encender";explica(on?"¡En marcha!":"Central parada: la turbina se frena, el generador deja de producir y <b>las casas se apagan</b>. ¡La electricidad no se puede almacenar en la central!");return}
+    if(v==="paso"){paso();return}
+    if(v==="examen"){examen=!examen;b.textContent=examen?"🏷️ Ver los nombres":"📝 Como en el examen";cont.querySelector("#cExam").classList.toggle("hidden",!examen);dibuja();return}
+    if(v==="corrige"){corrigeExamen();return}
+  });
+  cont.querySelector("#cPot").addEventListener("input",e=>{pot=+e.target.value});
+  dibuja();
+  bucle((dt,t)=>{
+    const obj=on?pot/100:0;vel+=(obj-vel)*Math.min(1,dt*1.6);
+    ang=(ang+vel*420*dt)%360;ang2=(ang2+vel*420*dt)%360;dash-=vel*160*dt;
+    const T=svg.querySelector("#gTurb");if(T)T.innerHTML=svgTurbina(330,206,58,ang);
+    const Ro=svg.querySelector("#gRotor");if(Ro)Ro.innerHTML=`<g transform="rotate(${ang2} 470 206)"><circle cx="470" cy="206" r="34" fill="#4d4560" stroke="#e0473c" stroke-width="3"/><path d="M436,206 L504,206 M470,172 L470,240 M446,182 L494,230 M494,182 L446,230" stroke="#ff8a1f" stroke-width="4"/></g>`;
+    const pe=svg.querySelector("#pElec");if(pe){pe.style.strokeDashoffset=dash;pe.style.opacity=Math.min(1,vel*1.6)}
+    const brillo=Math.min(1,vel*1.3);const oj=svg.querySelector("#ojos");if(oj)oj.setAttribute("opacity",Math.max(0,1-brillo*5));svg.querySelectorAll(".ven").forEach((w,i)=>w.setAttribute("fill",mezclaColor("#444444","#ffe14d",Math.max(0,Math.min(1,brillo*1.2-(i%3)*.08)))));
+    const G=svg.querySelector("#gGotas");if(G){let h="";for(let k=0;k<7;k++){const u=((t*vel*1.4)+k/7)%1;h+=`<circle cx="${163+105*u}" cy="${175+65*u}" r="5" fill="#fff" opacity="${vel>0.03?.9:0}"/>`}G.innerHTML=h}
+    const V=svg.querySelector("#gViento");if(V){let h="";for(let k=0;k<6;k++){const u=((t*vel*1.2)+k/6)%1;const y=140+k*20;h+=`<path d="M${20+230*u},${y} l40,0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${vel>0.03?.9*(1-Math.abs(u-.5)):0}" marker-end="url(#lfl)"/>`}V.innerHTML=h}
+    const Va=svg.querySelector("#gVapor");if(Va){let h="";for(let k=0;k<6;k++){const u=((t*vel*1.2)+k/6)%1;h+=`<circle cx="${130+140*u}" cy="${140+70*u-8*Math.sin(u*9)}" r="${6+6*u}" fill="#fff" opacity="${vel>0.03?.85*(1-u*.6):0}"/>`}Va.innerHTML=h}
+    const Fu=svg.querySelector("#gFuego");if(Fu){const k=.5+vel*.8+.15*Math.sin(t*20);Fu.innerHTML=`<path d="M40,240 Q55,${240-55*k} 70,240 Q85,${240-75*k} 100,240 Q112,${240-50*k} 125,240 Z" fill="#ff8a1f"/><path d="M55,240 Q70,${240-30*k} 85,240 Q98,${240-40*k} 110,240 Z" fill="#ffd23f"/>`}
+    const Nu=svg.querySelector("#gNuc");if(Nu)Nu.setAttribute("r",22+10*vel+3*Math.sin(t*8));
+    const Ra=svg.querySelector("#gRayos");if(Ra){let h="";for(let k=0;k<5;k++){const u=((t*vel*1.1)+k/5)%1;h+=`<path d="M${120+150*u},${100+70*u} l18,9" stroke="#ffb020" stroke-width="5" stroke-linecap="round" opacity="${vel>0.03?1-u*.5:0}"/>`}Ra.innerHTML=h;
+      svg.querySelector("#gSol").setAttribute("opacity",.4+.6*Math.min(1,vel*1.5))}
+  });
+});
+
+/* ---------- 2. EL VIAJE DE LA ELECTRICIDAD: production → distribution → consumption ---------- */
+const INFO_RED={station:"<b>Power station</b>: aquí se produce la electricidad (<b>production</b>). ¡No puede almacenarla!",pylon:"<b>Pylon</b> (torre eléctrica): sujeta los cables en alto.",
+  lines:"<b>Power lines</b>: cables largos por los que viaja la electricidad (<b>distribution</b>).",homes:"<b>Homes</b>: aquí usamos la electricidad (<b>consumption</b>).",industry:"<b>Industries</b>: fábricas que también consumen electricidad (<b>consumption</b>)."};
+LABS_DEF("red","🗼","El viaje de la electricidad","Power station → pylons → power lines → homes",cont=>{
+  let on=true,etapas=false,bateria=false,flujo=0,fase=0;
+  cont.innerHTML=`<div class="escena"><svg id="rSvg" viewBox="0 0 760 300" font-family="Nunito,sans-serif"></svg></div>
+  <div class="control"><button class="btn" data-lab="on" id="rOn">⏸ Apagar la central</button><button class="btnA" data-lab="etapas" id="rEt">🏷️ Ver las 3 etapas</button><button class="btn2" data-lab="bat" id="rBat">🔋 Batería del futuro</button></div>
+  <div class="explica" id="rExp"></div><p class="mini">Toca la central, una torre, los cables, las casas o la fábrica para saber cómo se llaman en inglés.</p>`;
+  const svg=cont.querySelector("#rSvg");const explica=h=>{cont.querySelector("#rExp").innerHTML=trad(h)};
+  const torre=x=>`<g class="etq" data-info="pylon" stroke="#5b6478" stroke-width="3" fill="none"><path d="M${x-18},245 L${x},120 L${x+18},245 M${x-11},200 L${x+11},200 M${x-26},140 L${x+26},140 M${x-15},170 L${x+15},170 M${x-14},200 L${x+14},170 M${x+14},200 L${x-14},170"/><rect x="${x-30}" y="115" width="60" height="135" fill="transparent" stroke="none"/></g>`;
+  const LINEA="M150,150 Q190,150 214,140 Q300,165 386,140 Q470,165 556,140 Q600,152 620,170";
+  svg.innerHTML=`<rect x="0" y="245" width="760" height="55" fill="#8fd16a"/>
+   <g id="zonas"></g>
+   <g class="etq" data-info="station"><path d="M30,245 C40,190 30,180 45,150 L85,150 C100,180 90,190 100,245 Z" fill="#c9b6a8" stroke="#6d5a50" stroke-width="2"/><rect x="100" y="190" width="60" height="55" fill="#b9b2c4" stroke="#5b6478" stroke-width="2"/><rect x="118" y="140" width="9" height="50" fill="#e0473c"/><g id="humo"></g></g>
+   ${torre(214)}${torre(386)}${torre(556)}
+   <path d="${LINEA}" stroke="#2a2238" stroke-width="2.5" fill="none" class="etq" data-info="lines"/><path id="rLinea" d="${LINEA}" stroke="transparent" stroke-width="16" fill="none" class="etq" data-info="lines"/>
+   <g id="chispas"></g>
+   <g class="etq" data-info="homes"><rect x="610" y="190" width="56" height="55" fill="#fff" stroke="#2a2238" stroke-width="2"/><path d="M604,190 L638,162 L672,190 Z" fill="#e0473c" stroke="#2a2238" stroke-width="2"/>
+   <rect class="rv" x="620" y="202" width="14" height="14" fill="#444"/><rect class="rv" x="642" y="202" width="14" height="14" fill="#444"/><rect x="631" y="224" width="14" height="21" fill="#a0522d"/></g>
+   <g class="etq" data-info="industry"><rect x="680" y="170" width="70" height="75" fill="#dcd3ef" stroke="#2a2238" stroke-width="2"/><rect x="730" y="130" width="10" height="40" fill="#9aa3b5"/>
+   <rect class="rv" x="690" y="185" width="14" height="14" fill="#444"/><rect class="rv" x="712" y="185" width="14" height="14" fill="#444"/><rect class="rv" x="690" y="210" width="14" height="14" fill="#444"/><rect class="rv" x="712" y="210" width="14" height="14" fill="#444"/>
+   <text x="715" y="240" text-anchor="middle" font-size="16">⚙️</text></g>
+   <g id="gBat"></g><g id="rOjos" opacity="0"><text x="560" y="240" font-size="22">🧟</text><text x="676" y="268" font-size="18">👀</text><text x="625" y="268" font-size="16">👀</text></g>`;
+  const path=svg.querySelector("#rLinea");const len=path.getTotalLength();
+  function pintaZonas(){svg.querySelector("#zonas").innerHTML=etapas?`<rect x="5" y="20" width="170" height="225" fill="#ff8a1f" opacity=".18"/><rect x="180" y="20" width="410" height="225" fill="#2a7bc0" opacity=".14"/><rect x="595" y="20" width="160" height="225" fill="#7ddc1f" opacity=".2"/>
+    <text x="90" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#c25f00">1. production</text><text x="385" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#1a5486">2. distribution</text><text x="675" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#2d6b00">3. consumption</text>`:""}
+  cont.addEventListener("click",e=>{
+    const et=e.target.closest(".etq");if(et){explica(INFO_RED[et.dataset.info]);hablar({station:"power station",pylon:"pylon",lines:"power lines",homes:"homes",industry:"industries"}[et.dataset.info]);return}
+    const b=e.target.closest("[data-lab]");if(!b)return;
+    if(b.dataset.lab==="on"){on=!on;b.textContent=on?"⏸ Apagar la central":"▶ Encender la central";
+      explica(on?"La central vuelve a producir: la electricidad viaja <b>al instante</b> por las power lines.":bateria?"La central se ha parado… ¡pero la <b>batería</b> guardó electricidad y la casa sigue con luz un rato! Por eso las empresas investigan baterías.":"¡Apagón! La central <b>cannot store</b> electricity: si deja de producir, las casas y la fábrica se apagan <b>en ese mismo momento</b>.")}
+    if(b.dataset.lab==="etapas"){etapas=!etapas;pintaZonas();explica(etapas?"<b>production</b> (la central) → <b>distribution</b> (pylons y power lines) → <b>consumption</b> (homes and industries).":"Toca las partes del dibujo.")}
+    if(b.dataset.lab==="bat"){bateria=!bateria;b.classList.toggle("btn",bateria);b.classList.toggle("btn2",!bateria);
+      svg.querySelector("#gBat").innerHTML=bateria?`<g><rect x="590" y="250" width="44" height="22" rx="4" fill="#7ddc1f" stroke="#2a2238" stroke-width="2"/><rect x="634" y="256" width="5" height="10" fill="#2a2238"/><text x="612" y="266" text-anchor="middle" font-size="12" font-weight="900">🔋</text></g>`:"";
+      explica(bateria?"<b>Companies are now working on developing batteries</b> para almacenar electricidad. Prueba ahora a apagar la central.":"Sin batería: si la central se para, todo se apaga.")}
+  });
+  pintaZonas();explica("La electricidad sale de la <b>power station</b>, viaja por las <b>power lines</b> sujetas por <b>pylons</b> y llega a las <b>homes</b> e <b>industries</b>.");
+  let reserva=1;
+  bucle((dt,t)=>{
+    const obj=on?1:0;flujo+=(obj-flujo)*Math.min(1,dt*8);fase=(fase+dt*.35*flujo)%1;
+    if(!on&&bateria)reserva=Math.max(0,reserva-dt*.12);else if(on)reserva=Math.min(1,reserva+dt*.5);
+    let h="";if(flujo>.05)for(let k=0;k<10;k++){const p=path.getPointAtLength(((fase+k/10)%1)*len);h+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#ffe14d" stroke="#ff8a1f" stroke-width="2"/>`}
+    svg.querySelector("#chispas").innerHTML=h;
+    const luz=Math.max(flujo,bateria&&!on?reserva:0);
+    svg.querySelectorAll(".rv").forEach(w=>w.setAttribute("fill",mezclaColor("#444444","#ffe14d",luz)));svg.querySelector("#rOjos").setAttribute("opacity",Math.max(0,1-luz*5));
+    let hu="";if(on)for(let k=0;k<4;k++){const u=(t*.25+k/4)%1;hu+=`<circle cx="${65+10*Math.sin(u*6)}" cy="${150-80*u}" r="${8+12*u}" fill="#eee" opacity="${.8*(1-u)}"/>`}
+    svg.querySelector("#humo").innerHTML=hu;
+  });
+});
+
+/* ---------- 3. CIRCUITO ELÉCTRICO: generator, switch, output device, wire ---------- */
+const INFO_CIR={generator:"<b>Generator</b>: provides the electrical energy. It can be a <b>cell</b> or a <b>battery</b>.",switch:"<b>Switch</b>: turns a circuit on or off. Tócalo para abrirlo o cerrarlo.",
+  output:"<b>Output device</b>: transforms electrical energy into light, sound, movement… (a light bulb, a buzzer, a motor).",wire:"<b>Wire</b>: conducts the current. It is usually made of <b>copper</b>.",
+  gap:"Aquí puedes poner distintos materiales. Si es un <b>conductor</b> (metal) la corriente pasa; si es un <b>insulator</b>, no."};
+LABS_DEF("circuito","💡","Construye un circuito","Switch, conductors and insulators, output devices",cont=>{
+  let cerrado=true,mat=MATERIALES[0],disp="bulb",fase=0,ang=0,beepT=0;
+  cont.innerHTML=`<div class="mini" style="font-weight:800">Output device:</div>${selec("disp",[["bulb","💡 light bulb"],["motor","⚙️ motor"],["buzzer","🔔 buzzer"]],disp)}
+  <div class="mini" style="font-weight:800">Material en el hueco:</div>${selec("mat",MATERIALES.map(m=>["m:"+m.n,m.n]),"m:"+mat.n)}
+  <div class="escena" style="background:#fffdf5"><svg id="kSvg" viewBox="0 0 560 290" font-family="Nunito,sans-serif"></svg></div>
+  <div class="explica" id="kExp"></div>
+  <p class="mini">Toca el <b>switch</b> (interruptor) para abrirlo o cerrarlo. Toca cada pieza para ver su nombre y su función.</p>`;
+  const svg=cont.querySelector("#kSvg");const explica=h=>{cont.querySelector("#kExp").innerHTML=trad(h)};
+  const LAZO="M150,90 L150,40 L470,40 L470,240 L150,240 L150,170";
+  function dibuja(){
+    const funciona=cerrado&&mat.cond;
+    let s=`<path d="M150,90 L150,40 L250,40 M330,40 L470,40 L470,140 M470,200 L470,240 L330,240 M230,240 L150,240 L150,170" stroke="#2a7bc0" stroke-width="7" fill="none" stroke-linecap="round" class="etq" data-info="wire"/>
+    <path id="kLazo" d="${LAZO}" fill="none" stroke="none"/>
+    <g class="etq" data-info="generator"><rect x="110" y="90" width="80" height="80" rx="8" fill="#2a4fa0" stroke="#2a2238" stroke-width="3"/><rect x="170" y="90" width="20" height="80" fill="#f2b632" stroke="#2a2238" stroke-width="3"/><text x="140" y="140" text-anchor="middle" font-size="30">⚡</text><text x="180" y="108" font-size="14" font-weight="900" text-anchor="middle">+</text><text x="180" y="166" font-size="16" font-weight="900" text-anchor="middle">−</text></g>
+    <g class="etq" data-info="switch" id="kSw" style="cursor:pointer"><rect x="236" y="10" width="110" height="50" fill="transparent"/><rect x="240" y="44" width="100" height="10" rx="3" fill="#3a3348"/><circle cx="252" cy="40" r="8" fill="#c0392b"/><circle cx="330" cy="40" r="8" fill="#c0392b"/>
+      ${cerrado?'<path d="M252,34 L332,34" stroke="#e0473c" stroke-width="8" stroke-linecap="round"/>':'<path d="M252,34 L316,2" stroke="#e0473c" stroke-width="8" stroke-linecap="round"/>'}</g>
+    <g class="etq" data-info="gap"><rect x="228" y="222" width="104" height="36" rx="6" fill="${mat.c}" stroke="#2a2238" stroke-width="2"/><text x="280" y="246" text-anchor="middle" font-size="14" font-weight="900" fill="#2a2238">${esc(mat.n)}</text></g>
+    <g class="etq" data-info="output" id="kDisp"></g><g id="kDots"></g>
+    <text x="40" y="282" font-size="14" font-weight="900" fill="${funciona?"#2f9e5b":"#e0473c"}">${funciona?"✅ Closed circuit: the electric current flows":"❌ The current does not flow"}</text>`;
+    svg.innerHTML=s;
+    let msg;
+    if(!cerrado)msg="El <b>switch</b> está <b>abierto</b> (off): el camino no está cerrado y la corriente <b>no pasa</b>.";
+    else if(!mat.cond)msg=`<b>${mat.n}</b> es un <b>insulator</b>: no deja pasar la electricidad. El circuito está cortado.`;
+    else msg=`Circuito cerrado y <b>${mat.n}</b> es un <b>conductor</b> (metal): la <b>electric current</b> pasa. ${{bulb:"La bombilla da luz: <b>light effect</b>.",motor:"El motor gira: <b>mechanical effect</b>.",buzzer:"El timbre suena: transforma la electricidad en <b>sound</b>."}[disp]}`;
+    explica(msg);
+  }
+  cont.addEventListener("click",e=>{
+    const sw=e.target.closest("#kSw");if(sw){cerrado=!cerrado;tono(cerrado?700:300,.06,"square",0,.05);dibuja();return}
+    const et=e.target.closest(".etq");if(et){explica(INFO_CIR[et.dataset.info]);hablar({generator:"generator",switch:"switch",output:"output device",wire:"wire",gap:mat.n}[et.dataset.info]);return}
+    const b=e.target.closest("[data-lab]");if(!b)return;const v=b.dataset.lab;
+    if(v.startsWith("m:")){mat=MATERIALES.find(m=>"m:"+m.n===v);marcaSelec(cont,"mat",v);dibuja();return}
+    if(["bulb","motor","buzzer"].includes(v)){disp=v;marcaSelec(cont,"disp",v);dibuja();return}
+  });
+  dibuja();
+  bucle((dt,t)=>{
+    const funciona=cerrado&&mat.cond;const lazo=svg.querySelector("#kLazo");if(!lazo)return;const len=lazo.getTotalLength();
+    fase=(fase+dt*.18)%1;let h="";
+    if(funciona)for(let k=0;k<14;k++){const p=lazo.getPointAtLength(((fase+k/14)%1)*len);h+=`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffe14d" stroke="#ff8a1f" stroke-width="1.5"/>`}
+    svg.querySelector("#kDots").innerHTML=h;
+    ang=(ang+(funciona?540:0)*dt)%360;
+    let d="";
+    if(disp==="bulb")d=`${funciona?`<circle cx="470" cy="168" r="${46+3*Math.sin(t*6)}" fill="#fff6a8" opacity=".85"/>`:""}<circle cx="470" cy="158" r="24" fill="${funciona?"#ffe14d":"#f4f4f4"}" stroke="#2a2238" stroke-width="3"/><rect x="459" y="180" width="22" height="22" fill="#9aa3b5" stroke="#2a2238" stroke-width="2"/><path d="M462,164 Q470,146 478,164" stroke="#7a6a50" stroke-width="2" fill="none"/>`;
+    else if(disp==="motor")d=`<rect x="440" y="150" width="60" height="50" rx="10" fill="#9aa3b5" stroke="#2a2238" stroke-width="3"/><text x="470" y="183" text-anchor="middle" font-size="22" font-weight="900">M</text><g transform="rotate(${ang} 470 128)"><path d="M470,128 L470,96 Q482,104 470,128 M470,128 L500,140 Q490,150 470,128 M470,128 L440,140 Q446,128 470,128" fill="#ff8a1f" stroke="#2a2238" stroke-width="2"/></g><rect x="467" y="128" width="6" height="22" fill="#5b6478"/>`;
+    else d=`<g class="${funciona?"vibra":""}"><rect x="440" y="140" width="60" height="60" rx="30" fill="#3a3348" stroke="#2a2238" stroke-width="3"/><circle cx="470" cy="170" r="10" fill="#9aa3b5"/></g>${funciona?`<path d="M510,150 Q522,170 510,190 M522,142 Q540,170 522,198" stroke="#ff8a1f" stroke-width="3" fill="none" opacity="${.5+.5*Math.sin(t*12)}"/>`:""}`;
+    svg.querySelector("#kDisp").innerHTML=d;
+    if(disp==="buzzer"&&funciona){beepT-=dt;if(beepT<=0){beepT=.6;tono(880,.08,"square",0,.03)}}
+  });
+});
+
+/* ---------- 4. LA MÁQUINA DE TRANSFORMAR: energy transformations and effects ---------- */
+const EN={light:["💡","light energy"],chemical:["🍎","chemical energy"],mechanical:["⚙️","mechanical energy"],thermal:["🔥","thermal energy"],nuclear:["☢️","nuclear energy"],electrical:["⚡","electrical energy"]};
+const APARATOS=[
+ {em:"💡",n:"light bulb",de:"electrical",a:"light",ef:"light effect",x:"La bombilla transforma la electricidad en luz."},
+ {em:"🍞",n:"toaster",de:"electrical",a:"thermal",ef:"heat effect",x:"La tostadora calienta el pan."},
+ {em:"🥤",n:"blender",de:"electrical",a:"mechanical",ef:"mechanical effect",x:"La batidora tiene un motor que gira."},
+ {em:"🌀",n:"fan",de:"electrical",a:"mechanical",ef:"mechanical effect",x:"El ventilador gira: así lo explica el libro."},
+ {em:"🔋",n:"battery charger",de:"electrical",a:"chemical",ef:"chemical effect",x:"Al cargar pilas recargables se producen cambios químicos."},
+ {em:"📱",n:"tablet screen",de:"electrical",a:"light",ef:"light effect",x:"La pantalla brilla."},
+ {em:"👕",n:"iron",de:"electrical",a:"thermal",ef:"heat effect",x:"La plancha se calienta."},
+ {em:"🔦",n:"torch",de:"electrical",a:"light",ef:"light effect",x:"La linterna da luz."},
+ {em:"☀️",n:"solar panel",de:"light",a:"electrical",ef:"",x:"La placa solar transforma la luz del Sol en electricidad."},
+ {em:"🌬️",n:"wind turbine",de:"mechanical",a:"electrical",ef:"",x:"El viento mueve la turbina y el generador produce electricidad."},
+ {em:"🏃",n:"runner",de:"chemical",a:"mechanical",ef:"",x:"La comida da energía química; al correr se convierte en movimiento."},
+ {em:"🪵",n:"fireplace",de:"chemical",a:"thermal",ef:"",x:"La madera guarda energía química; al arder da calor (y luz)."},
+ {em:"🌱",n:"plant",de:"light",a:"chemical",ef:"",x:"Con la fotosíntesis, la planta guarda la luz como energía química (su alimento)."},
+ {em:"🚗",n:"petrol car",de:"chemical",a:"mechanical",ef:"",x:"La gasolina guarda energía química; el coche se mueve."},
+];
+LABS_DEF("maquina","🔁","La máquina de transformar","Energy transformations and effects of electric current",cont=>{
+  let i=0,adivina=false,resuelto=false;
+  cont.innerHTML=`<div class="mini" style="font-weight:800">Elige un aparato o algo que use energía:</div>${selec("ap",APARATOS.map((a,k)=>["a"+k,a.em+" "+a.n]),"a0")}
+  <div class="control"><button class="btnA" data-lab="adivina" id="mAd">🎲 Modo adivina</button><span class="mini" id="mAdTxt">Activa el modo adivina: tú dices qué energía sale.</span></div>
+  <div class="maq" id="mMaq"></div><div id="mOps"></div><div class="explica" id="mExp"></div>`;
+  const explica=h=>{cont.querySelector("#mExp").innerHTML=trad(h)};
+  function pinta(){
+    const A=APARATOS[i];const [e1,n1]=EN[A.de];const [e2,n2]=EN[A.a];const oculto=adivina&&!resuelto;
+    cont.querySelector("#mMaq").innerHTML=`<div class="caja"><span class="mini">IN</span><span class="em">${e1}</span>${n1}</div><div class="fl mueve">➜</div>
+      <div class="caja"><span class="em vibra">${A.em}</span>${A.n}</div><div class="fl ${oculto?"":"mueve"}">➜</div>
+      <div class="caja" style="${oculto?"background:#fff3cf;border-style:dashed":""}"><span class="mini">OUT</span><span class="em">${oculto?"❓":e2}</span>${oculto?"?":n2}</div>`;
+    cont.querySelector("#mOps").innerHTML=oculto?`<div class="selec">${Object.entries(EN).map(([k,[e,n]])=>`<button data-lab="r:${k}">${e} ${n}</button>`).join("")}</div>`:"";
+    if(oculto)explica(`¿En qué energía transforma <b>${A.n}</b> la <b>${n1}</b>?`);
+    else explica(`<b>${A.n}</b>: ${n1} → <b>${n2}</b>. ${A.x}${A.ef?`<br>Es un aparato eléctrico: produce el <b>${A.ef}</b>.`:""}<br><i>Energy can be <b>transformed</b> from one type of energy to another.</i>`);
+  }
+  cont.addEventListener("click",e=>{
+    const b=e.target.closest("[data-lab]");if(!b)return;const v=b.dataset.lab;
+    if(v[0]==="a"&&v!=="adivina"){i=+v.slice(1);resuelto=false;marcaSelec(cont,"ap",v);pinta();hablar(APARATOS[i].n);return}
+    if(v==="adivina"){adivina=!adivina;resuelto=false;b.textContent=adivina?"🔍 Ver la respuesta siempre":"🎲 Modo adivina";cont.querySelector("#mAdTxt").textContent=adivina?"Elige la energía que sale. Luego cambia de aparato.":"Activa el modo adivina: tú dices qué energía sale.";pinta();return}
+    if(v.startsWith("r:")){const ok=v.slice(2)===APARATOS[i].a;if(ok){resuelto=true;sOk();pinta();toast("✅ ¡Bien! Elige otro aparato.")}else{sMal();b.disabled=true;toast("❌ Prueba otra vez")}}
+  });
+  pinta();
+});
+
+/* ================= ARRANQUE ================= */
+function arrancar(){
+  cabecera();
+  if(DB.actual&&Object.hasOwn(DB.jugadores,DB.actual)){const j=P();if(Date.now()-(j.tiempo.ultima||0)>30*60*1000)j.tiempo.sesiones++;j.tiempo.ultima=Date.now();guardar();irA("mapa")}
+  else irA("inicio");
+}
+/* API para pruebas automáticas */
+function validar(n=400){
+  const err=[];
+  const chk=(q,tag)=>{
+    if(!q||!q.key||!q.skill||!q.enun||!q.why)err.push(tag+" sin campos básicos "+(q&&q.key));
+    if(!SKILLS[q.skill])err.push(tag+" skill desconocida "+q.skill);
+    if(q.kind==="mc"){if(new Set(q.options.map(canon)).size!==q.options.length)err.push(tag+" opciones repetidas: "+q.options.join("|"));if(!q.options.includes(q.answer))err.push(tag+" respuesta fuera de opciones "+q.answer);if(q.options.length<2)err.push(tag+" <2 opciones "+q.key)}
+    if(q.kind==="texto"){if(!(q.acepta&&q.acepta.length&&q.ans))err.push(tag+" texto sin aceptadas");else if(evaluar(q,q.ans).r!=="ok")err.push(tag+" la respuesta no se acepta "+q.key);
+      for(const a of q.acepta)if(evaluar(q,a).r!=="ok")err.push(tag+" variante rechazada "+a+" "+q.key);
+      if(evaluar(q,"zzzz").r==="ok")err.push(tag+" acepta basura "+q.key)}
+    if(q.kind==="orden"){if(!q.orden||q.orden.length<3||q.piezas.length!==q.orden.length)err.push(tag+" orden mal "+q.key)}
+    if(/undefined|NaN/.test(q.enun+(q.visual||"")+q.why+JSON.stringify(q.options||q.acepta||"")))err.push(tag+" texto con undefined/NaN "+q.key);
+  };
+  for(const sk of TODAS)for(const nv of [1,2,3])for(const es of [false,true])for(let i=0;i<n/4;i++){const q=GEN[sk](nv,es,false);chk(q,`${sk}/${nv}/${es}`)}
+  for(const sk of TODAS)for(let i=0;i<n/4;i++){const q=GEN[sk](1,false,true);chk(q,`${sk}/rapido`)}
+  for(let i=0;i<n;i++){const q=genDetective();chk(q,"detective");if(q.seguir)chk(q.seguir,"detective+")}
+  // distractores que serían correctos al escribir
+  for(const [sk,l] of Object.entries(BANCO))l.forEach((it,i)=>{if(it.d)for(const d of it.d){if([it.a,...(it.ok||[])].some(a=>canon(a)===canon(d)))err.push(`distractor igual a respuesta ${sk}${i} ${d}`)}});
+  return [...new Set(err)];
+}
+window.JUEGO={crearJugador,elegirJugador,empezar,siguiente,comprobar,continuar,terminar,pista,irA,estado:P,resumenInforme,textoInforme,cargar,guardar,abrirLab,cerrarLab,
+  DB:()=>DB,setDB:d=>{DB=d},run:()=>run,MISIONES,ESPECIALES,GEN,BANCO,genDetective,validar,evaluar,canon,LABS,
+  responder(ok){const q=run&&run.q;if(!q||run.bloq)return;
+    if(q.kind==="mc"){const o=ok?q.answer:q.options.find(x=>x!==q.answer);$$("#qResp .ops button").find(b=>b.dataset.op===o).click();return}
+    if(q.kind==="texto"){$("#qResp input").value=ok?q.ans:"zzzz";actualizaComprobar();$("#bComprobar").click();return}
+    if(q.kind==="orden"){const usados=new Set();const orden=ok?q.orden.map(t=>{const i=q.piezas.findIndex((p,k)=>p===t&&!usados.has(k));usados.add(i);return i}):q.piezas.map((_,k)=>k);
+      if(!ok&&q.piezas.join("|")===q.orden.join("|"))orden.reverse();
+      for(const i of orden){const b=$$("#qResp .pieza").find(x=>+x.dataset.pieza===i);b.click()}$("#bComprobar").click();return}
+  }};
+arrancar();
+</script>
+</body>
+</html>

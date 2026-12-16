@@ -73,6 +73,16 @@
       "descripcion": "Pronombres personales, tildes en preguntas y exclamaciones, tú/tu y reglas de acentuación.",
       "archivo": "cuadernos/lengua/tema-4.html",
       "fecha": "2026-12-08"
+    },
+    {
+      "asignatura": "Ciencias",
+      "tema": "Tema 4 · We use energy wisely",
+      "titulo": "Frikis contra el Apagón",
+      "curso": "6.º Primaria",
+      "emoji": "⚡",
+      "descripcion": "Energía: formas y propiedades, fuentes, centrales (turbina y generador), circuitos y uso sostenible (en inglés), con animaciones.",
+      "archivo": "cuadernos/ciencias/tema-4.html",
+      "fecha": "2026-12-16"
     }
   ]
 }
